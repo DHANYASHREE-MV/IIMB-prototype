@@ -57,6 +57,8 @@
     $("[data-fc-areas]").innerHTML = `<button type="button" class="chip" aria-pressed="${state.area === "all"}" data-area="all">All areas</button>` + areas.map((a) => `<button type="button" class="chip" aria-pressed="${state.area === J.slug(a)}" data-area="${J.slug(a)}">${esc(a)} <span class="count">${count(a)}</span></button>`).join("");
     $("[data-az]").innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((l) => `<a href="#az-${l}" data-l="${l}">${l}</a>`).join("");
     draw(false);
+    /* arriving from an area or search link (e.g. the Faculty menu): go straight to the filtered list */
+    if ((p.get("area") || p.get("q")) && !location.hash) setTimeout(() => J.scrollTo("#areas", -90), 700);
     let t; $("[data-fc-q]").addEventListener("input", (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value; draw(); }, 140); });
     $("[data-fc-areas]").addEventListener("click", (e) => { const b = e.target.closest("[data-area]"); if (!b) return; state.area = b.dataset.area; $$("[data-area]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
     $("[data-fc-chairs]").addEventListener("change", (e) => { state.chairs = e.target.checked; draw(); });

@@ -41,6 +41,34 @@
       ? `Compiled from the title, area and roles on the <a class="ulink" href="${f.url}">official IIMB profile</a>, which lists publications but no profile text.`
       : `Profile text as published on the <a class="ulink" href="${f.url}">official IIMB profile</a>.`;
 
+    /* Achievements and Accomplishments: the tabs of the official profile (Research, Teaching, Awards, Education ...) */
+    const ACC = ((I.accomplishments || {})[f.id] || []).filter((t) => t.blocks.length);
+    const LIMIT = 10;
+    const panel = (t, ti) => {
+      let html = "", list = [], n = 0;
+      const flush = () => { if (list.length) { html += `<ul>${list.join("")}</ul>`; list = []; } };
+      t.blocks.forEach(([k, x, link]) => {
+        if (k === "li") {
+          const more = ++n > LIMIT;
+          list.push(`<li${more ? ' class="is-more" hidden' : ""}>${link ? `<a class="ulink" href="${esc(link)}">${esc(x)}</a>` : esc(x)}</li>`);
+          return;
+        }
+        flush();
+        html += k === "h" ? `<h4>${esc(x)}</h4>` : `<p>${esc(x)}</p>`;
+      });
+      flush();
+      return `<div class="acc-panel" id="acc-p-${ti}" role="tabpanel" aria-labelledby="acc-t-${ti}"${ti ? " hidden" : ""}>${html}${n > LIMIT ? `<button class="acc-more" type="button" data-acc-more>Show all ${n} entries</button>` : ""}</div>`;
+    };
+    const items = (t) => t.blocks.filter((b) => b[0] === "li").length || t.blocks.length;
+    $("[data-pp-acc-dek]").textContent = ACC.length ? `${ACC.map((t) => t.t).join(", ")}, as listed on ${f.name}’s official IIMB profile.` : "";
+    $("[data-pp-acc]").innerHTML = ACC.length
+      ? `<div class="acc-tabs" role="tablist" aria-label="Accomplishments">${ACC.map((t, i) => `<button role="tab" type="button" id="acc-t-${i}" aria-controls="acc-p-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}>${esc(t.t)}<span>${items(t)}</span></button>`).join("")}</div>${ACC.map(panel).join("")}<p class="src">Accomplishments as published on the <a class="ulink" href="${f.url}">official IIMB profile</a> (read 20 November 2026).</p>`
+      : `<p>The official profile lists no accomplishments yet. <a class="ulink" href="${f.url}">See the official IIMB profile</a>.</p>`;
+    const tabs = $$(".acc-tabs [role=tab]");
+    const pick = (b) => { tabs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; }); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+    tabs.forEach((b, i) => { b.addEventListener("click", () => pick(b)); b.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const nx = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; pick(nx); nx.focus(); } }); });
+    $$("[data-acc-more]").forEach((b) => b.addEventListener("click", () => { $$(".is-more", b.parentElement).forEach((li) => (li.hidden = false)); b.remove(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }));
+
     const themes = I.themes.filter((th) => f.areas.some((a) => th.areas.includes(a)));
     const centres = I.centres.filter((c) => c.chairId === f.id || (c.people || []).includes(f.id) || (f.id && I.csitm.people.includes(f.id) && c.id === "csitm"));
     $("[data-pp-side]").innerHTML = `

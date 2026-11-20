@@ -1,0 +1,979 @@
+{
+ "internal": [
+  {
+   "h": "about.html",
+   "t": "About IIMB",
+   "ok": true,
+   "h1": "Founded 1973. Still being written.",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "about.html#leadership",
+   "t": "Board",
+   "ok": true,
+   "h1": "Founded 1973. Still being written.",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "person.html?id=u-dinesh-kumar",
+   "t": "Director-in-charge",
+   "ok": true,
+   "h1": "U Dinesh Kumar",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "about.html#act",
+   "t": "IIM Act and Rules",
+   "ok": true,
+   "h1": "Founded 1973. Still being written.",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "campus.html",
+   "t": "Life @IIMB",
+   "ok": true,
+   "h1": "The IIMB Experience",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "about.html#sustainability",
+   "t": "Sustainability",
+   "ok": true,
+   "h1": "Founded 1973. Still being written.",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programmes.html",
+   "t": "All programmes",
+   "ok": true,
+   "h1": "Academic Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=phd",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Doctoral Programme",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=pgppm",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Post Graduate Programme in Public Policy and Management",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=pgpem",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Post Graduate Programme in Enterprise Management",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=epgp",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Executive Post Graduate Programme in Management",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=pgpba",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Post Graduate Programme in Business Analytics",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=pgp",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Post Graduate Programme in Management",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=nsr-predoc",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "N. S. Ramaswamy Pre-doctoral Fellowship",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=bba-dbe",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "BBA in Digital Business and Entrepreneurship",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=bsc-economics",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "BSc (Honours) in Economics",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=bsc-data-sciences",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "BSc (Honours) in Data Sciences",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programme.html?id=executive-education",
+   "t": "Programme overview on this site",
+   "ok": true,
+   "h1": "Executive Education Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programmes.html#track",
+   "t": "Find your programme",
+   "ok": true,
+   "h1": "Academic Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programmes.html#glance",
+   "t": "All programmes at a glance",
+   "ok": true,
+   "h1": "Academic Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programmes.html#steps",
+   "t": "Four steps from interest to offer",
+   "ok": true,
+   "h1": "Academic Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programmes.html#dates",
+   "t": "Admissions calendar",
+   "ok": true,
+   "h1": "Academic Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "programmes.html#faq",
+   "t": "Admissions FAQs",
+   "ok": true,
+   "h1": "Academic Programmes",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html",
+   "t": "Faculty List A to Z",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "person.html?id=venkatesh-panchapagesan",
+   "t": "Dean Administration",
+   "ok": true,
+   "h1": "Venkatesh Panchapagesan",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "person.html?id=vasanthi-srinivasan",
+   "t": "Dean Alumni Relations & Development",
+   "ok": true,
+   "h1": "Vasanthi Srinivasan",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "person.html?id=sourav-mukherji",
+   "t": "Dean Faculty",
+   "ok": true,
+   "h1": "Sourav Mukherji",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "person.html?id=mukta-kulkarni",
+   "t": "Dean Programmes",
+   "ok": true,
+   "h1": "Mukta Kulkarni",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html#directory",
+   "t": "Faculty List A to Z",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html#areas",
+   "t": "Faculty List Area-Wise",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html#overview",
+   "t": "Faculty Overview",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": null,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=decision-sciences",
+   "t": "Decision Sciences",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 14,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=economics",
+   "t": "Economics",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 14,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=entrepreneurship",
+   "t": "Entrepreneurship",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 10,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=finance-accounting",
+   "t": "Finance & Accounting",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 17,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=information-systems",
+   "t": "Information Systems",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 5,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=management-communication",
+   "t": "Management Communication",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 3,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=marketing",
+   "t": "Marketing",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 10,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=organisational-behaviour-hrm",
+   "t": "Organizational Behavior & Human Resources Management",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 9,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=production-operations-management",
+   "t": "Production & Operations Management",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 10,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=public-policy",
+   "t": "Public Policy",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 13,
+   "progOk": true,
+   "personOk": true
+  },
+  {
+   "h": "faculty.html?area=strategy",
+   "t": "Strategy",
+   "ok": true,
+   "h1": "Faculty",
+   "anchorOk": true,
+   "cards": 11,
+   "progOk": true,
+   "personOk": true
+  }
+ ],
+ "external": [
+  {
+   "h": "https://www.iimb.ac.in/message-from-the-Chairperson",
+   "t": "Chairperson's Message",
+   "ok": true,
+   "title": "Chairperson Message | Indian Institute of Management Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Regulations-Gazetted-31.08.2023.pdf",
+   "t": "IIMB Regulations",
+   "ok": true,
+   "title": "",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Brochure-2024.pdf",
+   "t": "IIMB Brochure",
+   "ok": true,
+   "title": "",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/archives/",
+   "t": "IIMB Archives",
+   "ok": true,
+   "title": "Introduction to IIMB Archives",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/about-institute/iimb-policy",
+   "t": "Internal Committee",
+   "ok": true,
+   "title": "Indian Institute of Management Bangalore | Policy Guidelines & Regulations",
+   "err": ""
+  },
+  {
+   "h": "https://library.iimb.ac.in/library",
+   "t": "Library",
+   "ok": true,
+   "title": "IIMB Library - Indian Institute of Management Bangalore - LibGuides at Indian Institute of Management Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/node/9855",
+   "t": "Photo Gallery",
+   "ok": true,
+   "title": "Photo Gallery | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/about-institute/life-iimb/swo",
+   "t": "Student Welfare Office",
+   "ok": true,
+   "title": "Student Welfare Office (SWO) at IIMB | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf",
+   "t": "Anti-ragging Policy",
+   "ok": true,
+   "title": "",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/about-institute/equal-opportunity",
+   "t": "Office of Diversity and Inclusion",
+   "ok": true,
+   "title": "Office of Diversity and Inclusion | Indian Institute of Management Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf",
+   "t": "Policy for Sexual Harassment-Free Campus",
+   "ok": true,
+   "title": "",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/inline-files/Green-Events_Playbook.pdf",
+   "t": "The Green Playbook",
+   "ok": true,
+   "title": "",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/internationalization",
+   "t": "Internationalization",
+   "ok": true,
+   "title": "Internationalization | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/inline-files/Internationalization-Brochure-2026.pdf",
+   "t": "Internationalization Brochure",
+   "ok": true,
+   "title": "",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/iimb-joins-cobs",
+   "t": "Council on Business & Society (CoBS)",
+   "ok": true,
+   "title": "IIM Bangalore joins Council on Business & Society (CoBS) | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/gnam/",
+   "t": "Global Network for Advanced Management (GNAM)",
+   "ok": true,
+   "title": "IIMB & GNAM",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/overview",
+   "t": "Programme objectives",
+   "ok": true,
+   "title": "Doctoral Programme in Management (PhD) Overview | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/message_chairperson",
+   "t": "Message from the Chairperson",
+   "ok": true,
+   "title": "Message from the Chairperson | IIM Bangalore Doctoral Programme",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/specializations",
+   "t": "Specializations",
+   "ok": true,
+   "title": "Doctoral Programme Specializations | IIM Bangalore PhD",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/students",
+   "t": "Students",
+   "ok": true,
+   "title": "PhD Batch profile - IIMB",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/achievements",
+   "t": "Achievements",
+   "ok": true,
+   "title": "PhD Student Achievements | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/research-award-2026",
+   "t": "Institute Research Award 2026",
+   "ok": true,
+   "title": "Institute Research Award 2026 | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/alumni",
+   "t": "Alumni",
+   "ok": true,
+   "title": "Alumni Global Impact & Leadership | IIMB Doctoral Programme",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/rev",
+   "t": "Research Exchange Visit",
+   "ok": true,
+   "title": "Research Exchange Visit | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/in-the-news",
+   "t": "Research Excellence and Recognition",
+   "ok": true,
+   "title": "Research Excellence and Recognition | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/joint-bbs-series",
+   "t": "Joint Brown Bag Seminar series",
+   "ok": true,
+   "title": "Joint Brown Bag Seminar Series | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/phd-events",
+   "t": "Events",
+   "ok": true,
+   "title": "Public Defense on 30 November 2026 | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/faqs",
+   "t": "FAQs",
+   "ok": true,
+   "title": "FAQs | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/doctoral-programme/contact-us",
+   "t": "Contact us",
+   "ok": true,
+   "title": "Contact Us | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgppm/program-structure",
+   "t": "Programme Structure",
+   "ok": true,
+   "title": "IIMB PGPPM Programme Structure | Hybrid Modules & Curriculum",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgppm/policy-speak-series",
+   "t": "Policy Talk Series",
+   "ok": true,
+   "title": "IIMB PGPPM Policy Talk Series | Public Policy Leadership Insights",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgppm/faqs",
+   "t": "FAQs",
+   "ok": true,
+   "title": "IIMB PGPPM FAQs | Admissions, Fees, Structure & Eligibility",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgppm/contact",
+   "t": "Contact us",
+   "ok": true,
+   "title": "Contact PGPPM Office | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpem/structure-curriculum",
+   "t": "Programme Structure",
+   "ok": true,
+   "title": "Programme Structure | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpem/pgpem-international-exposure",
+   "t": "International Exposure",
+   "ok": true,
+   "title": "International Exposure | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpem/testimonials",
+   "t": "Testimonials",
+   "ok": true,
+   "title": "Student Testimonials | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpem/contact-us",
+   "t": "Contact us",
+   "ok": true,
+   "title": "Contact Us | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/epgp/programme-structure",
+   "t": "Programme Structure",
+   "ok": true,
+   "title": "Course Structure: A Solid Foundation | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/epgp/epgp-international-immersion",
+   "t": "International Immersion",
+   "ok": true,
+   "title": "International Immersion | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/epgp/financial-aid-scholarships",
+   "t": "Fees and Scholarships",
+   "ok": true,
+   "title": "Fees and Scholarships | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/epgp/placement",
+   "t": "Placements",
+   "ok": true,
+   "title": "Placements | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/epgp/epgp-in-news",
+   "t": "EPGP in the News",
+   "ok": true,
+   "title": "EPGP in the News | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/epgp/epgp-seminar-series-2025-26",
+   "t": "EPGP Seminar Series",
+   "ok": true,
+   "title": "EPGP Seminar Series 2025-26 | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpba/programme-structure",
+   "t": "Programme Structure",
+   "ok": true,
+   "title": "Programme Structure | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpba/student-exchange-programme",
+   "t": "Student Exchange Programme",
+   "ok": true,
+   "title": "Student Exchange Programme | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgpba/financial-aid-scholarships",
+   "t": "Financial Aid and Scholarships",
+   "ok": true,
+   "title": "Financial Aid and Scholarships | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/programme-structure",
+   "t": "Programme Structure",
+   "ok": true,
+   "title": "Programme Structure | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/student-exchange-programme",
+   "t": "Student Exchange Programme",
+   "ok": true,
+   "title": "Student Exchange Programme | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/student-exchange-programme/fact-sheet",
+   "t": "Student Exchange fact sheet",
+   "ok": true,
+   "title": "Academic Information for International Students: 2026-27 | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/dd-programmes",
+   "t": "Dual / Double Degree Programmes",
+   "ok": true,
+   "title": "Dual / Double Degree Programs | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships",
+   "t": "Financial Aid and Scholarships",
+   "ok": true,
+   "title": "Financial Aid and Scholarships | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/student-affairs-council",
+   "t": "Student Affairs Council",
+   "ok": true,
+   "title": "Student Affairs Council | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/pgp/pgp-testimonials",
+   "t": "Testimonials",
+   "ok": true,
+   "title": "Student Testimonials | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/nsrpredoc/batch-profile",
+   "t": "Current Batch Profile",
+   "ok": true,
+   "title": "Pre-doc 2026 Batch Profile | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/nsrpredoc/testimonials",
+   "t": "Testimonials",
+   "ok": true,
+   "title": "Testimonials | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/programmes/nsrpredoc/faqs",
+   "t": "FAQs",
+   "ok": true,
+   "title": "FAQs | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://dbe.iimb.ac.in/",
+   "t": "BBA DBE admissions",
+   "ok": true,
+   "title": "One moment, please...",
+   "err": ""
+  },
+  {
+   "h": "https://ug.iimb.ac.in/programmes/bsc-economics/",
+   "t": "Programme page on ug.iimb.ac.in",
+   "ok": true,
+   "title": "BSc Honours - Economics | IIMB UG Programmes",
+   "err": ""
+  },
+  {
+   "h": "https://ug.iimb.ac.in/programmes/bsc-honours-data-sciences/",
+   "t": "Programme page on ug.iimb.ac.in",
+   "ok": true,
+   "title": "BSc Honours - Data Sciences | IIMB UG Programme",
+   "err": ""
+  },
+  {
+   "h": "https://eep.iimb.ac.in/all-programs",
+   "t": "All programmes",
+   "ok": true,
+   "title": "All Programs - Executive Education IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://eep.iimb.ac.in/short-duration-programmes",
+   "t": "Short Duration Programmes",
+   "ok": true,
+   "title": "Most Popular Short Duration Programmes - IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://eep.iimb.ac.in/long-duration-programmes",
+   "t": "Long Duration Programmes",
+   "ok": true,
+   "title": "Top Ranked Long Duration Programmes - IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://eep.iimb.ac.in/custom-programmes",
+   "t": "Custom Programmes",
+   "ok": true,
+   "title": "Custom Programmes - Executive Education IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://eep.iimb.ac.in/eep-alumni",
+   "t": "EEP Alumni",
+   "ok": true,
+   "title": "Most popular EEP Alumni Status - IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://eep.iimb.ac.in/faqs",
+   "t": "FAQs",
+   "ok": true,
+   "title": "FAQs - Executive Education IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/doctoral-programme-admission",
+   "t": "PhD admissions 2027",
+   "ok": true,
+   "title": "IIMB PhD Programme | Apply for Doctoral Studies in Management",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/admissions/pgp-admissions",
+   "t": "PGP admissions",
+   "ok": true,
+   "title": "IIMB PGP Admissions | Apply for MBA at IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/admissions/pgpba-admissions",
+   "t": "PGPBA admissions",
+   "ok": true,
+   "title": "IIMB PGPBA Programme | MBA in Business Analytics",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/epgp-admissions",
+   "t": "EPGP admissions",
+   "ok": true,
+   "title": "IIMB EPGP Admissions | One-year MBA Programme",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/admissions/pgpem-admissions",
+   "t": "PGPEM admissions",
+   "ok": true,
+   "title": "IIMB PGPEM Admissions | Working Professionals MBA Programme",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/admissions/pgppm-admissions",
+   "t": "PGPPM admissions",
+   "ok": true,
+   "title": "IIMB PGPPM | Public Policy and Management",
+   "err": ""
+  },
+  {
+   "h": "https://ug.iimb.ac.in/ug-admissions-2027/",
+   "t": "UG Admissions 2027 (BSc Honours)",
+   "ok": true,
+   "title": "UG Admissions 2027 - UG Programmes | Indian Institute of Management Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/admissions/nsrpredoc-admission",
+   "t": "NSR Pre-doc admission",
+   "ok": true,
+   "title": "N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc) 2027 | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/admissions",
+   "t": "Admissions 2027 overview",
+   "ok": true,
+   "title": "IIM Bangalore Admissions: Apply now for PhD, MBA & Masters Programmes.",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/node/11966",
+   "t": "Information on appearing for IIMB Test",
+   "ok": true,
+   "title": "IIMB TEST 2026 – 27 | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/areas",
+   "t": "Areas",
+   "ok": true,
+   "title": "IIMB Areas | IIM Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/sites/default/files/faculty-profile-2026/#p=1",
+   "t": "Faculty Profile Book",
+   "ok": true,
+   "title": "faculty-profile-2026",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/faculty-recruitments",
+   "t": "Faculty Recruitments",
+   "ok": true,
+   "title": "Faculty Recruitments | Indian Institute of Management Bangalore",
+   "err": ""
+  },
+  {
+   "h": "https://www.iimb.ac.in/iimb-faculty-write-thought-leadership-articles",
+   "t": "Thought Leadership Articles",
+   "ok": true,
+   "title": "IIMB faculty write Thought Leadership articles in the media | IIM Bangalore",
+   "err": ""
+  }
+ ]
+}

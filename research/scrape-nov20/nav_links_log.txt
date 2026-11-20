@@ -1,0 +1,122 @@
+ok   about.html | About IIMB | Founded 1973. Still being written. 
+ok   about.html#leadership | Board | Founded 1973. Still being written. 
+ok   person.html?id=u-dinesh-kumar | Director-in-charge | U Dinesh Kumar 
+ok   about.html#act | IIM Act and Rules | Founded 1973. Still being written. 
+ok   campus.html | Life @IIMB | The IIMB Experience 
+ok   about.html#sustainability | Sustainability | Founded 1973. Still being written. 
+ok   programmes.html | All programmes | Academic Programmes 
+ok   programme.html?id=phd | Programme overview on this site | Doctoral Programme 
+ok   programme.html?id=pgppm | Programme overview on this site | Post Graduate Programme in Public Policy and Management 
+ok   programme.html?id=pgpem | Programme overview on this site | Post Graduate Programme in Enterprise Management 
+ok   programme.html?id=epgp | Programme overview on this site | Executive Post Graduate Programme in Management 
+ok   programme.html?id=pgpba | Programme overview on this site | Post Graduate Programme in Business Analytics 
+ok   programme.html?id=pgp | Programme overview on this site | Post Graduate Programme in Management 
+ok   programme.html?id=nsr-predoc | Programme overview on this site | N. S. Ramaswamy Pre-doctoral Fellowship 
+ok   programme.html?id=bba-dbe | Programme overview on this site | BBA in Digital Business and Entrepreneurship 
+ok   programme.html?id=bsc-economics | Programme overview on this site | BSc (Honours) in Economics 
+ok   programme.html?id=bsc-data-sciences | Programme overview on this site | BSc (Honours) in Data Sciences 
+ok   programme.html?id=executive-education | Programme overview on this site | Executive Education Programmes 
+ok   programmes.html#track | Find your programme | Academic Programmes 
+ok   programmes.html#glance | All programmes at a glance | Academic Programmes 
+ok   programmes.html#steps | Four steps from interest to offer | Academic Programmes 
+ok   programmes.html#dates | Admissions calendar | Academic Programmes 
+ok   programmes.html#faq | Admissions FAQs | Academic Programmes 
+ok   faculty.html | Faculty List A to Z | Faculty 
+ok   person.html?id=venkatesh-panchapagesan | Dean Administration | Venkatesh Panchapagesan 
+ok   person.html?id=vasanthi-srinivasan | Dean Alumni Relations & Development | Vasanthi Srinivasan 
+ok   person.html?id=sourav-mukherji | Dean Faculty | Sourav Mukherji 
+ok   person.html?id=mukta-kulkarni | Dean Programmes | Mukta Kulkarni 
+ok   faculty.html#directory | Faculty List A to Z | Faculty 
+ok   faculty.html#areas | Faculty List Area-Wise | Faculty 
+ok   faculty.html#overview | Faculty Overview | Faculty 
+ok   faculty.html?area=decision-sciences | Decision Sciences | Faculty (14 faculty)
+ok   faculty.html?area=economics | Economics | Faculty (14 faculty)
+ok   faculty.html?area=entrepreneurship | Entrepreneurship | Faculty (10 faculty)
+ok   faculty.html?area=finance-accounting | Finance & Accounting | Faculty (17 faculty)
+ok   faculty.html?area=information-systems | Information Systems | Faculty (5 faculty)
+ok   faculty.html?area=management-communication | Management Communication | Faculty (3 faculty)
+ok   faculty.html?area=marketing | Marketing | Faculty (10 faculty)
+ok   faculty.html?area=organisational-behaviour-hrm | Organizational Behavior & Human Resources Management | Faculty (9 faculty)
+ok   faculty.html?area=production-operations-management | Production & Operations Management | Faculty (10 faculty)
+ok   faculty.html?area=public-policy | Public Policy | Faculty (13 faculty)
+ok   faculty.html?area=strategy | Strategy | Faculty (11 faculty)
+ok   https://www.iimb.ac.in/message-from-the-Chairperson | Chairperson's Message | Chairperson Message | Indian Institute of Management Bangalore 
+ok   https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Regulations-Gazetted-31.08.2023.pdf | IIMB Regulations |  
+ok   https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Brochure-2024.pdf | IIMB Brochure |  
+ok   https://www.iimb.ac.in/archives/ | IIMB Archives | Introduction to IIMB Archives 
+ok   https://www.iimb.ac.in/about-institute/iimb-policy | Internal Committee | Indian Institute of Management Bangalore | Policy Guidelines & Regulat 
+ok   https://library.iimb.ac.in/library | Library | IIMB Library - Indian Institute of Management Bangalore - LibGuides at 
+ok   https://www.iimb.ac.in/node/9855 | Photo Gallery | Photo Gallery | IIM Bangalore 
+ok   https://www.iimb.ac.in/about-institute/life-iimb/swo | Student Welfare Office | Student Welfare Office (SWO) at IIMB | IIM Bangalore 
+ok   https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf | Anti-ragging Policy |  
+ok   https://www.iimb.ac.in/about-institute/equal-opportunity | Office of Diversity and Inclusion | Office of Diversity and Inclusion | Indian Institute of Management Ban 
+ok   https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf | Policy for Sexual Harassment-Free Campus |  
+ok   https://www.iimb.ac.in/sites/default/files/inline-files/Green-Events_Playbook.pdf | The Green Playbook |  
+ok   https://www.iimb.ac.in/internationalization | Internationalization | Internationalization | IIM Bangalore 
+ok   https://www.iimb.ac.in/sites/default/files/inline-files/Internationalization-Brochure-2026.pdf | Internationalization Brochure |  
+ok   https://www.iimb.ac.in/iimb-joins-cobs | Council on Business & Society (CoBS) | IIM Bangalore joins Council on Business & Society (CoBS) | IIM Bangalo 
+ok   https://www.iimb.ac.in/gnam/ | Global Network for Advanced Management (GNAM) | IIMB & GNAM 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/overview | Programme objectives | Doctoral Programme in Management (PhD) Overview | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/message_chairperson | Message from the Chairperson | Message from the Chairperson | IIM Bangalore Doctoral Programme 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/specializations | Specializations | Doctoral Programme Specializations | IIM Bangalore PhD 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/students | Students | PhD Batch profile - IIMB 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/achievements | Achievements | PhD Student Achievements | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/research-award-2026 | Institute Research Award 2026 | Institute Research Award 2026 | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/alumni | Alumni | Alumni Global Impact & Leadership | IIMB Doctoral Programme 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/rev | Research Exchange Visit | Research Exchange Visit | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/in-the-news | Research Excellence and Recognition | Research Excellence and Recognition | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/joint-bbs-series | Joint Brown Bag Seminar series | Joint Brown Bag Seminar Series | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/phd-events | Events | Public Defense on 30 November 2026 | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/faqs | FAQs | FAQs | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/doctoral-programme/contact-us | Contact us | Contact Us | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgppm/program-structure | Programme Structure | IIMB PGPPM Programme Structure | Hybrid Modules & Curriculum 
+ok   https://www.iimb.ac.in/programmes/pgppm/policy-speak-series | Policy Talk Series | IIMB PGPPM Policy Talk Series | Public Policy Leadership Insights 
+ok   https://www.iimb.ac.in/programmes/pgppm/faqs | FAQs | IIMB PGPPM FAQs | Admissions, Fees, Structure & Eligibility 
+ok   https://www.iimb.ac.in/programmes/pgppm/contact | Contact us | Contact PGPPM Office | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpem/structure-curriculum | Programme Structure | Programme Structure | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpem/pgpem-international-exposure | International Exposure | International Exposure | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpem/testimonials | Testimonials | Student Testimonials | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpem/contact-us | Contact us | Contact Us | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/epgp/programme-structure | Programme Structure | Course Structure: A Solid Foundation | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/epgp/epgp-international-immersion | International Immersion | International Immersion | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/epgp/financial-aid-scholarships | Fees and Scholarships | Fees and Scholarships | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/epgp/placement | Placements | Placements | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/epgp/epgp-in-news | EPGP in the News | EPGP in the News | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/epgp/epgp-seminar-series-2025-26 | EPGP Seminar Series | EPGP Seminar Series 2025-26 | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpba/programme-structure | Programme Structure | Programme Structure | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpba/student-exchange-programme | Student Exchange Programme | Student Exchange Programme | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgpba/financial-aid-scholarships | Financial Aid and Scholarships | Financial Aid and Scholarships | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgp/programme-structure | Programme Structure | Programme Structure | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgp/student-exchange-programme | Student Exchange Programme | Student Exchange Programme | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgp/student-exchange-programme/fact-sheet | Student Exchange fact sheet | Academic Information for International Students: 2026-27 | IIM Bangalo 
+ok   https://www.iimb.ac.in/programmes/pgp/dd-programmes | Dual / Double Degree Programmes | Dual / Double Degree Programs | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships | Financial Aid and Scholarships | Financial Aid and Scholarships | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgp/student-affairs-council | Student Affairs Council | Student Affairs Council | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/pgp/pgp-testimonials | Testimonials | Student Testimonials | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/nsrpredoc/batch-profile | Current Batch Profile | Pre-doc 2026 Batch Profile | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/nsrpredoc/testimonials | Testimonials | Testimonials | IIM Bangalore 
+ok   https://www.iimb.ac.in/programmes/nsrpredoc/faqs | FAQs | FAQs | IIM Bangalore 
+ok   https://dbe.iimb.ac.in/ | BBA DBE admissions | One moment, please... 
+ok   https://ug.iimb.ac.in/programmes/bsc-economics/ | Programme page on ug.iimb.ac.in | BSc Honours - Economics | IIMB UG Programmes 
+ok   https://ug.iimb.ac.in/programmes/bsc-honours-data-sciences/ | Programme page on ug.iimb.ac.in | BSc Honours - Data Sciences | IIMB UG Programme 
+ok   https://eep.iimb.ac.in/all-programs | All programmes | All Programs - Executive Education IIM Bangalore 
+ok   https://eep.iimb.ac.in/short-duration-programmes | Short Duration Programmes | Most Popular Short Duration Programmes - IIM Bangalore 
+ok   https://eep.iimb.ac.in/long-duration-programmes | Long Duration Programmes | Top Ranked Long Duration Programmes - IIM Bangalore 
+ok   https://eep.iimb.ac.in/custom-programmes | Custom Programmes | Custom Programmes - Executive Education IIM Bangalore 
+ok   https://eep.iimb.ac.in/eep-alumni | EEP Alumni | Most popular EEP Alumni Status - IIM Bangalore 
+ok   https://eep.iimb.ac.in/faqs | FAQs | FAQs - Executive Education IIM Bangalore 
+ok   https://www.iimb.ac.in/doctoral-programme-admission | PhD admissions 2027 | IIMB PhD Programme | Apply for Doctoral Studies in Management 
+ok   https://www.iimb.ac.in/admissions/pgp-admissions | PGP admissions | IIMB PGP Admissions | Apply for MBA at IIM Bangalore 
+ok   https://www.iimb.ac.in/admissions/pgpba-admissions | PGPBA admissions | IIMB PGPBA Programme | MBA in Business Analytics 
+ok   https://www.iimb.ac.in/epgp-admissions | EPGP admissions | IIMB EPGP Admissions | One-year MBA Programme 
+ok   https://www.iimb.ac.in/admissions/pgpem-admissions | PGPEM admissions | IIMB PGPEM Admissions | Working Professionals MBA Programme 
+ok   https://www.iimb.ac.in/admissions/pgppm-admissions | PGPPM admissions | IIMB PGPPM | Public Policy and Management 
+ok   https://ug.iimb.ac.in/ug-admissions-2027/ | UG Admissions 2027 (BSc Honours) | UG Admissions 2027 - UG Programmes | Indian Institute of Management Ba 
+ok   https://www.iimb.ac.in/admissions/nsrpredoc-admission | NSR Pre-doc admission | N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc) 2027 | IIM Banga 
+ok   https://www.iimb.ac.in/admissions | Admissions 2027 overview | IIM Bangalore Admissions: Apply now for PhD, MBA & Masters Programmes. 
+ok   https://www.iimb.ac.in/node/11966 | Information on appearing for IIMB Test | IIMB TEST 2026 – 27 | IIM Bangalore 
+ok   https://www.iimb.ac.in/areas | Areas | IIMB Areas | IIM Bangalore 
+ok   https://www.iimb.ac.in/sites/default/files/faculty-profile-2026/#p=1 | Faculty Profile Book | faculty-profile-2026 
+ok   https://www.iimb.ac.in/faculty-recruitments | Faculty Recruitments | Faculty Recruitments | Indian Institute of Management Bangalore 
+ok   https://www.iimb.ac.in/iimb-faculty-write-thought-leadership-articles | Thought Leadership Articles | IIMB faculty write Thought Leadership articles in the media | IIM Bang 
+42 internal, 79 external links; 0 problems

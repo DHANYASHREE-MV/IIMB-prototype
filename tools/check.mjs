@@ -58,7 +58,8 @@ ok("search overlay finds CSITM", await ev("[...document.querySelectorAll('#finde
 await b.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" }); await sleep(800);
 ok("search overlay closes with Esc", await ev("document.getElementById('finder').hidden"));
 await ev("document.querySelector('[data-open-contents]').click()"); await sleep(1300);
-ok("contents overlay opens with 9 sections", await ev("!document.getElementById('contents').hidden && document.querySelectorAll('.toc li').length===9"));
+ok("contents overlay opens with 10 sections", await ev("!document.getElementById('contents').hidden && document.querySelectorAll('.toc > li').length===10"));
+ok("contents overlay lists About, Programmes, Admissions and Faculty pages", await ev("['about','programmes','admissions','faculty'].every((k)=>document.querySelectorAll('#toc-sub-'+k+' a').length>5)"));
 await b.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape" }); await sleep(900);
 ok("contents overlay closes with Esc", await ev("document.getElementById('contents').hidden"));
 ok("cover film element present", await ev("!!document.querySelector('[data-cover-film] video')"));
@@ -85,6 +86,7 @@ ok("faculty empty state", await ev("!!document.querySelector('[data-fc-groups] .
 await ev("document.querySelector('[data-fc-reset]').click()"); await sleep(600);
 await ev("document.querySelector('[data-area=information-systems]').click()"); await sleep(900);
 ok("faculty area filter: Information Systems = 5", await ev("document.querySelectorAll('.fcard').length") === 5);
+await ev("document.querySelector('.fc-groups').scrollIntoView()"); await sleep(1500);
 ok("portraits load", await ev("[...document.querySelectorAll('.fcard img')].every(i=>i.complete&&i.naturalWidth>0)"));
 
 await b.goto(BASE + "research.html", 3000);

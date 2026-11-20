@@ -201,7 +201,7 @@ IIMB.programmes = [
     curriculum: [ "Core courses grounded in global business practice and strategy", "More than 100 electives", "A two-week international immersion, a module IIMB pioneered in India" ],
     admissions: [ "Apply online through the EPGP admissions page", "Shortlisted applicants are interviewed" ],
     chair: "amar-sapra", contact: "epgpadm@iimb.ac.in",
-    url: "https://www.iimb.ac.in/programmes/epgp", apply: "https://www.iimb.ac.in/admissions" },
+    url: "https://www.iimb.ac.in/programmes/epgp", apply: "https://www.iimb.ac.in/epgp-admissions" },
   { id: "pgpem", short: "PGPEM", name: "Post Graduate Programme in Enterprise Management", degree: "Master of Business Administration (MBA)",
     level: "Executive MBA", format: "Weekends, on campus", duration: "Two years minimum, up to five years",
     eligibility: "Bachelor’s degree, or CA/ICWA/CS after Class XII", experience: "At least 6 years after graduation",

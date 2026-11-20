@@ -327,6 +327,52 @@
     else if (!e.shiftKey && d.activeElement === lastEl) { e.preventDefault(); first.focus(); }
   }
 
+
+  /* ---------------------------------------------------------------- main-menu dropdowns (after the official mega menu)
+     Hover opens after a short pause, the chevron button toggles, Escape closes and returns focus, moving focus out
+     closes. In the Programmes panel, hovering or focusing a programme shows its pages in the side panel. */
+  function setupDropdowns() {
+    const items = J.$$(".has-dd");
+    if (!items.length) return;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    let openLi = null;
+    const close = (li, focusBtn) => {
+      if (!li) return;
+      li.classList.remove("open");
+      const b = J.$(".dd-btn", li); b.setAttribute("aria-expanded", "false");
+      if (focusBtn) b.focus({ preventScroll: true });
+      if (openLi === li) openLi = null;
+    };
+    const open = (li) => {
+      if (openLi && openLi !== li) close(openLi);
+      li.classList.add("open"); J.$(".dd-btn", li).setAttribute("aria-expanded", "true"); openLi = li;
+    };
+    items.forEach((li) => {
+      const btn = J.$(".dd-btn", li); let t;
+      btn.addEventListener("click", () => (li.classList.contains("open") ? close(li) : open(li)));
+      if (fine) {
+        li.addEventListener("pointerenter", () => { clearTimeout(t); t = setTimeout(() => open(li), openLi ? 0 : 120); });
+        li.addEventListener("pointerleave", () => { clearTimeout(t); t = setTimeout(() => close(li), 220); });
+      }
+      li.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && li.classList.contains("open")) { e.stopPropagation(); close(li, true); }
+        if (e.key === "ArrowDown" && e.target === btn) { e.preventDefault(); open(li); J.$(".dd a", li)?.focus(); }
+      });
+      li.addEventListener("focusout", (e) => { if (!li.contains(e.relatedTarget)) close(li); });
+      J.$$(".dd a", li).forEach((a) => a.addEventListener("click", () => close(li)));
+      /* programme flyout */
+      const subs = J.$$("[data-dd-sub]", li);
+      const show = (a) => {
+        subs.forEach((x) => x.classList.toggle("is-sub", x === a));
+        J.$$(".dd-subp", li).forEach((p) => (p.hidden = p.id !== a.dataset.ddSub));
+      };
+      subs.forEach((a) => { a.addEventListener("pointerenter", () => show(a)); a.addEventListener("focus", () => show(a)); });
+      if (subs.length) show(subs.find((a) => d.body.dataset.page === "programme" && a.getAttribute("href").endsWith("=" + J.param("id"))) || subs[0]);
+    });
+    d.addEventListener("click", (e) => { if (openLi && !openLi.contains(e.target)) close(openLi); });
+    window.addEventListener("scroll", () => { if (openLi && !fine) close(openLi); }, { passive: true });
+  }
+
   /* ---------------------------------------------------------------- contents overlay */
   function setupContents() {
     const box = J.$("#contents"), list = J.$("[data-toc]"), prev = J.$("[data-toc-preview]"), cap = J.$("[data-toc-caption]");
@@ -346,6 +392,16 @@
       else while (prev.children.length > 1) prev.firstChild.remove();
     };
     J.$$("a", list).forEach((a) => { a.addEventListener("pointerenter", () => show(a.dataset.img)); a.addEventListener("focus", () => show(a.dataset.img)); });
+    (I.sections || []).forEach((s, i) => {
+      const panel = J.$(`#dd-${s.id}`);
+      if (!panel) return;
+      const li = list.children[i], id = `toc-sub-${s.id}`;
+      const groups = J.$$(".dd-col", panel).map((c) => `<div><p>${J.esc(J.$(".dd-h", c).textContent)}</p><ul>${J.$$("li > a", c).map((a) => `<li><a href="${J.esc(a.getAttribute("href"))}">${J.esc(a.textContent.replace(" (official site)", "").trim())}${a.classList.contains("ext") ? '<svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>' : ""}</a></li>`).join("")}</ul></div>`).join("");
+      li.classList.add("has-sub");
+      li.insertAdjacentHTML("beforeend", `<button class="toc-sub-btn" type="button" aria-expanded="false" aria-controls="${id}"><svg class="ico" aria-hidden="true"><use href="#i-chev-d"/></svg><span class="sr">${J.esc(s.t)} pages</span></button><div class="toc-sub" id="${id}" hidden>${groups}</div>`);
+      const b = J.$(".toc-sub-btn", li), sub = J.$(".toc-sub", li);
+      b.addEventListener("click", () => { const on = sub.hidden; sub.hidden = !on; b.setAttribute("aria-expanded", String(on)); });
+    });
     let opener = null, open = false;
     const openIt = () => {
       if (open) return; open = true; opener = d.activeElement;
@@ -756,7 +812,7 @@
 
   function boot() {
     setupLang();
-    setupScroll(); setupHeader(); setupContents(); setupFinder(); setupLeaf(); setupFilms();
+    setupScroll(); setupHeader(); setupDropdowns(); setupContents(); setupFinder(); setupLeaf(); setupFilms();
     J.$$("[data-photo]").forEach((el) => { if (!el.innerHTML.trim()) el.innerHTML = J.img(el.dataset.photo, { lazy: !el.hasAttribute("data-eager"), sizes: el.dataset.sizes || "(min-width: 1000px) 60vw, 100vw" }); });
     try { pageRender && pageRender(); } catch (err) { console.error(err); const m = J.$("#main"); m && m.insertAdjacentHTML("afterbegin", `<div class="wrap"><p class="placeholder-note">This section could not be rendered: ${J.esc(err.message)}</p></div>`); }
     alternate();

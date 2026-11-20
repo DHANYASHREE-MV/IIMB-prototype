@@ -72,3 +72,21 @@ Impeccable finish reviewer + documenter (DESIGN.md), mobile pass, README update.
 - Faculty profiles: no drop cap; paragraph centred on its own measure, side boxes in a row below. The 18 profiles with no text were filled from official profiles (tools/bios_oct28.py): 1 Summary, 14 Research/Teaching tab prose verbatim, 3 (Jayadev, Pallathitta, Sarasvathy) list only publications -> plain line from title/area/roles/education, labelled as such. Backup: research/scrape-oct28/faculty.js.bak.
 - New CSS lives in src/css/zz-oct28.css (loads last). Tools: grab_html.mjs (full rendered HTML), shots.mjs (many screenshots, one browser), media_probe.mjs (every programme page: broken images, films, quotes, chair, pager).
 - check.mjs 106/106; media_probe: all images load on all 11 programme pages. Audit flags left are the known clamp/FAQ false positives (now also .vx-q clamped quotes).
+
+## 20 Nov 2026 — official menus, Home sections, Faculty cover/overview/accomplishments
+- Project moved to D:\06_CSITM_IIMB\Website_Prototypes\iimb-journal (D:\.claude\launch.json updated).
+- Main-menu dropdowns after the official iimb.ac.in mega menu: tools/menus.py (single source) rendered by tools/build_pages.py
+  (page_link/dropdown); behaviour in core.js setupDropdowns (hover with delay, chevron button, Esc, focus-out; Programmes
+  flyout shows a programme's official sub-pages). Mobile Menu overlay copies the same links under a toggle per section.
+  New top-level "Admissions" (separate from Programmes, as on iimb.ac.in); IIMB.sections gained "admissions".
+  Desktop menu shows from 1360px (nine items); 1240–1359 uses the Menu overlay. Styles: src/css/zz-nov20.css.
+- Programme pages: "Programme details" vs "Admissions" bar (.pd-pages), links read from the Programmes menu panel.
+- Home order now follows iimb.ac.in: Programmes, News, Upcoming events, Ideas in Focus, People and Ideas, Student
+  Achievements (3 official items), Campus facilities (Sports, Computing; official text/photos). tools/home_nov20.py.
+- Faculty page: official cover photo (assets/img/home/faculty-cover.jpg), official Overview text, Institute Heads and
+  faculty resources (tools/faculty_nov20.py); ids #overview #areas #directory; ?area= links scroll to the list.
+- Every faculty profile: "Achievements and Accomplishments" tabs from the official profile (data/accomplishments.js,
+  426 KB, loaded on person.html only; tools/accomplishments_nov20.py from research/scrape-nov20/fac/*.html).
+- EPGP apply link fixed to /epgp-admissions.
+- Tools: grab_html.mjs, dd_probe.mjs (menus + header fit per width), nav_links_check.mjs (all menu links; EXTERNAL=1 opens
+  official ones). check.mjs 107/107 (contents check now 10 sections + sub-links; portraits check scrolls first).

@@ -113,6 +113,11 @@
 
     /* rankings: the headline figure lands with a red rule; rows draw their rules in sequence */
     J.rankFigIn();
+    /* campus facilities: each photograph opens from the bottom, its panel follows */
+    g.utils.toArray(".facility").forEach((f) => {
+      g.fromTo(f, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath", scrollTrigger: { trigger: f, start: "top 85%", once: true } });
+      g.fromTo(J.$("figcaption", f), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: J.ease, delay: 0.5, clearProps: "transform", scrollTrigger: { trigger: f, start: "top 85%", once: true } });
+    });
     g.fromTo(".rk-row", { "--rw": 0, autoAlpha: 0, x: 24 }, { "--rw": 1, autoAlpha: 1, x: 0, duration: 0.8, ease: J.ease, stagger: 0.07, scrollTrigger: { trigger: ".rk-list", start: "top 94%", once: true } });
     g.fromTo(".adv-i", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: J.ease, stagger: 0.08, scrollTrigger: { trigger: ".adv-list", start: "top 95%", once: true } });
 

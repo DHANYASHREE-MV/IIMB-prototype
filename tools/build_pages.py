@@ -1,6 +1,8 @@
 """Build every HTML page from one shared head/header/footer plus a per-page body in src/pages/<name>.html.
 Usage: python tools/build_pages.py        (writes ./<name>.html for each page)"""
-import os, html
+import os, html, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from menus import MENUS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src", "pages")
@@ -8,6 +10,7 @@ SRC = os.path.join(ROOT, "src", "pages")
 NAV = [
     ("about", "About", "about.html"),
     ("programmes", "Programmes", "programmes.html"),
+    ("admissions", "Admissions", "programmes.html#steps"),
     ("research", "Research", "research.html"),
     ("faculty", "Faculty", "faculty.html"),
     ("centres", "Centres", "centres.html"),
@@ -27,7 +30,7 @@ PAGES = [
     ("research", "Research — Ideas in Focus — IIM Bangalore", "IIMB research by theme: long-form features, working papers, journal articles and the people behind them.", "research", "Research", "Ideas in focus", ALL_DATA, "research"),
     ("theme", "Research theme — IIM Bangalore", "A research theme at IIMB: papers, faculty, centres and stories.", "research", "Research", "Ideas in focus", ALL_DATA, "theme"),
     ("faculty", "Faculty — People and Ideas — IIM Bangalore", "Search 109 IIMB faculty by name, area or research interest.", "faculty", "Faculty", "People and ideas", ALL_DATA, "faculty"),
-    ("person", "Faculty profile — IIM Bangalore", "An IIMB faculty profile: research, roles, publications and colleagues.", "faculty", "Faculty", "People and ideas", ALL_DATA, "person"),
+    ("person", "Faculty profile — IIM Bangalore", "An IIMB faculty profile: research, roles, publications and colleagues.", "faculty", "Faculty", "People and ideas", ALL_DATA + ["accomplishments"], "person"),
     ("partnerships", "Partnership Studio — IIM Bangalore", "How organisations work with IIMB: recruitment, executive education, research with centres, ventures, cases and giving.", "partnerships", "Business Engagement", "Partnership studio", ALL_DATA, "partnerships"),
     ("news", "News & Events — IIM Bangalore", "The living institution: stories, announcements and upcoming events at IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "news"),
     ("story", "Story — IIM Bangalore", "A story from IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "story"),
@@ -54,6 +57,7 @@ ICONS = """<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hid
 <symbol id="i-drag" viewBox="0 0 24 24"><path d="M8 12h8M5 9l-3 3 3 3M19 9l3 3-3 3"/></symbol>
 <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
 <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></symbol>
 <symbol id="s-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4A21 21 0 0 0 14.4 4C12 4 10.5 5.4 10.5 8v2.5H8v3h2.5V21z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="s-x" viewBox="0 0 24 24"><path d="M4 4l6.6 8.8L4.3 20h1.5l5.5-6.3 4.7 6.3H20l-6.9-9.3L19 4h-1.5l-5 5.8L8.1 4z" fill="currentColor" stroke="none"/></symbol>
@@ -64,9 +68,49 @@ ICONS = """<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hid
 </svg>"""
 
 
+def _ext(href):
+    return href.startswith("http")
+
+
+def _a(label, href, extra=""):
+    e = html.escape
+    if _ext(href):
+        return f'<a class="ext" href="{e(href)}"{extra}><span>{e(label)}</span><svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg><span class="sr"> (official site)</span></a>'
+    return f'<a href="{e(href)}"{extra}><span>{e(label)}</span></a>'
+
+
+def dropdown(key, label):
+    """A mega-menu panel after the official iimb.ac.in menu (tools/menus.py)."""
+    groups, intro, (all_t, all_h) = MENUS[key]
+    e = html.escape
+    subs, cols = [], []
+    for gi, g in enumerate(groups):
+        items = []
+        for li, link in enumerate(g["links"]):
+            if len(link) == 3:
+                t, h, pages = link
+                sid = f"dd-{key}-{gi}-{li}"
+                items.append(f'<li>{_a(t, h, f' data-dd-sub="{sid}"')}</li>')
+                subs.append(f'<div class="dd-subp" id="{sid}"{"" if not subs else " hidden"}><p class="dd-h">{e(t)}</p><ul>'
+                            + f'<li>{_a("Programme overview on this site", h)}</li>'
+                            + "".join(f'<li>{_a(st, sh)}</li>' for st, sh in pages) + "</ul></div>")
+            else:
+                items.append(f'<li>{_a(*link)}</li>')
+        cols.append(f'<div class="dd-col"><p class="dd-h">{e(g["h"])}</p><ul>{"".join(items)}</ul></div>')
+    sub = f'<div class="dd-sub" aria-live="polite">{"".join(subs)}</div>' if subs else ""
+    return (f'<div class="dd{" dd-has-sub" if subs else ""}" id="dd-{key}" data-dd-panel>'
+            f'<div class="wrap dd-in"><div class="dd-intro"><p class="dd-title">{e(label)}</p><p class="dd-lede">{e(intro)}</p>'
+            f'<a class="dd-all" href="{e(all_h)}"><span>{e(all_t)}</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>'
+            f'<div class="dd-cols">{"".join(cols)}</div>{sub}</div></div>')
+
+
 def page_link(key, label, href, current):
     cur = ' aria-current="page"' if key == current else ""
-    return f'<li><a href="{href}"{cur}>{label}</a></li>'
+    if key not in MENUS:
+        return f'<li><a href="{href}"{cur}>{label}</a></li>'
+    return (f'<li class="has-dd" data-dd="{key}"><a class="nav-top" href="{href}"{cur}>{label}</a>'
+            f'<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{key}"><svg class="ico" aria-hidden="true"><use href="#i-chev-d"/></svg><span class="sr">{html.escape(label)} menu</span></button>'
+            f'{dropdown(key, label)}</li>')
 
 
 def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
