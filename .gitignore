@@ -1,0 +1,7 @@
+# Raw scrape caches (21 Nov 2026): large, and re-fetchable with tools/fetch_depth2_nov21.py and tools/prefetch_img_nov21.py.
+# The site itself only needs data/pages/*.js and assets/img/pages/**.
+research/scrape-nov21/imgcache/
+research/scrape-nov21/d2/
+research/scrape-nov21/d2pdf/
+research/scrape-nov21/pdf/
+research/tmp/

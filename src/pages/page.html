@@ -1,0 +1,37 @@
+<script>/* the page's own content file, before the deferred scripts run */(function(){var m=/[?&]id=([a-z0-9-]+)/.exec(location.search);if(m)document.write('<script src="data/pages/'+m[1]+'.js?v={{PAGES_V}}"><\/script>')})()</script>
+<article class="pgv" data-pgv>
+  <section class="prhead pghead" aria-labelledby="pg-h">
+    <div class="wrap prhead-in pghead-in">
+      <div class="pghead-text">
+        <nav class="crumbs" aria-label="Breadcrumb" data-intro data-pg-crumbs><a href="index.html">Home</a></nav>
+        <h1 class="h1 pr-title pg-title" id="pg-h" data-intro data-split data-pg-title>Loading the page</h1>
+        <p class="lede pg-lede" data-intro data-pg-lede hidden></p>
+        <p class="pg-src" data-intro data-pg-src></p>
+      </div>
+      <div class="pghead-side" data-intro data-pg-side></div>
+    </div>
+  </section>
+
+  <section class="section pgbody" aria-label="Page content">
+    <div class="wrap pgbody-in">
+      <aside class="pg-nav" data-pg-nav></aside>
+      <div class="pg-main">
+        <div class="pg-prose" data-pg-body></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pg-more" aria-labelledby="pgm-h" data-pg-more-sec hidden>
+    <div class="wrap">
+      <h2 class="h2" id="pgm-h" data-split data-pg-more-h>More in this section</h2>
+      <div data-pg-more></div>
+    </div>
+  </section>
+</article>
+
+<dialog class="pg-lightbox" data-pg-lb aria-label="Image viewer">
+  <figure class="pg-lb-fig" data-pg-lb-fig><figcaption data-pg-lb-cap></figcaption></figure>
+  <button class="pg-lb-btn prev" type="button" data-pg-lb-prev aria-label="Previous image"><svg class="ico" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+  <button class="pg-lb-btn next" type="button" data-pg-lb-next aria-label="Next image"><svg class="ico" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+  <button class="pg-lb-close" type="button" data-pg-lb-close aria-label="Close the image viewer"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
+</dialog>

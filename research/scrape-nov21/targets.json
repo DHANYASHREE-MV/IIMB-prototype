@@ -1,0 +1,796 @@
+[
+ {
+  "slug": "chairperson-s-message",
+  "label": "Chairperson's Message",
+  "url": "https://www.iimb.ac.in/message-from-the-Chairperson",
+  "menu": "about",
+  "group": "About IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "iimb-regulations",
+  "label": "IIMB Regulations",
+  "url": "https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Regulations-Gazetted-31.08.2023.pdf",
+  "menu": "about",
+  "group": "About IIMB",
+  "parent": null,
+  "kind": "pdf",
+  "also": []
+ },
+ {
+  "slug": "iimb-brochure",
+  "label": "IIMB Brochure",
+  "url": "https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Brochure-2024.pdf",
+  "menu": "about",
+  "group": "About IIMB",
+  "parent": null,
+  "kind": "pdf",
+  "also": []
+ },
+ {
+  "slug": "iimb-archives",
+  "label": "IIMB Archives",
+  "url": "https://www.iimb.ac.in/archives/",
+  "menu": "about",
+  "group": "About IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "iimb-policies",
+  "label": "IIMB Policies",
+  "url": "https://www.iimb.ac.in/about-institute/iimb-policy",
+  "menu": "about",
+  "group": "About IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": [
+   "Internal Committee"
+  ]
+ },
+ {
+  "slug": "library",
+  "label": "Library",
+  "url": "https://library.iimb.ac.in/library",
+  "menu": "about",
+  "group": "About IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "photo-gallery",
+  "label": "Photo Gallery",
+  "url": "https://www.iimb.ac.in/node/9855",
+  "menu": "about",
+  "group": "Life @IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "student-welfare-office",
+  "label": "Student Welfare Office",
+  "url": "https://www.iimb.ac.in/about-institute/life-iimb/swo",
+  "menu": "about",
+  "group": "Life @IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "anti-ragging-policy",
+  "label": "Anti-ragging Policy",
+  "url": "https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf",
+  "menu": "about",
+  "group": "Life @IIMB",
+  "parent": null,
+  "kind": "pdf",
+  "also": []
+ },
+ {
+  "slug": "office-of-diversity-and-inclusion",
+  "label": "Office of Diversity and Inclusion",
+  "url": "https://www.iimb.ac.in/about-institute/equal-opportunity",
+  "menu": "about",
+  "group": "Life @IIMB",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "policy-for-sexual-harassment-free-campus",
+  "label": "Policy for Sexual Harassment-Free Campus",
+  "url": "https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf",
+  "menu": "about",
+  "group": "Life @IIMB",
+  "parent": null,
+  "kind": "pdf",
+  "also": []
+ },
+ {
+  "slug": "the-green-playbook",
+  "label": "The Green Playbook",
+  "url": "https://www.iimb.ac.in/sites/default/files/inline-files/Green-Events_Playbook.pdf",
+  "menu": "about",
+  "group": "Sustainability and global links",
+  "parent": null,
+  "kind": "pdf",
+  "also": []
+ },
+ {
+  "slug": "internationalization",
+  "label": "Internationalization",
+  "url": "https://www.iimb.ac.in/internationalization",
+  "menu": "about",
+  "group": "Sustainability and global links",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "internationalization-brochure",
+  "label": "Internationalization Brochure",
+  "url": "https://www.iimb.ac.in/sites/default/files/inline-files/Internationalization-Brochure-2026.pdf",
+  "menu": "about",
+  "group": "Sustainability and global links",
+  "parent": null,
+  "kind": "pdf",
+  "also": []
+ },
+ {
+  "slug": "council-on-business-and-society-cobs",
+  "label": "Council on Business & Society (CoBS)",
+  "url": "https://www.iimb.ac.in/iimb-joins-cobs",
+  "menu": "about",
+  "group": "Sustainability and global links",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "global-network-for-advanced-management-gnam",
+  "label": "Global Network for Advanced Management (GNAM)",
+  "url": "https://www.iimb.ac.in/gnam/",
+  "menu": "about",
+  "group": "Sustainability and global links",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-programme-objectives",
+  "label": "Programme objectives",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/overview",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-message-from-the-chairperson",
+  "label": "Message from the Chairperson",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/message_chairperson",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-specializations",
+  "label": "Specializations",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/specializations",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-students",
+  "label": "Students",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/students",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-achievements",
+  "label": "Achievements",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/achievements",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-institute-research-award-2026",
+  "label": "Institute Research Award 2026",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/research-award-2026",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-alumni",
+  "label": "Alumni",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/alumni",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-research-exchange-visit",
+  "label": "Research Exchange Visit",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/rev",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-research-excellence-and-recognition",
+  "label": "Research Excellence and Recognition",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/in-the-news",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-joint-brown-bag-seminar-series",
+  "label": "Joint Brown Bag Seminar series",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/joint-bbs-series",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-events",
+  "label": "Events",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/phd-events",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-faqs",
+  "label": "FAQs",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/faqs",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "phd-contact-us",
+  "label": "Contact us",
+  "url": "https://www.iimb.ac.in/programmes/doctoral-programme/contact-us",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "phd",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgppm-programme-structure",
+  "label": "Programme Structure",
+  "url": "https://www.iimb.ac.in/programmes/pgppm/program-structure",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgppm",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgppm-policy-talk-series",
+  "label": "Policy Talk Series",
+  "url": "https://www.iimb.ac.in/programmes/pgppm/policy-speak-series",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgppm",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgppm-faqs",
+  "label": "FAQs",
+  "url": "https://www.iimb.ac.in/programmes/pgppm/faqs",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgppm",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgppm-contact-us",
+  "label": "Contact us",
+  "url": "https://www.iimb.ac.in/programmes/pgppm/contact",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgppm",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpem-programme-structure",
+  "label": "Programme Structure",
+  "url": "https://www.iimb.ac.in/programmes/pgpem/structure-curriculum",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpem",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpem-international-exposure",
+  "label": "International Exposure",
+  "url": "https://www.iimb.ac.in/programmes/pgpem/pgpem-international-exposure",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpem",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpem-testimonials",
+  "label": "Testimonials",
+  "url": "https://www.iimb.ac.in/programmes/pgpem/testimonials",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpem",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpem-contact-us",
+  "label": "Contact us",
+  "url": "https://www.iimb.ac.in/programmes/pgpem/contact-us",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpem",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "epgp-programme-structure",
+  "label": "Programme Structure",
+  "url": "https://www.iimb.ac.in/programmes/epgp/programme-structure",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "epgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "epgp-international-immersion",
+  "label": "International Immersion",
+  "url": "https://www.iimb.ac.in/programmes/epgp/epgp-international-immersion",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "epgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "epgp-fees-and-scholarships",
+  "label": "Fees and Scholarships",
+  "url": "https://www.iimb.ac.in/programmes/epgp/financial-aid-scholarships",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "epgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "epgp-placements",
+  "label": "Placements",
+  "url": "https://www.iimb.ac.in/programmes/epgp/placement",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "epgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "epgp-in-the-news",
+  "label": "EPGP in the News",
+  "url": "https://www.iimb.ac.in/programmes/epgp/epgp-in-news",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "epgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "epgp-seminar-series",
+  "label": "EPGP Seminar Series",
+  "url": "https://www.iimb.ac.in/programmes/epgp/epgp-seminar-series-2025-26",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "epgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpba-programme-structure",
+  "label": "Programme Structure",
+  "url": "https://www.iimb.ac.in/programmes/pgpba/programme-structure",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpba",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpba-student-exchange-programme",
+  "label": "Student Exchange Programme",
+  "url": "https://www.iimb.ac.in/programmes/pgpba/student-exchange-programme",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpba",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgpba-financial-aid-and-scholarships",
+  "label": "Financial Aid and Scholarships",
+  "url": "https://www.iimb.ac.in/programmes/pgpba/financial-aid-scholarships",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgpba",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-programme-structure",
+  "label": "Programme Structure",
+  "url": "https://www.iimb.ac.in/programmes/pgp/programme-structure",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-student-exchange-programme",
+  "label": "Student Exchange Programme",
+  "url": "https://www.iimb.ac.in/programmes/pgp/student-exchange-programme",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-student-exchange-fact-sheet",
+  "label": "Student Exchange fact sheet",
+  "url": "https://www.iimb.ac.in/programmes/pgp/student-exchange-programme/fact-sheet",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-dual-double-degree-programmes",
+  "label": "Dual / Double Degree Programmes",
+  "url": "https://www.iimb.ac.in/programmes/pgp/dd-programmes",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-financial-aid-and-scholarships",
+  "label": "Financial Aid and Scholarships",
+  "url": "https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-student-affairs-council",
+  "label": "Student Affairs Council",
+  "url": "https://www.iimb.ac.in/programmes/pgp/student-affairs-council",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "pgp-testimonials",
+  "label": "Testimonials",
+  "url": "https://www.iimb.ac.in/programmes/pgp/pgp-testimonials",
+  "menu": "programmes",
+  "group": "Degree-Granting Programmes",
+  "parent": "pgp",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "nsr-predoc-current-batch-profile",
+  "label": "Current Batch Profile",
+  "url": "https://www.iimb.ac.in/programmes/nsrpredoc/batch-profile",
+  "menu": "programmes",
+  "group": "Certificate Programmes",
+  "parent": "nsr-predoc",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "nsr-predoc-testimonials",
+  "label": "Testimonials",
+  "url": "https://www.iimb.ac.in/programmes/nsrpredoc/testimonials",
+  "menu": "programmes",
+  "group": "Certificate Programmes",
+  "parent": "nsr-predoc",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "nsr-predoc-faqs",
+  "label": "FAQs",
+  "url": "https://www.iimb.ac.in/programmes/nsrpredoc/faqs",
+  "menu": "programmes",
+  "group": "Certificate Programmes",
+  "parent": "nsr-predoc",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "bba-dbe-website",
+  "label": "BBA DBE website",
+  "url": "https://dbe.iimb.ac.in/",
+  "menu": "programmes",
+  "group": "UG Programmes",
+  "parent": "bba-dbe",
+  "kind": "html",
+  "also": [
+   "BBA DBE admissions"
+  ]
+ },
+ {
+  "slug": "bsc-economics-ug-page",
+  "label": "Programme page on ug.iimb.ac.in",
+  "url": "https://ug.iimb.ac.in/programmes/bsc-economics/",
+  "menu": "programmes",
+  "group": "UG Programmes",
+  "parent": "bsc-economics",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "bsc-data-sciences-ug-page",
+  "label": "Programme page on ug.iimb.ac.in",
+  "url": "https://ug.iimb.ac.in/programmes/bsc-honours-data-sciences/",
+  "menu": "programmes",
+  "group": "UG Programmes",
+  "parent": "bsc-data-sciences",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "executive-education-all-programmes",
+  "label": "All programmes",
+  "url": "https://eep.iimb.ac.in/all-programs",
+  "menu": "programmes",
+  "group": "Executive Education",
+  "parent": "executive-education",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "executive-education-short-duration-programmes",
+  "label": "Short Duration Programmes",
+  "url": "https://eep.iimb.ac.in/short-duration-programmes",
+  "menu": "programmes",
+  "group": "Executive Education",
+  "parent": "executive-education",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "executive-education-long-duration-programmes",
+  "label": "Long Duration Programmes",
+  "url": "https://eep.iimb.ac.in/long-duration-programmes",
+  "menu": "programmes",
+  "group": "Executive Education",
+  "parent": "executive-education",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "executive-education-custom-programmes",
+  "label": "Custom Programmes",
+  "url": "https://eep.iimb.ac.in/custom-programmes",
+  "menu": "programmes",
+  "group": "Executive Education",
+  "parent": "executive-education",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "executive-education-eep-alumni",
+  "label": "EEP Alumni",
+  "url": "https://eep.iimb.ac.in/eep-alumni",
+  "menu": "programmes",
+  "group": "Executive Education",
+  "parent": "executive-education",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "executive-education-faqs",
+  "label": "FAQs",
+  "url": "https://eep.iimb.ac.in/faqs",
+  "menu": "programmes",
+  "group": "Executive Education",
+  "parent": "executive-education",
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-phd",
+  "label": "PhD admissions 2027",
+  "url": "https://www.iimb.ac.in/doctoral-programme-admission",
+  "menu": "admissions",
+  "group": "Degree Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-pgp",
+  "label": "PGP admissions",
+  "url": "https://www.iimb.ac.in/admissions/pgp-admissions",
+  "menu": "admissions",
+  "group": "Degree Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-pgpba",
+  "label": "PGPBA admissions",
+  "url": "https://www.iimb.ac.in/admissions/pgpba-admissions",
+  "menu": "admissions",
+  "group": "Degree Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-epgp",
+  "label": "EPGP admissions",
+  "url": "https://www.iimb.ac.in/epgp-admissions",
+  "menu": "admissions",
+  "group": "Degree Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-pgpem",
+  "label": "PGPEM admissions",
+  "url": "https://www.iimb.ac.in/admissions/pgpem-admissions",
+  "menu": "admissions",
+  "group": "Degree Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-pgppm",
+  "label": "PGPPM admissions",
+  "url": "https://www.iimb.ac.in/admissions/pgppm-admissions",
+  "menu": "admissions",
+  "group": "Degree Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-ug",
+  "label": "UG Admissions 2027 (BSc Honours)",
+  "url": "https://ug.iimb.ac.in/ug-admissions-2027/",
+  "menu": "admissions",
+  "group": "UG and Certificate Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-nsr-predoc",
+  "label": "NSR Pre-doc admission",
+  "url": "https://www.iimb.ac.in/admissions/nsrpredoc-admission",
+  "menu": "admissions",
+  "group": "UG and Certificate Programmes",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "admissions-2027-overview",
+  "label": "Admissions 2027 overview",
+  "url": "https://www.iimb.ac.in/admissions",
+  "menu": "admissions",
+  "group": "Plan your application",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "information-on-appearing-for-iimb-test",
+  "label": "Information on appearing for IIMB Test",
+  "url": "https://www.iimb.ac.in/node/11966",
+  "menu": "admissions",
+  "group": "Plan your application",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "areas",
+  "label": "Areas",
+  "url": "https://www.iimb.ac.in/areas",
+  "menu": "faculty",
+  "group": "Faculty",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "faculty-profile-book",
+  "label": "Faculty Profile Book",
+  "url": "https://www.iimb.ac.in/sites/default/files/faculty-profile-2026/#p=1",
+  "menu": "faculty",
+  "group": "Faculty",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "faculty-recruitments",
+  "label": "Faculty Recruitments",
+  "url": "https://www.iimb.ac.in/faculty-recruitments",
+  "menu": "faculty",
+  "group": "Faculty",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ },
+ {
+  "slug": "thought-leadership-articles",
+  "label": "Thought Leadership Articles",
+  "url": "https://www.iimb.ac.in/iimb-faculty-write-thought-leadership-articles",
+  "menu": "faculty",
+  "group": "Faculty",
+  "parent": null,
+  "kind": "html",
+  "also": []
+ }
+]

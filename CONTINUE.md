@@ -73,6 +73,30 @@ Impeccable finish reviewer + documenter (DESIGN.md), mobile pass, README update.
 - New CSS lives in src/css/zz-oct28.css (loads last). Tools: grab_html.mjs (full rendered HTML), shots.mjs (many screenshots, one browser), media_probe.mjs (every programme page: broken images, films, quotes, chair, pager).
 - check.mjs 106/106; media_probe: all images load on all 11 programme pages. Audit flags left are the known clamp/FAQ false positives (now also .vx-q clamped quotes).
 
+## 21 Nov 2026 — every menu page rebuilt in-site + a real Admissions section
+- User: "all admissions pages lead to official iimb, i want a redesigned one… even all the regulations etc, scrape
+  everything… fully functioning website", and the Admissions tab must open its own page.
+- admissions.html (src/pages/admissions.html, assets/js/pages/admissions.js, data/admissions.js): Admissions 2027 hub —
+  programme cards (official duration/eligibility/"Admissions open"), IIMB Test, four steps, calendar, FAQ, apply.
+  Nav "Admissions", the utility button and the menu's view-all go here. Programmes page reuses its steps/FAQ data.
+- page.html?id=<slug> (src/pages/page.html, assets/js/pages/page.js, src/css/zz-nov21.css): one template renders 565
+  rebuilt official pages: all 79 menu links (depth 1) + 486 official pages/PDFs linked from inside them (depth 2).
+  Kinds: html (tabs, accordions, card rows, gallery + viewer, films, tables), doc (PDF as structured text with
+  numbered clauses and "Find in this document"; e.g. IIMB Regulations = English half of the Gazette), pages
+  (designed PDFs / the Faculty Profile Book flipbook as a page reader + text version).
+  The page's data file is loaded before boot by an inline document.write loader (version = hash of pages-index.js).
+- Pipeline: tools/pages_list_nov21.py (targets.json) -> grab_html.mjs (depth 1) + tools/fetch_depth2_nov21.py
+  (depth 2, plain HTTP; EEP needs the browser) -> tools/pdfs_nov21.py (menu PDFs) -> tools/prefetch_img_nov21.py ->
+  tools/pages_nov21.py (writes data/pages/*.js, data/pages-index.js, data/pages-urls.js, assets/img/pages/x/*).
+  Content selectors per site in tools/official_main.py. iimb.ac.in refuses hotlinked images, so images are local
+  (resized 820px / 520px cards; library pages keep 12 covers). Raw caches are gitignored.
+- data/pages-urls.js + J.internalize (core.js) rewrite any official link that has an in-site page, site-wide (source
+  lines, credits and "Download the official PDF" keep the official address). build_pages.py does the same for the
+  chrome (footer). Third-level official links (≈1,200, mostly news/library) stay external, marked ↗.
+- programme.js: CTAs and the Admissions bar go to the programme's in-site admissions page (J.admPage).
+- Checks: node tools/check.mjs (107/107), node tools/pages_check.mjs [n] (static links/images over all 565 + render of
+  all menu pages and n second-level pages).
+
 ## 20 Nov 2026 — official menus, Home sections, Faculty cover/overview/accomplishments
 - Project moved to D:\06_CSITM_IIMB\Website_Prototypes\iimb-journal (D:\.claude\launch.json updated).
 - Main-menu dropdowns after the official iimb.ac.in mega menu: tools/menus.py (single source) rendered by tools/build_pages.py

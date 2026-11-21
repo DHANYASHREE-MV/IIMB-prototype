@@ -1,0 +1,238 @@
+/* In-site pages (21 Nov 2026): official iimb.ac.in pages and documents rebuilt in this site's design.
+   page.html?id=<slug> loads data/pages/<slug>.js (IIMB.page) before boot; IIMB.pageIndex gives titles, sections and
+   parents for the breadcrumb, the section list and the pager. Kinds: html (a page), doc (a PDF as structured text),
+   pages (a designed PDF or flipbook as a page reader). */
+(() => {
+  const { I, $, $$, esc, icon } = J;
+  const id = J.param("id") || "";
+  const IX = I.pageIndex || {};
+  const SEC = { about: ["About", "about.html"], programmes: ["Programmes", "programmes.html"], admissions: ["Admissions", "admissions.html"], faculty: ["Faculty", "faculty.html"] };
+  const u = (slug) => `page.html?id=${encodeURIComponent(slug)}`;
+  const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  let P = null, lbItems = [], lbAt = 0;
+
+  /* ------------------------------------------------------------ where this page sits */
+  function siblings() {
+    // a link to this page in the main menu: its programme flyout or its menu column lists the siblings
+    const a = $$(`.site-header .dd a[href="${u(id)}"]`)[0];
+    if (a) {
+      const box = a.closest(".dd-subp") || a.closest(".dd-col");
+      const head = $(".dd-h", box);
+      return { h: head ? clean(head.textContent) : "In this section", links: $$("li > a", box).map((x) => ({ t: clean($("span", x) ? $("span", x).textContent : x.textContent), h: x.getAttribute("href") })) };
+    }
+    // a page reached from inside another page: its parent and the parent's other linked pages
+    const par = P.par && IX[P.par];
+    if (par) {
+      const kids = Object.entries(IX).filter(([, m]) => m.p === P.par && m.dep === 2).map(([s, m]) => ({ t: m.t, h: u(s) }));
+      return { h: par.t, parent: { t: par.t, h: u(P.par) }, links: kids };
+    }
+    return null;
+  }
+
+  function crumbs() {
+    const sec = SEC[P.sec] || SEC.about;
+    const parts = [`<a href="index.html">Home</a>`, `<a href="${sec[1]}">${esc(sec[0])}</a>`];
+    const prog = P.dep === 1 && P.par && J.prog(P.par);
+    if (prog) parts.push(`<a href="${J.u.prog(prog.id)}">${esc(prog.short)}</a>`);
+    if (P.dep === 2 && IX[P.par]) parts.push(`<a href="${u(P.par)}">${esc(IX[P.par].t)}</a>`);
+    parts.push(`<span aria-current="page">${esc(P.t)}</span>`);
+    return parts.join('<span aria-hidden="true">/</span>');
+  }
+
+  /* ------------------------------------------------------------ body enhancements */
+  function slugify(t, used) {
+    let s = "s-" + (J.slug(t).slice(0, 46) || "section"), k = s, n = 2;  // ids never start with a digit (valid selectors)
+    while (used.has(k)) k = `${s}-${n++}`;
+    used.add(k); return k;
+  }
+
+  function tabs(root) {
+    $$(".pg-tabs", root).forEach((box, bi) => {
+      const panes = [...box.children].filter((c) => c.classList.contains("pg-tab"));
+      if (panes.length < 2) return;
+      box.insertAdjacentHTML("afterbegin", `<div class="acc-tabs pg-tabbar" role="tablist" aria-label="Sections">${panes.map((t, i) => `<button role="tab" type="button" id="pgt-${bi}-${i}" aria-controls="pgp-${bi}-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}>${esc(t.dataset.t)}</button>`).join("")}</div>`);
+      panes.forEach((t, i) => { t.id = `pgp-${bi}-${i}`; t.setAttribute("role", "tabpanel"); t.setAttribute("aria-labelledby", `pgt-${bi}-${i}`); t.tabIndex = 0; t.hidden = i > 0; });
+      const bs = $$("[role=tab]", box);
+      const pick = (b) => { bs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; }); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+      bs.forEach((b, i) => {
+        b.addEventListener("click", () => pick(b));
+        b.addEventListener("keydown", (e) => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); const nx = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; pick(nx); nx.focus(); });
+      });
+    });
+  }
+
+  function accordions(root) {
+    $$(".pg-acc summary", root).forEach((s) => { s.insertAdjacentHTML("beforeend", '<span class="faq-ic" aria-hidden="true"></span>'); });
+    $$(".pg-acc details", root).forEach((dt) => dt.addEventListener("toggle", () => { dt.classList.toggle("open", dt.open); if (window.ScrollTrigger) ScrollTrigger.refresh(); }));
+  }
+
+  function media(root) {
+    // a paragraph holding only a photograph becomes a figure that wipes in
+    $$("p", root).forEach((p) => {
+      const im = p.querySelector(":scope > img");
+      if (!im || p.textContent.trim() || p.children.length !== 1) return;
+      const fig = document.createElement("figure");
+      fig.className = "pg-fig" + ((+im.getAttribute("width") || 0) < 420 ? " small" : "");
+      p.replaceWith(fig); fig.appendChild(im);
+    });
+    $$(":scope > img", root).forEach((im) => { const fig = document.createElement("figure"); fig.className = "pg-fig"; im.replaceWith(fig); fig.appendChild(im); });
+    $$(".pg-fig:not(.small)", root).forEach((f) => f.setAttribute("data-plate", "up"));
+    $$(".pg-cards, .pg-docs, .pg-gallery, .pg-films", root).forEach((g) => g.setAttribute("data-stagger", ""));
+    $$("img", root).forEach((im) => im.addEventListener("error", () => { const f = im.closest("figure, li"); (f && !f.querySelector("p, h3, h4") ? f : im).remove(); }, { once: true }));
+    // gallery and inline photographs open in the viewer
+    const pics = $$(".pg-gallery img, .pg-fig:not(.small) img", root);
+    pics.forEach((im, i) => { im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", `Open image ${i + 1} of ${pics.length}${im.alt ? ": " + im.alt : ""}`);
+      const go = () => openLb(pics.map((x) => ({ src: x.currentSrc || x.src, alt: x.alt })), i);
+      im.addEventListener("click", go); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+    // PDFs open their in-site page where one exists; the rest are marked as documents
+    $$("a.pdf", root).forEach((a) => a.insertAdjacentHTML("beforeend", '<span class="pg-pdf">PDF</span>'));
+  }
+
+  function docTools(root) {
+    // find in this document: Enter or the arrows step through the matches
+    const box = $("[data-pg-find]"); if (!box) return;
+    const inp = $("input", box), out = $("[data-pg-find-n]", box);
+    let hits = [], at = -1;
+    const clear = () => { $$("mark.pg-hit", root).forEach((m) => m.replaceWith(document.createTextNode(m.textContent))); root.normalize(); };
+    const run = () => {
+      clear(); hits = []; at = -1;
+      const q = inp.value.trim(); if (q.length < 3) { out.textContent = ""; return; }
+      const re = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach((n) => {
+        if (!re.test(n.nodeValue)) return; re.lastIndex = 0;
+        const frag = document.createDocumentFragment(); let last = 0, m;
+        while ((m = re.exec(n.nodeValue))) { frag.append(n.nodeValue.slice(last, m.index)); const mk = document.createElement("mark"); mk.className = "pg-hit"; mk.textContent = m[0]; frag.append(mk); hits.push(mk); last = m.index + m[0].length; }
+        frag.append(n.nodeValue.slice(last)); n.replaceWith(frag);
+      });
+      out.textContent = hits.length ? `${hits.length} found` : "No matches";
+      if (hits.length) step(1);
+    };
+    const step = (dir) => { if (!hits.length) return; if (at >= 0) hits[at].classList.remove("on"); at = (at + dir + hits.length) % hits.length; hits[at].classList.add("on"); out.textContent = `${at + 1} of ${hits.length}`; J.scrollTo(hits[at], -160); };
+    let tmr; inp.addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(run, 250); });
+    inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); step(e.shiftKey ? -1 : 1); } });
+    $("[data-pg-find-prev]", box).addEventListener("click", () => step(-1));
+    $("[data-pg-find-next]", box).addEventListener("click", () => step(1));
+  }
+
+  /* ------------------------------------------------------------ viewer */
+  function openLb(items, i) {
+    const dlg = $("[data-pg-lb]"); if (!dlg || !items.length) return;
+    lbItems = items; lbAt = i; showLb();
+    if (!dlg.open) dlg.showModal();
+  }
+  function showLb() {
+    const it = lbItems[lbAt], fig = $("[data-pg-lb-fig]");
+    let img = $("img", fig); if (!img) { img = new Image(); img.decoding = "async"; fig.prepend(img); }
+    img.src = it.src; img.alt = it.alt || "";
+    $("[data-pg-lb-cap]").textContent = `${lbAt + 1} / ${lbItems.length}${it.alt ? " · " + it.alt : ""}`;
+    $("[data-pg-lb-prev]").disabled = lbItems.length < 2; $("[data-pg-lb-next]").disabled = lbItems.length < 2;
+  }
+  function setupLb() {
+    const dlg = $("[data-pg-lb]"); if (!dlg) return;
+    const step = (k) => { lbAt = (lbAt + k + lbItems.length) % lbItems.length; showLb(); };
+    $("[data-pg-lb-prev]").addEventListener("click", () => step(-1));
+    $("[data-pg-lb-next]").addEventListener("click", () => step(1));
+    $("[data-pg-lb-close]").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  }
+
+  /* ------------------------------------------------------------ render */
+  const kb = (n) => (n >= 1024 ? `${(n / 1024).toFixed(1)} MB` : `${n} KB`);
+
+  function notFound() {
+    document.title = "Page not found — IIM Bangalore";
+    $("[data-pg-crumbs]").innerHTML = `<a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Not found</span>`;
+    $("[data-pg-title]").textContent = "This page is not part of the site.";
+    $("[data-pg-src]").innerHTML = "";
+    $("[data-pg-body]").innerHTML = `<p>The address may be mistyped, or the page may have moved. <a class="ulink" href="search.html">Search the site</a>, or start from <a class="ulink" href="about.html">About</a>, <a class="ulink" href="programmes.html">Programmes</a>, <a class="ulink" href="admissions.html">Admissions</a> or <a class="ulink" href="faculty.html">Faculty</a>.</p>`;
+  }
+
+  function render() {
+    P = I.page && I.page.s === id ? I.page : null;
+    setupLb();
+    if (!P) return notFound();
+    document.title = `${P.t} — IIM Bangalore`;
+    $$(".site-header .nav a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
+    const top = $(`.site-header .nav [data-dd="${P.sec}"] > a`); if (top) top.setAttribute("aria-current", "page");
+    const desc = $('meta[name="description"]'); if (desc) desc.setAttribute("content", (P.lede || (IX[id] || {}).d || P.t).slice(0, 160));
+    $("[data-pg-crumbs]").innerHTML = crumbs();
+    $("[data-pg-title]").textContent = P.t;
+    if (P.lede) { const l = $("[data-pg-lede]"); l.textContent = P.lede; l.hidden = false; }
+    const official = P.official && clean(P.official).toLowerCase() !== clean(P.t).toLowerCase() && P.official.length < 90 ? ` (published there as “${esc(clean(P.official))}”)` : "";
+    $("[data-pg-src]").innerHTML = P.pdf
+      ? `Rebuilt from the <a class="ulink" href="${esc(P.pdf.u)}">official PDF</a> on iimb.ac.in, read ${esc(P.read)}.`
+      : `Rebuilt from <a class="ulink" href="${esc(P.src)}">the official page</a>${official}, read ${esc(P.read)}.`;
+
+    const body = $("[data-pg-body]");
+    if (P.kind === "pages") {
+      const pages = P.pages || [];
+      body.innerHTML = `<ol class="pg-pages" data-stagger>${pages.map((p, i) => `<li><button class="pg-page" type="button" data-pg-page="${i}" aria-label="Open page ${i + 1} of ${pages.length}"><img src="${esc(p.img)}" width="${p.w}" height="${p.h}" alt="" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"></button><span class="pg-page-n num">${String(i + 1).padStart(2, "0")}</span></li>`).join("")}</ol>`
+        + (pages.some((p) => p.text && p.text.length > 40) ? `<details class="pg-textv"><summary>Text of this document, page by page<span class="faq-ic" aria-hidden="true"></span></summary><div>${pages.map((p, i) => p.text && p.text.length > 40 ? `<h3>Page ${i + 1}</h3><p>${esc(p.text)}</p>` : "").join("")}</div></details>` : "");
+      const items = pages.map((p, i) => ({ src: p.img, alt: `Page ${i + 1} of ${pages.length}` }));
+      $$("[data-pg-page]", body).forEach((b) => b.addEventListener("click", () => openLb(items, +b.dataset.pgPage)));
+    } else {
+      body.innerHTML = P.html || "<p>The official page has no further text.</p>";
+      if (P.kind === "doc") body.classList.add("pg-doc");
+      tabs(body); accordions(body); media(body);
+    }
+
+    // side of the hero: the document card, the section's jump list, or the page's photograph
+    const used = new Set();
+    const heads = $$(P.kind === "doc" ? ":scope > h2" : ":scope > h2, :scope > .pg-tabs", body).filter((h) => h.tagName === "H2" ? clean(h.textContent).length > 1 : false);
+    heads.forEach((h) => { h.id = slugify(clean(h.textContent), used); });
+    const side = $("[data-pg-side]");
+    if (P.pdf) {
+      side.innerHTML = `<div class="pg-docard"><p class="pg-docard-k">${P.kind === "pages" ? "Document" : "Text document"}</p>
+        <dl><div><dt>Pages</dt><dd class="num">${P.pdf.n}</dd></div><div><dt>File</dt><dd>PDF, ${kb(P.pdf.kb)}</dd></div></dl>
+        <a class="btn" data-keep href="${esc(P.pdf.u)}">Download the official PDF${icon("arrow-up")}</a>
+        ${P.kind === "doc" ? `<div class="pg-find" data-pg-find role="search"><label for="pg-find-i">Find in this document</label><div class="pg-find-row"><input id="pg-find-i" type="search" autocomplete="off" placeholder="A word or phrase"><button type="button" data-pg-find-prev aria-label="Previous match">${icon("chev-l")}</button><button type="button" data-pg-find-next aria-label="Next match">${icon("chev-r")}</button></div><p class="pg-find-n" data-pg-find-n aria-live="polite"></p></div>` : ""}</div>`;
+    } else if (heads.length >= 3) {
+      side.innerHTML = `<ul class="pr-keys pg-keys" aria-label="On this page">${heads.slice(0, 7).map((h) => `<li><a href="#${h.id}">${esc(clean(h.textContent))}</a></li>`).join("")}</ul>`;
+    } else {
+      const prog = P.par && J.prog(P.par);
+      const firstImg = P.img;
+      if (prog && J.photo(prog.img)) side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up">${J.img(prog.img, { want: 800, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "", lazy: false })}</figure>`;
+      else if (firstImg) {
+        side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up"><img src="${esc(firstImg)}" alt="" decoding="async"></figure>`;
+        const dup = $$("img", body).find((im) => im.getAttribute("src") === firstImg);
+        if (dup && !dup.closest(".pg-cards, .pg-gallery, .pg-docs")) (dup.closest(".pg-fig") || dup).remove();
+      }
+      else side.remove();
+    }
+    if (P.kind === "doc") docTools(body);
+    $$('.pg-keys a, a[href^="#"]', $(".pghead")).forEach((a) => a.addEventListener("click", (e) => { const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); J.scrollTo(t); } }));
+
+    // the section list beside the text
+    const sib = siblings(), nav = $("[data-pg-nav]");
+    if (sib && sib.links.length) {
+      const LIM = 14, cur = sib.links.findIndex((l) => l.h === u(id));
+      const list = sib.links.map((l, i) => `<li${i >= LIM && i !== cur ? ' class="more" hidden' : ""}><a href="${esc(l.h)}"${l.h === u(id) ? ' aria-current="page"' : ""}>${esc(l.t)}</a></li>`).join("");
+      nav.setAttribute("aria-label", "In this section");
+      nav.innerHTML = `${sib.parent ? `<a class="pg-back" href="${esc(sib.parent.h)}">${icon("chev-l")}<span>Back to ${esc(sib.parent.t)}</span></a>` : ""}<details class="pg-nav-d"${innerWidth >= 1000 ? " open" : ""}><summary class="pg-nav-h">${esc(sib.parent ? "Also linked from that page" : sib.h)}<span class="pg-nav-n">${sib.links.length}</span></summary><ol>${list}</ol>${sib.links.length > LIM ? `<button class="text-btn pg-nav-all" type="button" data-pg-all>Show all ${sib.links.length}</button>` : ""}</details>`;
+      const all = $("[data-pg-all]", nav); if (all) all.addEventListener("click", () => { $$("li.more", nav).forEach((li) => (li.hidden = false)); all.remove(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+      // previous / next in the same list
+      if (cur >= 0 && sib.links.length > 1) {
+        const prev = sib.links[cur - 1], next = sib.links[cur + 1];
+        $("[data-pg-more-sec]").hidden = false;
+        $("[data-pg-more-h]").textContent = sib.parent ? `More from “${sib.parent.t}”` : `More in ${sib.h}`;
+        $("[data-pg-more]").innerHTML = `<nav class="pg-pager" aria-label="Previous and next pages">${prev ? `<a class="pg-pg prev" href="${esc(prev.h)}"><span class="meta">Previous</span><span class="h3">${esc(prev.t)}</span>${icon("arrow")}</a>` : "<span></span>"}${next ? `<a class="pg-pg next" href="${esc(next.h)}"><span class="meta">Next</span><span class="h3">${esc(next.t)}</span>${icon("arrow")}</a>` : "<span></span>"}</nav>`;
+      }
+    } else nav.remove();
+
+    const hang = heads.length >= 3 ? J.hangIndex(heads.map((h) => ({ id: h.id, t: clean(h.textContent).slice(0, 60) })), { label: "On this page", after: ".pghead" }) : null;
+    return hang;
+  }
+
+  function intro(delay) {
+    J.defaultIntro(delay);
+    if (!J.gsap || !P) return;
+    $$(".pg-prose > h2").forEach((h) => h.setAttribute("data-split", ""));
+    J.batchIn(".pg-prose > :is(p, ul:not([data-stagger]), ol:not([data-stagger]), h3, h4, .pg-acc, .pg-tabs, .pg-table, .pg-film, blockquote, hr, .cl)");
+    J.batchIn(".pg-nav li");
+  }
+
+  J.page(render, intro);
+})();

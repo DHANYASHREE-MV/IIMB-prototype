@@ -1,0 +1,50 @@
+/* Admissions 2027 — the official overview at https://www.iimb.ac.in/admissions (read 21 Nov 2026), plus the steps,
+   calendar and questions the Programmes page already carried (sourced there, 18–26 Oct 2026).
+   Each programme opens its admissions page on this site (page.html?id=admissions-<id>, rebuilt from iimb.ac.in). */
+IIMB.admissions = {
+  src: "https://www.iimb.ac.in/admissions",
+  read: "21 November 2026",
+  groups: [
+    { h: "Degree programmes", items: ["phd", "pgp", "pgpba", "epgp", "pgpem", "pgppm"] },
+    { h: "Undergraduate programmes", items: ["bsc-economics", "bsc-data-sciences", "bba-dbe"] },
+    { h: "Certificate programme", items: ["nsr-predoc"] },
+  ],
+  progs: {
+    "phd": { code: "PhD", name: "Doctor of Philosophy", desc: "A five-year fulltime programme leading to a Doctor of Philosophy (PhD) degree.", duration: "Five-year fulltime", elig: "Master's Degree", open: true, page: "admissions-phd" },
+    "pgp": { code: "PGP", name: "Post Graduate Programme in Management", desc: "A two-year fulltime programme leading to a Master of Business Administration (MBA) degree.", duration: "Two-year fulltime", elig: "Bachelor's Degree", open: false, page: "admissions-pgp" },
+    "pgpba": { code: "PGPBA", name: "Post Graduate Programme in Management (Business Analytics)", desc: "A two-year fulltime programme leading to a Master of Business Administration (MBA) degree.", duration: "Two-year fulltime", elig: "Bachelor's Degree", open: false, page: "admissions-pgpba" },
+    "epgp": { code: "EPGP", name: "Executive Post Graduate Programme in Management", desc: "A one-year fulltime programme for experienced professionals leading to a Master of Business Administration (MBA) degree.", duration: "One-year fulltime", elig: "Bachelor's Degree", open: true, page: "admissions-epgp" },
+    "pgpem": { code: "PGPEM", name: "Post Graduate Programme in Enterprise Management", desc: "A two-year weekend programme for working professionals leading to a Master of Business Administration (MBA) degree.", duration: "Two-year weekend", elig: "Bachelor's Degree", open: true, page: "admissions-pgpem" },
+    "pgppm": { code: "PGPPM", name: "Post Graduate Programme in Public Policy and Management", desc: "A hybrid programme in public policy and management.", duration: "14 Months Hybrid Programme", elig: "Bachelor's Degree", open: false, page: "admissions-pgppm" },
+    "bsc-economics": { code: "BSc (Hons) Economics", name: "BSc Honours – Economics", desc: "A full-time undergraduate Economics programme (with a Data Sciences minor).", duration: "Four-year fulltime residential programme", elig: "A pass in Class XII or equivalent from a recognized board; Mathematics in Class X with a minimum of 60% marks; a national-level entrance examination and a personal interview conducted by IIMB.", open: true, page: "admissions-ug" },
+    "bsc-data-sciences": { code: "BSc (Hons) Data Sciences", name: "BSc Honours – Data Sciences", desc: "A full-time undergraduate Data Sciences programme (with an Economics minor).", duration: "Four-year fulltime residential programme", elig: "A pass in Class XII or equivalent from a recognized board; Mathematics in Class X with a minimum of 60% marks; a national-level entrance examination and a personal interview conducted by IIMB.", open: true, page: "admissions-ug" },
+    "bba-dbe": { code: "BBA DBE", name: "BBA in Digital Business and Entrepreneurship", desc: "IIMB's online undergraduate degree in digital business and entrepreneurship.", duration: "See the programme page", elig: "See the programme page", open: null, page: "bba-dbe-website" },
+    "nsr-predoc": { code: "NSR Pre-doc", name: "N.S. Ramaswamy Pre-doctoral Fellowship", desc: "A one-year fellowship programme for individuals planning to pursue a PhD in management and allied disciplines.", duration: "One-year fulltime", elig: "Master's Degree", open: null, page: "admissions-nsr-predoc" },
+  },
+  test: { t: "IIMB Test 2026–27", d: "Information on appearing for the IIMB Test, the sample paper and the test fee.", page: "information-on-appearing-for-iimb-test" },
+  apply: "https://campus.iimb.ac.in/psp/cssisprd/?cmd=login&languageCd=ENG&",
+  steps: [
+    ["Take the entrance test", "CAT for the PGP; the UG Admission Test for the BSc (Hons) programmes; the IIMB Test for the PhD. Each programme's admissions page lists its own route."],
+    ["Apply online", "Through IIMB's online application, with your academic record and, where asked, work experience."],
+    ["Shortlist and interview", "PGP shortlists are invited to a Written Ability Test and Personal Interview; UG interviews run in January."],
+    ["Offer and enrolment", "Each programme announces its offers; for the BSc (Hons), offers and the waitlist come in the third week of February 2027 (tentative)."],
+  ],
+  dates: [
+    ["2026-08-17", "17 Aug 2026", "UG applications open", "BSc (Hons) Data Sciences and Economics", "ugAdm", false],
+    ["2026-10-01", "1 Oct 2026", "PGP international applications open", "PGP 2027–28", "pgpIntl", false],
+    ["2026-10-17", "17 Oct 2026", "UG applications close, 5 pm IST", "BSc (Hons) programmes", "ugAdm", false],
+    ["2026-11-15", "15 Nov 2026", "UG Admission Test", "BSc (Hons) programmes", "ugAdm", true],
+    ["2027-01-14", "14 Jan 2027", "PGP international applications close", "PGP 2027–28", "pgpIntl", false],
+    ["2027-01-15", "Jan 2027", "UG interviews", "Second and third weeks of January", "ugAdm", true],
+    ["2027-02-01", "Feb–Mar 2027", "PGP international interviews", "PGP 2027–28", "pgpIntl", false],
+    ["2027-02-20", "Feb 2027", "UG offers and waitlist", "Third week of February", "ugAdm", true],
+  ],
+  faq: [
+    ["Which entrance test do I need?", "For the PGP, CAT 2026 (international applicants follow a separate route). For the BSc (Hons) programmes, the national UG Admission Test, scheduled for 15 November 2026 (tentative). Online GMAT/GRE scores are not applicable for the PGPEM 2027 batch."],
+    ["Can I study while working?", "Yes. The PGPEM runs on weekends on campus over two to five years; the PGPPM is a 14-month hybrid of online and on-campus modules; executive education offers short, long and custom programmes."],
+    ["How much work experience do the executive programmes ask for?", "At least five years after graduation for the EPGP and the PGPPM, and at least six years for the PGPEM."],
+    ["Is financial aid available?", "All PGP students with an annual household income below INR 800,000 are eligible to apply for financial aid. The N. S. Ramaswamy Pre-doctoral Fellowship comes with 100 percent financial support."],
+    ["What does the PGP cost?", "Rs 26,00,000 for two years (PGP 2026–28, domestic), plus a mess advance of Rs 30,000 each term. Taxes are extra."],
+    ["Do the undergraduate programmes have their own admission process?", "Yes. Applicants need a pass in Class XII or equivalent with Mathematics at 60% or above, then sit a national-level entrance examination and a personal interview."],
+  ],
+};

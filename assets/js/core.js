@@ -128,6 +128,28 @@
     theme: (id) => `theme.html?id=${encodeURIComponent(id)}`,
     story: (id) => `story.html?id=${encodeURIComponent(id)}`,
   };
+  /* a programme's admissions page on this site (rebuilt from iimb.ac.in, 21 Nov 2026); else its official page */
+  /* Official iimb.ac.in links that have a page on this site go to that page (IIMB.pageUrls, data/pages-urls.js).
+     Source lines, credits and "download the official PDF" keep the official address. */
+  J.urlKey = (href) => {
+    try {
+      const x = new URL(href, location.href);
+      let host = x.hostname.toLowerCase(); if (host === "iimb.ac.in") host = "www.iimb.ac.in";
+      const path = decodeURIComponent(x.pathname).replace(/\/+$/, "").toLowerCase();
+      return host + path + (x.search ? x.search : "");
+    } catch (_) { return ""; }
+  };
+  J.internalize = (root = d.body) => {
+    const map = I.pageUrls; if (!map) return;
+    J.$$('a[href^="http"]', root).forEach((a) => {
+      if (a.hasAttribute("data-keep") || a.closest("[data-keep], .src, .pg-src, .cr, .credit, .art-src")) return;
+      if (!/iimb\.ac\.in$/i.test(a.hostname)) return;
+      const to = map[J.urlKey(a.href)]; if (!to) return;
+      a.setAttribute("href", to); a.classList.remove("ext");
+      J.$$('use[href="#i-arrow-up"]', a).forEach((u) => u.setAttribute("href", "#i-arrow"));
+    });
+  };
+  J.admPage = (pid) => { const a = I.admissions && I.admissions.progs[pid]; return a ? `page.html?id=${a.page}` : (J.prog(pid) || {}).apply; };
 
   /* ---------------------------------------------------------------- motion primitives */
   const G = () => J.gsap;
@@ -815,6 +837,7 @@
     setupScroll(); setupHeader(); setupDropdowns(); setupContents(); setupFinder(); setupLeaf(); setupFilms();
     J.$$("[data-photo]").forEach((el) => { if (!el.innerHTML.trim()) el.innerHTML = J.img(el.dataset.photo, { lazy: !el.hasAttribute("data-eager"), sizes: el.dataset.sizes || "(min-width: 1000px) 60vw, 100vw" }); });
     try { pageRender && pageRender(); } catch (err) { console.error(err); const m = J.$("#main"); m && m.insertAdjacentHTML("afterbegin", `<div class="wrap"><p class="placeholder-note">This section could not be rendered: ${J.esc(err.message)}</p></div>`); }
+    J.internalize();
     alternate();
     J.$$("video[data-film]").forEach((v) => J.bgFilm(v));
     if (J.lang === "hi") {

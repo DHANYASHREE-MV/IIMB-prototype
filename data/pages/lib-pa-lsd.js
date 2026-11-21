@@ -1,0 +1,2 @@
+/* Library Staff Directory — from http://library.iimb.ac.in/pa/lsd, read 21 November 2026 (tools/pages_nov21.py) */
+(window.IIMB = window.IIMB || {}).page = {"s":"lib-pa-lsd","t":"Library Staff Directory","official":"Library Staff Directory","sec":"about","grp":"About IIMB","par":"library","src":"http://library.iimb.ac.in/pa/lsd","read":"21 November 2026","dep":2,"kind":"html","lede":"","html":"<h2>Library Staff Directory</h2>    <br><br> <h3>Library Staff Directory</h3>  <hr>          <br><br>        <hr>","img":""};

@@ -1,6 +1,6 @@
 """Build every HTML page from one shared head/header/footer plus a per-page body in src/pages/<name>.html.
 Usage: python tools/build_pages.py        (writes ./<name>.html for each page)"""
-import os, html, sys, re, hashlib
+import os, html, sys, re, hashlib, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from menus import MENUS
 
@@ -10,7 +10,7 @@ SRC = os.path.join(ROOT, "src", "pages")
 NAV = [
     ("about", "About", "about.html"),
     ("programmes", "Programmes", "programmes.html"),
-    ("admissions", "Admissions", "programmes.html#steps"),
+    ("admissions", "Admissions", "admissions.html"),
     ("research", "Research", "research.html"),
     ("faculty", "Faculty", "faculty.html"),
     ("centres", "Centres", "centres.html"),
@@ -19,7 +19,7 @@ NAV = [
     ("partnerships", "Partnerships", "partnerships.html"),
 ]
 
-ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "publications", "obs", "journal", "programme-detail"]
+ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls"]
 
 # name, <title>, description, nav key, leaf title, leaf sub, data files, page script
 PAGES = [
@@ -38,6 +38,8 @@ PAGES = [
     ("centre", "Centre — IIM Bangalore", "A centre of excellence at IIM Bangalore.", "centres", "Centres", "Research communities", ALL_DATA, "centre"),
     ("campus", "Campus & Student Life — The IIMB Experience", "Student life at IIM Bangalore: clubs, festivals, facilities, films and stories from the Bannerghatta Road campus.", "campus", "Campus & Student Life", "The IIMB experience", ALL_DATA, "campus"),
     ("industry", "Recruiters & Alumni — IIM Bangalore", "For recruiters and alumni: placement calendar, programmes to hire from, alumni stories and ways to give.", "industry", "Recruiters & Alumni", "Beyond the classroom", ALL_DATA, "industry"),
+    ("admissions", "Admissions 2027 — IIM Bangalore", "Admissions to every IIMB programme: eligibility, selection, the IIMB Test, dates, questions and the official application.", "admissions", "Admissions", "Admissions 2027", ALL_DATA + ["pages-index"], "admissions"),
+    ("page", "IIM Bangalore", "A page of IIM Bangalore, rebuilt in this site's design from iimb.ac.in.", "about", "IIM Bangalore", "From iimb.ac.in", ALL_DATA + ["pages-index"], "page"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
 ]
@@ -92,7 +94,7 @@ def dropdown(key, label):
                 sid = f"dd-{key}-{gi}-{li}"
                 items.append(f'<li>{_a(t, h, f' data-dd-sub="{sid}"')}</li>')
                 subs.append(f'<div class="dd-subp" id="{sid}"{"" if not subs else " hidden"}><p class="dd-h">{e(t)}</p><ul>'
-                            + f'<li>{_a("Programme overview on this site", h)}</li>'
+                            + f'<li>{_a("Programme overview", h)}</li>'
                             + "".join(f'<li>{_a(st, sh)}</li>' for st, sh in pages) + "</ul></div>")
             else:
                 items.append(f'<li>{_a(*link)}</li>')
@@ -149,7 +151,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     </nav>
     <div class="util-tools">
       <button class="lang-btn" type="button" data-lang-toggle>हिन्दी</button>
-      <a class="util-adm" href="programmes.html#track">Admissions</a>
+      <a class="util-adm" href="admissions.html">Admissions</a>
     </div>
   </div>
 </div>
@@ -179,7 +181,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     <div class="aside"><div class="preview" data-toc-preview></div><p class="caption" data-toc-caption></p></div>
   </div>
   <div class="wrap quick">
-    <a href="programmes.html#track">Admissions</a><a href="https://eep.iimb.ac.in/" class="ext">Executive Education</a><a href="industry.html">For Recruiters</a><a href="industry.html#alumni">Alumni</a><a href="https://www.iimb.ac.in/contactus" class="ext">Contact us</a><a href="search.html">Search</a>
+    <a href="admissions.html">Admissions</a><a href="programme.html?id=executive-education">Executive Education</a><a href="industry.html">For Recruiters</a><a href="industry.html#alumni">Alumni</a><a href="https://www.iimb.ac.in/contactus" class="ext">Contact us</a><a href="search.html">Search</a>
     <button class="lang-btn" type="button" data-lang-toggle>हिन्दी</button>
   </div>
 </div>
@@ -299,7 +301,32 @@ def versioned(page):
             with open(os.path.join(ROOT, *path.split("/")), "rb") as f:
                 _VER[path] = hashlib.md5(f.read()).hexdigest()[:8]
         return f'{m.group(1)}="{path}?v={_VER[path]}"'
-    return re.sub(r'\b(href|src)="((?:assets|data)/[^"?]+\.(?:css|js))"', ver, page)
+    page = re.sub(r'\b(href|src)="((?:assets|data)/[^"?]+\.(?:css|js))"', ver, page)
+    if "{{PAGES_V}}" in page:  # page.html loads its content file before boot; one version for all of them
+        with open(os.path.join(ROOT, "data", "pages-index.js"), "rb") as f:
+            page = page.replace("{{PAGES_V}}", hashlib.md5(f.read()).hexdigest()[:8])
+    return internal(page)
+
+
+_MAP = None
+
+
+def internal(page):
+    """Official links in the shared chrome (footer, utility row) that have an in-site page go to that page
+    (research/scrape-nov21/urlmap.json, written by tools/pages_nov21.py)."""
+    global _MAP
+    if _MAP is None:
+        p = os.path.join(ROOT, "research", "scrape-nov21", "urlmap.json")
+        _MAP = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    from official_main import key_of
+
+    def sub(m):
+        k = key_of(html.unescape(m.group(3)))
+        if k not in _MAP:
+            return m.group(0)
+        attrs = m.group(2).replace('class="ext" ', "").replace(' class="ext"', "")
+        return f'{m.group(1)}{attrs}href="{_MAP[k]}"'
+    return re.sub(r'(<a )((?:class="ext" )?)href="(https?://(?:www\.)?(?:ug\.|eep\.|dbe\.|library\.)?iimb\.ac\.in[^"]*)"', sub, page)
 
 
 if __name__ == "__main__":

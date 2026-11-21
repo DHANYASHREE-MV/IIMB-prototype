@@ -65,7 +65,7 @@
     const rows = [["Degree", (p) => p.degree], ["Level", (p) => p.level], ["Duration", (p) => p.duration], ["Format", (p) => p.format], ["Eligibility", (p) => p.eligibility], ["Work experience", (p) => p.experience], ["Cohort", (p) => p.intake || "See programme page"], ["Fee", (p) => p.fee || "See programme page"], ["Contact", (p) => p.contact ? `<a class="ulink" href="mailto:${p.contact.includes("@") ? p.contact : ""}">${esc(p.contact)}</a>` : "—"]];
     $("[data-cmp]").innerHTML = `<thead><tr><th scope="col"><span class="sr">Attribute</span></th>${ps.map((p) => `<th scope="col"><span class="cmp-code">${esc(p.short)}</span><a class="ulink" href="${u.prog(p.id)}">${esc(p.name)}</a></th>`).join("")}</tr></thead>
       <tbody>${rows.map(([k, f]) => `<tr><th scope="row">${k}</th>${ps.map((p) => `<td>${k === "Contact" ? f(p) : esc(f(p))}</td>`).join("")}</tr>`).join("")}
-      <tr><th scope="row">Apply</th>${ps.map((p) => `<td><a class="btn" href="${p.apply}">Official page${icon("arrow")}</a></td>`).join("")}</tr></tbody>`;
+      <tr><th scope="row">Apply</th>${ps.map((p) => `<td><a class="btn" href="${J.admPage(p.id)}">Admissions${icon("arrow")}</a></td>`).join("")}</tr></tbody>`;
     if (J.gsap) J.gsap.fromTo("[data-cmp] td, [data-cmp] th", { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.008, ease: J.ease });
   }
 
@@ -97,9 +97,9 @@
         <span class="dg-name">${esc(p.name)}</span>
         <span class="dg-meta">${esc(p.duration)} · ${esc(p.format)}</span>
         <span class="dg-go">${icon("arrow-up")}</span></a></li>`; }).join("");
-    $("[data-adm]").innerHTML = STEPS.map(([t, d], i) => `<li class="adm-step"><span class="adm-dot" aria-hidden="true"></span><span class="adm-num">${String(i + 1).padStart(2, "0")}</span><h3 class="h4">${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+    $("[data-adm]").innerHTML = ((I.admissions || {}).steps || STEPS).map(([t, d], i) => `<li class="adm-step"><span class="adm-dot" aria-hidden="true"></span><span class="adm-num">${String(i + 1).padStart(2, "0")}</span><h3 class="h4">${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
     $("[data-ug]").innerHTML = UG.map(J.prog).map((p, i) => `<li><a class="ug-row" href="${u.prog(p.id)}"><span class="ug-n">${String(i + 1).padStart(2, "0")}</span><span class="ug-t"><span class="h4">${esc(p.name)}</span><span class="small mute">${esc(p.level)} · ${esc(p.duration)} · ${esc(p.format)}</span></span>${icon("arrow")}</a></li>`).join("");
-    $("[data-faq]").innerHTML = FAQ.map(([q, a], i) => `<div class="faq-i"><h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-a${i}" id="faq-q${i}" data-faq-q><span>${esc(q)}</span><span class="faq-ic" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><div><p>${esc(a)}</p></div></div></div>`).join("");
+    $("[data-faq]").innerHTML = ((I.admissions || {}).faq || FAQ).map(([q, a], i) => `<div class="faq-i"><h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-a${i}" id="faq-q${i}" data-faq-q><span>${esc(q)}</span><span class="faq-ic" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><div><p>${esc(a)}</p></div></div></div>`).join("");
     $$("[data-faq-q]").forEach((b) => b.addEventListener("click", () => { const open = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!open)); b.closest(".faq-i").classList.toggle("open", !open); }));
     $("[data-ex-cap]").innerHTML = J.credit("exec-ed");
     $("[data-ug-cap]").innerHTML = J.credit("ug-students-2");
@@ -150,7 +150,7 @@
     $("[data-dates]").innerHTML = `<div class="tl-rail"><span class="tl-line" data-tl-line></span><ol class="tl-nodes">${dates.map(([dt, label, t, s, src, tent]) => `<li class="tl-node ${dt < J.today ? "past" : ""}"><span class="tl-dot"></span><span class="tl-date num">${label}</span><span class="tl-t">${esc(t)}</span><span class="tl-s small">${esc(s)}${tent ? " · tentative" : ""} · ${J.srcLink(src, "source")}</span></li>`).join("")}</ol></div>`;
 
     $("[data-off-links]").innerHTML = [
-      ["IIMB admissions", "https://www.iimb.ac.in/admissions", "All programmes"],
+      ["Admissions 2027", "admissions.html", "Every programme's admissions on this site"],
       ["UG Admissions 2027", "https://ug.iimb.ac.in/ug-admissions-2027/", "BSc (Hons) Data Sciences and Economics"],
       ["PGP financial aid and scholarships", "https://www.iimb.ac.in/programmes/pgp/financial-aid-scholarships", "Household income below INR 800,000 can apply"],
       ["PGP 2027 admissions process (PDF)", "https://www.iimb.ac.in/sites/default/files/inline-files/PGP-admissions-process_2027.pdf", "Eligibility and selection"],

@@ -140,7 +140,7 @@
     $("[data-title]").classList.toggle("t-long", p.name.length > 40);
     $("[data-title]").textContent = p.name;
     $("[data-degree]").textContent = p.degree;
-    $("[data-cta]").innerHTML = `<a class="btn btn-light" href="${p.apply}">Apply on the official site${icon("arrow")}</a><a class="arrow-link" href="${p.url}"><span>Official programme page</span>${icon("arrow-up")}</a>`;
+    $("[data-cta]").innerHTML = `<a class="btn btn-light" href="${J.admPage(p.id)}">${esc(p.short)} admissions${icon("arrow")}</a><a class="arrow-link" href="admissions.html"><span>All admissions</span>${icon("arrow")}</a>`;
     const hero = D.hero && J.photo(D.hero) ? D.hero : p.img;
     $("[data-plate-hero]").innerHTML = `${J.img(hero, { lazy: false, want: 2400, sizes: "(min-width: 1000px) 60vw, 100vw" })}<figcaption class="caption">${J.credit(hero)}</figcaption>`;
     const base = [["Duration", p.duration], ["Format", p.format], ["Degree", p.degree], ["Work experience", p.experience === "—" ? "Not applicable" : p.experience]];
@@ -151,7 +151,7 @@
 
     const chair = (D.chair && J.fac(D.chair.id)) || (p.chair && J.fac(p.chair));
     const contacts = D.contact || (p.contact ? [["Contact", p.contact, ""]] : []);
-    $("[data-cta-band]").innerHTML = `<div class="pd-cta-text"><h2 class="h1" id="apply-h" data-split>Ready to apply to the ${esc(p.short)}?</h2><p class="dek">Applications are made on IIMB’s official admissions pages. This concept links to them directly.</p><div class="pd-cta-acts"><a class="btn btn-light" href="${p.apply}">Apply on the official site${icon("arrow")}</a><a class="arrow-link" href="${p.url}"><span>Official programme page</span>${icon("arrow-up")}</a>${p.calendar ? `<a class="arrow-link" href="${p.calendar}"><span>Programme calendar (PDF)</span>${icon("arrow-up")}</a>` : ""}</div></div>
+    $("[data-cta-band]").innerHTML = `<div class="pd-cta-text"><h2 class="h1" id="apply-h" data-split>Ready to apply to the ${esc(p.short)}?</h2><p class="dek">The ${esc(p.short)} admissions page has who can apply, the selection process and the dates; applications go through IIMB’s online application.</p><div class="pd-cta-acts"><a class="btn btn-light" href="${J.admPage(p.id)}">${esc(p.short)} admissions${icon("arrow")}</a>${I.admissions && I.admissions.progs[p.id] ? `<a class="arrow-link" href="${I.admissions.apply}"><span>Online application (official)</span>${icon("arrow-up")}</a>` : ""}<a class="arrow-link" href="admissions.html"><span>All admissions</span>${icon("arrow")}</a>${p.calendar ? `<a class="arrow-link" href="${p.calendar}"><span>Programme calendar (PDF)</span>${icon("arrow-up")}</a>` : ""}</div></div>
       <div class="pd-cta-who">${chair ? `<a class="pd-cta-person" href="${u.person(chair.id)}">${J.face(chair.id, { cls: "cc-face" })}<span><span class="small">Programme chair</span><br><span class="h4">${esc(chair.name)}</span></span></a>` : ""}<dl class="pd-contacts">${contacts.map(([l, mail, tel]) => `<div><dt>${esc(l)}</dt><dd><a href="mailto:${esc(mail)}">${esc(mail)}</a>${tel ? `<br><span>${esc(tel)}</span>` : ""}</dd></div>`).join("")}</dl></div>`;
 
     const rel = I.programmes.filter((x) => x.id !== p.id && x.level === p.level).concat(I.programmes.filter((x) => x.id !== p.id && x.level !== p.level)).slice(0, 4);
@@ -164,8 +164,8 @@
     const subp = J.$$("#dd-programmes [data-dd-sub]").find((a) => a.getAttribute("href").endsWith("=" + p.id));
     const pages = subp ? J.$$(`#${subp.dataset.ddSub} li a`).slice(1) : [];
     const link = (t, h, x) => `<li><a href="${esc(h)}"${x ? ' class="ext"' : ""}>${esc(t)}</a></li>`;
-    $("[data-pd-pages]").innerHTML = `<div class="pdp-grp"><p class="pdp-h">Programme details</p><ul>${pages.map((a) => link(a.textContent.replace(" (official site)", "").trim(), a.getAttribute("href"), a.classList.contains("ext"))).join("")}${link("Official programme page", p.url, true)}</ul></div>
-      <div class="pdp-grp pdp-adm"><p class="pdp-h">Admissions</p><ul>${link("Who can apply and how", "#admissions")}${link(`${p.short} admissions on iimb.ac.in`, p.apply, true)}${link("Admissions calendar", "programmes.html#dates")}${link("All admissions", "programmes.html#steps")}</ul></div>`;
+    $("[data-pd-pages]").innerHTML = `<div class="pdp-grp"><p class="pdp-h">Programme details</p><ul>${pages.map((a) => link(a.textContent.replace(" (official site)", "").trim(), a.getAttribute("href"), a.classList.contains("ext"))).join("")}</ul></div>
+      <div class="pdp-grp pdp-adm"><p class="pdp-h">Admissions</p><ul>${link(`${p.short} admissions 2027`, J.admPage(p.id), /^https?:/.test(J.admPage(p.id)))}${link("Who can apply and how", "#admissions")}${link("Admissions calendar", "admissions.html#dates")}${link("All admissions", "admissions.html")}</ul></div>`;
     $("[data-pager-top]").innerHTML = `<a href="programmes.html#degrees" class="pgt-all">All programmes</a><span class="pgt-sep" aria-hidden="true">·</span>${(() => { const all = I.programmes, i = all.findIndex((x) => x.id === p.id), n = all[(i + 1) % all.length]; return `<a href="${u.prog(n.id)}" class="pgt-next">Next: ${esc(n.short)} ${icon("arrow")}</a>`; })()}`;
     const tabs = $$(".vx-tabs [role=tab]");
     const pick = (t) => { tabs.forEach((b) => { const on = b === t; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; $("#" + b.getAttribute("aria-controls")).hidden = !on; }); if (window.ScrollTrigger) ScrollTrigger.refresh(); };
