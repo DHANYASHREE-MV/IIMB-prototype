@@ -63,6 +63,15 @@
       <ul class="face-row" data-stagger>${pick.map((id) => { const f = J.fac(id); return `<li><a href="${u.person(id)}" title="${esc(f.name)}">${J.face(id)}<span class="fr-name">${esc(f.name)}</span></a></li>`; }).join("")}</ul>`;
 
 
+    /* campus facilities: a list that drives one large photograph (tabs; advances on its own while in view) */
+    const FX = I.facilitiesHome || [];
+    $("[data-fx-list]").innerHTML = FX.map((f, i) => `<button class="fx-tab" type="button" role="tab" id="fx-t${i}" aria-controls="fx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="fx-n num">${String(i + 1).padStart(2, "0")}</span><span class="fx-k">${esc(f.k)}</span><i class="fx-bar" aria-hidden="true"></i></button>`).join("");
+    $("[data-fx-stage]").innerHTML = FX.map((f, i) => `<figure class="fx-slide${i === 0 ? " on" : ""}" id="fx-p${i}" role="tabpanel" aria-labelledby="fx-t${i}"${i === 0 ? "" : " hidden"}>
+      <span class="fx-img">${J.img(f.img, { want: 1600, sizes: "(min-width: 900px) 58vw, 100vw" })}</span>
+      <figcaption><h3>${esc(f.k)}</h3><p>${esc(f.d)}</p><a href="${f.u}">${f.u.startsWith("page.html") ? "The library pages" : "More on Campus Life"}${icon("arrow")}</a></figcaption>
+      <p class="fx-credit">Photo: ${esc(J.photo(f.img) ? J.photo(f.img).credit : "")}</p></figure>`).join("");
+    fxSetup();
+
     /* events */
     const ups = I.events.filter((e) => (e.end || e.start) >= J.today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 6);
     $("[data-cal]").innerHTML = ups.map((e) => { const [, m, dd] = e.start.split("-"); return `<li class="cal-item kind-${J.slug(e.kind)}"><a href="${u.story(e.id)}">
@@ -113,11 +122,9 @@
 
     /* rankings: the headline figure lands with a red rule; rows draw their rules in sequence */
     J.rankFigIn();
-    /* campus facilities: each photograph opens from the bottom, its panel follows */
-    g.utils.toArray(".facility").forEach((f) => {
-      g.fromTo(f, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath", scrollTrigger: { trigger: f, start: "top 85%", once: true } });
-      g.fromTo(J.$("figcaption", f), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: J.ease, delay: 0.5, clearProps: "transform", scrollTrigger: { trigger: f, start: "top 85%", once: true } });
-    });
+    /* campus facilities: the stage opens from the bottom, the list rows follow */
+    g.fromTo(".fx-stage", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath", scrollTrigger: { trigger: ".fx", start: "top 85%", once: true } });
+    g.fromTo(".fx-tab", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: J.ease, stagger: 0.06, delay: 0.3, scrollTrigger: { trigger: ".fx", start: "top 85%", once: true } });
     g.fromTo(".rk-row", { "--rw": 0, autoAlpha: 0, x: 24 }, { "--rw": 1, autoAlpha: 1, x: 0, duration: 0.8, ease: J.ease, stagger: 0.07, scrollTrigger: { trigger: ".rk-list", start: "top 94%", once: true } });
     g.fromTo(".adv-i", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: J.ease, stagger: 0.08, scrollTrigger: { trigger: ".adv-list", start: "top 95%", once: true } });
 
@@ -130,6 +137,50 @@
     /* events: rows and day numerals roll up together */
     g.fromTo(".cal-item", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: J.ease, stagger: 0.06, scrollTrigger: { trigger: ".cal-list", start: "top 95%", once: true } });
     g.utils.toArray(".ci-day").forEach((n) => J.countUp(n, { trigger: n, start: "top 97%", once: true }));
+  }
+
+  /* Facilities tabs: click, hover (fine pointers) or arrow keys pick a facility; while the section is in view and
+     nobody is pointing at it, it moves on every 6 s (the red bar under the active row shows the time). */
+  function fxSetup() {
+    const box = $("[data-fx]"); if (!box) return;
+    const tabs = $$(".fx-tab", box), slides = $$(".fx-slide", box), g = J.gsap;
+    let cur = 0, timer = 0, inView = false, held = false;
+    const DUR = 6000;
+    const show = (i, user) => {
+      if (i === cur) return;
+      const prev = slides[cur], next = slides[i];
+      tabs[cur].setAttribute("aria-selected", "false"); tabs[cur].tabIndex = -1;
+      tabs[i].setAttribute("aria-selected", "true"); tabs[i].tabIndex = 0;
+      next.hidden = false; next.classList.add("on"); prev.classList.remove("on");
+      if (g) {
+        g.killTweensOf([prev, next]);
+        g.set(next, { zIndex: 2 }); g.set(prev, { zIndex: 1 });
+        g.fromTo(next, { clipPath: i > cur ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "expo.inOut", onComplete: () => { if (!prev.classList.contains("on")) prev.hidden = true; g.set(next, { clearProps: "clipPath" }); } });
+        g.fromTo(J.$("img", next), { scale: 1.14 }, { scale: 1, duration: 1.6, ease: J.ease });
+        g.fromTo(J.$("figcaption", next).children, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.06, delay: 0.45, ease: J.ease });
+      } else prev.hidden = true;
+      cur = i;
+      if (user) stop(); else arm();
+    };
+    const stop = () => { clearTimeout(timer); box.classList.remove("running"); };
+    const arm = () => {
+      stop();
+      if (J.rm || !inView || held) return;
+      void box.offsetWidth; box.classList.add("running");
+      timer = setTimeout(() => show((cur + 1) % tabs.length), DUR);
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => { show(i, true); held = true; });
+      if (!J.touch) t.addEventListener("mouseenter", () => show(i, true));
+      t.addEventListener("keydown", (e) => {
+        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!k) return;
+        e.preventDefault(); const n = (cur + k + tabs.length) % tabs.length; show(n, true); held = true; tabs[n].focus();
+      });
+    });
+    box.addEventListener("mouseenter", () => { held = true; stop(); });
+    box.addEventListener("mouseleave", () => { held = false; arm(); });
+    box.addEventListener("focusin", () => { held = true; stop(); });
+    new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) arm(); else stop(); }, { threshold: 0.35 }).observe(box);
   }
 
   J.page(render, intro);

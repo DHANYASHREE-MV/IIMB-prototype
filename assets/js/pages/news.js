@@ -13,7 +13,7 @@
   function evItem(e) {
     const [y, m, dd] = e.start.split("-");
     const kind = J.slug(e.kind);
-    return `<li class="ev ev-${kind}" data-key="ev-${e.id}"><a href="${u.story(e.id)}">
+    return `<li class="ev ev-seminar" data-kind="${kind}" data-key="ev-${e.id}"><a href="${u.story(e.id)}">
       <span class="ev-date"><span class="ev-d num">${+dd}</span><span class="ev-m">${J.months[+m - 1].slice(0, 3)} ${y}</span>${e.end ? `<span class="ev-to">to ${J.date(e.end, "dm")}</span>` : ""}</span>
       <span class="ev-body"><span class="ev-k tag">${esc(e.kind)}</span><span class="ev-t">${esc(e.title)}</span><span class="ev-meta">${esc(e.host)}${e.time ? " · " + esc(e.time) : ""}</span></span>
       <span class="ev-go">${icon("arrow")}</span></a></li>`;

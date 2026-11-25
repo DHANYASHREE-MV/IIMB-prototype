@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/journal.css?v=a759a5a1">
-<link rel="stylesheet" href="assets/css/pages.css?v=0a41f64b">
+<link rel="stylesheet" href="assets/css/pages.css?v=5f179202">
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){h.classList.add('mp');setTimeout(function(){h.classList.remove('mp');h.classList.remove('leaf-in')},3500)}try{if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){h.lang='hi';h.classList.add('lang-hi')}}catch(e){}})(document)</script>
 </head>
 <body data-page="campus">
@@ -68,7 +68,6 @@
 <li><a href="research.html">Research</a></li>
 <li class="has-dd" data-dd="faculty"><a class="nav-top" href="faculty.html">Faculty</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-faculty"><svg class="ico" aria-hidden="true"><use href="#i-chev-d"/></svg><span class="sr">Faculty menu</span></button><div class="dd" id="dd-faculty" data-dd-panel><div class="wrap dd-in"><div class="dd-intro"><p class="dd-title">Faculty</p><p class="dd-lede">109 faculty across 11 academic areas, the institute heads, and faculty resources.</p><a class="dd-all" href="faculty.html"><span>Faculty List A to Z</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="dd-cols"><div class="dd-col"><p class="dd-h">Institute Heads</p><ul><li><a href="person.html?id=u-dinesh-kumar"><span>Director-in-charge</span></a></li><li><a href="person.html?id=venkatesh-panchapagesan"><span>Dean Administration</span></a></li><li><a href="person.html?id=vasanthi-srinivasan"><span>Dean Alumni Relations &amp; Development</span></a></li><li><a href="person.html?id=sourav-mukherji"><span>Dean Faculty</span></a></li><li><a href="person.html?id=mukta-kulkarni"><span>Dean Programmes</span></a></li></ul></div><div class="dd-col"><p class="dd-h">Faculty</p><ul><li><a href="faculty.html#directory"><span>Faculty List A to Z</span></a></li><li><a href="faculty.html#areas"><span>Faculty List Area-Wise</span></a></li><li><a href="faculty.html#overview"><span>Faculty Overview</span></a></li><li><a href="page.html?id=areas"><span>Areas</span></a></li><li><a href="page.html?id=faculty-profile-book"><span>Faculty Profile Book</span></a></li><li><a href="page.html?id=faculty-recruitments"><span>Faculty Recruitments</span></a></li><li><a href="page.html?id=thought-leadership-articles"><span>Thought Leadership Articles</span></a></li></ul></div><div class="dd-col"><p class="dd-h">Faculty List Area-Wise</p><ul><li><a href="faculty.html?area=decision-sciences"><span>Decision Sciences</span></a></li><li><a href="faculty.html?area=economics"><span>Economics</span></a></li><li><a href="faculty.html?area=entrepreneurship"><span>Entrepreneurship</span></a></li><li><a href="faculty.html?area=finance-accounting"><span>Finance &amp; Accounting</span></a></li><li><a href="faculty.html?area=information-systems"><span>Information Systems</span></a></li><li><a href="faculty.html?area=management-communication"><span>Management Communication</span></a></li><li><a href="faculty.html?area=marketing"><span>Marketing</span></a></li><li><a href="faculty.html?area=organisational-behaviour-hrm"><span>Organizational Behavior &amp; Human Resources Management</span></a></li><li><a href="faculty.html?area=production-operations-management"><span>Production &amp; Operations Management</span></a></li><li><a href="faculty.html?area=public-policy"><span>Public Policy</span></a></li><li><a href="faculty.html?area=strategy"><span>Strategy</span></a></li></ul></div></div></div></div></li>
 <li><a href="centres.html">Centres</a></li>
-<li><a href="news.html">News & Events</a></li>
 <li><a href="campus.html" aria-current="page">Campus Life</a></li>
 <li><a href="partnerships.html">Partnerships</a></li>
     </ul></nav>
@@ -111,74 +110,96 @@
 </div>
 
 <main id="main" tabindex="-1">
-<section class="cm-hero" aria-labelledby="cm-h" data-cm-hero>
-  <div class="cm-cols" aria-hidden="true" data-cm-cols></div>
-  <div class="cm-title-box">
-    <h1 class="cm-title" id="cm-h" data-intro data-split>The IIMB Experience</h1>
-    <p class="cm-dek" data-intro data-cm-intro></p>
+<section class="cl-hero" aria-labelledby="cl-h" data-keep-bg data-cl-hero>
+  <div class="cl-hero-media" data-cl-hero-media></div>
+  <div class="wrap cl-hero-in">
+    <nav class="crumbs cl-crumbs" aria-label="Breadcrumb" data-intro><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Campus Life</span></nav>
+    <h1 class="cl-title" id="cl-h" data-intro data-split>The IIMB Experience</h1>
+    <p class="cl-dek" data-intro data-cl-dek></p>
+  </div>
+  <p class="cl-hero-credit" data-cl-hero-credit></p>
+</section>
+
+<section class="section cl-intro" aria-labelledby="cli-h">
+  <div class="wrap cl-intro-in">
+    <h2 class="sr" id="cli-h">Life beyond the classroom</h2>
+    <p class="cl-statement" data-cl-statement data-fade></p>
+    <dl class="cl-facts" data-cl-facts data-stagger></dl>
+    <p class="src cl-facts-src" data-cl-facts-src></p>
   </div>
 </section>
 
-<section class="section cm-facts" aria-labelledby="cmf-h">
-  <div class="wrap grid">
-    <h2 class="h2 cmf-h" id="cmf-h" data-split>Life beyond the classroom</h2>
-    <dl class="facts cmf-list" data-cm-facts data-stagger></dl>
-  </div>
-</section>
+<nav class="cl-nav" aria-label="Campus life sections" data-cl-nav data-keep-bg>
+  <div class="cl-nav-in" data-cl-nav-in></div>
+  <i class="cl-nav-prog" aria-hidden="true" data-cl-nav-prog></i>
+</nav>
 
-<section class="cm-essay" aria-labelledby="cme-h">
-  <div class="wrap cme-head">
-    <h2 class="h1" id="cme-h" data-split>A photo essay</h2>
-    <p class="small mute"><svg class="ico"><use href="#i-drag"/></svg> Drag, swipe or scroll sideways. Every photograph is credited.</p>
-  </div>
-  <ul class="rail cm-rail" data-cm-rail data-overflow-ok tabindex="0" aria-label="Photo essay, scrollable"></ul>
-</section>
+<div class="cl-chapters" data-cl-chapters></div>
 
-<section class="section cm-film" aria-labelledby="cmv-h">
-  <div class="wrap grid">
-    <div class="cmv-text">
-      <h2 class="h2" id="cmv-h" data-split>Inside the library</h2>
-      <p class="dek" data-fade>The official IIMB library film: reading rooms under Doshi’s concrete beams, yellow armchairs, a sunken court.</p>
-      <p class="src">Film: IIM Bangalore, from the <a class="ulink" href="https://www.iimb.ac.in/">iimb.ac.in homepage</a>.</p>
+<section class="cl-film" id="film" aria-labelledby="clf-h" data-keep-bg data-cl-film>
+  <div class="cl-film-frame" data-cl-film-frame>
+    <video muted loop playsinline autoplay preload="metadata" data-film poster="assets/img/poster-library-1600.jpg" width="1920" height="1000"><source src="assets/video/iimb-library.mp4" type="video/mp4"><a href="assets/video/iimb-library.mp4">Download the library film</a></video>
+    <div class="cl-film-cap">
+      <h2 class="cl-film-h" id="clf-h">Inside the library</h2>
+      <p>The official IIMB library film: reading rooms under Doshi’s concrete beams, yellow armchairs, a sunken court.</p>
+      <button class="cl-film-btn" type="button" data-cl-film-btn aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause film</span></button>
     </div>
-    <figure class="cmv-player" data-plate="aperture">
-      <video muted loop playsinline autoplay preload="metadata" data-film poster="assets/img/poster-library-1600.jpg" width="1920" height="1000"><source src="assets/video/iimb-library.mp4" type="video/mp4"><a href="assets/video/iimb-library.mp4">Download the library film</a></video>
-    </figure>
   </div>
+  <p class="wrap src cl-film-src">Film: IIM Bangalore, from the <a class="ulink" href="https://www.iimb.ac.in/">iimb.ac.in homepage</a>.</p>
 </section>
 
-<section class="section cm-fac" aria-labelledby="cmfa-h">
-  <div class="wrap">
-    <h2 class="h1" id="cmfa-h" data-split>Places</h2>
-    <ul class="fac-grid" data-cm-fac></ul>
+<section class="section cl-places" id="places" aria-labelledby="clp-h">
+  <div class="wrap cl-places-head">
+    <h2 class="h1" id="clp-h" data-split>A walk through the campus</h2>
+    <p class="dek mute" data-fade>B V Doshi’s stone, softened by fifty years of planting, as the official Photo Gallery shows it. Drag the row, or open any photograph full size.</p>
   </div>
+  <ul class="rail cl-rail" data-cl-rail data-overflow-ok tabindex="0" aria-label="Campus photographs, scrollable"></ul>
+  <p class="wrap src" data-cl-places-src></p>
 </section>
 
-<section class="section cm-voices" aria-labelledby="cmvo-h">
+<section class="section cl-voices" id="voices" aria-labelledby="clv-h">
   <div class="wrap">
-    <div class="map-head">
-      <h2 class="h1" id="cmvo-h" data-split>In their own words</h2>
+    <div class="cl-sec-head">
+      <h2 class="h1" id="clv-h" data-split>In their own words</h2>
       <p class="dek mute" data-fade>Official IIMB films. Each loads from YouTube only when you press play.</p>
     </div>
-    <div class="voice-grid" data-cm-voices></div>
-    <p class="placeholder-note cm-slot" data-fade>Story slot: a first-person account of a PGP classroom day belongs here once a real student interview is recorded. Nothing is invented in its place.</p>
+    <div class="voice-grid" data-cl-voices></div>
   </div>
 </section>
 
-<section class="section cm-stories" aria-labelledby="cms-h">
+<section class="section cl-stories" id="stories" aria-labelledby="cls-h">
   <div class="wrap grid">
-    <div class="cms-head"><h2 class="h2" id="cms-h" data-split>Students in the news</h2><a class="arrow-link" href="news.html"><span>All stories</span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
-    <div class="cms-list" data-cm-stories></div>
+    <div class="cms-head"><h2 class="h2" id="cls-h" data-split>Students in the news</h2><a class="arrow-link" href="news.html"><span>All stories</span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    <div class="cms-list" data-cl-stories></div>
   </div>
 </section>
 
-<section class="section cm-fest" aria-labelledby="cmfe-h">
-  <div class="wrap grid">
-    <h2 class="h2 cmfe-h" id="cmfe-h" data-split>Festivals and the green campus</h2>
-    <ul class="fest-list" data-cm-fest data-stagger></ul>
-    <div class="sust" data-cm-sust></div>
+<section class="section cl-support" id="support" aria-labelledby="clw-h">
+  <div class="wrap cl-support-in">
+    <div class="cl-sec-head">
+      <h2 class="h1" id="clw-h" data-split>Support and wellbeing</h2>
+      <p class="dek mute" data-fade>The offices and policies that look after students, each with its full official page on this site.</p>
+    </div>
+    <ul class="cl-support-list" data-cl-support></ul>
   </div>
 </section>
+
+<section class="cl-green" id="green" aria-labelledby="clg-h" data-keep-bg data-cl-green>
+  <div class="cl-green-media" data-cl-green-media></div>
+  <div class="wrap cl-green-in">
+    <h2 class="h1" id="clg-h" data-split>A green campus</h2>
+    <p class="cl-green-lede" data-cl-green-lede></p>
+    <div class="cl-green-nums" data-cl-green-nums></div>
+    <p class="cl-green-note" data-cl-green-note></p>
+  </div>
+</section>
+
+<dialog class="cl-lb" data-cl-lb aria-label="Photograph">
+  <figure class="cl-lb-fig"><span class="cl-lb-img" data-cl-lb-img></span><figcaption data-cl-lb-cap></figcaption></figure>
+  <button class="cl-lb-x" type="button" data-cl-lb-close aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button>
+  <button class="cl-lb-nav prev" type="button" data-cl-lb-prev aria-label="Previous photograph"><svg class="ico"><use href="#i-chev-l"/></svg></button>
+  <button class="cl-lb-nav next" type="button" data-cl-lb-next aria-label="Next photograph"><svg class="ico"><use href="#i-chev-r"/></svg></button>
+</dialog>
 
 </main>
 
@@ -248,17 +269,20 @@
 <script src="data/news.js?v=7347d5a3" defer></script>
 <script src="data/events.js?v=4dde2fa3" defer></script>
 <script src="data/photos.js?v=0262971e" defer></script>
+<script src="data/life-photos.js?v=f36b1381" defer></script>
 <script src="data/publications.js?v=f8cb9c93" defer></script>
 <script src="data/obs.js?v=bb035cce" defer></script>
 <script src="data/journal.js?v=ccf48e64" defer></script>
 <script src="data/programme-detail.js?v=2fbc4a36" defer></script>
 <script src="data/admissions.js?v=6139712a" defer></script>
 <script src="data/pages-urls.js?v=926381d9" defer></script>
+<script src="data/life.js?v=b2e97d87" defer></script>
+<script src="data/prog-steps.js?v=528ea032" defer></script>
 <script>try{if(localStorage.getItem('j-lang')==='hi')document.write('<script src="data/i18n-hi.js?v=7f847292" defer><\/script>')}catch(e){}</script>
 <script src="assets/vendor/gsap.min.js?v=47da594c" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js?v=ba1fa78e" defer></script>
 <script src="assets/vendor/lenis.min.js?v=79e3a064" defer></script>
 <script src="assets/js/core.js?v=29f4c655" defer></script>
-<script src="assets/js/pages/campus.js?v=7f4f2124" defer></script>
+<script src="assets/js/pages/campus.js?v=9dec1f75" defer></script>
 </body>
 </html>

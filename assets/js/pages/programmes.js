@@ -7,7 +7,7 @@
     { id: "weekend", t: "Weekends, while working", test: (p) => /weekend/i.test(p.format) },
     { id: "flexible", t: "Hybrid, online or short", test: (p) => /hybrid|online|open|custom/i.test(p.format) },
   ];
-  const state = { aud: null, fmt: "any", cmp: [] };
+  const state = { aud: null, fmt: "any", cmp: [], open: new Set(), ps: "pgp" };
 
   const row = (p) => {
     const on = state.cmp.includes(p.id);
@@ -17,11 +17,14 @@
         <p class="pr-top"><span class="pr-code">${esc(p.short)}</span><span class="pr-level">${esc(p.level)}</span></p>
         <h3 class="pr-name"><a href="${u.prog(p.id)}">${esc(p.name)}</a></h3>
         <p class="pr-deg">${esc(p.degree)}</p>
+        ${lineOf(p) ? `<p class="pr-line">${esc(lineOf(p))}</p>` : ""}
         <dl class="pr-facts">
           <div><dt>Duration</dt><dd>${esc(p.duration)}</dd></div>
           <div><dt>Format</dt><dd>${esc(p.format)}</dd></div>
           <div><dt>Experience</dt><dd>${esc(p.experience === "—" ? "Not applicable" : p.experience)}</dd></div>
         </dl>
+        ${eligOf(p) ? `<p class="pr-elig"><span>Eligibility</span>${esc(eligOf(p))}</p>` : ""}
+        ${more(p)}
       </div>
       <div class="pr-act">
         <label class="cmp-toggle"><input type="checkbox" data-cmp-id="${p.id}" ${on ? "checked" : ""} ${!on && state.cmp.length >= 3 ? "disabled" : ""}><span class="box">${icon("check")}</span><span>Compare</span></label>
@@ -29,6 +32,28 @@
       </div>
     </li>`;
   };
+
+  /* Detailed course information under each finder row, in the order the official Programmes page uses:
+     duration, eligibility, the programme in a line, the degree it grants; then curriculum, cohort, fee and the route in. */
+  const stepsKey = (id) => (/^bsc-/.test(id) ? "bsc" : id);
+  const off = (p) => (I.progOfficial || {})[p.id] || {};
+  const lineOf = (p) => off(p).line || p.summary || "";
+  const eligOf = (p) => off(p).elig || (/^see /i.test(p.eligibility || "") ? "" : p.eligibility);
+  function more(p) {
+    const O = (I.progOfficial || {})[p.id] || {}, S = (I.progSteps || {})[stepsKey(p.id)], open = state.open.has(p.id);
+    const rows = [["Duration", O.dur || p.duration], ["Degree granted", O.grant ? `The programme leads to the grant of the degree of ${O.grant}.` : p.degree], ["Cohort", p.intake], ["Fee", p.fee], ["Contact", p.contact]].filter(([, v]) => v);
+    return `<details class="pr-more" data-more="${p.id}"${open ? " open" : ""}>
+      <summary><span>Programme details</span><span class="pr-more-ic" aria-hidden="true"></span></summary>
+      <div class="pr-more-in">
+        ${O.line && p.summary && p.summary !== O.line ? `<p class="pr-sum">${esc(p.summary)}</p>` : ""}
+        <dl class="pr-off">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${(p.curriculum || []).length ? `<div class="pr-cur"><h4 class="meta">The programme</h4><ul>${p.curriculum.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+        ${S ? `<div class="pr-how"><h4 class="meta">How admission works</h4><ol>${S.steps.map(([t]) => `<li>${esc(t)}</li>`).join("")}</ol><button class="text-btn ulink" type="button" data-ps-go="${stepsKey(p.id)}">See the four steps in full</button></div>` : ""}
+        ${p.aid ? `<p class="small pr-aid">${esc(p.aid)}</p>` : ""}
+        <p class="pr-links"><a class="arrow-link" href="${u.prog(p.id)}"><span>Programme page</span>${icon("arrow")}</a><a class="arrow-link" href="${J.admPage(p.id)}"><span>Admissions</span>${icon("arrow")}</a></p>
+      </div>
+    </details>`;
+  }
 
   function list() {
     let ps = I.programmes;
@@ -70,12 +95,6 @@
   }
 
   const DEGREES = ["pgp", "pgpba", "epgp", "pgpem", "pgppm", "phd"], UG = ["bsc-data-sciences", "bsc-economics", "bba-dbe", "nsr-predoc"];
-  const STEPS = [
-    ["Take the entrance test", "CAT for the PGP; the UG Admission Test for the BSc (Hons) programmes. Each programme page lists its own route."],
-    ["Apply online", "Through IIMB’s official admissions page for the programme, with your academic record and, where asked, work experience."],
-    ["Shortlist and interview", "PGP shortlists are invited to a Written Ability Test and Personal Interview; UG interviews run in January."],
-    ["Offer and enrolment", "Each programme announces its offers; for the BSc (Hons), offers and the waitlist come in the third week of February 2027 (tentative)."],
-  ];
   const FAQ = [
     ["Which entrance test do I need?", "For the PGP, CAT 2026 (international applicants follow a separate route). For the BSc (Hons) programmes, the national UG Admission Test, scheduled for 15 November 2026 (tentative). Online GMAT/GRE scores are not applicable for the PGPEM 2027 batch."],
     ["Can I study while working?", "Yes. The PGPEM runs on weekends on campus over two to five years; the PGPPM is a 14-month hybrid of online and on-campus modules; executive education offers short, long and custom programmes."],
@@ -87,7 +106,6 @@
 
   function render() {
     /* carousel, at a glance, degree grid, steps, UG list, FAQ */
-    $("[data-pc-track]").innerHTML = I.programmes.map(J.progCard).join("");
     $("[data-pr-ranks]").innerHTML = J.rankFigure();
     $("[data-glance]").innerHTML = [[DEGREES.length, "Degree-granting programmes"], [UG.length, "Undergraduate and certificate programmes"], [11, "Academic areas teaching across them"], [1973, "Teaching management since"]].map(([v, l]) => `<div class="gl-i"><dt class="num" data-count>${v}</dt><dd>${l}</dd></div>`).join("");
     $("[data-degrees]").innerHTML = DEGREES.map(J.prog).map((p, i) => { const D = (I.progDetail || {})[p.id] || {}, img = D.hero && J.photo(D.hero) ? D.hero : p.img; return `<li class="dg-card"><a href="${u.prog(p.id)}">
@@ -97,7 +115,13 @@
         <span class="dg-name">${esc(p.name)}</span>
         <span class="dg-meta">${esc(p.duration)} · ${esc(p.format)}</span>
         <span class="dg-go">${icon("arrow-up")}</span></a></li>`; }).join("");
-    $("[data-adm]").innerHTML = ((I.admissions || {}).steps || STEPS).map(([t, d], i) => `<li class="adm-step"><span class="adm-dot" aria-hidden="true"></span><span class="adm-num">${String(i + 1).padStart(2, "0")}</span><h3 class="h4">${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+    /* four steps, programme by programme */
+    const ORDER = I.progStepsOrder || [];
+    const want = new URLSearchParams(location.search).get("route");
+    if (want && (I.progSteps || {})[want]) state.ps = want;
+    $("[data-ps-tabs]").innerHTML = ORDER.map(([id, t]) => `<button class="ps-tab" type="button" role="tab" id="ps-t-${id}" aria-controls="ps-panel" aria-selected="${id === state.ps}" tabindex="${id === state.ps ? 0 : -1}" data-ps="${id}">${esc(t)}</button>`).join("");
+    $("[data-adm]").innerHTML = [0, 1, 2, 3].map((i) => `<li class="adm-step"><span class="adm-dot" aria-hidden="true"></span><span class="adm-num">${String(i + 1).padStart(2, "0")}</span><h3 class="h4" data-ps-t></h3><p data-ps-d></p></li>`).join("");
+    fillSteps(false);
     $("[data-ug]").innerHTML = UG.map(J.prog).map((p, i) => `<li><a class="ug-row" href="${u.prog(p.id)}"><span class="ug-n">${String(i + 1).padStart(2, "0")}</span><span class="ug-t"><span class="h4">${esc(p.name)}</span><span class="small mute">${esc(p.level)} · ${esc(p.duration)} · ${esc(p.format)}</span></span>${icon("arrow")}</a></li>`).join("");
     $("[data-faq]").innerHTML = ((I.admissions || {}).faq || FAQ).map(([q, a], i) => `<div class="faq-i"><h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="faq-a${i}" id="faq-q${i}" data-faq-q><span>${esc(q)}</span><span class="faq-ic" aria-hidden="true"></span></button></h3><div class="faq-a" id="faq-a${i}" role="region" aria-labelledby="faq-q${i}"><div><p>${esc(a)}</p></div></div></div>`).join("");
     $$("[data-faq-q]").forEach((b) => b.addEventListener("click", () => { const open = b.getAttribute("aria-expanded") === "true"; b.setAttribute("aria-expanded", String(!open)); b.closest(".faq-i").classList.toggle("open", !open); }));
@@ -118,6 +142,10 @@
       const f = e.target.closest("[data-fmt]");
       if (f) { state.fmt = f.dataset.fmt; $$("[data-fmt]").forEach((x) => x.setAttribute("aria-pressed", String(x === f))); draw(); return; }
       if (e.target.closest("[data-reset]")) { state.aud = null; state.fmt = "any"; $$("[data-aud]").forEach((x) => x.setAttribute("aria-checked", "false")); $$("[data-fmt]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.fmt === "any"))); draw(); return; }
+      const ps = e.target.closest("[data-ps]");
+      if (ps) { pickSteps(ps.dataset.ps); return; }
+      const go = e.target.closest("[data-ps-go]");
+      if (go) { pickSteps(go.dataset.psGo); J.scrollTo("#steps"); return; }
       const un = e.target.closest("[data-uncmp]");
       if (un) { state.cmp = state.cmp.filter((x) => x !== un.dataset.uncmp); draw(false); drawCompare(); return; }
       if (e.target.closest("[data-tray-go]")) { e.preventDefault(); if (state.cmp.length >= 2) J.scrollTo("#compare"); }
@@ -128,6 +156,18 @@
       state.cmp = c.checked ? [...new Set([...state.cmp, id])].slice(0, 3) : state.cmp.filter((x) => x !== id);
       $$("[data-cmp-id]").forEach((x) => { x.disabled = !x.checked && state.cmp.length >= 3; });
       drawCompare(); draw(false);
+    });
+    /* remember which detail panels are open across re-renders; open and close with a height tween */
+    d.addEventListener("toggle", (e) => {
+      const det = e.target; if (!det.matches || !det.matches(".pr-more")) return;
+      det.open ? state.open.add(det.dataset.more) : state.open.delete(det.dataset.more);
+      if (det.open && J.gsap) J.gsap.fromTo(J.$(".pr-more-in", det), { height: 0, autoAlpha: 0 }, { height: "auto", autoAlpha: 1, duration: 0.6, ease: J.ease, clearProps: "height", onComplete: () => window.ScrollTrigger && ScrollTrigger.refresh() });
+      else if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }, true);
+    $("[data-ps-tabs]").addEventListener("keydown", (e) => {
+      const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k) return;
+      e.preventDefault(); const bs = $$("[data-ps]"), i = bs.findIndex((b) => b.dataset.ps === state.ps), n = bs[(i + k + bs.length) % bs.length];
+      pickSteps(n.dataset.ps); n.focus();
     });
     /* roving arrow keys in the radiogroup */
     $("[data-aud-list]").addEventListener("keydown", (e) => {
@@ -160,6 +200,29 @@
   }
   const d = document;
 
+  function fillSteps(animate) {
+    const S = I.progSteps[state.ps];
+    const steps = $$(".adm-step");
+    const write = () => {
+      steps.forEach((li, i) => { J.$("[data-ps-t]", li).textContent = S.steps[i][0]; J.$("[data-ps-d]", li).textContent = S.steps[i][1]; });
+      $("[data-ps-foot]").innerHTML = `${esc(S.t)}. From the official ${`<a class="ulink" href="page.html?id=${S.src}">admission procedure</a>`}; the programme’s <a class="ulink" href="${J.admPage(state.ps === "bsc" ? "bsc-data-sciences" : state.ps)}">admissions page</a> has dates and documents.`;
+    };
+    const g = J.gsap;
+    if (!animate || !g) { write(); return; }
+    g.to(steps.map((li) => [J.$("[data-ps-t]", li), J.$("[data-ps-d]", li)]).flat(), { autoAlpha: 0, y: -10, duration: 0.25, stagger: 0.02, ease: "power2.in", onComplete: () => {
+      write();
+      g.fromTo(steps.map((li) => [J.$("[data-ps-t]", li), J.$("[data-ps-d]", li)]).flat(), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.05, ease: J.ease });
+      g.fromTo("[data-adm-fill]", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "expo.inOut" });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    } });
+  }
+  function pickSteps(id) {
+    if (!(I.progSteps || {})[id] || id === state.ps) return;
+    state.ps = id;
+    $$("[data-ps]").forEach((b) => { const on = b.dataset.ps === id; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
+    fillSteps(true);
+  }
+
   function hang() {
     J.hangIndex([["glance", "At a glance"], ["rankings", "Rankings"], ["degrees", "Degree programmes"], ["steps", "Admission steps"], ["exec", "Executive education"], ["track", "Find your track"], ["ug", "Undergraduate & certificate"], ["dates", "Admissions calendar"], ["faq", "Questions"], ["official", "Apply officially"]].map(([id, t]) => ({ id, t })), { label: "Programmes · on this page", after: ".pr-keys" });
   }
@@ -167,14 +230,14 @@
   function intro(delay) {
     J.defaultIntro(delay);
     const g = J.gsap; if (!g) return;
-    J.carousel($(".pcar-sec"));
     J.rankFigIn();
     g.fromTo(".dg-img", { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.15, ease: "expo.inOut", stagger: { each: 0.1, grid: "auto" }, clearProps: "clipPath", scrollTrigger: { trigger: ".dgrid", start: "top 85%", once: true } });
     g.fromTo(".pr-keys li", { autoAlpha: 0, x: 24 }, { autoAlpha: 1, x: 0, duration: 0.7, ease: J.ease, stagger: 0.06, delay: delay + 0.4 });
     /* degree grid: cards rise in a diagonal wave; outline numerals fill on hover (CSS) */
     g.fromTo(".dg-card", { autoAlpha: 0, y: 46 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: J.ease, stagger: { each: 0.08, grid: "auto", from: "start" }, scrollTrigger: { trigger: ".dgrid", start: "top 92%", once: true } });
     /* admission steps: the line draws through the four stops as you scroll */
-    g.fromTo("[data-adm-fill]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-adm-rail]", start: "top 85%", end: "bottom 55%", scrub: 0.5 } });
+    g.fromTo("[data-adm-fill]", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: "[data-adm-rail]", start: "top 80%", once: true } });
+    g.fromTo(".ps-tab", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: J.ease, stagger: 0.04, scrollTrigger: { trigger: "[data-ps-tabs]", start: "top 92%", once: true } });
     $$(".adm-step").forEach((st, i) => ScrollTrigger.create({ trigger: "[data-adm-rail]", start: () => `top ${85 - i * 9}%`, onEnter: () => st.classList.add("on"), onLeaveBack: () => st.classList.remove("on") }));
     g.fromTo(".adm-step", { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: J.ease, stagger: 0.1, scrollTrigger: { trigger: "[data-adm-rail]", start: "top 92%", once: true } });
     g.fromTo(".ug-row", { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: J.ease, stagger: 0.08, scrollTrigger: { trigger: ".ug-list", start: "top 94%", once: true } });

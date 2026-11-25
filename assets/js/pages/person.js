@@ -3,7 +3,6 @@
   const { I, $, $$, esc, icon, u } = J;
 
   /* Publication strings copied from IIMB pages sometimes carry pasted link debris; keep the citation text only. */
-  const cleanPub = (s) => s.replace(/\[javascript:[^\]]*\]?/gi, "").replace(/\(?https?:\/\/\S+\)?/g, "").replace(/\s{2,}/g, " ").replace(/^[\s'"‘“]+|[\s,]+$/g, "").trim();
 
   function rolesOf(f) {
     const out = f.roles.map((r) => ({ t: r }));
@@ -69,16 +68,10 @@
     tabs.forEach((b, i) => { b.addEventListener("click", () => pick(b)); b.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const nx = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; pick(nx); nx.focus(); } }); });
     $$("[data-acc-more]").forEach((b) => b.addEventListener("click", () => { $$(".is-more", b.parentElement).forEach((li) => (li.hidden = false)); b.remove(); if (window.ScrollTrigger) ScrollTrigger.refresh(); }));
 
-    const themes = I.themes.filter((th) => f.areas.some((a) => th.areas.includes(a)));
     const centres = I.centres.filter((c) => c.chairId === f.id || (c.people || []).includes(f.id) || (f.id && I.csitm.people.includes(f.id) && c.id === "csitm"));
-    $("[data-pp-side]").innerHTML = `
-      ${themes.length ? `<div class="pp-box"><h2 class="meta">Research themes</h2><ul>${themes.map((t) => `<li><a class="arrow-link" href="${u.theme(t.id)}"><span>${esc(t.t)}</span>${icon("arrow")}</a></li>`).join("")}</ul><p class="src">Derived from academic area.</p></div>` : ""}
-      ${centres.length ? `<div class="pp-box"><h2 class="meta">Centres</h2><ul>${centres.map((c) => `<li><a class="arrow-link" href="${u.centre(c.id)}"><span>${esc(c.name)}</span>${icon("arrow")}</a></li>`).join("")}</ul></div>` : ""}
-      <div class="pp-box"><h2 class="meta">For journalists</h2><p class="small">Media enquiries go through IIMB’s communications office: <a class="ulink" href="mailto:communications@iimb.ac.in">communications@iimb.ac.in</a>.</p></div>`;
-
-    const pubs = f.pubs.map(cleanPub).filter((p) => p.length > 12);
-    if (pubs.length) $("[data-pp-pubs]").innerHTML = pubs.slice(0, 12).map((p, i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span data-no-i18n>${esc(p)}</span></li>`).join("") + (pubs.length > 12 ? `<li class="pp-more"><a class="arrow-link" href="${f.url}"><span>${pubs.length - 12} more on the official profile</span>${icon("arrow-up")}</a></li>` : "");
-    else $("[data-pp-pubs-sec]").innerHTML = `<div class="wrap grid"><h2 class="h2 pp-pubs-h">Publications</h2><div class="pp-publist"><p class="dek">This profile lists no publications on the area page. The <a class="ulink" href="${f.url}">official profile</a> has the latest.</p></div></div>`;
+    const side = $("[data-pp-side]");
+    side.innerHTML = centres.length ? `<div class="pp-box"><h2 class="meta">Centres</h2><ul>${centres.map((c) => `<li><a class="arrow-link" href="${u.centre(c.id)}"><span>${esc(c.name)}</span>${icon("arrow")}</a></li>`).join("")}</ul></div>` : "";
+    side.hidden = !centres.length;
 
     const surname = f.name.split(" ").pop();
     const news = I.news.filter((n) => (n.title + " " + n.body.map((b) => b.p || "").join(" ")).includes(f.name) || (surname.length > 3 && n.title.includes(surname) && n.title.includes(f.name.split(" ")[0])));
@@ -92,9 +85,6 @@
     $("[data-pp-col]").innerHTML = col.map((x) => `<li><a href="${u.person(x.id)}">${J.face(x.id, { cls: "col-face" })}<span class="col-n">${esc(x.name)}</span><span class="col-t">${esc(x.title)}</span></a></li>`).join("");
     J.dragRail($("[data-pp-col]"));
 
-    const sorted = [...I.faculty].sort((a, b) => a.name.localeCompare(b.name)), i = sorted.findIndex((x) => x.id === f.id);
-    const prev = sorted[(i - 1 + sorted.length) % sorted.length], next = sorted[(i + 1) % sorted.length];
-    $("[data-pp-pager]").innerHTML = `<a class="pager prev" href="${u.person(prev.id)}"><span class="meta">Previous</span><span class="h3">${esc(prev.name)}</span></a><a class="pager next" href="${u.person(next.id)}"><span class="meta">Next</span><span class="h3">${esc(next.name)}</span></a>`;
   }
 
   function intro(delay) {
@@ -111,7 +101,6 @@
     tl.add(J.linesIn($("[data-pp-name]"), { stagger: 0.08 }), 0.45)
       .fromTo(".pp-title, .pp-areas li, .pp-roles li, .pp-contact > *, .pp-id .crumbs", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.05 }, 0.7)
       .fromTo(".pp-portrait .caption", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.4);
-    g.fromTo(".pp-publist li", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: J.ease, scrollTrigger: { trigger: ".pp-publist", start: "top 85%", once: true } });
     g.fromTo(".pp-rail li", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.04, ease: J.ease, scrollTrigger: { trigger: ".pp-rail", start: "top 90%", once: true } });
   }
   J.page(render, intro);

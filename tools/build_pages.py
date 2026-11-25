@@ -14,12 +14,11 @@ NAV = [
     ("research", "Research", "research.html"),
     ("faculty", "Faculty", "faculty.html"),
     ("centres", "Centres", "centres.html"),
-    ("news", "News & Events", "news.html"),
     ("campus", "Campus Life", "campus.html"),
     ("partnerships", "Partnerships", "partnerships.html"),
 ]
 
-ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls"]
+ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
 
 # name, <title>, description, nav key, leaf title, leaf sub, data files, page script
 PAGES = [

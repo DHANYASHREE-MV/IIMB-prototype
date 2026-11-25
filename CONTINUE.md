@@ -73,6 +73,16 @@ Impeccable finish reviewer + documenter (DESIGN.md), mobile pass, README update.
 - New CSS lives in src/css/zz-oct28.css (loads last). Tools: grab_html.mjs (full rendered HTML), shots.mjs (many screenshots, one browser), media_probe.mjs (every programme page: broken images, films, quotes, chair, pager).
 - check.mjs 106/106; media_probe: all images load on all 11 programme pages. Audit flags left are the known clamp/FAQ false positives (now also .vx-q clamped quotes).
 
+## 25 Nov 2026 — redesign change list (home events/facilities, header, programmes, profiles, Campus Life)
+- Home events: every category now uses the seminar style (red outlined tag); news.html events all render as `ev ev-seminar` (kind kept in data-kind for filters).
+- Home Campus facilities: Computing removed; now an index (Library, Auditorium, Sports, Accommodation, Cafeteria, Music Room) driving one large photo (tabs, hover/keys, auto-advance 6 s in view). Data: IIMB.facilitiesHome in data/life.js; script fxSetup() in home.js; CSS .fx-* in src/css/zz-nov25.css.
+- Header: "News & Events" removed from NAV in tools/build_pages.py (news.html still reachable from Home and the MENU overlay).
+- Programmes: "Programme highlights" carousel removed. Four steps are per programme (tabs: PGP, PGPBA, EPGP, PGPEM, PGPPM, PhD, BSc (Hons), NSR Pre-doc; ?route=<id> preselects) from data/prog-steps.js (IIMB.progSteps, written from each 2027 admission procedure). Finder rows show the official programme line + eligibility (IIMB.progOfficial, from iimb.ac.in/programmes) and a "Programme details" disclosure (duration, degree granted, cohort, fee, contact, curriculum, how admission works, links).
+- Faculty profiles: Research themes, For journalists, Selected publications and the Previous/Next pager removed (person.html/person.js). Side column hides when the person has no centre.
+- Campus Life rebuilt (campus.html/campus.js/campus.css): full-bleed photo opening, statement + figures, sticky chapter bar with scroll-spy, 7 chapters (sticky text + photo mosaic, lightbox), library film full width growing from an inset (pause button), Places rail of official Photo Gallery originals, films, students in the news, Support and wellbeing rows (in-site policy pages), green-campus band. Content in data/life.js.
+- Sharper photos: tools/life_images_nov25.py makes assets/img/life/* from official originals (Photo Gallery 4–9k px; Life @IIMB/Student Life ~800 px PNGs, downloaded to research/scrape-nov25/img) at 800/1600/2400 px, never upscaled, unsharp mask; writes data/life-photos.js. Small originals are placed only in small slots.
+- New data files are in ALL_DATA: life-photos, life, prog-steps.
+
 ## 21 Nov 2026 — every menu page rebuilt in-site + a real Admissions section
 - User: "all admissions pages lead to official iimb, i want a redesigned one… even all the regulations etc, scrape
   everything… fully functioning website", and the Admissions tab must open its own page.
