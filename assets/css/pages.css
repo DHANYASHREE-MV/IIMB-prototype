@@ -445,7 +445,7 @@ kbd { font: 600 .72rem/1 var(--f-sans); border: 1px solid currentColor; padding:
 .cm-pill.sm:focus-visible, .cm-feature-card .cm-pill:focus-visible { outline-color: var(--red); }
 
 /* ---- We are IIMB: dark band, figures in cards */
-.cm-stats { background: var(--ink-2); color: var(--white); padding-block: var(--s6); }
+.cm-stats { background: var(--ink-2); color: var(--white); padding-block: var(--s5); }
 .cm-stats-head { display: grid; gap: 1rem; margin-bottom: var(--s4); }
 .cm-stats-head .dek { color: rgba(255, 255, 255, .78); max-width: 36ch; }
 @media (min-width: 1000px) { .cm-stats-head { grid-template-columns: 7fr 5fr; align-items: end; column-gap: clamp(2rem, 5vw, 5rem); } }
@@ -493,7 +493,7 @@ kbd { font: 600 .72rem/1 var(--f-sans); border: 1px solid currentColor; padding:
 .cm-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .cm-alive-r .arrow-link { justify-self: start; }
 @media (min-width: 640px) { .cm-news { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1000px) { .cm-alive-in { grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 5vw, 5rem); } .cm-alive-l { position: sticky; top: calc(var(--header-h) + 24px); } }
+@media (min-width: 1000px) { .cm-alive-in { grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 5vw, 5rem); } .cm-alive-l { position: sticky; top: calc(var(--header-h) + 24px); align-self: start; } }
 
 /* ---- meet our community: four films */
 .voice-grid { display: grid; gap: var(--s3) var(--g); margin-bottom: var(--s3); }
@@ -545,12 +545,19 @@ kbd { font: 600 .72rem/1 var(--f-sans); border: 1px solid currentColor; padding:
 .cm-mod-pts { margin: 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--rule-strong); max-width: 52ch; }
 .cm-mod-pts li { position: relative; padding: .65rem 0 .65rem 1.6rem; border-bottom: 1px solid var(--rule); font-size: .96rem; }
 .cm-mod-pts li::before { content: ""; position: absolute; left: 0; top: 1.1rem; width: .7rem; height: 2px; background: var(--red); }
-.cm-mod-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: .4rem; }
+.cm-mod-pics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .cm-mod-pics .plate { display: block; aspect-ratio: 3 / 2; }
 .cm-mod-pics .big { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
 @media (min-width: 1000px) {
-  .cm-mod { grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 5vw, 5rem); }
-  .cm-mod-l { position: sticky; top: calc(var(--header-h) + 28px); }
+  /* title | text on one row, then the photographs across the full width (no empty column beside tall content) */
+  .cm-mod { grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 5vw, 5rem); row-gap: var(--s3); }
+  .cm-mod-pics { grid-column: 1 / -1; grid-template-columns: 7fr 5fr; grid-template-rows: 1fr 1fr; height: clamp(340px, 30vw, 540px); margin-top: 0; }
+  .cm-mod-pics .plate, .cm-mod-pics .big { aspect-ratio: auto; height: 100%; }
+  .cm-mod-pics .big { grid-column: 1; grid-row: 1 / span 2; }
+  .cm-mod:nth-child(even) .cm-mod-pics { grid-template-columns: 5fr 7fr; }
+  .cm-mod:nth-child(even) .cm-mod-pics .big { grid-column: 2; }
+  .cm-mod:nth-child(even) .cm-mod-pics .sm { grid-column: 1; }
+  .cm-mod-d, .cm-mod-pts { max-width: 62ch; }
 }
 .cm-exp-src { margin-top: var(--s3); }
 
@@ -648,6 +655,12 @@ html.lb-open { overflow: hidden; }
 .voice-grid .film .play > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .cm-alive-h { margin: 0; font-size: clamp(2.2rem, 1.4rem + 2.6vw, 4.2rem); }
 .cm-feature-cap { margin: .5rem 0 0; }
+
+/* tighter vertical rhythm on this long page */
+.cm-alive, .cm-voices, .cm-exp { padding-block: clamp(3rem, 2rem + 3vw, 5.5rem); }
+.cm-mosaic, .cl-support { padding-block: clamp(3rem, 2rem + 3vw, 5.5rem); }
+.cm-feature { padding-block: clamp(2.5rem, 1.5rem + 3vw, 5rem); }
+.cm-mod { padding-block: clamp(2rem, 1.4rem + 2vw, 3.5rem); }
 
 /* ---- centre.css ---- */
 /* =================================================================== CENTRE page */

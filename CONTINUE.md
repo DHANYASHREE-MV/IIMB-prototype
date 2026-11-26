@@ -145,3 +145,6 @@ Removed vs 26 Nov: the tab explorer, the drag-rail essay, the separate Places gr
 Tests (fresh server): check.mjs 107/107, nav_links 0 problems, pages_check all good, errs.mjs 1440+390 clean.
 Note: python serve.py slows down after long runs — restart it before tests, run tests one at a time.
 Next: push when the user says "push".
+- 27 Nov (later): user flagged wasted space (empty left column beside tall sections). Sections now: title | text on one row,
+  then the 3 photos across the full width (7fr big + 2 stacked; even sections mirrored; row height clamp(340px,30vw,540px)).
+  Sticky fix: .cm-alive-l needed align-self:start. Tighter padding on this page's sections. check.mjs 107/107. Not pushed yet.

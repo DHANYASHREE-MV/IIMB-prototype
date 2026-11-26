@@ -40,8 +40,8 @@
       const link = c.link || { t: "Student Life and Activities", u: I.sources.studentLife.u };
       return `<article class="cm-mod" id="${c.id}" aria-labelledby="cmm-${c.id}">
         <div class="cm-mod-l"><p class="cm-mod-n num">${two(i + 1)} <span>/ ${two(L.chapters.length)}</span></p><h3 class="cm-mod-h" id="cmm-${c.id}">${esc(c.k)}</h3><a class="cm-pill sm" href="${link.u}"><span>${esc(link.t)}</span>${icon("arrow")}</a></div>
-        <div class="cm-mod-r"><p class="cm-mod-d">${esc(c.d)}</p><ul class="cm-mod-pts">${c.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          <div class="cm-mod-pics">${pic(a, "(min-width: 1000px) 52vw, 92vw", "big")}${pic(b, "(min-width: 1000px) 26vw, 46vw", "sm")}${pic(cc, "(min-width: 1000px) 26vw, 46vw", "sm")}</div></div>
+        <div class="cm-mod-r"><p class="cm-mod-d">${esc(c.d)}</p><ul class="cm-mod-pts">${c.points.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div class="cm-mod-pics">${pic(a, "(min-width: 1000px) 54vw, 92vw", "big")}${pic(b, "(min-width: 1000px) 38vw, 46vw", "sm")}${pic(cc, "(min-width: 1000px) 38vw, 46vw", "sm")}</div>
       </article>`;
     }).join("");
     $("[data-cm-exp-src]").innerHTML = `Text from ${J.srcLink("lifeIimb")} and ${J.srcLink("studentLife")} on iimb.ac.in (read 25 November 2026). Photographs: IIM Bangalore.`;
