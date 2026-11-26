@@ -1,38 +1,48 @@
-<section class="cm-hero" aria-labelledby="cm-h" data-cm-hero>
-  <div class="cm-cols" aria-hidden="true" data-cm-cols></div>
-  <div class="cm-title-box">
+<section class="cm-hero" aria-labelledby="cm-h" data-cm-hero data-keep-bg>
+  <div class="cm-hero-pics" aria-hidden="true"><div class="cm-cols" data-cm-cols></div></div>
+  <div class="cm-hero-panel">
+    <p class="cm-kicker" data-intro>Campus Life</p>
     <h1 class="cm-title" id="cm-h" data-intro data-split>The IIMB Experience</h1>
     <p class="cm-dek" data-intro data-cm-intro></p>
+    <a class="cm-pill" href="#experience" data-intro data-cm-jump><span>Explore student life</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
-<section class="section cm-facts" aria-labelledby="cmf-h">
-  <div class="wrap grid">
-    <h2 class="h2 cmf-h" id="cmf-h" data-split>Life beyond the classroom</h2>
-    <dl class="facts cmf-list" data-cm-facts data-stagger></dl>
+<section class="cm-stats" aria-labelledby="cmf-h" data-keep-bg>
+  <div class="wrap cm-stats-in">
+    <div class="cm-stats-head">
+      <h2 class="h1" id="cmf-h" data-split>We are IIMB</h2>
+      <p class="dek" data-fade>A community of students, clubs and festivals on one residential campus in Bengaluru.</p>
+    </div>
+    <dl class="cm-stat-grid" data-cm-facts></dl>
+    <p class="src cm-stats-src" data-cm-facts-src></p>
   </div>
 </section>
 
-<section class="section cm-ex" id="explore" aria-labelledby="cmx-h">
+<section class="section cm-alive" aria-labelledby="cma-h">
+  <div class="wrap cm-alive-in">
+    <div class="cm-alive-l">
+      <h2 class="h2 cm-alive-h" id="cma-h" data-split>A campus alive with ideas and festivals</h2>
+      <figure class="cm-alive-fig" data-cm-alive-fig></figure>
+    </div>
+    <div class="cm-alive-r">
+      <p class="cm-alive-p" data-fade data-cm-statement></p>
+      <blockquote class="cm-quote" data-fade><p>“Life at IIMB extends far beyond the classroom.”</p><footer class="small mute">From the official Life @IIMB page</footer></blockquote>
+      <div class="cm-news" data-cm-stories></div>
+      <a class="arrow-link" href="news.html"><span>All stories</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section cm-voices" aria-labelledby="cmvo-h">
   <div class="wrap">
-    <div class="cmx-head">
-      <h2 class="h1" id="cmx-h" data-split>Find your place</h2>
-      <p class="dek mute" data-fade>Seven ways into life on campus, from the official Life @IIMB and Student Life pages. Choose one; every photograph opens full size.</p>
+    <div class="cm-sec-head">
+      <h2 class="h1" id="cmvo-h" data-split>Meet our community</h2>
+      <p class="dek mute" data-fade>Official IIMB films. Each loads from YouTube only when you press play.</p>
     </div>
-    <div class="cmx" data-cmx>
-      <div class="cmx-tabs" role="tablist" aria-label="Life at IIMB" data-cmx-tabs></div>
-      <div class="cmx-stage" role="tabpanel" data-cmx-stage tabindex="0"></div>
-    </div>
-    <p class="src cmx-src" data-cmx-src></p>
+    <div class="voice-grid" data-cm-voices></div>
+    <p class="placeholder-note cm-slot" data-fade>Story slot: a first-person account of a PGP classroom day belongs here once a real student interview is recorded. Nothing is invented in its place.</p>
   </div>
-</section>
-
-<section class="cm-essay" aria-labelledby="cme-h">
-  <div class="wrap cme-head">
-    <h2 class="h1" id="cme-h" data-split>A photo essay</h2>
-    <p class="small mute"><svg class="ico"><use href="#i-drag"/></svg> Drag, swipe or scroll sideways. Open any photograph full size.</p>
-  </div>
-  <ul class="rail cm-rail" data-cm-rail data-overflow-ok tabindex="0" aria-label="Photo essay, scrollable"></ul>
 </section>
 
 <section class="cl-film" id="film" aria-labelledby="clf-h" data-keep-bg data-cl-film>
@@ -41,52 +51,62 @@
     <div class="cl-film-cap">
       <h2 class="cl-film-h" id="clf-h">Inside the library</h2>
       <p>The official IIMB library film: reading rooms under Doshi’s concrete beams, yellow armchairs, a sunken court.</p>
-      <button class="cl-film-btn" type="button" data-cl-film-btn aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause film</span></button>
     </div>
+    <button class="cl-film-btn" type="button" data-cl-film-btn aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause film</span></button>
   </div>
   <p class="wrap src cl-film-src">Film: IIM Bangalore, from the <a class="ulink" href="https://www.iimb.ac.in/">iimb.ac.in homepage</a>.</p>
 </section>
 
-<section class="section cm-fac" aria-labelledby="cmfa-h">
+<section class="section cm-exp" id="experience" aria-labelledby="cmx-h">
   <div class="wrap">
-    <h2 class="h1" id="cmfa-h" data-split>Places</h2>
-    <ul class="fac-grid" data-cm-fac></ul>
+    <header class="cm-exp-head">
+      <h2 class="h1" id="cmx-h" data-split>The Student Experience</h2>
+      <p class="dek mute" data-fade>Seven parts of life on campus, from the official Life @IIMB and Student Life pages.</p>
+      <nav class="cm-chips" aria-label="Parts of student life" data-cm-chips></nav>
+    </header>
+    <figure class="cm-exp-fig" data-cm-exp-fig></figure>
+    <div class="cm-mods" data-cm-mods></div>
+    <p class="src cm-exp-src" data-cm-exp-src></p>
   </div>
 </section>
 
-<section class="section cm-voices" aria-labelledby="cmvo-h">
+<section class="cm-mosaic" aria-labelledby="cmm-h" data-keep-bg>
   <div class="wrap">
-    <div class="map-head">
-      <h2 class="h1" id="cmvo-h" data-split>In their own words</h2>
-      <p class="dek mute" data-fade>Official IIMB films. Each loads from YouTube only when you press play.</p>
+    <div class="cm-sec-head">
+      <h2 class="h1" id="cmm-h" data-split>A campus of stone and green</h2>
+      <p class="dek" data-fade>B V Doshi’s courtyards, pergolas and corridors. Open any photograph full size.</p>
     </div>
-    <div class="voice-grid" data-cm-voices></div>
-    <p class="placeholder-note cm-slot" data-fade>Story slot: a first-person account of a PGP classroom day belongs here once a real student interview is recorded. Nothing is invented in its place.</p>
+    <ul class="cm-mosaic-grid" data-cm-mosaic></ul>
   </div>
 </section>
 
-<section class="section cm-stories" aria-labelledby="cms-h">
-  <div class="wrap grid">
-    <div class="cms-head"><h2 class="h2" id="cms-h" data-split>Students in the news</h2><a class="arrow-link" href="news.html"><span>All stories</span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
-    <div class="cms-list" data-cm-stories></div>
+<section class="cm-feature" aria-labelledby="cmfe-h">
+  <div class="wrap cm-feature-in">
+    <div class="cm-feature-pic" data-cm-feature-pic></div>
+    <div class="cm-feature-card">
+      <h2 class="h2" id="cmfe-h">Festivals through the year</h2>
+      <p>More than twenty annual events run through the year, with 96% of students taking part.</p>
+      <ul class="cm-fest" data-cm-fest></ul>
+      <a class="cm-pill" href="#fests"><span>Festivals and annual events</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 </section>
 
-<section class="section cl-support" id="support" aria-labelledby="clw-h">
-  <div class="wrap cl-support-in">
-    <div class="cl-sec-head">
-      <h2 class="h1" id="clw-h" data-split>Support and wellbeing</h2>
-      <p class="dek mute" data-fade>The offices and policies that look after students, each with its full official page on this site.</p>
+<section class="cl-support" id="support" aria-labelledby="clw-h" data-keep-bg>
+  <div class="wrap">
+    <div class="cl-support-head">
+      <h2 class="h1" id="clw-h" data-split>Resources to help you thrive</h2>
+      <p class="dek" data-fade>The offices and policies that look after students, each with its full official page on this site.</p>
     </div>
     <ul class="cl-support-list" data-cl-support></ul>
   </div>
 </section>
 
-<section class="section cm-fest" aria-labelledby="cmfe-h">
-  <div class="wrap grid">
-    <h2 class="h2 cmfe-h" id="cmfe-h" data-split>Festivals and the green campus</h2>
-    <ul class="fest-list" data-cm-fest data-stagger></ul>
-    <div class="sust" data-cm-sust></div>
+<section class="cm-green" aria-labelledby="cmg-h" data-keep-bg data-cm-green>
+  <div class="cm-green-pic" data-cm-green-pic></div>
+  <div class="wrap cm-green-in">
+    <h2 class="h1" id="cmg-h">The green campus</h2>
+    <div class="cm-green-nums" data-cm-sust></div>
   </div>
 </section>
 

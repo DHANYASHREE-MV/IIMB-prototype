@@ -131,3 +131,17 @@ Impeccable finish reviewer + documenter (DESIGN.md), mobile pass, README update.
 - Campus Life: old design restored (hero columns, facts, photo essay, places, films, stories, festivals+green) and built on: "Find your place" explorer (7 tabs), full-width library film + pause, support rows, lightbox, sharper photos. Backup of the 25 Nov version: scratchpad n26/bak.
 - Tests (26 Nov): check.mjs 107/107; nav_links_check 0 problems; pages_check all good (121 pages); page scan 1440 + 390: no errors, overflow or broken images; header checked at 1280.
 - Next: push when the user says "push".
+
+## 27 Nov 2026 — Campus Life laid out after Stanford's "Life on the Farm" (IIMB's request)
+Files: src/pages/campus.html, assets/js/pages/campus.js, src/css/campus.css (all rewritten).
+Order (Stanford's structure, this site's type/colour/motion): split hero (first design's photo columns + burgundy title
+panel, pill CTA) · dark "We are IIMB" figures band (counting cards) · "A campus alive" (sticky heading + photo | statement,
+official pull quote, student news cards) · "Meet our community" (4 official films) · library film full width, pause pill
+at the corner · "The Student Experience" (centred head, jump chips, wide photo, 7 sections with sticky title + pill link |
+text, points, 1 big + 2 small photos; ids clubs/sport/arts/fests/living/food/learn keep old hash links) · burgundy
+mosaic (12 photos, always visible, zoom-settle on scroll) · festival feature (Unmaad photo + overlapping card) ·
+"Resources to help you thrive" (support cards with arched photos) · green campus full-bleed close. Lightbox on every photo.
+Removed vs 26 Nov: the tab explorer, the drag-rail essay, the separate Places grid (content folded into the sections).
+Tests (fresh server): check.mjs 107/107, nav_links 0 problems, pages_check all good, errs.mjs 1440+390 clean.
+Note: python serve.py slows down after long runs — restart it before tests, run tests one at a time.
+Next: push when the user says "push".
