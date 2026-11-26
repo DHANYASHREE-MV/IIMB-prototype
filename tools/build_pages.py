@@ -80,26 +80,50 @@ def _a(label, href, extra=""):
     return f'<a href="{e(href)}"{extra}><span>{e(label)}</span></a>'
 
 
+def _dd_img(key):
+    """A photograph for a rich dropdown panel (files made by tools/life_images_nov25.py), loaded when the panel opens."""
+    base = f"assets/img/life/{key}"
+    return (f'<span class="dd-subimg"><img src="{base}-800.jpg" srcset="{base}-800.jpg 800w, {base}-1600.jpg 1600w" '
+            f'sizes="(min-width: 1240px) 30vw, 1px" width="800" height="500" loading="lazy" decoding="async" alt=""></span>')
+
+
 def dropdown(key, label):
-    """A mega-menu panel after the official iimb.ac.in menu (tools/menus.py)."""
+    """A mega-menu panel after the official iimb.ac.in menu (tools/menus.py).
+    Links with sub-pages show them in a side panel; links that also carry a description and a photograph
+    (About) are drawn as larger rows, and their side panel leads with the photograph."""
     groups, intro, (all_t, all_h) = MENUS[key]
     e = html.escape
     subs, cols = [], []
+    rich = any(len(link) == 4 for g in groups for link in g["links"])
     for gi, g in enumerate(groups):
         items = []
         for li, link in enumerate(g["links"]):
-            if len(link) == 3:
-                t, h, pages = link
+            if len(link) >= 3:
+                t, h, pages = link[:3]
+                meta = link[3] if len(link) == 4 else {}
                 sid = f"dd-{key}-{gi}-{li}"
-                items.append(f'<li>{_a(t, h, f' data-dd-sub="{sid}"')}</li>')
-                subs.append(f'<div class="dd-subp" id="{sid}"{"" if not subs else " hidden"}><p class="dd-h">{e(t)}</p><ul>'
-                            + f'<li>{_a("Programme overview", h)}</li>'
-                            + "".join(f'<li>{_a(st, sh)}</li>' for st, sh in pages) + "</ul></div>")
+                hidden = "" if not subs else " hidden"
+                first = meta.get("first", "Programme overview")
+                if meta:
+                    n = len(pages) + 1
+                    items.append(f'<li><a class="dd-row" href="{e(h)}" data-dd-sub="{sid}"><span class="dd-row-t">{e(t)}</span>'
+                                 f'<span class="dd-row-d">{e(meta["d"])}</span>{f'<span class="dd-row-n">{n} pages</span>' if n > 1 else ""}'
+                                 f'<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>')
+                    subs.append(f'<div class="dd-subp" id="{sid}"{hidden}>{_dd_img(meta["img"])}<p class="dd-h">{e(t)}</p>'
+                                f'<p class="dd-subd">{e(meta["d"])}</p><ul class="dd-sublist">'
+                                + f'<li class="dd-first">{_a(first, h)}</li>'
+                                + "".join(f'<li>{_a(st, sh)}</li>' for st, sh in pages) + "</ul></div>")
+                else:
+                    items.append(f'<li>{_a(t, h, f' data-dd-sub="{sid}"')}</li>')
+                    subs.append(f'<div class="dd-subp" id="{sid}"{hidden}><p class="dd-h">{e(t)}</p><ul>'
+                                + f'<li>{_a(first, h)}</li>'
+                                + "".join(f'<li>{_a(st, sh)}</li>' for st, sh in pages) + "</ul></div>")
             else:
                 items.append(f'<li>{_a(*link)}</li>')
         cols.append(f'<div class="dd-col"><p class="dd-h">{e(g["h"])}</p><ul>{"".join(items)}</ul></div>')
     sub = f'<div class="dd-sub" aria-live="polite">{"".join(subs)}</div>' if subs else ""
-    return (f'<div class="dd{" dd-has-sub" if subs else ""}" id="dd-{key}" data-dd-panel>'
+    cls = "dd" + (" dd-has-sub" if subs else "") + (" dd-rich" if rich else "")
+    return (f'<div class="{cls}" id="dd-{key}" data-dd-panel>'
             f'<div class="wrap dd-in"><div class="dd-intro"><p class="dd-title">{e(label)}</p><p class="dd-lede">{e(intro)}</p>'
             f'<a class="dd-all" href="{e(all_h)}"><span>{e(all_t)}</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>'
             f'<div class="dd-cols">{"".join(cols)}</div>{sub}</div></div>')

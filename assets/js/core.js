@@ -368,6 +368,7 @@
     const open = (li) => {
       if (openLi && openLi !== li) close(openLi);
       li.classList.add("open"); J.$(".dd-btn", li).setAttribute("aria-expanded", "true"); openLi = li;
+      J.$$("img[loading=lazy]", li).forEach((im) => (im.loading = "eager")); /* side-panel photographs load once the menu is first opened */
     };
     items.forEach((li) => {
       const btn = J.$(".dd-btn", li); let t;
@@ -384,12 +385,23 @@
       J.$$(".dd a", li).forEach((a) => a.addEventListener("click", () => close(li)));
       /* programme flyout */
       const subs = J.$$("[data-dd-sub]", li);
-      const show = (a) => {
+      const rich = !!J.$(".dd-rich", li);
+      let shown = null;
+      const show = (a, quiet) => {
+        if (shown === a) return; shown = a;
         subs.forEach((x) => x.classList.toggle("is-sub", x === a));
         J.$$(".dd-subp", li).forEach((p) => (p.hidden = p.id !== a.dataset.ddSub));
+        const g = G(), p = J.$("#" + a.dataset.ddSub);
+        if (rich && g && !quiet && !J.rm && p) {
+          g.fromTo(J.$(".dd-subimg", p), { clipPath: "inset(0% 0% 100% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.out", clearProps: "clipPath" });
+          g.fromTo(J.$$(".dd-h, .dd-subd, li", p), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.025, ease: "power2.out", clearProps: "all" });
+        }
       };
       subs.forEach((a) => { a.addEventListener("pointerenter", () => show(a)); a.addEventListener("focus", () => show(a)); });
-      if (subs.length) show(subs.find((a) => d.body.dataset.page === "programme" && a.getAttribute("href").endsWith("=" + J.param("id"))) || subs[0]);
+      const here = location.pathname.split("/").pop() + location.search;
+      if (subs.length) show(subs.find((a) => d.body.dataset.page === "programme" && a.getAttribute("href").endsWith("=" + J.param("id")))
+        || (rich && subs.find((a) => a.getAttribute("href") === here || J.$$(".dd-subp a", J.$("#" + a.dataset.ddSub)).some((x) => x.getAttribute("href") === here)))
+        || subs[0], true);
     });
     d.addEventListener("click", (e) => { if (openLi && !openLi.contains(e.target)) close(openLi); });
     window.addEventListener("scroll", () => { if (openLi && !fine) close(openLi); }, { passive: true });
@@ -418,7 +430,11 @@
       const panel = J.$(`#dd-${s.id}`);
       if (!panel) return;
       const li = list.children[i], id = `toc-sub-${s.id}`;
-      const groups = J.$$(".dd-col", panel).map((c) => `<div><p>${J.esc(J.$(".dd-h", c).textContent)}</p><ul>${J.$$("li > a", c).map((a) => `<li><a href="${J.esc(a.getAttribute("href"))}">${J.esc(a.textContent.replace(" (official site)", "").trim())}${a.classList.contains("ext") ? '<svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>' : ""}</a></li>`).join("")}</ul></div>`).join("");
+      /* in a rich panel (About) every page is listed: each section, then the pages of its side panel */
+      const label = (a) => J.esc((J.$(".dd-row-t", a) || a).textContent.replace(" (official site)", "").trim());
+      const item = (a) => `<li><a href="${J.esc(a.getAttribute("href"))}">${label(a)}${a.classList.contains("ext") ? '<svg class="ico" aria-hidden="true"><use href="#i-arrow-up"/></svg>' : ""}</a></li>`;
+      const richP = panel.classList.contains("dd-rich");
+      const groups = J.$$(".dd-col", panel).map((c) => `<div><p>${J.esc(J.$(".dd-h", c).textContent)}</p><ul>${J.$$("li > a", c).map((a) => item(a) + (richP && a.dataset.ddSub ? J.$$(".dd-sublist li:not(.dd-first) > a", J.$("#" + a.dataset.ddSub)).map(item).join("") : "")).join("")}</ul></div>`).join("");
       li.classList.add("has-sub");
       li.insertAdjacentHTML("beforeend", `<button class="toc-sub-btn" type="button" aria-expanded="false" aria-controls="${id}"><svg class="ico" aria-hidden="true"><use href="#i-chev-d"/></svg><span class="sr">${J.esc(s.t)} pages</span></button><div class="toc-sub" id="${id}" hidden>${groups}</div>`);
       const b = J.$(".toc-sub-btn", li), sub = J.$(".toc-sub", li);

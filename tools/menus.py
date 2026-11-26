@@ -7,35 +7,41 @@ Each menu: list of groups {h, links: [(label, href)], wide?}. Programme links ma
 
 O = "https://www.iimb.ac.in"
 
+# About: five sections, each with its pages in a side panel (photo, one line, every page). The page names are the
+# official menu's; the five section lines are this concept's summaries of the pages they open.
 ABOUT = [
     {"h": "About IIMB", "links": [
-        ("About IIMB", "about.html"),
-        ("Board", "about.html#leadership"),
-        ("Chairperson's Message", "page.html?id=chairperson-s-message"),
-        ("Director-in-charge", "person.html?id=u-dinesh-kumar"),
-        ("IIM Act and Rules", "about.html#act"),
-        ("IIMB Regulations", "page.html?id=iimb-regulations"),
-        ("IIMB Brochure", "page.html?id=iimb-brochure"),
-        ("IIMB Archives", "page.html?id=iimb-archives"),
-        ("IIMB Policies", "page.html?id=iimb-policies"),
-        ("Library", "page.html?id=library"),
+        ("About IIMB", "about.html", [
+            ("Board", "about.html#leadership"),
+            ("Chairperson's Message", "page.html?id=chairperson-s-message"),
+            ("Director-in-charge", "person.html?id=u-dinesh-kumar"),
+            ("IIM Act and Rules", "about.html#act"),
+            ("IIMB Regulations", "page.html?id=iimb-regulations"),
+            ("IIMB Brochure", "page.html?id=iimb-brochure"),
+            ("IIMB Archives", "page.html?id=iimb-archives"),
+            ("IIMB Policies", "page.html?id=iimb-policies"),
+        ], {"d": "Mission, history, the B V Doshi campus, the Board and the rules IIMB is governed by.", "img": "gal-courtyard", "first": "About IIMB overview"}),
+        ("Library", "page.html?id=library", [], {"d": "The library: collections, databases and reading rooms under Doshi's concrete beams.", "img": "lib-floor", "first": "The Library"}),
     ]},
     {"h": "Life @IIMB", "links": [
-        ("Life @IIMB", "campus.html"),
-        ("Photo Gallery", "page.html?id=photo-gallery"),
-        ("Student Welfare Office", "page.html?id=student-welfare-office"),
-        ("Anti-ragging Policy", "page.html?id=anti-ragging-policy"),
-        ("Office of Diversity and Inclusion", "page.html?id=office-of-diversity-and-inclusion"),
-        ("Policy for Sexual Harassment-Free Campus", "page.html?id=policy-for-sexual-harassment-free-campus"),
-        ("Internal Committee", "page.html?id=iimb-policies"),
+        ("Life @IIMB", "campus.html", [
+            ("Photo Gallery", "page.html?id=photo-gallery"),
+            ("Student Welfare Office", "page.html?id=student-welfare-office"),
+            ("Anti-ragging Policy", "page.html?id=anti-ragging-policy"),
+            ("Office of Diversity and Inclusion", "page.html?id=office-of-diversity-and-inclusion"),
+            ("Policy for Sexual Harassment-Free Campus", "page.html?id=policy-for-sexual-harassment-free-campus"),
+            ("Internal Committee", "page.html?id=iimb-policies"),
+        ], {"d": "Clubs, festivals, sport, hostels and food, and the offices that look after students.", "img": "ug-steps", "first": "Campus Life"}),
     ]},
     {"h": "Sustainability and global links", "links": [
-        ("Sustainability", "about.html#sustainability"),
-        ("The Green Playbook", "page.html?id=the-green-playbook"),
-        ("Internationalization", "page.html?id=internationalization"),
-        ("Internationalization Brochure", "page.html?id=internationalization-brochure"),
-        ("Council on Business & Society (CoBS)", "page.html?id=council-on-business-and-society-cobs"),
-        ("Global Network for Advanced Management (GNAM)", "page.html?id=global-network-for-advanced-management-gnam"),
+        ("Sustainability", "about.html#sustainability", [
+            ("The Green Playbook", "page.html?id=the-green-playbook"),
+        ], {"d": "The green campus and IIMB's Green Playbook.", "img": "gal-canopy", "first": "Sustainability @ IIMB"}),
+        ("Internationalization", "page.html?id=internationalization", [
+            ("Internationalization Brochure", "page.html?id=internationalization-brochure"),
+            ("Council on Business & Society (CoBS)", "page.html?id=council-on-business-and-society-cobs"),
+            ("Global Network for Advanced Management (GNAM)", "page.html?id=global-network-for-advanced-management-gnam"),
+        ], {"d": "International programmes and the global business-school networks IIMB belongs to.", "img": "aerial-top", "first": "Internationalization"}),
     ]},
 ]
 

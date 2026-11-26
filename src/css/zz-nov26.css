@@ -1,0 +1,55 @@
+/* ==== 26 Nov 2026: main menu on laptop screens, the About dropdown with its pages, Campus Life rebuilt on the first design ==== */
+
+/* ---- Main menu: shown from 1100px (laptops at 125% zoom are about 1280px wide), tightened below 1360px.
+   The Menu button keeps its three bars and loses its label there. */
+@media (min-width: 1100px) { .nav { display: block; } .tools { margin-left: 0; } }
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .site-header .bar { gap: .8rem; }
+  .brand img { height: 44px; }
+  .nav ul { gap: .55rem; }
+  .nav > ul > li > a { font-size: .86rem; }
+  .dd-btn { width: 17px; }
+  .dd-btn .ico { width: 13px; height: 13px; }
+  .nav + .tools { margin-left: .4rem; }
+}
+@media (min-width: 1100px) and (max-width: 1239px) {
+  .brand img { height: 40px; }
+  .nav ul { gap: .45rem; }
+  .nav > ul > li > a { font-size: .84rem; }
+  .contents-btn .lbl { display: none; }
+  .contents-btn { padding: 0 .3rem; }
+}
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .dd-in { grid-template-columns: minmax(170px, 13rem) 1fr; }
+  .dd-has-sub .dd-in { grid-template-columns: minmax(160px, 12rem) 1fr minmax(220px, 18rem); }
+}
+
+/* ---- About: five sections as larger rows; the side panel leads with a photograph and lists every page */
+.dd-rich .dd-in { grid-template-columns: minmax(190px, 15rem) minmax(300px, 1fr) minmax(320px, 1.15fr); }
+.dd-rich .dd-cols { grid-template-columns: 1fr; gap: 1.3rem; }
+.dd-rich .dd-col .dd-h { margin-bottom: .2rem; }
+.nav .dd-rich .dd-row { position: relative; display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .25rem; padding: .85rem 2.4rem .85rem 1rem; margin-left: -1rem; border-left: 2px solid transparent; transition: background var(--d-fast), border-color var(--d-fast); }
+.nav .dd-rich .dd-row::before { display: none; }
+.nav .dd-rich .dd-row > .dd-row-t { grid-column: 1; font: 600 1.18rem/1.2 var(--f-display); color: var(--ink); background: none; transition: color var(--d-fast); }
+.dd-row-d { grid-column: 1 / -1; font: 400 .86rem/1.45 var(--f-sans); color: var(--mute); max-width: 44ch; }
+.dd-row-n { grid-column: 2; grid-row: 1; align-self: center; font: 600 .68rem/1 var(--f-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+.dd-row .ico { position: absolute; right: .7rem; top: 50%; width: 16px; height: 16px; margin-top: -8px; color: var(--red); opacity: 0; transform: translateX(-6px); transition: opacity var(--d-fast), transform .4s var(--ease); }
+.nav .dd-rich .dd-row.is-sub { background: var(--cream-2); border-left-color: var(--red); }
+.nav .dd-rich .dd-row.is-sub > .dd-row-t, .nav .dd-rich .dd-row:hover > .dd-row-t { color: var(--red); }
+.dd-row.is-sub .ico, .dd-row:hover .ico { opacity: 1; transform: none; }
+.nav .dd-rich .dd-row:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.dd-rich .dd-sub { padding: 0; background: var(--cream-2); }
+.dd-rich .dd-subp { display: grid; align-content: start; }
+.dd-subimg { display: block; aspect-ratio: 16 / 7; overflow: hidden; background: var(--cream); }
+.dd-subimg img { width: 100%; height: 100%; object-fit: cover; }
+.dd-rich .dd-subp .dd-h { margin: 1.1rem 1.4rem .35rem; padding: 0; border: 0; font: 600 1.45rem/1.15 var(--f-display); color: var(--ink); }
+.dd-subd { margin: 0 1.4rem .9rem; font-size: .88rem; line-height: 1.5; color: var(--mute); max-width: 48ch; }
+.nav .dd .dd-sublist { margin: 0 1.4rem 1.3rem; padding-top: .7rem; border-top: 1px solid var(--rule-strong); grid-template-columns: 1fr 1fr; column-gap: 1.4rem; row-gap: 0; }
+.nav .dd .dd-sublist a { font-size: .88rem; padding: .34rem 0; }
+.nav .dd .dd-sublist .dd-first { grid-column: 1 / -1; }
+.nav .dd .dd-sublist .dd-first a { font-weight: 600; color: var(--red); }
+@media (max-width: 1359px) {
+  .dd-rich .dd-in { grid-template-columns: minmax(160px, 12rem) minmax(260px, 1fr) minmax(280px, 1.1fr); }
+  .nav .dd .dd-sublist { grid-template-columns: 1fr; }
+  .dd-row-d { font-size: .82rem; }
+}

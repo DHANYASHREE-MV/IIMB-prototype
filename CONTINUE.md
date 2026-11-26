@@ -124,3 +124,10 @@ Impeccable finish reviewer + documenter (DESIGN.md), mobile pass, README update.
 - EPGP apply link fixed to /epgp-admissions.
 - Tools: grab_html.mjs, dd_probe.mjs (menus + header fit per width), nav_links_check.mjs (all menu links; EXTERNAL=1 opens
   official ones). check.mjs 107/107 (contents check now 10 sections + sub-links; portraits check scrolls first).
+
+## 26 Nov 2026 — nav fix, About dropdown, Campus Life rebuilt on the first design (NOT pushed yet)
+- Nav was hidden 1240–1359px (user's laptop at 125% zoom ≈1280px). Now shown from 1100px (src/css/zz-nov26.css). Measured 1100–1920: fits.
+- About dropdown redesigned (tools/menus.py ABOUT 4-tuples, tools/build_pages.py dropdown() "dd-rich", core.js show/toc): 5 rows (About IIMB, Library, Life @IIMB, Sustainability, Internationalization) + side panel with photo and all sub-pages; mobile Menu lists every About page.
+- Campus Life: old design restored (hero columns, facts, photo essay, places, films, stories, festivals+green) and built on: "Find your place" explorer (7 tabs), full-width library film + pause, support rows, lightbox, sharper photos. Backup of the 25 Nov version: scratchpad n26/bak.
+- Tests (26 Nov): check.mjs 107/107; nav_links_check 0 problems; pages_check all good (121 pages); page scan 1440 + 390: no errors, overflow or broken images; header checked at 1280.
+- Next: push when the user says "push".
