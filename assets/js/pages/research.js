@@ -108,60 +108,121 @@
       </li>`).join("")}</ol>
       <details class="viz-table"><summary>View as a table</summary><table><thead><tr><th scope="col">Theme</th><th scope="col">Papers</th></tr></thead><tbody>${counts.map((c) => `<tr><th scope="row">${esc(c.t)}</th><td>${c.n.length}</td></tr>`).join("")}</tbody></table></details>`;
 
-    /* research calendar: upcoming first, then recent */
-    const rk = I.events.filter((e) => /Seminar|Workshop|Conference/.test(e.kind));
-    const up = rk.filter((e) => (e.end || e.start) >= J.today).sort((a, b) => a.start.localeCompare(b.start));
-    const past = rk.filter((e) => (e.end || e.start) < J.today).sort((a, b) => b.start.localeCompare(a.start)).slice(0, 2);
-    const day = (iso) => +iso.slice(8), mon = (iso) => J.months[+iso.slice(5, 7) - 1].slice(0, 3);
-    $("[data-rx-cal]").innerHTML = [...up, ...past].map((e) => { const isPast = (e.end || e.start) < J.today; return `<li class="rx-ev${isPast ? " past" : ""}"><a href="${u.story(e.id)}">
-      <span class="rx-ev-d"><span class="num">${day(e.start)}</span><span>${mon(e.start)} ${e.start.slice(0, 4)}</span></span>
-      <span class="rx-ev-b"><span class="rx-ev-k">${esc(e.kind)}${isPast ? " · Held" : ""}${e.end && e.end !== e.start ? ` · until ${day(e.end)} ${mon(e.end)}` : ""}</span><span class="rx-ev-t">${esc(e.title)}</span><span class="rx-ev-h">${esc(e.host || "")}</span></span>
-      <span class="rx-ev-go">${icon("arrow")}</span></a></li>`; }).join("");
-
-    /* centres */
-    $("[data-rx-centres]").innerHTML = I.centres.map((c) => `<li><a class="rx-centre" href="${u.centre(c.id)}">
-      <span class="rx-centre-a">${esc(c.abbr)}</span><span class="rx-centre-n">${esc(c.name)}</span>
-      <span class="rx-centre-m">${esc(c.kind || "")}${c.since ? ` · since ${esc(c.since)}` : ""}</span>
-      <span class="rx-centre-go">${icon("arrow")}</span></a></li>`).join("");
-
-    /* research in the news: real stories from Research and Centres */
-    const ids = ["new-case-study-gujarat-india-water-lessons-world", "cdpg-annual-policy-conclave-2026", "doctoral-student-research-paper-award-2026", "mijsc-9th-foundation-day"];
-    const fs = ids.map(J.story).filter(Boolean);
-    $("[data-features]").innerHTML = fs.map((n, i) => `<article class="feat feat-${i}">
-      <a class="feat-plate plate" href="${u.story(n.id)}" data-plate="${i % 2 ? "right" : "left"}" tabindex="-1" aria-hidden="true">${J.newsImg(n)}</a>
-      <div class="feat-text">
-        <p class="meta mute">${esc(n.category)} · ${J.date(n.date)}</p>
-        <h3 class="${i === 0 ? "h2" : "h3"}"><a class="draw" href="${u.story(n.id)}">${esc(n.title)}</a></h3>
-        ${n.standfirst ? `<p class="${i === 0 ? "dek" : "small"}">${esc(n.standfirst)}</p>` : ""}
-        <p class="feat-tags">${J.themesOf(n.title + " " + (n.standfirst || "")).map((t) => `<a class="tag" href="${u.theme(t)}">${esc(short(J.theme(t).t))}</a>`).join(" ")}</p>
-      </div></article>`).join("");
-
-    /* disciplines map */
-    const areas = [...new Set(I.faculty.flatMap((f) => f.areas))].sort();
-    const centresBy = (tid) => I.centres.filter((c) => (I.centreThemes[c.id] || []).includes(tid));
-    $("[data-map]").innerHTML = `<ol class="map-themes">${I.themes.map((th) => `<li><button type="button" class="map-theme" data-mt="${th.id}" aria-pressed="false">${esc(th.t)}</button></li>`).join("")}</ol>
-      <div class="map-col"><h3 class="meta">Academic areas</h3><ul class="map-nodes">${areas.map((a) => `<li><a class="map-node" href="faculty.html?area=${J.slug(a)}" data-area="${esc(a)}">${esc(a)}</a></li>`).join("")}</ul></div>
-      <div class="map-col"><h3 class="meta">Centres and initiatives</h3><ul class="map-nodes">${I.centres.map((c) => `<li><a class="map-node" href="${u.centre(c.id)}" data-centre="${c.id}">${esc(c.abbr)}<span class="sr"> ${esc(c.name)}</span></a></li>`).join("")}</ul></div>`;
-    const light = (tid) => {
-      const th = J.theme(tid), cs = tid ? centresBy(tid).map((c) => c.id) : [];
-      $$("[data-mt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mt === tid)));
-      $$("[data-area]").forEach((n) => n.classList.toggle("lit", !!th && th.areas.includes(n.dataset.area)));
-      $$("[data-centre]").forEach((n) => n.classList.toggle("lit", cs.includes(n.dataset.centre)));
-      $("[data-map]").classList.toggle("has-lit", !!tid);
+    /* research calendar: a month-by-month agenda with type filters */
+    const rk = I.events.filter((e) => /Seminar|Workshop|Conference/.test(e.kind)).sort((a, b) => a.start.localeCompare(b.start));
+    const day = (iso) => +iso.slice(8), mon = (iso) => J.months[+iso.slice(5, 7) - 1];
+    const wd = (iso) => ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][new Date(iso + "T12:00:00").getDay()];
+    const kinds = [...new Set(rk.map((e) => e.kind))];
+    $("[data-rx-cal-f]").innerHTML = ["All", ...kinds].map((k) => `<button type="button" class="chip" aria-pressed="${k === "All"}" data-cal-k="${esc(k)}">${esc(k === "All" ? "All events" : k + "s")} <span class="num">${k === "All" ? rk.length : rk.filter((e) => e.kind === k).length}</span></button>`).join("");
+    const drawCal = (kind) => {
+      const list = rk.filter((e) => kind === "All" || e.kind === kind);
+      const months = [...new Set(list.map((e) => e.start.slice(0, 7)))];
+      $("[data-rx-cal]").innerHTML = months.map((m) => {
+        const evs = list.filter((e) => e.start.startsWith(m));
+        return `<section class="rx-month" aria-label="${mon(m + "-01")} ${m.slice(0, 4)}">
+          <header class="rx-month-h"><span class="rx-month-m">${mon(m + "-01")}</span><span class="rx-month-y num">${m.slice(0, 4)}</span><span class="rx-month-c">${evs.length} ${evs.length === 1 ? "event" : "events"}</span></header>
+          <ol class="rx-month-l">${evs.map((e) => { const isPast = (e.end || e.start) < J.today; return `<li><a class="rx-evc k-${J.slug(e.kind)}${isPast ? " past" : ""}" href="${u.story(e.id)}">
+            <span class="rx-evc-d"><span class="num">${day(e.start)}</span><span>${wd(e.start).slice(0, 3)}</span></span>
+            <span class="rx-evc-b"><span class="rx-evc-k">${esc(e.kind)}${isPast ? " · Held" : ""}${e.end && e.end !== e.start ? ` · ${day(e.start)}–${day(e.end)} ${mon(e.end).slice(0, 3)}` : ""}</span>
+              <span class="rx-evc-t">${esc(e.title)}</span><span class="rx-evc-h">${esc(e.host || "")}</span></span>
+            <span class="rx-evc-go">${icon("arrow")}</span></a></li>`; }).join("")}</ol></section>`;
+      }).join("");
     };
-    $$("[data-mt]").forEach((b) => { b.addEventListener("mouseenter", () => light(b.dataset.mt)); b.addEventListener("focus", () => light(b.dataset.mt)); b.addEventListener("click", () => light(b.dataset.mt)); });
-    $("[data-map]").addEventListener("mouseleave", () => light(null));
+    drawCal("All");
+    $$("[data-cal-k]").forEach((b) => b.addEventListener("click", () => { $$("[data-cal-k]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); const box = $("[data-rx-cal]"); drawCal(b.dataset.calK); if (J.gsap) J.gsap.fromTo(J.$$(".rx-evc", box), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.04, ease: J.ease }); }));
 
-    /* resources for researchers (official pages, most rebuilt on this site) */
+    /* centres: a directory grouped by kind, with a detail panel */
+    const ct = I.centreThemes || {};
+    const themesOfCentre = (cid) => Array.isArray(ct[cid]) ? ct[cid] : Object.keys(ct).filter((t) => (ct[t] || []).includes(cid));
+    const groupOf = (c) => /incubator/i.test(c.kind) ? "Incubator" : /initiative/i.test(c.kind) ? "Initiatives and labs" : "Centres of excellence";
+    const groups = ["Centres of excellence", "Initiatives and labs", "Incubator"];
+    $("[data-rx-centres]").innerHTML = `<div class="rx-ce-list">${groups.map((gname) => { const cs = I.centres.filter((c) => groupOf(c) === gname); return cs.length ? `<div class="rx-ce-g"><h3 class="rx-ce-gh">${gname} <span class="num">${cs.length}</span></h3><ul>${cs.map((c) => `<li><a class="rx-ce-row" href="${u.centre(c.id)}" data-ce="${c.id}"><span class="rx-ce-a">${esc(c.abbr)}</span><span class="rx-ce-n">${esc(c.name)}</span><span class="rx-ce-go">${icon("arrow")}</span></a></li>`).join("")}</ul></div>` : ""; }).join("")}</div>
+      <div class="rx-ce-panel" data-ce-panel aria-live="polite"></div>`;
+    const showCentre = (cid) => {
+      const c = I.centres.find((x) => x.id === cid); if (!c) return;
+      $$("[data-ce]").forEach((a) => a.classList.toggle("on", a.dataset.ce === cid));
+      const ths = themesOfCentre(cid).map(J.theme).filter(Boolean);
+      $("[data-ce-panel]").innerHTML = `<p class="rx-ce-k">${esc(c.kind || "")}${c.since ? ` · since ${esc(c.since)}` : ""}</p>
+        <p class="rx-ce-big" aria-hidden="true">${esc(c.abbr)}</p>
+        <h3 class="rx-ce-t">${esc(c.name)}</h3>
+        <p class="rx-ce-about">${esc(c.about || "")}</p>
+        ${(c.areas || []).length ? `<div class="rx-ce-sub"><span class="rx-ce-l">Focus</span><span class="rx-ce-tags">${c.areas.map((a) => `<span>${esc(a)}</span>`).join("")}</span></div>` : ""}
+        ${ths.length ? `<div class="rx-ce-sub"><span class="rx-ce-l">Themes</span><span class="rx-ce-tags">${ths.map((t) => `<a href="${u.theme(t.id)}">${esc(short(t.t))}</a>`).join("")}</span></div>` : ""}
+        <a class="rx-ce-btn" href="${u.centre(c.id)}"><span>Visit the centre</span>${icon("arrow")}</a>`;
+      if (J.gsap) J.gsap.fromTo(J.$$("[data-ce-panel] > *"), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.04, ease: J.ease });
+    };
+    $$("[data-ce]").forEach((a) => { a.addEventListener("mouseenter", () => showCentre(a.dataset.ce)); a.addEventListener("focus", () => showCentre(a.dataset.ce)); });
+    showCentre(I.centres[0].id);
+
+    /* where disciplines meet: academic areas | themes | centres, joined by drawn lines */
+    const areas = [...new Set(I.faculty.flatMap((f) => f.areas))].sort();
+    const centresOfTheme = (tid) => I.centres.filter((c) => themesOfCentre(c.id).includes(tid)).map((c) => c.id);
+    const links = [];
+    I.themes.forEach((th) => { th.areas.forEach((a) => areas.includes(a) && links.push({ t: th.id, a })); centresOfTheme(th.id).forEach((c) => links.push({ t: th.id, c })); });
+    const facIn = (a) => I.faculty.filter((f) => f.areas.includes(a)).length;
+    $("[data-map]").innerHTML = `<div class="rx-net" data-net>
+        <svg class="rx-net-svg" aria-hidden="true" data-net-svg></svg>
+        <div class="rx-net-col"><h3 class="rx-net-h">Academic areas</h3><ul>${areas.map((a) => `<li><a class="rx-nd nd-a" href="faculty.html?area=${J.slug(a)}" data-na="${esc(a)}"><span>${esc(a)}</span><span class="num">${facIn(a)}</span></a></li>`).join("")}</ul></div>
+        <div class="rx-net-col mid"><h3 class="rx-net-h">Research themes</h3><ul>${I.themes.map((th) => `<li><button type="button" class="rx-nd nd-t" data-nt="${th.id}" aria-pressed="false">${esc(th.t)}</button></li>`).join("")}</ul></div>
+        <div class="rx-net-col"><h3 class="rx-net-h">Centres and initiatives</h3><ul>${I.centres.map((c) => `<li><a class="rx-nd nd-c" href="${u.centre(c.id)}" data-nc="${c.id}"><span class="rx-nd-ab">${esc(c.abbr)}</span><span class="rx-nd-nm">${esc(c.name)}</span></a></li>`).join("")}</ul></div>
+      </div>
+      <p class="rx-net-hint small" data-net-hint>Point at a theme, an area or a centre to trace its connections.</p>`;
+    const net = $("[data-net]"), svg = $("[data-net-svg]");
+    const ptA = (el, side) => { const r = el.getBoundingClientRect(), n = net.getBoundingClientRect(); return [side === "r" ? r.right - n.left : r.left - n.left, r.top - n.top + r.height / 2]; };
+    const drawNet = () => {
+      if (innerWidth < 1000) { svg.innerHTML = ""; return; }
+      const n = net.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${n.width} ${n.height}`);
+      svg.innerHTML = links.map((l) => {
+        const t = J.$(`[data-nt="${l.t}"]`, net), o = l.a ? J.$(`[data-na="${CSS.escape(l.a)}"]`, net) : J.$(`[data-nc="${l.c}"]`, net);
+        if (!t || !o) return "";
+        const [x1, y1] = l.a ? ptA(o, "r") : ptA(t, "r"), [x2, y2] = l.a ? ptA(t, "l") : ptA(o, "l");
+        const mx = (x1 + x2) / 2;
+        return `<path d="M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" data-lt="${l.t}" ${l.a ? `data-la="${esc(l.a)}"` : `data-lc="${l.c}"`}/>`;
+      }).join("");
+    };
+    const lightNet = (sel) => {
+      const on = (p) => !sel || (sel.t && p.dataset.lt === sel.t) || (sel.a && p.dataset.la === sel.a) || (sel.c && p.dataset.lc === sel.c);
+      const ts = new Set(), as = new Set(), cs = new Set();
+      if (sel && sel.t) { ts.add(sel.t); links.filter((l) => l.t === sel.t).forEach((l) => (l.a ? as.add(l.a) : cs.add(l.c))); }
+      if (sel && sel.a) { as.add(sel.a); links.filter((l) => l.a === sel.a).forEach((l) => ts.add(l.t)); }
+      if (sel && sel.c) { cs.add(sel.c); links.filter((l) => l.c === sel.c).forEach((l) => ts.add(l.t)); }
+      J.$$("path", svg).forEach((p) => p.classList.toggle("lit", !!(sel && on(p))));
+      J.$$("[data-nt]", net).forEach((b) => { b.classList.toggle("lit", ts.has(b.dataset.nt)); b.setAttribute("aria-pressed", String(!!sel && sel.t === b.dataset.nt)); });
+      J.$$("[data-na]", net).forEach((b) => b.classList.toggle("lit", as.has(b.dataset.na)));
+      J.$$("[data-nc]", net).forEach((b) => b.classList.toggle("lit", cs.has(b.dataset.nc)));
+      net.classList.toggle("has-lit", !!sel);
+      const hint = $("[data-net-hint]");
+      if (sel && sel.t) hint.textContent = `${J.theme(sel.t).t}: ${[...as].length} academic areas and ${[...cs].length} centres.`;
+      else if (sel && sel.a) hint.textContent = `${sel.a} feeds ${ts.size} ${ts.size === 1 ? "theme" : "themes"}.`;
+      else if (sel && sel.c) hint.textContent = `${I.centres.find((c) => c.id === sel.c).name} connects to ${ts.size} ${ts.size === 1 ? "theme" : "themes"}.`;
+      else hint.textContent = "Point at a theme, an area or a centre to trace its connections.";
+    };
+    J.$$("[data-nt]", net).forEach((b) => { const s = { t: b.dataset.nt }; b.addEventListener("mouseenter", () => lightNet(s)); b.addEventListener("focus", () => lightNet(s)); b.addEventListener("click", () => lightNet(s)); });
+    J.$$("[data-na]", net).forEach((b) => { const s = { a: b.dataset.na }; b.addEventListener("mouseenter", () => lightNet(s)); b.addEventListener("focus", () => lightNet(s)); });
+    J.$$("[data-nc]", net).forEach((b) => { const s = { c: b.dataset.nc }; b.addEventListener("mouseenter", () => lightNet(s)); b.addEventListener("focus", () => lightNet(s)); });
+    net.addEventListener("mouseleave", () => lightNet(null));
+    drawNet();
+    let rt = 0; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawNet, 150); });
+    addEventListener("load", drawNet);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawNet);
+
+    /* for researchers: a toolkit, with the SSRN series as the lead */
     const res = [
-      ["Working papers on SSRN", "The IIMB series in the Management Research Network at SSRN, joined in July 2012.", SER.ssrn || SER.source],
-      ["Research & Publications Office", "Seminars, the summer and winter Research Methodology Workshops, and journal articles.", "page.html?id=iimb-research"],
-      ["Library databases", "Databases A to Z from the IIMB library, with dataset access for researchers.", "page.html?id=lib-database-a-z"],
-      ["Doctoral programme", "The full-time PhD, with specialisations from Decision Sciences to Strategy.", u.prog("phd")],
-      ["Faculty directory", "Search all 109 faculty by name, area or research interest.", "faculty.html"],
-      ["Publications and reports", "Annual reports, impact reports, faculty books and the IIMB Digest.", "page.html?id=publications"],
+      ["Read", "Research & Publications Office", "Seminars, the summer and winter Research Methodology Workshops, and journal articles.", "page.html?id=iimb-research"],
+      ["Read", "Publications and reports", "Annual reports, impact reports, faculty books and the IIMB Digest.", "page.html?id=publications"],
+      ["Find data", "Library databases", "Databases A to Z from the IIMB library, with dataset access for researchers.", "page.html?id=lib-database-a-z"],
+      ["Collaborate", "Faculty directory", `Search all ${I.faculty.length} faculty by name, area or research interest.`, "faculty.html"],
+      ["Train", "Doctoral programme", "The full-time PhD, with specialisations from Decision Sciences to Strategy.", u.prog("phd")],
     ];
-    $("[data-rx-res]").innerHTML = res.map(([k, d, h], i) => `<li><a class="rx-res-c" href="${h}"><span class="rx-res-n num">${String(i + 1).padStart(2, "0")}</span><span class="rx-res-k">${esc(k)}</span><span class="rx-res-d">${esc(d)}</span><span class="rx-res-go">${icon("arrow")}</span></a></li>`).join("");
+    $("[data-rx-res]").innerHTML = `<a class="rx-res-lead" href="${SER.ssrn || SER.source}">
+        <span class="rx-res-lk">Publish</span>
+        <span class="rx-res-big num" data-count>743</span>
+        <span class="rx-res-lt">working papers by IIMB scholars on SSRN</span>
+        <span class="rx-res-ld">IIMB joined the Management Research Network’s Business School Research Paper Series at SSRN in July 2012.</span>
+        <span class="rx-res-lb"><span>Browse the series on SSRN</span>${icon("arrow-up")}</span>
+      </a>
+      <ul class="rx-res-rows">${res.map(([k, t, d, h]) => `<li><a class="rx-res-row" href="${h}"><span class="rx-res-k">${esc(k)}</span><span class="rx-res-t">${esc(t)}</span><span class="rx-res-d">${esc(d)}</span><span class="rx-res-go">${icon("arrow")}</span></a></li>`).join("")}</ul>`;
 
     J.hangIndex([["themes", "Themes"], ["new", "New papers"], ["papers", "Publication index"], ["trends", "Trends"], ["calendar", "Research calendar"], ["centres", "Centres"], ["stories", "In the news"], ["map", "Disciplines"], ["resources", "For researchers"]].map(([id, t]) => ({ id, t })), { label: "Research · on this page", after: ".rx-hero" });
   }
@@ -207,9 +268,10 @@
     g.fromTo(".rx-fig", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: J.ease, delay: delay + 0.5, clearProps: "transform" });
     J.batchIn(".rx-theme");
     J.batchIn(".rx-paper");
-    J.batchIn(".rx-ev");
-    J.batchIn(".rx-centre-grid li");
-    J.batchIn(".rx-res-grid li");
+    J.batchIn(".rx-evc");
+    J.batchIn(".rx-ce-row");
+    J.batchIn(".rx-res-row");
+    J.batchIn(".rx-nd");
     g.fromTo(".vbar", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: "[data-bars]", start: "top 80%", once: true } });
     g.fromTo(".bar-v", { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.08, delay: 0.5, scrollTrigger: { trigger: "[data-bars]", start: "top 80%", once: true } });
     g.fromTo(".rx-yr-bar", { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: "[data-years]", start: "top 85%", once: true } });

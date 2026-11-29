@@ -176,3 +176,9 @@ publication index with a sticky filter sidebar (type tabs, search, theme and yea
 conferences from IIMB.events; past ones marked "Held") · centres of excellence grid · research in the news · disciplines map
 · "For researchers" (SSRN series, R&P Office, library databases, PhD, faculty, publications). "On this page" index added.
 Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways scroll, no broken images. Not pushed.
+- 29 Nov (later): Research page sections reworked on Dhanya's request: trends band now light (no black); research calendar
+  is a month-by-month agenda with type filters (All / Seminars / Conferences / Workshops) and day-of-week date blocks;
+  centres are a directory grouped by kind (centres of excellence / initiatives and labs / incubator) with a sticky maroon
+  detail panel (about, focus, themes, link); "Where disciplines meet" is a three-column network (areas | themes | centres)
+  with drawn SVG lines that light up on hover (phones: tap-to-highlight chips, no lines); "For researchers" is a red SSRN
+  lead card (743) beside toolkit rows (Read / Find data / Collaborate / Train). check.mjs 107/107. Not pushed.
