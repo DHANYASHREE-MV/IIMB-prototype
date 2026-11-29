@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/journal.css?v=0f2b7860">
-<link rel="stylesheet" href="assets/css/pages.css?v=3433b459">
+<link rel="stylesheet" href="assets/css/pages.css?v=77655b60">
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){h.classList.add('mp');setTimeout(function(){h.classList.remove('mp');h.classList.remove('leaf-in')},3500)}try{if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){h.lang='hi';h.classList.add('lang-hi')}}catch(e){}})(document)</script>
 </head>
 <body data-page="research">
@@ -110,58 +110,121 @@
 </div>
 
 <main id="main" tabindex="-1">
-<section class="rs-hero" aria-labelledby="rs-h">
+<section class="rx-hero" aria-labelledby="rx-h" data-keep-bg>
+  <div class="rx-grid-bg" aria-hidden="true"></div>
+  <div class="wrap rx-hero-in">
+    <div class="rx-hero-l">
+      <p class="rx-kicker" data-intro>Research at IIM Bangalore</p>
+      <h1 class="rx-title" id="rx-h" data-intro data-split>Knowledge for business, government and society.</h1>
+      <p class="rx-dek" data-intro>Faculty members at IIMB generate knowledge through research in all functional areas of management, published in leading academic journals and used in new courses and executive programmes.</p>
+      <form class="rx-search" role="search" data-intro data-rx-search>
+        <label for="rx-q" class="sr">Search working papers and journal articles</label>
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="rx-q" type="search" placeholder="Search papers by title or author" autocomplete="off">
+        <button type="submit" class="rx-search-go">Search</button>
+      </form>
+      <p class="rx-try small" data-intro data-rx-try></p>
+    </div>
+    <aside class="rx-latest" aria-labelledby="rx-latest-h" data-intro>
+      <p class="rx-latest-k" id="rx-latest-h"><span class="rx-live" aria-hidden="true"></span>Latest working paper</p>
+      <div data-rx-latest></div>
+    </aside>
+  </div>
   <div class="wrap">
-    <div class="rs-top">
-      <h1 class="rs-title" id="rs-h" data-intro data-split>Ideas in Focus</h1>
-      <div class="rs-intro" data-intro>
-        <p class="dek">Five themes run through IIMB’s recent papers, cases and centre reports. Choose one to see its papers, people and stories together.</p>
-        <p class="rs-stat"><span class="num" data-count>743</span> working papers published through SSRN by IIMB scholars, <a class="ulink" href="https://www.iimb.ac.in/iimb-research/working-papers">per IIMB</a>.</p>
+    <dl class="rx-figs" data-rx-figs></dl>
+  </div>
+</section>
+
+<section class="section rx-themes" id="themes" aria-labelledby="rxt-h">
+  <div class="wrap">
+    <header class="rx-head">
+      <h2 class="h1" id="rxt-h" data-split>Five research themes</h2>
+      <p class="dek mute" data-fade>Where IIMB’s recent papers, cases and centre reports cluster. Open a theme for its papers, people and stories together.</p>
+    </header>
+    <ol class="rx-theme-grid" data-rx-themes></ol>
+    <p class="src">Theme membership is derived: papers and stories by title keywords, faculty by academic area. It is a reading aid, not an institutional classification.</p>
+  </div>
+</section>
+
+<section class="section rx-new" id="new" aria-labelledby="rxn-h" data-keep-bg>
+  <div class="wrap">
+    <header class="rx-head">
+      <h2 class="h1" id="rxn-h" data-split>New papers, and the people behind them</h2>
+      <p class="dek" data-fade>The most recent working papers in the IIMB series, with the IIMB faculty who wrote them.</p>
+    </header>
+    <div class="rx-new-grid" data-rx-new></div>
+  </div>
+</section>
+
+<section class="section rx-index" id="papers" aria-labelledby="idx-h">
+  <div class="wrap">
+    <header class="rx-head">
+      <h2 class="h1" id="idx-h" data-split>The publication index</h2>
+      <p class="dek mute" data-fade>Every listed paper opens on iimb.ac.in. Use “Cite” to copy a ready reference.</p>
+    </header>
+    <div class="rx-index-in">
+      <aside class="rx-filters" aria-label="Filter publications">
+        <div class="idx-tabs" role="tablist" aria-label="Publication type">
+          <button role="tab" class="idx-tab" aria-selected="true" data-tab="wp">Working papers <span class="num" data-n-wp></span></button>
+          <button role="tab" class="idx-tab" aria-selected="false" data-tab="ja">Journal articles <span class="num" data-n-ja></span></button>
+          <span class="idx-ink" aria-hidden="true" data-ink></span>
+        </div>
+        <label class="rx-fsearch" for="idx-q"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="sr">Search publications</span><input id="idx-q" type="search" placeholder="Title or author" data-idx-q></label>
+        <fieldset class="rx-fset"><legend>Theme</legend><div class="rx-chips" data-idx-themes></div></fieldset>
+        <fieldset class="rx-fset" data-year-set><legend>Year</legend><div class="rx-chips" data-idx-years></div></fieldset>
+        <p class="rx-ssrn small" data-rx-ssrn></p>
+      </aside>
+      <div class="rx-results">
+        <div class="rx-results-bar"><p class="idx-count" aria-live="polite" data-idx-count></p><button type="button" class="rx-clear" data-idx-clear hidden>Clear filters</button></div>
+        <ol class="pub-list" data-pubs></ol>
       </div>
     </div>
-    <ol class="theme-index" data-theme-index data-stagger></ol>
-    <p class="src rs-note">Theme membership is derived: papers and stories by title keywords, faculty by academic area. It is a reading aid, not an institutional classification.</p>
   </div>
 </section>
 
-<section class="section rs-features" aria-labelledby="feat-h">
-  <div class="wrap">
-    <h2 class="h1 feat-h" id="feat-h" data-split>Long reads</h2>
-    <div class="feat-grid" data-features></div>
-  </div>
-</section>
-
-<section class="section rs-viz" aria-labelledby="viz-h">
-  <div class="wrap grid">
+<section class="section rx-trends" id="trends" aria-labelledby="viz-h" data-keep-bg>
+  <div class="wrap rx-trends-in">
     <div class="viz-head">
       <h2 class="h2" id="viz-h" data-split>What the latest papers are about</h2>
-      <p class="mute" data-fade data-viz-note></p>
-      <div class="viz-years" data-years data-fade></div>
+      <p data-fade data-viz-note></p>
+      <div class="rx-years" data-years aria-label="Working papers by year"></div>
     </div>
     <div class="viz-bars" data-bars role="img"></div>
   </div>
 </section>
 
-<section class="section rs-index" id="papers" aria-labelledby="idx-h">
+<section class="section rx-cal" id="calendar" aria-labelledby="rxc-h">
   <div class="wrap">
-    <div class="idx-head">
-      <h2 class="h1" id="idx-h" data-split>The publication index</h2>
-      <div class="idx-tabs" role="tablist" aria-label="Publication type">
-        <button role="tab" class="idx-tab" aria-selected="true" data-tab="wp">Working papers <span class="num" data-n-wp></span></button>
-        <button role="tab" class="idx-tab" aria-selected="false" data-tab="ja">Journal articles <span class="num" data-n-ja></span></button>
-        <span class="idx-ink" aria-hidden="true" data-ink></span>
-      </div>
-    </div>
-    <div class="idx-tools">
-      <label class="searchbar idx-search" for="idx-q"><svg class="ico"><use href="#i-search"/></svg><span class="sr">Search publications</span><input id="idx-q" type="search" placeholder="Search titles and authors" data-idx-q></label>
-      <div class="chips" role="group" aria-label="Filter by theme" data-idx-themes></div>
-    </div>
-    <p class="idx-count" aria-live="polite" data-idx-count></p>
-    <ol class="pub-list" data-pubs></ol>
+    <header class="rx-head">
+      <h2 class="h1" id="rxc-h" data-split>Research calendar</h2>
+      <p class="dek mute" data-fade>Seminars, workshops, conferences and calls for papers hosted at IIMB.</p>
+    </header>
+    <ol class="rx-cal-list" data-rx-cal></ol>
+    <a class="arrow-link" href="news.html"><span>All news and events</span><svg class="ico"><use href="#i-arrow"/></svg></a>
   </div>
 </section>
 
-<section class="section rs-map" aria-labelledby="map-h">
+<section class="section rx-centres" id="centres" aria-labelledby="rxce-h" data-keep-bg>
+  <div class="wrap">
+    <header class="rx-head">
+      <h2 class="h1" id="rxce-h" data-split>Centres of excellence</h2>
+      <p class="dek" data-fade>Centres that focus on the needs of specialised areas and industries, from public policy and corporate governance to insurance, financial markets and risk management.</p>
+    </header>
+    <ul class="rx-centre-grid" data-rx-centres></ul>
+  </div>
+</section>
+
+<section class="section rs-features" id="stories" aria-labelledby="feat-h">
+  <div class="wrap">
+    <header class="rx-head">
+      <h2 class="h1" id="feat-h" data-split>Research in the news</h2>
+      <p class="dek mute" data-fade>Cases, awards and conclaves from IIMB’s research community.</p>
+    </header>
+    <div class="feat-grid" data-features></div>
+  </div>
+</section>
+
+<section class="section rs-map" id="map" aria-labelledby="map-h">
   <div class="wrap">
     <div class="map-head">
       <h2 class="h1" id="map-h" data-split>Where disciplines meet</h2>
@@ -169,6 +232,16 @@
     </div>
     <div class="map" data-map></div>
     <p class="src">Connections are editorial groupings used across this concept, labelled as derived.</p>
+  </div>
+</section>
+
+<section class="section rx-res" id="resources" aria-labelledby="rxr-h" data-keep-bg>
+  <div class="wrap">
+    <header class="rx-head">
+      <h2 class="h1" id="rxr-h" data-split>For researchers</h2>
+      <p class="dek" data-fade>Where to read, publish and train at IIMB.</p>
+    </header>
+    <ul class="rx-res-grid" data-rx-res></ul>
   </div>
 </section>
 
@@ -254,6 +327,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js?v=7c53b58b" defer></script>
 <script src="assets/vendor/lenis.min.js?v=752f4a28" defer></script>
 <script src="assets/js/core.js?v=2c1654c8" defer></script>
-<script src="assets/js/pages/research.js?v=8ab985ec" defer></script>
+<script src="assets/js/pages/research.js?v=c1e95c54" defer></script>
 </body>
 </html>

@@ -163,3 +163,16 @@ call (campus tour, programmes, admissions). Lightbox on every photo. No new fact
 Unmaad (1228 px) is no longer stretched full width. Build needed `python -m pip install lxml` on this PC.
 Tests: check.mjs 107/107, nav_links_check 0 problems; headless tours at 1440/1280/390: no errors, no sideways scroll,
 no broken images; reduced motion: no Lenis, film paused, nothing hidden, no pinning.
+
+## 29 Nov 2026 (later) — Research page redesigned as a research portal (Dhanya's request: "research focused design & layout")
+Files: src/pages/research.html, assets/js/pages/research.js, src/css/research.css (rewritten; tabs/map/feature/chart rules kept,
+.idx-tab* is shared with News and .map-head with Centres).
+Order: graph-paper hero ("Knowledge for business, government and society." from the official R&P text) with a search box
+that drives the index + quick searches, the latest working paper card with its IIMB author portraits, and figures (743 SSRN
+papers, 109 faculty / 11 areas, 16 centres, upcoming research events) · "Five research themes" cards (papers/faculty/stories,
+newest paper, keywords; derived note kept) · "New papers, and the people behind them" (3 newest WPs + matched IIMB faculty) ·
+publication index with a sticky filter sidebar (type tabs, search, theme and year chips, clear) and citation rows with a
+"Cite" button that copies a reference · trends (theme bars + papers per year) · research calendar (seminars, workshops,
+conferences from IIMB.events; past ones marked "Held") · centres of excellence grid · research in the news · disciplines map
+· "For researchers" (SSRN series, R&P Office, library databases, PhD, faculty, publications). "On this page" index added.
+Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways scroll, no broken images. Not pushed.
