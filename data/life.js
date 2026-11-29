@@ -52,6 +52,22 @@ IIMB.life = {
       points: ["The library, with print and digital collections", "An auditorium for teaching of all kinds", "Classrooms and study spaces across the academic blocks"],
       link: { t: "Visit the library pages", u: "page.html?id=library" } }
   ],
+  /* 29 Nov 2026 redesign: "A day at IIMB" is an illustrative sequence of official photographs; each line is official text
+     (Life @IIMB, Student Life, the homepage facilities section) or the photograph's own description. */
+  day: [
+    { t: "Morning", k: "Under the pergolas", img: "gal-pergola", d: "Long stone corridors under open pergolas, their edges thick with green planting." },
+    { t: "Morning", k: "Between classes", img: "ug-walk", d: "Students on the campus road, between Doshi’s stone blocks and the trees." },
+    { t: "Midday", k: "In the classroom", img: "life-audit", d: "One of the finest auditoriums for teaching of all kinds." },
+    { t: "Afternoon", k: "At the library", img: "lib-floor", d: "An exceptional collection of world-class books by renowned authors, a rarity in most institutions." },
+    { t: "Afternoon", k: "Lunch together", img: "life-dining", d: "The cafeteria caters to a diverse spectrum of palates." },
+    { t: "Evening", k: "On the court", img: "life-basketball", d: "Soccer, cricket, tennis, basketball, volleyball, throwball, badminton and indoor games." },
+    { t: "Evening", k: "Music and stage", img: "life-dhwani", d: "IIMB values music deeply, guiding students in playing instruments and in using music to cultivate calm." },
+    { t: "Night", k: "Food counters at night", img: "life-serve", d: "Evening dinners and food counters at the institute’s events." },
+    { t: "Night", k: "Festival nights", img: "life-dance", d: "More than twenty annual events run through the year, with 96% of students taking part." }
+  ],
+  ticker: ["Over 52 clubs", "Basketball", "Field hockey", "Dhwani", "Theatre in the open air", "Unmaad", "Yamini", "Eximius", "Sangharsh", "The library", "A hundred acres of green"],
+  events: ["life-lamp", "life-dance", "life-cohort", "life-sangharsh", "life-feast", "life-theatre"],
+  board: ["gal-pergola", "gal-walk", "gal-courtyard", "gal-canopy", "gal-tree", "gal-green", "gal-stair", "gal-lawn", "gal-block", "aerial-top", "corridor", "columns"],
   places: ["gal-pergola", "gal-canopy", "gal-green", "gal-lawn", "gal-block", "gal-tree", "gal-stair", "aerial-top"],
   support: [
     { k: "Student Welfare Office", d: "A dedicated resource for the overall well-being of students, with a spirit of inclusivity and connectedness.", u: "page.html?id=student-welfare-office" },

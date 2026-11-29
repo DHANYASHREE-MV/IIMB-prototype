@@ -1,35 +1,94 @@
-<section class="cm-hero" aria-labelledby="cm-h" data-cm-hero data-keep-bg>
-  <div class="cm-hero-pics" aria-hidden="true"><div class="cm-cols" data-cm-cols></div></div>
-  <div class="cm-hero-panel">
-    <p class="cm-kicker" data-intro>Campus Life</p>
-    <h1 class="cm-title" id="cm-h" data-intro data-split>The IIMB Experience</h1>
-    <p class="cm-dek" data-intro data-cm-intro></p>
-    <a class="cm-pill" href="#experience" data-intro data-cm-jump><span>Explore student life</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+<section class="lf-hero" aria-labelledby="lf-h" data-keep-bg data-lf-hero>
+  <div class="lf-hero-film">
+    <video muted loop playsinline autoplay preload="none" poster="assets/img/poster-campus-1600.jpg" aria-label="Official IIM Bangalore campus film, muted" data-film data-src="assets/video/iimb-campus.mp4" width="1920" height="1080"></video>
+  </div>
+  <div class="lf-hero-stickers" aria-hidden="true" data-lf-stickers></div>
+  <div class="wrap lf-hero-in">
+    <p class="lf-kicker" data-intro><span class="lf-dot"></span>Campus Life at IIM Bangalore</p>
+    <h1 class="lf-title" id="lf-h" data-intro data-split>Life, beyond the classroom.</h1>
+    <p class="lf-dek" data-intro data-lf-dek></p>
+    <div class="lf-hero-acts" data-intro>
+      <a class="cm-pill" href="#find"><span>Find your people</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="cm-pill ghost" href="#day"><span>Spend a day here</span></a>
+    </div>
+  </div>
+  <button class="cl-film-btn lf-hero-btn" type="button" data-film-btn aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause film</span></button>
+  <p class="lf-scroll" aria-hidden="true"><span></span>Scroll</p>
+</section>
+
+<section class="lf-ticker" aria-label="Parts of campus life" data-keep-bg>
+  <div class="lf-tick-row" data-lf-tick="1"></div>
+  <div class="lf-tick-row rev" data-lf-tick="-1"></div>
+</section>
+
+<section class="section lf-stats" aria-labelledby="lfs-h">
+  <div class="wrap">
+    <div class="cm-sec-head">
+      <h2 class="h1" id="lfs-h" data-split>We are IIMB</h2>
+      <p class="dek" data-fade>One residential campus in Bengaluru, where students, clubs and festivals share the same courtyards. Hover over or tap a figure to see it.</p>
+    </div>
+    <ul class="lf-stat-grid" data-lf-facts></ul>
+    <p class="src" data-lf-facts-src></p>
   </div>
 </section>
 
-<section class="cm-stats" aria-labelledby="cmf-h" data-keep-bg>
-  <div class="wrap cm-stats-in">
-    <div class="cm-stats-head">
-      <h2 class="h1" id="cmf-h" data-split>We are IIMB</h2>
-      <p class="dek" data-fade>A community of students, clubs and festivals on one residential campus in Bengaluru.</p>
+<section class="lf-day" id="day" aria-labelledby="lfd-h" data-keep-bg data-lf-day>
+  <div class="lf-day-pin">
+    <div class="wrap lf-day-head">
+      <div>
+        <h2 class="h1" id="lfd-h">A day at IIMB</h2>
+        <p class="lf-day-dek">From the first walk under the pergolas to the last song of the night.</p>
+      </div>
+      <div class="lf-sky" aria-hidden="true">
+        <svg viewBox="0 0 200 104"><path class="lf-arc" d="M8 98 A92 92 0 0 1 192 98"/><circle class="lf-sun" r="9" cx="8" cy="98" data-lf-sun/></svg>
+        <span class="lf-sky-t" data-lf-sky-t>Morning</span>
+      </div>
     </div>
-    <dl class="cm-stat-grid" data-cm-facts></dl>
-    <p class="src cm-stats-src" data-cm-facts-src></p>
+    <div class="lf-day-track" data-lf-track></div>
+    <div class="wrap lf-day-foot">
+      <div class="lf-bar" aria-hidden="true"><span data-lf-bar></span></div>
+      <p class="src" data-lf-day-src></p>
+    </div>
   </div>
 </section>
 
-<section class="section cm-alive" aria-labelledby="cma-h">
-  <div class="wrap cm-alive-in">
-    <div class="cm-alive-l">
-      <h2 class="h2 cm-alive-h" id="cma-h" data-split>A campus alive with ideas and festivals</h2>
-      <figure class="cm-alive-fig" data-cm-alive-fig></figure>
+<section class="section lf-find" id="find" aria-labelledby="lff-h">
+  <div class="wrap">
+    <div class="cm-sec-head">
+      <h2 class="h1" id="lff-h" data-split>Find your people</h2>
+      <p class="dek" data-fade>Seven ways into life on campus. Point at one, or tap it, to look inside.</p>
     </div>
-    <div class="cm-alive-r">
-      <p class="cm-alive-p" data-fade data-cm-statement></p>
-      <blockquote class="cm-quote" data-fade><p>“Life at IIMB extends far beyond the classroom.”</p><footer class="small mute">From the official Life @IIMB page</footer></blockquote>
-      <div class="cm-news" data-cm-stories></div>
-      <a class="arrow-link" href="news.html"><span>All stories</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+    <div class="lf-find-in">
+      <ol class="lf-list" data-lf-list></ol>
+      <div class="lf-stage" data-lf-stage aria-live="polite"></div>
+    </div>
+    <p class="src lf-find-src" data-lf-find-src></p>
+  </div>
+</section>
+
+<section class="cl-film" id="film" aria-labelledby="clf-h" data-keep-bg data-cl-film>
+  <div class="cl-film-frame" data-cl-film-frame>
+    <video muted loop playsinline autoplay preload="metadata" data-film poster="assets/img/poster-library-1600.jpg" width="1920" height="1000"><source src="assets/video/iimb-library.mp4" type="video/mp4"><a href="assets/video/iimb-library.mp4">Download the library film</a></video>
+    <div class="cl-film-cap">
+      <h2 class="cl-film-h" id="clf-h">Inside the library</h2>
+      <p>The official IIMB library film: reading rooms under Doshi’s concrete beams, yellow armchairs, a sunken court.</p>
+    </div>
+    <button class="cl-film-btn" type="button" data-film-btn aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause film</span></button>
+  </div>
+  <p class="wrap src cl-film-src">Film: IIM Bangalore, from the <a class="ulink" href="https://www.iimb.ac.in/">iimb.ac.in homepage</a>.</p>
+</section>
+
+<section class="lf-fest" id="festivals" aria-labelledby="lfe-h" data-keep-bg data-lf-fest>
+  <div class="lf-fest-bg" data-lf-fest-bg></div>
+  <div class="wrap lf-fest-in">
+    <div class="lf-fest-l">
+      <p class="lf-kicker"><span class="lf-dot"></span>Festival season</p>
+      <h2 class="lf-fest-h" id="lfe-h" data-split>Twenty-plus annual events. Ninety-six per cent of students in them.</h2>
+      <ul class="lf-fest-list" data-lf-fest-list></ul>
+    </div>
+    <div class="lf-fest-r">
+      <div class="lf-fest-rail" data-lf-fest-rail></div>
+      <p class="lf-drag small" aria-hidden="true"><svg class="ico"><use href="#i-drag"/></svg>Drag to see more</p>
     </div>
   </div>
 </section>
@@ -45,50 +104,23 @@
   </div>
 </section>
 
-<section class="cl-film" id="film" aria-labelledby="clf-h" data-keep-bg data-cl-film>
-  <div class="cl-film-frame" data-cl-film-frame>
-    <video muted loop playsinline autoplay preload="metadata" data-film poster="assets/img/poster-library-1600.jpg" width="1920" height="1000"><source src="assets/video/iimb-library.mp4" type="video/mp4"><a href="assets/video/iimb-library.mp4">Download the library film</a></video>
-    <div class="cl-film-cap">
-      <h2 class="cl-film-h" id="clf-h">Inside the library</h2>
-      <p>The official IIMB library film: reading rooms under Doshi’s concrete beams, yellow armchairs, a sunken court.</p>
-    </div>
-    <button class="cl-film-btn" type="button" data-cl-film-btn aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Pause film</span></button>
-  </div>
-  <p class="wrap src cl-film-src">Film: IIM Bangalore, from the <a class="ulink" href="https://www.iimb.ac.in/">iimb.ac.in homepage</a>.</p>
-</section>
-
-<section class="section cm-exp" id="experience" aria-labelledby="cmx-h">
+<section class="lf-wall" aria-labelledby="lfw-h" data-keep-bg data-lf-wall>
   <div class="wrap">
-    <header class="cm-exp-head">
-      <h2 class="h1" id="cmx-h" data-split>The Student Experience</h2>
-      <p class="dek mute" data-fade>Seven parts of life on campus, from the official Life @IIMB and Student Life pages.</p>
-      <nav class="cm-chips" aria-label="Parts of student life" data-cm-chips></nav>
-    </header>
-    <figure class="cm-exp-fig" data-cm-exp-fig></figure>
-    <div class="cm-mods" data-cm-mods></div>
-    <p class="src cm-exp-src" data-cm-exp-src></p>
+    <div class="lf-wall-head">
+      <h2 class="h1" id="lfw-h" data-split>A campus of stone and green</h2>
+      <p class="dek" data-fade>B V Doshi’s courtyards, pergolas and corridors, pinned up like a noticeboard. Open any photograph full size.</p>
+    </div>
+    <ul class="lf-board" data-lf-board></ul>
   </div>
 </section>
 
-<section class="cm-mosaic" aria-labelledby="cmm-h" data-keep-bg>
+<section class="section lf-news" aria-labelledby="lfn-h">
   <div class="wrap">
-    <div class="cm-sec-head">
-      <h2 class="h1" id="cmm-h" data-split>A campus of stone and green</h2>
-      <p class="dek" data-fade>B V Doshi’s courtyards, pergolas and corridors. Open any photograph full size.</p>
+    <div class="lf-news-head">
+      <h2 class="h2" id="lfn-h" data-split>Students in the news</h2>
+      <a class="arrow-link" href="news.html"><span>All stories</span><svg class="ico"><use href="#i-arrow"/></svg></a>
     </div>
-    <ul class="cm-mosaic-grid" data-cm-mosaic></ul>
-  </div>
-</section>
-
-<section class="cm-feature" aria-labelledby="cmfe-h">
-  <div class="wrap cm-feature-in">
-    <div class="cm-feature-pic" data-cm-feature-pic></div>
-    <div class="cm-feature-card">
-      <h2 class="h2" id="cmfe-h">Festivals through the year</h2>
-      <p>More than twenty annual events run through the year, with 96% of students taking part.</p>
-      <ul class="cm-fest" data-cm-fest></ul>
-      <a class="cm-pill" href="#fests"><span>Festivals and annual events</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+    <div class="lf-news-grid" data-lf-stories></div>
   </div>
 </section>
 
@@ -107,6 +139,17 @@
   <div class="wrap cm-green-in">
     <h2 class="h1" id="cmg-h">The green campus</h2>
     <div class="cm-green-nums" data-cm-sust></div>
+  </div>
+</section>
+
+<section class="lf-cta" aria-labelledby="lfc-h" data-keep-bg>
+  <div class="wrap lf-cta-in">
+    <h2 class="lf-cta-h" id="lfc-h" data-split>Come and see it for yourself.</h2>
+    <div class="lf-cta-acts">
+      <a class="cm-pill" href="https://www.iimb.ac.in/campus_tour"><span>Take the campus tour</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="cm-pill ghost" href="programmes.html"><span>Explore programmes</span></a>
+      <a class="cm-pill ghost" href="admissions.html"><span>Admissions 2027</span></a>
+    </div>
   </div>
 </section>
 

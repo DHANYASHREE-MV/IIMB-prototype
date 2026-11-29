@@ -148,3 +148,18 @@ Next: push when the user says "push".
 - 27 Nov (later): user flagged wasted space (empty left column beside tall sections). Sections now: title | text on one row,
   then the 3 photos across the full width (7fr big + 2 stacked; even sections mirrored; row height clamp(340px,30vw,540px)).
   Sticky fix: .cm-alive-l needed align-self:start. Tighter padding on this page's sections. check.mjs 107/107. Not pushed yet.
+
+## 29 Nov 2026 — Campus Life redesigned again: "Life, beyond the classroom" (Dhanya's request, after Stanford/Harvard)
+Files: src/pages/campus.html, assets/js/pages/campus.js, src/css/campus.css (rewritten); data/life.js (+ day, ticker, events, board).
+Order: full-screen official campus film hero with three floating photo stickers (follow the pointer, drift on scroll) + pause
+pill · two-way ticker of campus life (speeds up with scroll) · "We are IIMB" figure cards that reveal a photo on hover ·
+"A day at IIMB" — pinned sideways journey (9 stops, morning → night) with the IIMB sun crossing an arc and the band turning
+from cream to near-black at night (phones: swipe row; labelled as an illustrative day from official photos) · "Find your
+people" — 7 parts of life as a big list + sticky fanned-photo stage (phones: accordion; ids clubs/sport/arts/fests/living/
+food/learn still work and open that part) · library film · festival band (maroon glow + string-light dots, Unmaad/Yamini/
+Eximius list, drag rail of annual-event photos) · films + story slot · "A campus of stone and green" as a pinned-up
+noticeboard of tilted prints (straighten on hover) · students in the news · support cards · green campus · cream closing
+call (campus tour, programmes, admissions). Lightbox on every photo. No new facts; all text official or photo captions.
+Unmaad (1228 px) is no longer stretched full width. Build needed `python -m pip install lxml` on this PC.
+Tests: check.mjs 107/107, nav_links_check 0 problems; headless tours at 1440/1280/390: no errors, no sideways scroll,
+no broken images; reduced motion: no Lenis, film paused, nothing hidden, no pinning.
