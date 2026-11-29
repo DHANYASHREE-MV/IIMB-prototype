@@ -58,10 +58,9 @@
       flush();
       return `<div class="acc-panel" id="acc-p-${ti}" role="tabpanel" aria-labelledby="acc-t-${ti}"${ti ? " hidden" : ""}>${html}${n > LIMIT ? `<button class="acc-more" type="button" data-acc-more>Show all ${n} entries</button>` : ""}</div>`;
     };
-    const items = (t) => t.blocks.filter((b) => b[0] === "li").length || t.blocks.length;
     $("[data-pp-acc-dek]").textContent = ACC.length ? `${ACC.map((t) => t.t).join(", ")}, as listed on ${f.name}’s official IIMB profile.` : "";
     $("[data-pp-acc]").innerHTML = ACC.length
-      ? `<div class="acc-tabs" role="tablist" aria-label="Accomplishments">${ACC.map((t, i) => `<button role="tab" type="button" id="acc-t-${i}" aria-controls="acc-p-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}>${esc(t.t)}<span>${items(t)}</span></button>`).join("")}</div>${ACC.map(panel).join("")}<p class="src">Accomplishments as published on the <a class="ulink" href="${f.url}">official IIMB profile</a> (read 20 November 2026).</p>`
+      ? `<div class="acc-tabs" role="tablist" aria-label="Accomplishments">${ACC.map((t, i) => `<button role="tab" type="button" id="acc-t-${i}" aria-controls="acc-p-${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ""}>${esc(t.t)}</button>`).join("")}</div>${ACC.map(panel).join("")}<p class="src">Accomplishments as published on the <a class="ulink" href="${f.url}">official IIMB profile</a> (read 20 November 2026).</p>`
       : `<p>The official profile lists no accomplishments yet. <a class="ulink" href="${f.url}">See the official IIMB profile</a>.</p>`;
     const tabs = $$(".acc-tabs [role=tab]");
     const pick = (b) => { tabs.forEach((x) => { const on = x === b; x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1; $("#" + x.getAttribute("aria-controls")).hidden = !on; }); if (window.ScrollTrigger) ScrollTrigger.refresh(); };

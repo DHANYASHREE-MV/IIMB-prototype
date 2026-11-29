@@ -2585,6 +2585,27 @@ a.pg-card.ext:hover::after { transform: rotate(-45deg) translateX(3px); }
   .dd-row-d { font-size: .82rem; }
 }
 
+/* ---- zz-nov29.css ---- */
+/* =================================================================== 29 Nov 2026 pass (Dhanya)
+   Programmes "Which path fits where you are": larger programme photographs so the cohorts are visible.
+   Main menu: About and Programmes drawn like Faculty and Admissions (plain headed columns, tools/build_pages.py dropdown_flat). */
+
+/* finder rows: photo on top on phones, a large photo beside the text from 700px */
+.prog-row { grid-template-columns: 1fr; grid-template-areas: "img" "body" "act"; gap: 1rem; }
+.prog-row .pr-img { aspect-ratio: 16 / 10; }
+@media (min-width: 700px) {
+  .prog-row { grid-template-columns: minmax(220px, 38%) 1fr; grid-template-areas: "img body" "img act"; column-gap: clamp(1.2rem, 2.4vw, 2rem); align-items: start; }
+  .prog-row .pr-img { aspect-ratio: 4 / 3; }
+  .prog-row .pr-act { flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
+}
+@media (min-width: 1300px) {
+  .prog-row { grid-template-columns: 20rem 1fr auto; grid-template-areas: "img body act"; }
+  .prog-row .pr-act { flex-direction: column; align-items: flex-end; gap: .9rem; }
+}
+
+/* flat menus: About has three columns of pages, Programmes four short columns */
+.dd-flat-4 .dd-cols { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+
 /* ---- zz-oct28.css ---- */
 /* ==== 28 Oct 2026 review round =========================================================================== */
 

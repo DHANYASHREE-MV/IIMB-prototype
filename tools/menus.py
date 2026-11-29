@@ -179,7 +179,7 @@ FACULTY = [
 # nav key -> (menu, intro line shown in the panel, where the panel's "view all" goes)
 MENUS = {
     "about": (ABOUT, "The institution: governance, policies, life on campus and IIMB's global links.", ("About IIMB", "about.html")),
-    "programmes": (PROGRAMMES, "Programme details. Hover or focus a programme to see its pages; admissions are a separate menu.", ("All programmes", "programmes.html")),
+    "programmes": (PROGRAMMES, "Programme details: degree, undergraduate, certificate and executive programmes. Admissions are a separate menu.", ("All programmes", "programmes.html")),
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
     "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
 }

@@ -182,3 +182,12 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   detail panel (about, focus, themes, link); "Where disciplines meet" is a three-column network (areas | themes | centres)
   with drawn SVG lines that light up on hover (phones: tap-to-highlight chips, no lines); "For researchers" is a red SSRN
   lead card (743) beside toolkit rows (Read / Find data / Collaborate / Train). check.mjs 107/107. Not pushed.
+
+## 29 Nov 2026 (evening) — menus, faculty tabs, finder photos (Dhanya)
+- Faculty profiles: the item counts after the Accomplishments tab names (Research 24, Teaching 1 …) removed (person.js).
+- Main menu: About and Programmes now drawn like Faculty and Admissions — plain headed columns, no side panel
+  (tools/build_pages.py FLAT_MENUS + dropdown_flat). About lists every page of each section (3 columns); Programmes lists
+  the programmes in 4 columns (their sub-pages stay on each programme page). Programmes menu intro text updated.
+- Programmes "Which path fits where you are": programme photos larger (320 px at 1440, 4:3; full width 16:10 on phones;
+  from 1600 px sources). New dated pass src/css/zz-nov29.css.
+- check.mjs 107/107. Not pushed.

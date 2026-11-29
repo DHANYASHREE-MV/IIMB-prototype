@@ -87,12 +87,43 @@ def _dd_img(key):
             f'sizes="(min-width: 1240px) 30vw, 1px" width="800" height="500" loading="lazy" decoding="async" alt=""></span>')
 
 
+# 29 Nov 2026 (Dhanya): About and Programmes drawn like Faculty and Admissions — plain headed columns of links, no side
+# panel. About lists every page of each section in its column; Programmes lists the programmes (their sub-pages are on
+# each programme page).
+FLAT_MENUS = {"about": "pages", "programmes": "links"}
+
+
+def dropdown_flat(key, label):
+    groups, intro, (all_t, all_h) = MENUS[key]
+    e = html.escape
+    cols = []
+    for g in groups:
+        items = []
+        for link in g["links"]:
+            t, h = link[0], link[1]
+            pages = link[2] if len(link) >= 3 else []
+            meta = link[3] if len(link) == 4 else {}
+            if FLAT_MENUS[key] == "pages" and pages:
+                first = meta.get("first", t)
+                items.append(f'<li>{_a(first, h)}</li>')
+                items += [f'<li>{_a(st, sh)}</li>' for st, sh in pages]
+            else:
+                items.append(f'<li>{_a(t, h)}</li>')
+        cols.append(f'<div class="dd-col"><p class="dd-h">{e(g["h"])}</p><ul>{"".join(items)}</ul></div>')
+    return (f'<div class="dd dd-flat-{len(cols)}" id="dd-{key}" data-dd-panel>'
+            f'<div class="wrap dd-in"><div class="dd-intro"><p class="dd-title">{e(label)}</p><p class="dd-lede">{e(intro)}</p>'
+            f'<a class="dd-all" href="{e(all_h)}"><span>{e(all_t)}</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>'
+            f'<div class="dd-cols">{"".join(cols)}</div></div></div>')
+
+
 def dropdown(key, label):
     """A mega-menu panel after the official iimb.ac.in menu (tools/menus.py).
     Links with sub-pages show them in a side panel; links that also carry a description and a photograph
     (About) are drawn as larger rows, and their side panel leads with the photograph."""
     groups, intro, (all_t, all_h) = MENUS[key]
     e = html.escape
+    if key in FLAT_MENUS:
+        return dropdown_flat(key, label)
     subs, cols = [], []
     rich = any(len(link) == 4 for g in groups for link in g["links"])
     for gi, g in enumerate(groups):

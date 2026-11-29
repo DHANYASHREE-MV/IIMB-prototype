@@ -12,7 +12,7 @@
   const row = (p) => {
     const on = state.cmp.includes(p.id);
     return `<li class="prog-row" data-key="${p.id}">
-      <a class="pr-img" href="${u.prog(p.id)}" tabindex="-1" aria-hidden="true">${J.img(p.img, { want: 800, sizes: "(min-width: 1000px) 220px, 34vw", alt: "" })}</a>
+      <a class="pr-img" href="${u.prog(p.id)}" tabindex="-1" aria-hidden="true">${J.img(p.img, { want: 1600, sizes: "(min-width: 1000px) 340px, (min-width: 700px) 40vw, 92vw", alt: "" })}</a>
       <div class="pr-body">
         <p class="pr-top"><span class="pr-code">${esc(p.short)}</span><span class="pr-level">${esc(p.level)}</span></p>
         <h3 class="pr-name"><a href="${u.prog(p.id)}">${esc(p.name)}</a></h3>
