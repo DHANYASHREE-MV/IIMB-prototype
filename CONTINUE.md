@@ -217,3 +217,11 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Styles in src/css/zz-nov30.css. Pushed 30 Nov.
 - Later on 30 Nov: the faculty strip ("109 faculty, 11 areas") removed from the home page entirely (markup, script
   and its zz-nov30 styles). People and Ideas is now the heading plus the three spotlights. Pushed 30 Nov.
+
+## 30 Nov 2026 — Footer icons and Campus Life support section (Dhanya)
+- Footer social icons: on hover the icon went white on white (.site-footer a:hover overrode .social a:hover). The icon
+  is now red on the white circle (assets/css/journal.css, line 295).
+- Campus Life "Resources to help you thrive": the arched white cards (too close to IIM Ahmedabad's site) replaced by a
+  white band with the heading and one large photograph on the left (sticky) and a list of the five resources on the
+  right; pointing at a row swaps the photograph, underlines the row in red and fills its arrow box. On phones each row
+  has a small square photo. Styles: .cs-* in src/css/campus.css; script in assets/js/pages/campus.js. Pushed 30 Nov.

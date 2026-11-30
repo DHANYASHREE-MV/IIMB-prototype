@@ -253,27 +253,45 @@
 .cm-card:hover .h4 { color: var(--red); }
 .cm-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
-/* ---- resources to help you thrive: cards with an arched photograph */
-.cl-support { background: var(--burgundy-ink); color: var(--white); padding-block: clamp(3rem, 2rem + 3vw, 5.5rem); scroll-margin-top: calc(var(--header-h) + 20px); }
-.cl-support-head { display: grid; justify-items: center; text-align: center; gap: 1rem; margin-bottom: var(--s4); }
-.cl-support-head .dek { color: var(--mute-on-burgundy); max-width: 44ch; }
-.cl-support-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.cl-support-list li { display: grid; }
-.cl-sup { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; padding: 12px 12px 1.3rem; background: var(--white); color: var(--ink); text-decoration: none; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
-.cl-sup-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 999px 999px 0 0; background: var(--cream); }
-.cl-sup-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
-.cl-sup-t { display: grid; gap: .45rem; align-content: start; padding-inline: .3rem; }
-.cl-sup-t .h4 { margin: 0; transition: color .3s; }
-.cl-sup-d { font-size: .93rem; line-height: 1.45; color: var(--mute); }
-.cl-sup-go { display: inline-flex; align-items: center; gap: .45rem; padding-inline: .3rem; font: 650 .8rem/1 var(--f-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--red); }
-.cl-sup-go .ico { width: 15px; height: 15px; transition: transform .4s var(--ease); }
-.cl-sup:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -34px rgba(0, 0, 0, .7); }
-.cl-sup:hover .h4 { color: var(--red); }
-.cl-sup:hover .cl-sup-img img { transform: scale(1.06); }
-.cl-sup:hover .cl-sup-go .ico { transform: translateX(4px); }
-.cl-sup:focus-visible { outline: 3px solid var(--white); outline-offset: 4px; }
-@media (min-width: 640px) { .cl-support-list { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .cl-support-list { grid-template-columns: repeat(5, 1fr); } }
+/* ---- resources to help you thrive (30 Nov 2026): a list beside one large photograph that follows the row you point at */
+.cs { background: var(--white); color: var(--ink); padding-block: clamp(3.5rem, 2rem + 4vw, 6.5rem); scroll-margin-top: calc(var(--header-h) + 20px); }
+.cs-grid { display: grid; gap: var(--s4) var(--g); }
+.cs-side { display: grid; gap: 1rem; align-content: start; }
+.cs-k { margin: 0; font: 650 .74rem/1 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.cs-side .h1 { margin: 0; font-size: clamp(2.3rem, 1.6rem + 2.4vw, 3.8rem); line-height: 1.02; }
+.cs-side .dek { margin: 0; color: var(--mute); max-width: 40ch; }
+.cs-stage { display: none; }
+.cs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
+.cs-list li { border-bottom: 1px solid var(--rule-strong); }
+.cs-row { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.1rem 0; text-decoration: none; color: inherit; }
+.cs-thumb { display: block; width: 72px; aspect-ratio: 1; overflow: hidden; background: var(--cream); }
+.cs-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cs-t { display: grid; gap: .35rem; }
+.cs-n { font: 600 clamp(1.15rem, 1rem + .6vw, 1.6rem)/1.2 var(--f-display); transition: color .3s; }
+.cs-d { font-size: .93rem; line-height: 1.5; color: var(--mute); }
+.cs-ar { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule-strong); color: var(--red); transition: background .3s, color .3s, border-color .3s, transform .45s var(--ease); }
+.cs-ar .ico { width: 18px; height: 18px; }
+.cs-row:hover .cs-n, .cs-row:focus-visible .cs-n { color: var(--red); }
+.cs-row:hover .cs-ar, .cs-row:focus-visible .cs-ar { background: var(--red); border-color: var(--red); color: var(--white); }
+.cs-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (min-width: 1000px) {
+  .cs-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 5vw, 6rem); align-items: start; }
+  .cs-side { position: sticky; top: calc(var(--header-h) + 2rem); }
+  .cs-stage { display: block; position: relative; aspect-ratio: 3 / 2; margin-top: .8rem; overflow: hidden; background: var(--cream-2); }
+  .cs-pic { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
+  .cs-pic.on { opacity: 1; transform: none; }
+  .cs-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .cs-list { margin-top: .4rem; }
+  .cs-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; padding: 1.8rem 0; }
+  .cs-thumb { display: none; }
+  .cs-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); }
+  .cs-row.on::before { transform: scaleX(1); }
+  .cs-row.on .cs-n { color: var(--red); }
+  .cs-row.on .cs-ar { background: var(--red); border-color: var(--red); color: var(--white); }
+  .cs-t { transition: transform .5s var(--ease); }
+  .cs-row.on .cs-t { transform: translateX(8px); }
+}
+@media (prefers-reduced-motion: reduce) { .cs-pic, .cs-t, .cs-row::before { transition: none; } }
 
 /* ---- the green campus */
 .cm-green { position: relative; display: grid; min-height: clamp(520px, 92vh, 900px); color: var(--white); overflow: hidden; background: var(--ink-2); isolation: isolate; }
