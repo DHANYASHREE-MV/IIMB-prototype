@@ -253,45 +253,38 @@
 .cm-card:hover .h4 { color: var(--red); }
 .cm-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
-/* ---- resources to help you thrive (30 Nov 2026): a list beside one large photograph that follows the row you point at */
-.cs { background: var(--white); color: var(--ink); padding-block: clamp(3.5rem, 2rem + 4vw, 6.5rem); scroll-margin-top: calc(var(--header-h) + 20px); }
-.cs-grid { display: grid; gap: var(--s4) var(--g); }
-.cs-side { display: grid; gap: 1rem; align-content: start; }
-.cs-k { margin: 0; font: 650 .74rem/1 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
-.cs-side .h1 { margin: 0; font-size: clamp(2.3rem, 1.6rem + 2.4vw, 3.8rem); line-height: 1.02; }
-.cs-side .dek { margin: 0; color: var(--mute); max-width: 40ch; }
-.cs-stage { display: none; }
-.cs-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
-.cs-list li { border-bottom: 1px solid var(--rule-strong); }
-.cs-row { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.1rem 0; text-decoration: none; color: inherit; }
-.cs-thumb { display: block; width: 72px; aspect-ratio: 1; overflow: hidden; background: var(--cream); }
-.cs-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.cs-t { display: grid; gap: .35rem; }
-.cs-n { font: 600 clamp(1.15rem, 1rem + .6vw, 1.6rem)/1.2 var(--f-display); transition: color .3s; }
-.cs-d { font-size: .93rem; line-height: 1.5; color: var(--mute); }
-.cs-ar { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--rule-strong); color: var(--red); transition: background .3s, color .3s, border-color .3s, transform .45s var(--ease); }
-.cs-ar .ico { width: 18px; height: 18px; }
-.cs-row:hover .cs-n, .cs-row:focus-visible .cs-n { color: var(--red); }
-.cs-row:hover .cs-ar, .cs-row:focus-visible .cs-ar { background: var(--red); border-color: var(--red); color: var(--white); }
-.cs-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-@media (min-width: 1000px) {
-  .cs-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 5vw, 6rem); align-items: start; }
-  .cs-side { position: sticky; top: calc(var(--header-h) + 2rem); }
-  .cs-stage { display: block; position: relative; aspect-ratio: 3 / 2; margin-top: .8rem; overflow: hidden; background: var(--cream-2); }
-  .cs-pic { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .6s var(--ease), transform 1.2s var(--ease); }
-  .cs-pic.on { opacity: 1; transform: none; }
-  .cs-pic img { width: 100%; height: 100%; object-fit: cover; }
-  .cs-list { margin-top: .4rem; }
-  .cs-row { grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; padding: 1.8rem 0; }
-  .cs-thumb { display: none; }
-  .cs-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s var(--ease); }
-  .cs-row.on::before { transform: scaleX(1); }
-  .cs-row.on .cs-n { color: var(--red); }
-  .cs-row.on .cs-ar { background: var(--red); border-color: var(--red); color: var(--white); }
-  .cs-t { transition: transform .5s var(--ease); }
-  .cs-row.on .cs-t { transform: translateX(8px); }
+/* ---- resources to help you thrive (30 Nov 2026, second design): colour-block cards in the palette of "We are IIMB",
+   each with a pinned, tilted print (as on the noticeboard) that straightens and lifts on hover, and a round arrow */
+.cs { background: var(--white); padding-block: clamp(3rem, 2rem + 3vw, 5.5rem); scroll-margin-top: calc(var(--header-h) + 20px); }
+.cs-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cs-c { display: grid; --bg: var(--burgundy); }
+.cs-c:nth-child(5n+2) { --bg: var(--red); }
+.cs-c:nth-child(5n+3) { --bg: var(--burgundy-deep); }
+.cs-c:nth-child(5n+4) { --bg: var(--ink); }
+.cs-c:nth-child(5n+5) { --bg: var(--red); }
+.cs-a { position: relative; display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: 1fr auto; column-gap: 1.1rem; row-gap: 1rem; padding: 1.4rem 1.2rem 1.2rem; background: var(--bg); color: var(--white); text-decoration: none; overflow: hidden; isolation: isolate; }
+.cs-a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .13) 1px, transparent 1.5px) 0 0 / 14px 14px; opacity: .6; }
+.cs-print { position: relative; grid-row: 1 / 3; align-self: start; display: block; padding: 7px 7px 18px; background: var(--white); box-shadow: 0 16px 30px -18px rgba(0, 0, 0, .7); rotate: var(--r); transition: rotate .6s var(--ease), translate .6s var(--ease), scale .6s var(--ease); }
+.cs-print .lf-pin { top: -6px; width: 13px; height: 13px; margin-left: -6.5px; }
+.cs-img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--cream); }
+.cs-img img { width: 100%; height: 100%; object-fit: cover; }
+.cs-t { display: grid; gap: .5rem; align-content: start; }
+.cs-n { font: 600 clamp(1.2rem, 1rem + .7vw, 1.55rem)/1.15 var(--f-display); }
+.cs-d { font-size: .9rem; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+.cs-go { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding-top: .9rem; border-top: 1px solid rgba(255, 255, 255, .25); font: 650 .76rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; }
+.cs-ar { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .6); transition: background .35s, color .35s, border-color .35s, transform .5s var(--ease); }
+.cs-ar .ico { width: 17px; height: 17px; }
+.cs-a:hover .cs-print, .cs-a:focus-visible .cs-print { rotate: 0deg; translate: 0 -6px; scale: 1.04; }
+.cs-a:hover .cs-ar, .cs-a:focus-visible .cs-ar { background: var(--white); border-color: var(--white); color: var(--bg); transform: rotate(-45deg); }
+.cs-a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (min-width: 640px) { .cs-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) {
+  .cs-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cs-a { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; row-gap: 1.3rem; padding: 2rem 1.3rem 1.3rem; min-height: 520px; }
+  .cs-print { grid-row: auto; width: 82%; justify-self: center; }
+  .cs-img { aspect-ratio: 4 / 3; }
 }
-@media (prefers-reduced-motion: reduce) { .cs-pic, .cs-t, .cs-row::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-print, .cs-ar { transition: none; } }
 
 /* ---- the green campus */
 .cm-green { position: relative; display: grid; min-height: clamp(520px, 92vh, 900px); color: var(--white); overflow: hidden; background: var(--ink-2); isolation: isolate; }

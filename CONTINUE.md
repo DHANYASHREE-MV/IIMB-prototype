@@ -225,3 +225,7 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   white band with the heading and one large photograph on the left (sticky) and a list of the five resources on the
   right; pointing at a row swaps the photograph, underlines the row in red and fills its arrow box. On phones each row
   has a small square photo. Styles: .cs-* in src/css/campus.css; script in assets/js/pages/campus.js. Pushed 30 Nov.
+- Later on 30 Nov: the list design for "Resources to help you thrive" looked too plain against the rest of the page, so it
+  became five colour-block cards in the "We are IIMB" palette (burgundy, red, deep burgundy, black, red, with a faint dot
+  pattern), each with a pinned, tilted print like the noticeboard that straightens and lifts on hover, and a round arrow
+  that fills white. 5 across on desktop, 2 on tablets, 1 on phones (print beside the text). Pushed 30 Nov.

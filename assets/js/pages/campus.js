@@ -88,16 +88,12 @@
     const stories = I.news.filter((n) => n.category === "Students").slice(0, 4);
     $("[data-lf-stories]").innerHTML = stories.map((n) => `<a class="cm-card" href="${u.story(n.id)}">${n.image ? `<span class="plate cm-card-img">${J.newsImg(n)}</span>` : `<span class="plate cm-card-img date-plate"><span class="dp-d">${+n.date.slice(8)}</span><span class="dp-m">${J.months[+n.date.slice(5, 7) - 1]} ${n.date.slice(0, 4)}</span></span>`}<span class="cm-card-t"><span class="cm-tag">News · Students</span><span class="h4">${esc(n.title)}</span><span class="small mute">${J.date(n.date)}</span></span></a>`).join("");
 
-    /* student support: a list beside one large photograph that follows the row you point at */
-    const supImg = (i, want, sizes) => J.photo(SUPPORT_IMG[i]) ? J.img(SUPPORT_IMG[i], { want, sizes, alt: "" }) : "";
-    $("[data-cs-stage]").innerHTML = L.support.map((s, i) => `<span class="cs-pic${i === 0 ? " on" : ""}">${supImg(i, 1600, "(min-width: 1000px) 40vw, 1px")}</span>`).join("");
-    $("[data-cl-support]").innerHTML = L.support.map((s, i) => `<li><a class="cs-row${i === 0 ? " on" : ""}" href="${s.u}" data-cs-i="${i}">
-        <span class="cs-thumb" aria-hidden="true">${supImg(i, 400, "96px")}</span>
+    /* student support: colour-block cards (the palette of "We are IIMB") with a tilted print that straightens on hover */
+    const SUP_TILT = [-4, 3, -2.5, 4, -3];
+    $("[data-cl-support]").innerHTML = L.support.map((s, i) => `<li class="cs-c" style="--r:${SUP_TILT[i % SUP_TILT.length]}deg"><a class="cs-a" href="${s.u}">
+        <span class="cs-print" aria-hidden="true"><span class="lf-pin"></span><span class="cs-img">${J.photo(SUPPORT_IMG[i]) ? J.img(SUPPORT_IMG[i], { want: 800, sizes: "(min-width: 1100px) 18vw, (min-width: 640px) 44vw, 40vw", alt: "" }) : ""}</span></span>
         <span class="cs-t"><span class="cs-n">${esc(s.k)}</span><span class="cs-d">${esc(s.d)}</span></span>
-        <span class="cs-ar" aria-hidden="true">${icon("arrow")}</span></a></li>`).join("");
-    { const pics = $$(".cs-pic"), rows = $$(".cs-row");
-      const show = (i) => { pics.forEach((p, j) => p.classList.toggle("on", j === i)); rows.forEach((r, j) => r.classList.toggle("on", j === i)); };
-      rows.forEach((r) => { const i = +r.dataset.csI; r.addEventListener("mouseenter", () => show(i)); r.addEventListener("focus", () => show(i)); }); }
+        <span class="cs-go"><span>Read more</span><span class="cs-ar">${icon("arrow")}</span></span></a></li>`).join("");
 
     $("[data-cm-green-pic]").innerHTML = J.img(L.green.img, { want: 2400, sizes: "100vw", alt: "" });
     $("[data-cm-sust]").innerHTML = `<p class="cm-green-lede">${esc(L.green.lede)}</p>${C.sustainability.map((s) => `<p class="cm-green-n"><span class="num">${esc(s.v)}</span>${esc(s.l)}</p>`).join("")}<p class="small">${esc(C.sustainabilityNote)}</p><p class="src">${J.srcLink("sust", "Sustainability @ IIMB")}. Photograph: IIM Bangalore.</p>`;
@@ -228,7 +224,7 @@
 
     J.batchIn(".vc");
     J.batchIn(".lf-news .cm-card");
-    J.batchIn(".cs-list li");
+    J.batchIn(".cs-grid li");
     g.fromTo("[data-cm-green-pic] img", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: "[data-cm-green]", start: "top bottom", end: "bottom top", scrub: true } });
   }
   J.page(render, intro);
