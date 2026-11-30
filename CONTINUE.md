@@ -215,3 +215,5 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   "By Prof.", Read on iimb.ac.in). Old .ins styles in zz-nov29.css are now unused (.in2-* replaces them).
 - Campus facilities: every tab has an arrow (square box on desktop, red when selected) so the list reads as clickable.
 - Styles in src/css/zz-nov30.css. Pushed 30 Nov.
+- Later on 30 Nov: the faculty strip ("109 faculty, 11 areas") removed from the home page entirely (markup, script
+  and its zz-nov30 styles). People and Ideas is now the heading plus the three spotlights. Pushed 30 Nov.

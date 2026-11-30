@@ -55,20 +55,6 @@
         <h3 class="h3"><a class="draw" href="${u.story(n.id)}">${esc(n.title)}</a></h3>
         <p class="small"><a class="ulink" href="${u.person(f.id)}">${esc(f.name)}</a>, ${esc(f.areas.join(", "))}</p>
       </article>`).join("")}`;
-    const pick = ["mukta-kulkarni", "ritwik-banerjee", "spurthy-dharanikota", "m-jayadev", "padmini-srinivasan", "r-srinivasan", "mayank-kumar", "rajeev-r-tripathi", "manaswini-bhalla", "arnab-mukherji", "tarun-jain", "vasanthi-srinivasan", "soham-sahoo", "deepak-malghan"].filter(J.fac).slice(0, 12);
-    $("[data-faces]").innerHTML = `<div class="faces-cap"><p class="h2 faces-h"><span data-count>109</span> faculty, <span data-count>11</span> areas.</p>
-        <div class="faces-nav"><a class="arrow-link" href="faculty.html"><span>Browse the directory</span>${icon("arrow")}</a>
-          <button class="pc-arrow" type="button" data-fr-prev aria-label="Previous faculty">${icon("chev-l")}</button><button class="pc-arrow" type="button" data-fr-next aria-label="Next faculty">${icon("chev-r")}</button></div></div>
-      <ul class="fr-rail" data-fr-rail>${pick.map((id) => { const f = J.fac(id); return `<li class="fr"><a class="fr-a" href="${u.person(id)}">
-        <span class="fr-img">${J.face(id)}</span>
-        <span class="fr-n">${esc(f.name)}</span><span class="fr-r">${esc(f.areas.join(", "))}</span></a></li>`; }).join("")}</ul>`;
-    { const rail = $("[data-fr-rail]"), prev = $("[data-fr-prev]"), next = $("[data-fr-next]");
-      const step = () => { const c = rail.querySelector(".fr"); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : 300; };
-      const sync = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; };
-      prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
-      next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
-      rail.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync(); }
-
 
     /* insights from our faculty (iimb.ac.in homepage) */
     $("[data-insights]").innerHTML = (I.insights || []).map((x) => { const f = J.fac(x.fac); return `<article class="in2">
