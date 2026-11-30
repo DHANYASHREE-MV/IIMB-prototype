@@ -17,3 +17,84 @@
 
 /* flat menus: About has three columns of pages, Programmes four short columns */
 .dd-flat-4 .dd-cols { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }
+
+/* =================================================================== Home (30 Nov 2026, Dhanya)
+   Ideas in Focus without the working-paper list; People and Ideas opens with the faculty strip; new "Insights from our
+   Faculty" (after People and Ideas) and "Our Priorities" (before Campus facilities, redesigned as opening panels);
+   facility tabs without numbers; the campus life button sits under Campus facilities. */
+.essay-feature { border-bottom: 0; padding-bottom: 0; }
+.essay-more { margin-top: var(--s3); }
+
+.faces-top { margin: 0 0 var(--s4); padding: 0 0 var(--s4); border-top: 0; border-bottom: 1px solid var(--rule); }
+
+/* insights from our faculty */
+.ins-grid { display: grid; gap: 12px; margin-bottom: 1.2rem; }
+.ins { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 1.1rem; padding: clamp(1.4rem, 2.4vw, 2.2rem); background: var(--white); border-top: 3px solid var(--red); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.bg-white .ins { background: var(--cream-2); }
+.ins:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -36px rgba(20, 20, 20, .55); }
+.ins.lead { background: var(--burgundy); color: var(--white); }
+.ins-k { margin: 0; display: flex; flex-wrap: wrap; gap: .3rem .8rem; font: 650 .7rem/1.3 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.ins-j { color: var(--mute); letter-spacing: .04em; text-transform: none; font-weight: 600; font-size: .8rem; font-style: italic; }
+.ins.lead .ins-k { color: #f0b0b0; }
+.ins.lead .ins-j { color: var(--mute-on-burgundy); }
+.ins-t { margin: 0; font: 600 clamp(1.3rem, 1rem + .9vw, 1.75rem)/1.2 var(--f-display); }
+.ins.lead .ins-t { font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.5rem); }
+.ins-t a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
+.ins-t a:hover, .ins-t a:focus-visible { background-size: 100% 1px; }
+.ins-by { display: flex; align-items: center; gap: .9rem; padding-top: 1rem; border-top: 1px solid var(--rule); text-decoration: none; color: inherit; }
+.ins.lead .ins-by { border-top-color: rgba(255, 255, 255, .25); }
+.ins-face { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 50%; overflow: hidden; display: block; }
+.ins-face img { width: 100%; height: 100%; object-fit: cover; }
+.ins-by > span { display: grid; gap: .15rem; }
+.ins-n { font: 600 1rem/1.2 var(--f-sans); }
+.ins-r { font-size: .84rem; opacity: .75; }
+.ins-by:hover .ins-n { text-decoration: underline; text-underline-offset: 3px; }
+.ins-go { justify-self: start; display: inline-flex; align-items: center; gap: .45rem; font: 650 .78rem/1 var(--f-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--red); text-decoration: none; }
+.ins.lead .ins-go { color: var(--white); }
+.ins-go .ico { width: 15px; height: 15px; transition: transform .4s var(--ease); }
+.ins-go:hover .ico { transform: translate(3px, -3px); }
+@media (min-width: 900px) { .ins-grid { grid-template-columns: 5fr 3.5fr 3.5fr; } }
+
+/* our priorities: opening panels on a maroon band */
+.priorities { background: var(--burgundy-ink); color: var(--white); }
+.pri-head { display: grid; gap: 1rem; margin-bottom: var(--s4); }
+.pri-head .h1 { margin: 0; color: var(--white); }
+.pri-head .dek { margin: 0; color: var(--mute-on-burgundy); max-width: 40ch; }
+@media (min-width: 1000px) { .pri-head { grid-template-columns: 7fr 5fr; align-items: end; column-gap: clamp(2rem, 5vw, 5rem); } }
+.pri { list-style: none; margin: 0 0 1.2rem; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.pri-p { position: relative; flex: 0 0 88px; overflow: hidden; transition: flex-basis .7s var(--ease), flex-grow .7s var(--ease); }
+.pri-p.on { flex-basis: 380px; }
+.pri-a { position: absolute; inset: 0; display: block; color: var(--white); text-decoration: none; outline: none; }
+.pri-img { position: absolute; inset: 0; }
+.pri-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease); }
+.pri-p.on .pri-img img { transform: scale(1); }
+.pri-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 8, 8, .25) 0%, rgba(20, 8, 8, .55) 50%, rgba(40, 6, 6, .92) 100%); transition: background .6s; }
+.pri-p:not(.on) .pri-shade { background: rgba(40, 6, 6, .72); }
+.pri-txt { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: .7rem; padding: 1.4rem 1.4rem 1.5rem; border-left: 4px solid var(--red); }
+.pri-k { font: 600 clamp(1.35rem, 1.1rem + .8vw, 2rem)/1.1 var(--f-display); }
+.pri-d, .pri-go { opacity: 0; transform: translateY(12px); transition: opacity .4s, transform .6s var(--ease); }
+.pri-p.on .pri-d, .pri-p.on .pri-go { opacity: 1; transform: none; transition-delay: .25s; }
+.pri-d { font: 400 1rem/1.55 var(--f-serif); max-width: 46ch; color: rgba(255, 255, 255, .92); }
+.pri-go { justify-self: start; display: inline-flex; align-items: center; gap: .45rem; font: 650 .78rem/1 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; padding-bottom: .2rem; border-bottom: 1px solid currentColor; }
+.pri-go .ico { width: 14px; height: 14px; }
+.pri-a:focus-visible { box-shadow: inset 0 0 0 3px var(--white); }
+.pri-p:not(.on) .pri-d { display: none; }
+@media (min-width: 900px) {
+  .pri { flex-direction: row; height: clamp(440px, 38vw, 560px); }
+  .pri-p { flex: 1 1 0; min-width: 0; }
+  .pri-p.on { flex: 4.2 1 0; }
+  .pri-p:not(.on) .pri-txt { padding: 1.2rem 1rem 1.4rem; }
+  .pri-p:not(.on) .pri-k { font-size: 1.15rem; writing-mode: vertical-rl; transform: rotate(180deg); justify-self: start; white-space: nowrap; }
+  .pri-p:not(.on) .pri-go { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pri-p, .pri-img img, .pri-d, .pri-go { transition: none; } }
+
+/* campus facilities: no numbers; the campus life button below */
+.fx-n { display: none; }
+.fac-cta { display: flex; justify-content: center; margin: var(--s4) 0 var(--s3); }
+.close-actions { justify-content: center; }
+@media (max-width: 899px) {
+  .pri-p:not(.on) .pri-txt { padding: 0 1.1rem; top: 0; align-content: center; }
+  .pri-p:not(.on) .pri-k { font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pri-p:not(.on) .pri-go { display: none; }
+}

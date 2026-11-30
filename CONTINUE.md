@@ -191,3 +191,19 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Programmes "Which path fits where you are": programme photos larger (320 px at 1440, 4:3; full width 16:10 on phones;
   from 1600 px sources). New dated pass src/css/zz-nov29.css.
 - check.mjs 107/107. Not pushed.
+
+## 30 Nov 2026 — Home page pass (Dhanya)
+- Ideas in Focus: "Latest working papers" list removed (link "Research at IIMB" instead).
+- People and Ideas: the faculty photo strip with "109 faculty, 11 areas" now sits at the top, before the spotlights.
+- New "Insights from our Faculty" after People and Ideas: the three journal articles featured on the iimb.ac.in homepage
+  (Levasseur, Bellamkonda, Yadav; data IIMB.insights in data/institute.js; portraits from IIMB.portraits; links to the
+  official node pages; "View all" -> page.html?id=iimb-research).
+- New "Our Priorities" before Campus facilities: the five themes from the iimb.ac.in homepage (text verbatim, IIMB.priorities),
+  redesigned as opening panels on a maroon band (desktop: horizontal accordion; phones: stacked, one open). Official
+  images; Nation Building downloaded to assets/img/home/priority-nation.jpg; Innovation uses a still of the official
+  YouTube film (priority-innovation.jpg). The official carousel has no links; ours go to matching in-site pages.
+- Campus facilities: numbers removed from the tabs; Sports now uses the official homepage photo (sport, 1600 px) and
+  Music Room the official Dhwani photo (life-dhwani, 1000 px); the official site has no larger versions of the
+  auditorium (782 px), cafeteria (1185 px) or room photos. "Explore campus life" button below the section.
+- Closing band: "See campus life" button removed.
+- Styles in src/css/zz-nov29.css. check.mjs 107/107. Pushed 30 Nov.

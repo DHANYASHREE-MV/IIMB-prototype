@@ -12,13 +12,13 @@ IIMB.facilitiesHome = [
     d: "The library is home to an exceptional collection of world-class books by renowned authors, a rarity in most institutions." },
   { k: "Auditorium", img: "life-audit", u: "campus.html#learn",
     d: "IIM Bangalore boasts one of the finest auditoriums for teaching of all kinds, offering a top-notch learning environment." },
-  { k: "Sports Facilities", img: "life-basketball", u: "campus.html#sport",
+  { k: "Sports Facilities", img: "sport", u: "campus.html#sport",
     d: "With a strong focus on the overall development of the student’s personality, IIMB has robust sporting infrastructure: soccer, cricket, tennis, basketball, volleyball, throwball, badminton and indoor games." },
   { k: "Student Accommodation", img: "life-room", u: "campus.html#living",
     d: "Student accommodation at IIMB offers comfort and community, a nurturing environment that supports every student’s intellectual journey." },
   { k: "Cafeteria", img: "life-dining", u: "campus.html#food",
     d: "The IIMB Cafeteria caters to a diverse spectrum of palates, and student services ensure that every need, academic or personal, is met with care." },
-  { k: "Music Room", img: "life-music", u: "campus.html#arts",
+  { k: "Music Room", img: "life-dhwani", u: "campus.html#arts",
     d: "IIMB values music deeply, guiding students in playing instruments and in using music to cultivate calm." }
 ];
 

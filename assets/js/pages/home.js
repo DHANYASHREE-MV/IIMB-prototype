@@ -40,9 +40,6 @@
         <p class="dek">${esc(e.standfirst || "")}</p>
         <a class="arrow-link" href="${u.story(e.id)}"><span>Read the story</span>${icon("arrow")}</a>
       </div>`;
-    const wps = I.publications.workingPapers.slice(0, 5);
-    $("[data-wp-note]").textContent = I.publications.wpSeries.text;
-    $("[data-papers]").innerHTML = wps.map((p) => `<li><a class="index-row" href="${p.url}"><span class="n">WP ${p.no}</span><span class="t" data-no-i18n>${esc(p.title)}</span><span class="d"><span data-no-i18n>${esc(p.authors)}</span> · ${p.year} · <span class="ext">iimb.ac.in</span></span></a></li>`).join("");
 
     /* people and ideas */
     const yay = J.fac("sai-yayavaram"), gd = J.fac("gopal-das"), ad = J.fac("anirudh-dhawan");
@@ -63,9 +60,28 @@
       <ul class="face-row" data-stagger>${pick.map((id) => { const f = J.fac(id); return `<li><a href="${u.person(id)}" title="${esc(f.name)}">${J.face(id)}<span class="fr-name">${esc(f.name)}</span></a></li>`; }).join("")}</ul>`;
 
 
+    /* insights from our faculty (iimb.ac.in homepage) */
+    $("[data-insights]").innerHTML = (I.insights || []).map((x, i) => { const f = J.fac(x.fac); return `<article class="ins${i === 0 ? " lead" : ""}">
+        <p class="ins-k"><span>Journal article</span><span class="ins-j">${esc(x.journal)}</span></p>
+        <h3 class="ins-t"><a href="${x.u}">${esc(x.t)}</a></h3>
+        ${f ? `<a class="ins-by" href="${u.person(f.id)}">${J.face(f.id, { cls: "ins-face" })}<span><span class="ins-n">Prof. ${esc(f.name)}</span><span class="ins-r">${esc(f.areas.join(", "))}</span></span></a>` : ""}
+        <a class="ins-go" href="${x.u}" aria-label="Read on iimb.ac.in: ${esc(x.t)}"><span>Read on iimb.ac.in</span>${icon("arrow-up")}</a>
+      </article>`; }).join("");
+
+    /* our priorities: five panels; the one you point at (or tap) opens */
+    const PR = I.priorities || [];
+    $("[data-pri]").innerHTML = PR.map((p, i) => `<li class="pri-p${i === 0 ? " on" : ""}" style="--i:${i}">
+        <${p.u ? `a href="${p.u}"` : "div"} class="pri-a" data-pri-i="${i}"${p.u ? "" : ' tabindex="0"'}>
+          <span class="pri-img"><img src="${p.img}" alt="" loading="lazy" decoding="async"></span>
+          <span class="pri-shade" aria-hidden="true"></span>
+          <span class="pri-txt"><span class="pri-k">${esc(p.k)}</span><span class="pri-d">${esc(p.d)}</span>${p.u ? `<span class="pri-go">Learn more ${icon("arrow")}</span>` : ""}</span>
+        </${p.u ? "a" : "div"}></li>`).join("");
+    const priOpen = (i) => $$(".pri-p").forEach((li, j) => li.classList.toggle("on", j === i));
+    $$("[data-pri-i]").forEach((a) => { const i = +a.dataset.priI; a.addEventListener("mouseenter", () => priOpen(i)); a.addEventListener("focus", () => priOpen(i)); a.addEventListener("click", (e) => { if (matchMedia("(hover: none)").matches && !a.closest(".pri-p").classList.contains("on")) { e.preventDefault(); priOpen(i); } }); });
+
     /* campus facilities: a list that drives one large photograph (tabs; advances on its own while in view) */
     const FX = I.facilitiesHome || [];
-    $("[data-fx-list]").innerHTML = FX.map((f, i) => `<button class="fx-tab" type="button" role="tab" id="fx-t${i}" aria-controls="fx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="fx-n num">${String(i + 1).padStart(2, "0")}</span><span class="fx-k">${esc(f.k)}</span><i class="fx-bar" aria-hidden="true"></i></button>`).join("");
+    $("[data-fx-list]").innerHTML = FX.map((f, i) => `<button class="fx-tab" type="button" role="tab" id="fx-t${i}" aria-controls="fx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="fx-k">${esc(f.k)}</span><i class="fx-bar" aria-hidden="true"></i></button>`).join("");
     $("[data-fx-stage]").innerHTML = FX.map((f, i) => `<figure class="fx-slide${i === 0 ? " on" : ""}" id="fx-p${i}" role="tabpanel" aria-labelledby="fx-t${i}"${i === 0 ? "" : " hidden"}>
       <span class="fx-img">${J.img(f.img, { want: 1600, sizes: "(min-width: 900px) 58vw, 100vw" })}</span>
       <figcaption><h3>${esc(f.k)}</h3><p>${esc(f.d)}</p><a href="${f.u}">${f.u.startsWith("page.html") ? "The library pages" : "More on Campus Life"}${icon("arrow")}</a></figcaption>

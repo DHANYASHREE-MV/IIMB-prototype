@@ -403,3 +403,21 @@ IIMB.industry = {
   partnersSrc: "about",
   contact: { general: "info@iimb.ac.in", phone: "+91 80 2699 3000", comms: "communications@iimb.ac.in" }
 };
+
+/* ---------------------------------------------------------------- Home: Insights from our Faculty and Our Priorities
+   From the iimb.ac.in homepage (read 30 November 2026). Insights: the three journal articles featured there, each with its
+   official page; authors are IIMB faculty (portraits from IIMB.portraits). Priorities: the five themes of the "Our
+   Priorities" carousel, text verbatim; the official carousel has no links, so links here go to this site's matching pages. */
+IIMB.sources.iimbHome = { t: "iimb.ac.in homepage", u: "https://www.iimb.ac.in/" };
+IIMB.insights = [
+  { fac: "ludvig-levasseur", t: "Different strokes for different folks? Cross-disciplinary syntheses and directions on growth", journal: "The Journal of Technology Transfer", u: "https://www.iimb.ac.in/node/14841" },
+  { fac: "neha-bellamkonda", t: "Why Your Change Champions Are Burning Out: CARE Framework for Emotionally Sustainable Change", journal: "Organizational Dynamics", u: "https://www.iimb.ac.in/node/14837" },
+  { fac: "sandeep-yadav", t: "Unpacking the Speed of MNE Internationalization: Theoretical Insights and Future Directions", journal: "Journal of Business Research", u: "https://www.iimb.ac.in/node/14826" }
+];
+IIMB.priorities = [
+  { k: "Nation Building", d: "Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.", img: "assets/img/home/priority-nation.jpg", u: "about.html" },
+  { k: "Sustainability", d: "Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.", img: "assets/img/sustainability-800.jpg", u: "about.html#sustainability" },
+  { k: "Innovation & Entrepreneurship", d: "Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs.", img: "assets/img/home/priority-innovation.jpg", u: "centre.html?id=nsrcel", credit: "Still from IIMB’s official film" },
+  { k: "Women Leadership", d: "With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.", img: "assets/img/women-leadership-800.jpg" },
+  { k: "Inclusion & Diversity", d: "Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.", img: "assets/img/diversity-800.jpg", u: "page.html?id=office-of-diversity-and-inclusion" }
+];
