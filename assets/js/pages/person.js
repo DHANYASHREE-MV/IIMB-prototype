@@ -25,7 +25,7 @@
     $("[data-pp-name]").textContent = f.name;
     try { const r = new URL(document.referrer); if (r.origin === location.origin && /faculty\.html$/.test(r.pathname)) $$("[data-pp-back]").forEach((a) => (a.href = "faculty.html" + r.search + r.hash)); } catch (_) {}
     $("[data-pp-title]").textContent = f.title;
-    $("[data-pp-areas]").innerHTML = f.areas.map((a) => `<li><a class="chip" href="faculty.html?area=${J.slug(a)}">${esc(a)}</a></li>`).join("");
+    $("[data-pp-areas]").innerHTML = f.areas.map((a) => `<li><span class="pp-area">${esc(a)}</span></li>`).join("");
     const roles = rolesOf(f);
     $("[data-pp-roles]").innerHTML = roles.map((r) => `<li>${r.u ? `<a class="ulink" href="${r.u}">${esc(r.t)}</a>` : esc(r.t)}</li>`).join("");
     $("[data-pp-contact]").innerHTML = `${f.email ? `<a class="arrow-link" href="mailto:${f.email}">${icon("mail")}<span>${esc(f.email)}</span></a>` : ""}<a class="arrow-link" href="${f.url}"><span>Official IIMB profile</span>${icon("arrow-up")}</a>`;

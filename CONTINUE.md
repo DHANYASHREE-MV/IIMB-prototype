@@ -229,3 +229,20 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   became five colour-block cards in the "We are IIMB" palette (burgundy, red, deep burgundy, black, red, with a faint dot
   pattern), each with a pinned, tilted print like the noticeboard that straightens and lifts on hover, and a round arrow
   that fills white. 5 across on desktop, 2 on tablets, 1 on phones (print beside the text). Pushed 30 Nov.
+- Menus (30 Nov): every red column heading in the About, Programmes, Admissions and Faculty menus is .72rem
+  (11.5 px) with .06em letter-spacing; columns use CSS subgrid so the headings and their rules sit on one line across a
+  row even when one heading wraps ("Degree-Granting Programmes" at 1280 px). Rules at the end of zz-nov30.css. Not pushed.
+- Faculty profiles (30 Nov): the academic area under the title is a plain label (.pp-area, cream with a red square),
+  no longer a link to the directory, on every person page. Not pushed.
+- 30 Nov: a shared redesign of page.html was started and REVERTED at Dhanya's request ("don't change anything existing
+  design, only do changes wt i hv asked"): it would have restyled all 565 in-site pages. Any redesign of the 30
+  dropdown sub-pages must be scoped to those pages only. Faculty area label + menu heading alignment pushed 30 Nov.
+- 30 Nov: the 30 pages linked from the main menus redesigned, scoped to those pages only (page.js sets .pg30 when the
+  page's link is in a header dropdown; every rule in src/css/zz-pg30.css starts with .pg30; other in-site pages keep the
+  21 Nov design and side list). Maroon hero with dot texture and a framed, tilted photograph (page photo, programme
+  photo, or an official campus photo per section); the page's sections as chips; one-column body on white;
+  link-only paragraphs/lists as tiles with an arrow box; e-mail/phone lines as a contact card; official card lists as
+  a photo grid (Areas) or tiles (Policies); PDFs as cards with a red PDF mark; gallery as prints; Chairperson's
+  Message as a letter; admissions-* pages open with colour-block facts (data/admissions.js, progOfficial) and the four
+  steps (progSteps) plus buttons; "More in <menu column>" cards with "You are here" replace the side list. Pushed 30 Nov.
+

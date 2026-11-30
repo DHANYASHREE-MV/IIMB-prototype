@@ -39,3 +39,13 @@
   .fx-tab:hover .fx-ar { border-color: var(--red); }
   .fx-tab[aria-selected="true"] .fx-ar { background: var(--red); border-color: var(--red); color: var(--white); transform: none; }
 }
+
+/* menus: every red column heading is the same size and sits on one shared baseline, with its rule aligned across the
+   row, even when one heading wraps (e.g. "Degree-Granting Programmes") */
+.dd-col > .dd-h { font-size: .72rem; line-height: 1.25; letter-spacing: .06em; text-wrap: balance; }
+@supports (grid-template-rows: subgrid) {
+  .dd-cols { grid-auto-rows: auto; }
+  .dd-col { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .dd-col > .dd-h { align-self: end; }
+  .dd-col > ul { align-self: start; align-content: start; }
+}

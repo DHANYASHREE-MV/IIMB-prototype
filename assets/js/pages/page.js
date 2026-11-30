@@ -1,7 +1,12 @@
 /* In-site pages (21 Nov 2026): official iimb.ac.in pages and documents rebuilt in this site's design.
    page.html?id=<slug> loads data/pages/<slug>.js (IIMB.page) before boot; IIMB.pageIndex gives titles, sections and
    parents for the breadcrumb, the section list and the pager. Kinds: html (a page), doc (a PDF as structured text),
-   pages (a designed PDF or flipbook as a page reader). */
+   pages (a designed PDF or flipbook as a page reader).
+   30 Nov 2026: the 30 pages linked from the main menus (and only those; M below) get their own design, class .pg30:
+   a maroon hero with a framed photograph and the page's sections as chips, link-only paragraphs and lists as tiles,
+   contact lines as a contact card, the Chairperson's Message as a letter, admissions pages opening with the
+   programme's facts and four steps, and "More in this section" cards in place of the side list. Every other
+   in-site page keeps the 21 Nov design unchanged. Styles: src/css/zz-pg30.css (all scoped to .pg30). */
 (() => {
   const { I, $, $$, esc, icon } = J;
   const id = J.param("id") || "";
@@ -10,6 +15,11 @@
   const u = (slug) => `page.html?id=${encodeURIComponent(slug)}`;
   const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
   let P = null, lbItems = [], lbAt = 0;
+  // a page linked from the main menus gets the 30 Nov design
+  const M = !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  const SEC_IMG = { about: "gal-pergola", programmes: "ug-walk", admissions: "ug-steps", faculty: "lib-floor" };
+  const LETTERS = new Set(["chairperson-s-message"]);
+  const ADM = { "admissions-pgp": "pgp", "admissions-pgpba": "pgpba", "admissions-epgp": "epgp", "admissions-pgpem": "pgpem", "admissions-pgppm": "pgppm", "admissions-phd": "phd", "admissions-ug": "bsc", "admissions-nsr-predoc": "nsr-predoc" };
 
   /* ------------------------------------------------------------ where this page sits */
   function siblings() {
@@ -86,6 +96,41 @@
       im.addEventListener("click", go); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
     // PDFs open their in-site page where one exists; the rest are marked as documents
     $$("a.pdf", root).forEach((a) => a.insertAdjacentHTML("beforeend", '<span class="pg-pdf">PDF</span>'));
+  }
+
+  /* (menu pages) a paragraph or list item that is only a link becomes a tile; runs of them form one grid */
+  const onlyLink = (el) => { const a = el.querySelector(":scope > a"); return a && el.children.length === 1 && !a.querySelector("img") && clean(el.textContent) === clean(a.textContent) && clean(a.textContent).length > 1 ? a : null; };
+  function tiles(root) {
+    const tile = (a) => { a.classList.add("pg-tile"); const ext = a.classList.contains("ext") || /^https?:/.test(a.getAttribute("href") || ""); a.innerHTML = `<span class="pg-tile-t">${a.innerHTML}</span><span class="pg-tile-ar" aria-hidden="true">${icon(ext ? "arrow-up" : "arrow")}</span>`; };
+    $$("ul, ol", root).forEach((l) => { if (l.closest(".pg-cards, .pg-docs, .pg-pages")) return; const lis = [...l.children]; if (lis.length < 2 || !lis.every((li) => li.tagName === "LI" && onlyLink(li))) return; l.classList.add("pg-tiles"); lis.forEach((li) => tile(onlyLink(li))); });
+    let run = [];
+    const flush = () => { if (!run.length) return; const ul = document.createElement("ul"); ul.className = "pg-tiles"; run[0].before(ul); run.forEach((p) => { const li = document.createElement("li"); const a = onlyLink(p); tile(a); li.appendChild(a); ul.appendChild(li); p.remove(); }); run = []; };
+    [...root.querySelectorAll("p")].forEach((p) => { const a = onlyLink(p); if (a && !(a.getAttribute("href") || "").startsWith("mailto:")) { if (run.length && run[run.length - 1].nextElementSibling !== p) flush(); run.push(p); } else flush(); });
+    flush();
+  }
+  /* (menu pages) lines with an e-mail address or a phone number gather into a contact card */
+  const isContact = (el) => el.tagName === "P" && /\[at\]|@[a-z0-9-]+\.|\b(phone|mobile|tel|telephone|fax|e-?mail|office number)\b|\+91/i.test(el.textContent) && clean(el.textContent).length < 420;
+  function contacts(root) {
+    let run = [];
+    const flush = () => { if (!run.length) return; const box = document.createElement("div"); box.className = "pg-contact"; box.innerHTML = `<p class="pg-contact-k">${icon("mail")}<span>Contact</span></p>`; run[0].before(box); run.forEach((p) => box.appendChild(p)); run = []; };
+    [...root.children].forEach((el) => { if (isContact(el)) run.push(el); else flush(); });
+    flush();
+  }
+  /* (admissions menu pages) the programme's facts and four steps, from data/admissions.js and data/prog-steps.js */
+  function admissions() {
+    const pid = ADM[id]; const box = $("[data-pg-adm]"); if (!pid || !box) return;
+    const A = (I.admissions && I.admissions.progs) || {};
+    const a = A[pid] || A[pid === "bsc" ? "bsc-economics" : pid] || null;
+    const off = (I.progOfficial || {})[pid] || {};
+    const st = (I.progSteps || {})[pid];
+    const prog = J.prog(pid === "bsc" ? "bsc-economics" : pid);
+    const facts = [["Duration", (a && a.duration) || off.dur], ["Eligibility", (a && a.elig) || off.elig], ["Leads to", off.grant], ["Applications", a ? (a.open ? "Open" : "Not open at present") : ""]].filter((f) => f[1]);
+    if (!facts.length && !st) return;
+    box.hidden = false;
+    box.innerHTML = `${facts.length ? `<dl class="pg-adm-facts">${facts.map(([k, v]) => `<div${String(v).length > 42 ? ' class="long"' : ""}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+      ${st ? `<div class="pg-adm-steps"><p class="pg-adm-k">From interest to offer · ${esc(st.t)}</p><ol>${st.steps.map(([h, d], i) => `<li><span class="pg-adm-n">${i + 1}</span><span class="pg-adm-h">${esc(h)}</span><span class="pg-adm-d">${esc(d)}</span></li>`).join("")}</ol>
+        <p class="pg-adm-src">Summarised from the official admission procedure${st.src && IX[st.src] ? `: <a class="ulink" href="${u(st.src)}">${esc(IX[st.src].t)}</a>` : ""}.</p></div>` : ""}
+      <div class="pg-adm-cta">${prog ? `<a class="btn" href="${J.u.prog(prog.id)}">About the programme${icon("arrow")}</a>` : ""}<a class="btn ghost" href="admissions.html">All admissions 2027${icon("arrow")}</a></div>`;
   }
 
   function docTools(root) {
@@ -177,7 +222,14 @@
       body.innerHTML = P.html || "<p>The official page has no further text.</p>";
       if (P.kind === "doc") body.classList.add("pg-doc");
       tabs(body); accordions(body); media(body);
+      if (M && P.kind === "html") { tiles(body); contacts(body); }
+      if (M && LETTERS.has(id)) {
+        body.classList.add("pg-letter");
+        // the official page ends with an icon-font glyph that has no meaning here
+        $$("em", body).forEach((e) => { if (/^[-\s]*$/.test(e.textContent)) e.replaceWith(""); });
+      }
     }
+    if (M) { $("[data-pgv]").classList.add("pg30"); admissions(); }
 
     // side of the hero: the document card, the section's jump list, or the page's photograph
     const used = new Set();
@@ -189,7 +241,7 @@
         <dl><div><dt>Pages</dt><dd class="num">${P.pdf.n}</dd></div><div><dt>File</dt><dd>PDF, ${kb(P.pdf.kb)}</dd></div></dl>
         <a class="btn" data-keep href="${esc(P.pdf.u)}">Download the official PDF${icon("arrow-up")}</a>
         ${P.kind === "doc" ? `<div class="pg-find" data-pg-find role="search"><label for="pg-find-i">Find in this document</label><div class="pg-find-row"><input id="pg-find-i" type="search" autocomplete="off" placeholder="A word or phrase"><button type="button" data-pg-find-prev aria-label="Previous match">${icon("chev-l")}</button><button type="button" data-pg-find-next aria-label="Next match">${icon("chev-r")}</button></div><p class="pg-find-n" data-pg-find-n aria-live="polite"></p></div>` : ""}</div>`;
-    } else if (heads.length >= 3) {
+    } else if (!M && heads.length >= 3) {
       side.innerHTML = `<ul class="pr-keys pg-keys" aria-label="On this page">${heads.slice(0, 7).map((h) => `<li><a href="#${h.id}">${esc(clean(h.textContent))}</a></li>`).join("")}</ul>`;
     } else {
       const prog = P.par && J.prog(P.par);
@@ -200,14 +252,31 @@
         const dup = $$("img", body).find((im) => im.getAttribute("src") === firstImg);
         if (dup && !dup.closest(".pg-cards, .pg-gallery, .pg-docs")) (dup.closest(".pg-fig") || dup).remove();
       }
+      else if (M && J.photo(SEC_IMG[P.sec] || SEC_IMG.about)) side.innerHTML = `<figure class="pg-heroimg">${J.img(SEC_IMG[P.sec] || SEC_IMG.about, { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
       else side.remove();
     }
+    if (M) {
+      const fig = $("[data-pg-side] .pg-heroimg img");
+      if (fig) { const sz = () => { if (fig.naturalWidth && fig.naturalWidth < 520) fig.closest("figure").classList.add("portrait"); }; fig.complete ? sz() : fig.addEventListener("load", sz, { once: true }); }
+      if (heads.length >= 2) { const k = $("[data-pg-keys]"); k.innerHTML = heads.slice(0, 8).map((h) => `<li><a href="#${h.id}">${esc(clean(h.textContent).slice(0, 48))}</a></li>`).join(""); k.hidden = false; }
+      $(".pghead").classList.toggle("has-side", !!$("[data-pg-side]"));
+    }
     if (P.kind === "doc") docTools(body);
-    $$('.pg-keys a, a[href^="#"]', $(".pghead")).forEach((a) => a.addEventListener("click", (e) => { const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); J.scrollTo(t); } }));
+    $$('.pg-keys a, .pg-chips a, a[href^="#"]', $(".pghead")).forEach((a) => a.addEventListener("click", (e) => { const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); J.scrollTo(t); } }));
 
     // the section list beside the text
     const sib = siblings(), nav = $("[data-pg-nav]");
-    if (sib && sib.links.length) {
+    if (M) {
+      nav.remove();
+      if (sib && sib.links.length > 1) {
+        const cur = sib.links.findIndex((l) => l.h === u(id));
+        $("[data-pg-more-sec]").hidden = false;
+        $("[data-pg-more-h]").textContent = `More in ${sib.h}`;
+        $("[data-pg-more]").innerHTML = `<ul class="pg-sibs" data-stagger>${sib.links.slice(0, 24).map((l, i) => i === cur
+          ? `<li><span class="pg-sib on" aria-current="page"><span class="pg-sib-k">You are here</span><span class="pg-sib-t">${esc(l.t)}</span></span></li>`
+          : `<li><a class="pg-sib" href="${esc(l.h)}"><span class="pg-sib-t">${esc(l.t)}</span><span class="pg-sib-ar" aria-hidden="true">${icon("arrow")}</span></a></li>`).join("")}</ul>`;
+      }
+    } else if (sib && sib.links.length) {
       const LIM = 14, cur = sib.links.findIndex((l) => l.h === u(id));
       const list = sib.links.map((l, i) => `<li${i >= LIM && i !== cur ? ' class="more" hidden' : ""}><a href="${esc(l.h)}"${l.h === u(id) ? ' aria-current="page"' : ""}>${esc(l.t)}</a></li>`).join("");
       nav.setAttribute("aria-label", "In this section");
