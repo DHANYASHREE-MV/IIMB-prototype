@@ -56,16 +56,27 @@
         <p class="small"><a class="ulink" href="${u.person(f.id)}">${esc(f.name)}</a>, ${esc(f.areas.join(", "))}</p>
       </article>`).join("")}`;
     const pick = ["mukta-kulkarni", "ritwik-banerjee", "spurthy-dharanikota", "m-jayadev", "padmini-srinivasan", "r-srinivasan", "mayank-kumar", "rajeev-r-tripathi", "manaswini-bhalla", "arnab-mukherji", "tarun-jain", "vasanthi-srinivasan", "soham-sahoo", "deepak-malghan"].filter(J.fac).slice(0, 12);
-    $("[data-faces]").innerHTML = `<p class="faces-cap"><span class="h3"><span data-count>109</span> faculty, <span data-count>11</span> areas.</span> <a class="arrow-link" href="faculty.html"><span>Browse the directory</span>${icon("arrow")}</a></p>
-      <ul class="face-row" data-stagger>${pick.map((id) => { const f = J.fac(id); return `<li><a href="${u.person(id)}" title="${esc(f.name)}">${J.face(id)}<span class="fr-name">${esc(f.name)}</span></a></li>`; }).join("")}</ul>`;
+    $("[data-faces]").innerHTML = `<div class="faces-cap"><p class="h2 faces-h"><span data-count>109</span> faculty, <span data-count>11</span> areas.</p>
+        <div class="faces-nav"><a class="arrow-link" href="faculty.html"><span>Browse the directory</span>${icon("arrow")}</a>
+          <button class="pc-arrow" type="button" data-fr-prev aria-label="Previous faculty">${icon("chev-l")}</button><button class="pc-arrow" type="button" data-fr-next aria-label="Next faculty">${icon("chev-r")}</button></div></div>
+      <ul class="fr-rail" data-fr-rail>${pick.map((id) => { const f = J.fac(id); return `<li class="fr"><a class="fr-a" href="${u.person(id)}">
+        <span class="fr-img">${J.face(id)}</span>
+        <span class="fr-n">${esc(f.name)}</span><span class="fr-r">${esc(f.areas.join(", "))}</span></a></li>`; }).join("")}</ul>`;
+    { const rail = $("[data-fr-rail]"), prev = $("[data-fr-prev]"), next = $("[data-fr-next]");
+      const step = () => { const c = rail.querySelector(".fr"); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 0) : 300; };
+      const sync = () => { prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 4; };
+      prev.addEventListener("click", () => rail.scrollBy({ left: -step(), behavior: "smooth" }));
+      next.addEventListener("click", () => rail.scrollBy({ left: step(), behavior: "smooth" }));
+      rail.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync(); }
 
 
     /* insights from our faculty (iimb.ac.in homepage) */
-    $("[data-insights]").innerHTML = (I.insights || []).map((x, i) => { const f = J.fac(x.fac); return `<article class="ins${i === 0 ? " lead" : ""}">
-        <p class="ins-k"><span>Journal article</span><span class="ins-j">${esc(x.journal)}</span></p>
-        <h3 class="ins-t"><a href="${x.u}">${esc(x.t)}</a></h3>
-        ${f ? `<a class="ins-by" href="${u.person(f.id)}">${J.face(f.id, { cls: "ins-face" })}<span><span class="ins-n">Prof. ${esc(f.name)}</span><span class="ins-r">${esc(f.areas.join(", "))}</span></span></a>` : ""}
-        <a class="ins-go" href="${x.u}" aria-label="Read on iimb.ac.in: ${esc(x.t)}"><span>Read on iimb.ac.in</span>${icon("arrow-up")}</a>
+    $("[data-insights]").innerHTML = (I.insights || []).map((x) => { const f = J.fac(x.fac); return `<article class="in2">
+        <a class="in2-img" href="${x.u}" tabindex="-1" aria-hidden="true">${f ? J.face(f.id) : ""}${f ? `<span class="in2-who"><span class="in2-n">Prof. ${esc(f.name)}</span><span class="in2-r">${esc(f.areas.join(", "))}</span></span>` : ""}</a>
+        <p class="in2-meta"><span class="in2-tag">Journal article</span><span class="in2-j">${esc(x.journal)}</span></p>
+        <h3 class="in2-t"><a href="${x.u}"><span>${esc(x.t)}</span></a></h3>
+        ${f ? `<p class="in2-by">By <a class="ulink" href="${u.person(f.id)}">Prof. ${esc(f.name)}</a></p>` : ""}
+        <a class="in2-go" href="${x.u}" aria-label="Read on iimb.ac.in: ${esc(x.t)}"><span>Read on iimb.ac.in</span>${icon("arrow-up")}</a>
       </article>`; }).join("");
 
     /* our priorities: five panels; the one you point at (or tap) opens */
@@ -81,7 +92,7 @@
 
     /* campus facilities: a list that drives one large photograph (tabs; advances on its own while in view) */
     const FX = I.facilitiesHome || [];
-    $("[data-fx-list]").innerHTML = FX.map((f, i) => `<button class="fx-tab" type="button" role="tab" id="fx-t${i}" aria-controls="fx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="fx-k">${esc(f.k)}</span><i class="fx-bar" aria-hidden="true"></i></button>`).join("");
+    $("[data-fx-list]").innerHTML = FX.map((f, i) => `<button class="fx-tab" type="button" role="tab" id="fx-t${i}" aria-controls="fx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="fx-k">${esc(f.k)}</span><span class="fx-ar" aria-hidden="true">${icon("arrow")}</span><i class="fx-bar" aria-hidden="true"></i></button>`).join("");
     $("[data-fx-stage]").innerHTML = FX.map((f, i) => `<figure class="fx-slide${i === 0 ? " on" : ""}" id="fx-p${i}" role="tabpanel" aria-labelledby="fx-t${i}"${i === 0 ? "" : " hidden"}>
       <span class="fx-img">${J.img(f.img, { want: 1600, sizes: "(min-width: 900px) 58vw, 100vw" })}</span>
       <figcaption><h3>${esc(f.k)}</h3><p>${esc(f.d)}</p><a href="${f.u}">${f.u.startsWith("page.html") ? "The library pages" : "More on Campus Life"}${icon("arrow")}</a></figcaption>

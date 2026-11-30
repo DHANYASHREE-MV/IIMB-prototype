@@ -207,3 +207,11 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   auditorium (782 px), cafeteria (1185 px) or room photos. "Explore campus life" button below the section.
 - Closing band: "See campus life" button removed.
 - Styles in src/css/zz-nov29.css. check.mjs 107/107. Pushed 30 Nov.
+
+## 30 Nov 2026 — Home page, second pass (Dhanya)
+- People and Ideas: "Find an expert" search removed. The faculty strip is now large 4:5 portrait cards (4 across on
+  desktop, sized like Student Achievements) on a scrolling rail with prev/next arrows; name and area under each.
+- Insights from our Faculty: redesigned as three Achievement-style cards (large portrait with name, journal, title,
+  "By Prof.", Read on iimb.ac.in). Old .ins styles in zz-nov29.css are now unused (.in2-* replaces them).
+- Campus facilities: every tab has an arrow (square box on desktop, red when selected) so the list reads as clickable.
+- Styles in src/css/zz-nov30.css. Pushed 30 Nov.
