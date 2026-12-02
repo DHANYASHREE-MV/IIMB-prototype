@@ -296,3 +296,12 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   2026 chart PDF. New sections: IIMB Archives, Collaborations (official GNAM/SMU/Exeter/HBP-Ivey/IISc text + CoBS),
   Equal Opportunity (official ODI text), Policies (8 in-site policy pages). Chairperson and Director use the official
   500 px portraits. Official photos in assets/img/about/off/. Pushed 2 Dec.
+- 2 Dec (fourth pass): About — the section bar is maroon like the "On this page" tag, and lights the tab of the part
+  being read. Hero photo is now the official aerial (aerial-top) so the campus-road photo is not repeated (it stays
+  behind the Vision). B V Doshi as one dark panel: portrait | name, his quote, line | the official film.
+  Accreditation text runs in two columns across the width. Organisational Structure: heading above the photo.
+  Collaborations: official exchange photo (hr-exchange) + the two official graphics (GNAM partners, exchange
+  partner universities; assets/img/about/off/gnam.jpg, partners.jpg) opening full size, then the cards. Equal
+  Opportunity: heading, then text beside the official diversity photo. Policies: an official Photo Gallery image
+  (gal-stair) beside the 8 policy cards (4 x 2). Note: the Architecture collage still uses two Wikimedia photos
+  (pergola, corridor) from before. Pushed 2 Dec.

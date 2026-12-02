@@ -10,10 +10,7 @@
       </div>
     </div>
   </div>
-  <figure class="ab-hero-band" data-intro>
-    <img src="assets/img/about/off/building.jpg" width="1920" height="700" alt="The IIMB campus: the road to the academic blocks under the trees" fetchpriority="high">
-    <figcaption class="caption wrap">The Bannerghatta Road campus. Photograph from the official About IIMB page.</figcaption>
-  </figure>
+  <figure class="ab-hero-band" data-intro data-ab-band></figure>
 </section>
 
 <nav class="ab-tabs" aria-label="About IIMB sections" data-ab-tabs>
@@ -84,6 +81,8 @@
   <div class="wrap"><p class="src" data-tl-src></p></div>
 </section>
 
+<dialog class="ab-lb" data-ab-lb aria-label="Official graphic"><img alt=""><button type="button" class="ab-lb-x" data-ab-lb-x aria-label="Close"><svg class="ico"><use href="#i-close"/></svg></button></dialog>
+
 <dialog class="tl-dlg" data-tl-dlg aria-labelledby="tl-dlg-h">
   <div class="tl-dlg-bar">
     <button type="button" class="tl-dlg-nav" data-tl-prev aria-label="Previous period"><svg class="ico"><use href="#i-chev-l"/></svg></button>
@@ -102,7 +101,13 @@
       <p class="lede" data-arch-lede data-fade></p>
     </div>
     <div class="ab-doshi">
-      <figure class="ab-doshi-ph"><img src="assets/img/about/off/doshi.jpg" width="500" height="500" alt="B V Doshi, the architect of the IIMB campus" loading="lazy"><figcaption>B V Doshi, architect of the campus</figcaption></figure>
+      <figure class="ab-doshi-ph"><img src="assets/img/about/off/doshi.jpg" width="500" height="500" alt="B V Doshi, the architect of the IIMB campus" loading="lazy"></figure>
+      <div class="ab-doshi-t">
+        <p class="ab-k light">The architect</p>
+        <h3 class="ab-doshi-n">B V Doshi</h3>
+        <blockquote class="ab-doshi-q" data-doshi-q></blockquote>
+        <p class="ab-doshi-c">The IIMB campus was designed by celebrated architect B V Doshi. Completed in 1983, the original stone architecture is now complemented by the greenery, just as he had intended.</p>
+      </div>
       <div class="ab-doshi-film" data-doshi-film></div>
     </div>
     <div class="arch-collage">
@@ -176,14 +181,14 @@
     <p class="src">Source: <a class="ulink" href="https://www.iimb.ac.in/about-institute">About IIMB, iimb.ac.in</a>.</p>
   </div>
 </section>
-<section class="section ab-struct" id="structure" aria-labelledby="org-h" data-keep-bg>
-  <figure class="ab-struct-ph"><img src="assets/img/about/off/structure.jpg" width="1920" height="600" alt="IIMB administration staff seated together on the stone steps of the campus" loading="lazy"></figure>
+<section class="section ab-struct" id="structure" aria-labelledby="org-h">
   <div class="wrap ab-struct-in">
     <div><p class="ab-k">Governance</p><h2 class="h1" id="org-h" data-split>Organisational Structure</h2></div>
     <div class="ab-struct-t"><p class="dek">How the Institute is organised, from the Board of Governors and the Director to the Deans, programme offices, centres and administration.</p>
       <a class="btn" href="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Organizational-Chart-2026.pdf" data-keep>View the structure<svg class="ico"><use href="#i-arrow-up"/></svg></a>
       <p class="src">Organisational chart 2026 (PDF) and photograph from the official About IIMB page.</p></div>
   </div>
+  <figure class="ab-struct-ph"><img src="assets/img/about/off/structure.jpg" width="1920" height="600" alt="IIMB administration staff seated together on the stone steps of the campus" loading="lazy"></figure>
 </section>
 
 <section class="section ab-act" id="act" aria-labelledby="act-h">
@@ -207,21 +212,30 @@
 <section class="section ab-collab" id="collaborations" aria-labelledby="col-h">
   <div class="wrap">
     <div class="ab-more-h row"><div><p class="ab-k">Global links</p><h2 class="h1" id="col-h" data-split>Collaborations</h2></div><p class="dek" data-col-lede></p></div>
+    <div class="ab-col-top">
+      <figure class="ab-col-ph" data-col-ph></figure>
+      <div class="ab-col-docs">
+        <p class="ab-k">From the official Collaborations page</p>
+        <button type="button" class="ab-doc" data-ab-doc="assets/img/about/off/gnam.jpg"><img src="assets/img/about/off/gnam.jpg" alt="" loading="lazy"><span class="ab-doc-t">Partners through GNAM</span><span class="ab-doc-d">The network’s member schools, by region. Opens full size.</span></button>
+        <button type="button" class="ab-doc" data-ab-doc="assets/img/about/off/partners.jpg"><img src="assets/img/about/off/partners.jpg" alt="" loading="lazy"><span class="ab-doc-t">Student Exchange Collaborations</span><span class="ab-doc-d">Partner universities, by country. Opens full size.</span></button>
+      </div>
+    </div>
     <div class="ab-col-grid" data-collab></div>
     <p class="src" data-col-src></p>
   </div>
 </section>
 
 <section class="section ab-eo" id="equal-opportunity" aria-labelledby="eo-h">
-  <div class="wrap ab-more-in">
+  <div class="wrap ab-eo-in">
     <div class="ab-more-h"><p class="ab-k">Office of Diversity and Inclusion</p><h2 class="h1" id="eo-h" data-split>Equal Opportunity</h2></div>
     <div class="ab-more-b" data-eo></div>
+    <figure class="ab-eo-ph" data-eo-ph></figure>
   </div>
 </section>
 
 <section class="section ab-pol" id="policies" aria-labelledby="pol-h">
   <div class="wrap">
     <div class="ab-more-h row"><div><p class="ab-k">Rules and policies</p><h2 class="h1" id="pol-h" data-split>Policies</h2></div><p class="dek">The Institute’s policies, each in full on its own page on this site.</p></div>
-    <ul class="ab-pol-grid" data-policies></ul>
+    <div class="ab-pol-wrap"><figure class="ab-pol-ph" data-pol-ph></figure><ul class="ab-pol-grid" data-policies></ul></div>
   </div>
 </section>
