@@ -287,3 +287,12 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   (14), each with its best photograph (1973–1985 uses the sharper archive-inauguration print) and its first entry as
   the headline; the photograph, headline or "N milestones" opens the detailed timeline of that period in a dialog
   (all entries and photographs, previous/next, arrow keys). check.mjs test updated. Pushed 2 Dec.
+- 2 Dec (third pass): About — hero title across the page with lede + figures side by side and the official campus
+  photo (assets/img/about/off/building.jpg) full width; a sticky section bar mirroring the official About tabs (About
+  IIMB, Board, Sustainability, IIMB Archives, Collaborations, Equal Opportunity, Policies). Vision redesigned: vision
+  statement over the campus photo with the official motto shloka card, then Mission / Values / Guiding Principles as
+  three cards. Milestones heading aligned left. Architecture labelled, with B V Doshi's portrait and the official
+  "Walk the talk with Dr. BV Doshi" film. Organisational Structure back, with the official staff photograph and the
+  2026 chart PDF. New sections: IIMB Archives, Collaborations (official GNAM/SMU/Exeter/HBP-Ivey/IISc text + CoBS),
+  Equal Opportunity (official ODI text), Policies (8 in-site policy pages). Chairperson and Director use the official
+  500 px portraits. Official photos in assets/img/about/off/. Pushed 2 Dec.

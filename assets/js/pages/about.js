@@ -25,7 +25,6 @@
 
   function render() {
     $("[data-ab-lede]").textContent = A.overview[0];
-    $("[data-ab-cap]").innerHTML = J.credit("archive-inauguration");
     $("[data-vision]").textContent = A.overview[1].replace(/^Our vision is to be/, "To be");
     $("[data-mission]").innerHTML = A.mission.map((m) => `<li>${esc(m)}</li>`).join("");
     $("[data-values]").innerHTML = A.values.map((v) => `<li>${esc(v)}</li>`).join("");
@@ -88,6 +87,44 @@
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") showEra(cur + 1); if (e.key === "ArrowLeft") showEra(cur - 1); });
 
+    /* the section bar mirrors the official About tabs */
+    $$("[data-ab-tabs] a").forEach((a) => a.addEventListener("click", (e) => { const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); J.scrollTo(t, -130); } }));
+
+    /* B V Doshi: the official film from the About page */
+    const dfilm = (I.films || []).find((f) => f.id === "7AuZ1cebqGU");
+    $("[data-doshi-film]").innerHTML = dfilm ? J.filmTile(dfilm.id, dfilm.t) : "";
+
+    /* IIMB Archives */
+    $("[data-archives]").innerHTML = `<p class="ab-more-lead">After 1947, the Government of independent India focused on the development of indigenous science and technology. As a technology base was being created, it became clear that the country needed to simultaneously augment management talent and resources. This led to the creation of the Indian Institutes of Management in the country. The Indian Institute of Management Bangalore was established in 1973.</p>
+      <p>The initiative to set up the IIMB Archives was mooted in June 2017 setting in motion multi-pronged and multimedia projects to record IIMB’s journey as an institution and to set up a repository of documents: physical and digitized, audio-visual records, photographs, artefacts and other records.</p>
+      <ul class="ab-arc-links">${[["Timeline", "#timeline"], ["The IIMB Archives on this site", "page.html?id=iimb-archives"], ["IIMB Archives on iimb.ac.in", "https://www.iimb.ac.in/archives/"]].map(([t, h]) => `<li><a class="pg-tile ab-tile" href="${h}"><span>${esc(t)}</span><span class="ab-tile-ar" aria-hidden="true">${icon(/^https?:/.test(h) ? "arrow-up" : "arrow")}</span></a></li>`).join("")}</ul>
+      <p class="src">From the IIMB Archives (iimb.ac.in/archives).</p>`;
+    $$('[data-archives] a[href="#timeline"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#timeline", -90); }));
+
+    /* Collaborations */
+    $("[data-col-lede]").textContent = "Launched in 2012, the Global Network for Advanced Management includes 32 leading business schools from diverse regions, countries, cultures, and economics in different phases of development.";
+    const COL = [
+      ["Global Network for Advanced Management", "A Common motivation of member schools to connect is to position their students, faculty, staff, alumni ad other constituencies so that they can deepen their understanding of differences and commonalities in their economies and increase their effectiveness.", "page.html?id=global-network-for-advanced-management-gnam", "assets/img/gnam.png"],
+      ["IIMB-SMU MoU", "IIMB signed a Memorandum of Understanding (MoU) in management research and education with Singapore Management University (SMU). The MoU will facilitate joint research and publication by faculty of SMU and IIMB, the organization of research seminars and workshops, and support for research projects in research centers at both institutions in areas of mutual interest.", "", ""],
+      ["IIMB-University of Exeter MoU", "University of Exeter Business School formalized an MoU with IIM Bangalore and reviewed the progress of ongoing research and education exchange in areas of mutual interest, which include Corporate Governance and Corporate Social Responsibility (CSR), Service Management, Entrepreneurship and Innovation, Sustainability, Economics and Heath Care.", "", ""],
+      ["Harvard Business Publishing and Richard Ivey School of Business", "IIMB is the first school in India to enter into an agreement with Harvard Business Publishing for distributing teaching cases globally. IIMB has partnered with the Richard Ivey School of Business, University of Western Ontario to co-brand and distribute IIMB-authored cases on a global basis.", "", ""],
+      ["IIMB-IISC MoU", "The Indian Institute of Science, Bangalore (IISc) and the Indian Institute of Management Bangalore (IIMB) signed a Memorandum of Understanding (MOU) to formalize academic exchange and collaboration between the two Institutes.", "", ""],
+      ["Council on Business & Society", "IIM Bangalore joined the Council on Business & Society (CoBS), becoming the twelfth member of a global alliance of leading business and management schools.", "page.html?id=council-on-business-and-society-cobs", ""],
+    ];
+    $("[data-collab]").innerHTML = COL.map(([t, d, h, img], i) => `<article class="ab-col${i === 0 ? " lead" : ""}">${img ? `<img class="ab-col-logo" src="${img}" alt="" loading="lazy">` : ""}<h3 class="ab-col-t">${esc(t)}</h3><p class="ab-col-d">${esc(d)}</p>${h ? `<a class="arrow-link" href="${h}"><span>Read more</span>${icon("arrow")}</a>` : ""}</article>`).join("");
+    $("[data-col-src]").innerHTML = `From <a class="ulink" href="https://www.iimb.ac.in/about-institute/collaborations">Collaborations, iimb.ac.in</a> (read 2 December 2026); the CoBS line from the official timeline.`;
+
+    /* Equal Opportunity */
+    $("[data-eo]").innerHTML = `<p class="ab-more-lead">The Office of Diversity and Inclusion (ODI) was established in January 2010 to address the needs of students with disabilities on the IIMB campus. It is the single point of contact for students with disabilities.</p>
+      <p>These disabilities include visual/hearing impairment, locomotor disabilities, and intellectual disabilities, and other disabilities such as Thalassemia. Our goal is to provide students with disabilities an environment where they can learn and perform to their full potential. ODI works with Programme Offices and faculty to ensure that students’ learning experiences are excellent both inside and outside the classroom.</p>
+      <div class="ab-eo-row"><a class="btn" href="page.html?id=office-of-diversity-and-inclusion">Office of Diversity and Inclusion${icon("arrow")}</a><a class="btn ghost" href="https://www.iimb.ac.in/about-institute/equal-opportunity" data-keep>Equal Opportunity on iimb.ac.in${icon("arrow-up")}</a><a class="ulink" href="mailto:odi@iimb.ac.in">odi@iimb.ac.in</a></div>
+      <p class="src">From <a class="ulink" href="https://www.iimb.ac.in/about-institute/equal-opportunity">Equal Opportunity, iimb.ac.in</a> (read 2 December 2026).</p>`;
+
+    /* Policies */
+    const POL = [["IIMB Policies", "page.html?id=iimb-policies", "Every policy listed on the official Policies page"], ["IIMB Regulations", "page.html?id=iimb-regulations", "Gazetted 31 August 2023"], ["IIM Act and Rules", "#act", "The Act of 2017, the Rules and their amendments"], ["Anti-ragging Policy", "page.html?id=anti-ragging-policy", "A learning environment free of ragging"], ["Policy for a Sexual Harassment-Free Campus", "page.html?id=policy-for-sexual-harassment-free-campus", "IIMB’s policy, in full"], ["Prevention of Sexual Harassment Act (POSH 2013)", "page.html?id=prevention-of-sexual-harassment-act", "The Act, in full"], ["Handbook on Sexual Harassment of Women at Workplace", "page.html?id=handbook-sexual-harassment", "The handbook, in full"], ["Diversity & Inclusion Grievance Redressal Committee", "page.html?id=diversity-inclusion-grievance-redressal-committee", "Who to write to, and how"]];
+    $("[data-policies]").innerHTML = POL.map(([t, h, d]) => `<li><a class="ab-pol-c" href="${h}"><span class="ab-pol-t">${esc(t)}</span><span class="ab-pol-d">${esc(d)}</span><span class="ab-tile-ar" aria-hidden="true">${icon("arrow")}</span></a></li>`).join("");
+    $$('[data-policies] a[href="#act"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#act", -90); }));
+
     /* architecture */
     const ar = I.architecture;
     $("[data-arch-lede]").textContent = ar.lede;
@@ -102,13 +139,13 @@
     const fid = (name) => { const f = I.faculty.find((x) => name.replace(/^(Professor|Prof\.|Dr\.)\s+/, "").split(" ").filter((w) => w.length > 1).every((w) => x.name.includes(w))); return f ? f.id : null; };
     const mono = (name) => `<span class="bd-mono" aria-hidden="true">${J.initials(name.replace(/^(Professor|Dr\.|Mr\.|Ms\.)\s+/, ""))}</span>`;
     $("[data-lead]").innerHTML = `<article class="bd-l chair">
-        <a class="bd-l-img" href="page.html?id=chairperson-s-message"><img src="assets/img/pages/x/b7ea44b8f7.jpg" width="250" height="300" alt="Dr. Devi Prasad Shetty" loading="lazy"></a>
+        <a class="bd-l-img" href="page.html?id=chairperson-s-message"><img src="assets/img/about/off/chairperson.jpg" width="500" height="500" alt="Dr. Devi Prasad Shetty" loading="lazy"></a>
         <div class="bd-l-t"><p class="ab-k">Chairperson</p><h3 class="bd-l-n">${esc(L.chair.name)}</h3><p class="bd-l-r">${esc(L.chair.org)}</p>
           <blockquote class="bd-l-q">“${esc(L.chair.quote)}”</blockquote>
           <p class="bd-l-links"><a class="arrow-link" href="page.html?id=chairperson-s-message"><span>Message from the Chairperson</span>${icon("arrow")}</a><a class="ulink small" href="mailto:${esc(L.chair.email)}">${esc(L.chair.email)}</a></p></div>
       </article>
       <article class="bd-l dir">
-        <a class="bd-l-img" href="${u.person(L.director.facultyId)}">${J.face(L.director.facultyId)}</a>
+        <a class="bd-l-img" href="${u.person(L.director.facultyId)}"><img src="assets/img/about/off/director.jpg" width="500" height="500" alt="${esc(L.director.name)}" loading="lazy"></a>
         <div class="bd-l-t"><p class="ab-k">Director-in-charge</p><h3 class="bd-l-n">${esc(L.director.name)}</h3>
           <p class="bd-l-links"><a class="arrow-link" href="${u.person(L.director.facultyId)}"><span>Profile</span>${icon("arrow")}</a><a class="ulink small" href="mailto:${esc(L.director.email)}">${esc(L.director.email)}</a></p></div>
       </article>`;
@@ -164,6 +201,6 @@
   }
   J.page(() => {
     render();
-    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["act", "IIM Act and Rules"], ["iac", "Advisory committee"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-hero" });
+    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["iac", "Advisory committee"], ["structure", "Organisational structure"], ["act", "IIM Act and Rules"], ["archives", "IIMB Archives"], ["collaborations", "Collaborations"], ["equal-opportunity", "Equal Opportunity"], ["policies", "Policies"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-tabs" });
   }, intro);
 })();
