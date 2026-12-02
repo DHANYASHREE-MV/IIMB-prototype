@@ -421,3 +421,879 @@ IIMB.priorities = [
   { k: "Women Leadership", d: "With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.", img: "assets/img/women-leadership-800.jpg" },
   { k: "Inclusion & Diversity", d: "Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.", img: "assets/img/diversity-800.jpg", u: "page.html?id=office-of-diversity-and-inclusion" }
 ];
+
+/* 2 Dec 2026 — the About page after the official About page (iimb.ac.in/about-institute, read 2 Dec 2026): the full
+   Overview, the Guiding Principles, the logo text and invocation, and the Sustainability Report link. */
+Object.assign(IIMB.about, {
+ "overviewFull": [
+  "The Indian Institute of Management Bangalore (IIMB) is a leading graduate school of management in Asia. Under the IIM Act of 2017, IIMB is an Institute of National Importance.",
+  "IIMB has 105 full-time faculty members, about 1,200 students across various degree-granting programmes and nearly 5,000 annual Executive Education participants.",
+  "Our logo carries a proclamation in Sanskrit, तेजस्वि नावधीतमस्तु (tejasvi navadhitamastu), which translates to ‘let our study be enlightening’. Our vision is to be a global, renowned academic institution fostering excellence in management, innovation and entrepreneurship for business, government and society.",
+  "Located in India’s high technology capital, we are in close proximity to some of the leading corporate houses in the country, ranging from information technology to consumer product companies, giving us the added advantage of integrating classroom knowledge with practical experience.",
+  "Our programmes include a vibrant Doctor of Philosophy (PhD) programme; the Post Graduate Programme in Management (PGP) and Post Graduate Programme in Business Analytics (PGPBA) where we enroll around 600 students; the Executive Post Graduate Programme in Management (EPGP) and Post Graduate Programme in Enterprise Management (PGPEM) designed for experienced professionals, and the Post Graduate Programme in Public Policy & Management (PGPPM) aiming to build capacity for the bureaucracy. We also offer the N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc) to diversify academic pathways, and have recently launched the online BBA in Digital Business & Entrepreneurship (BBA DBE) to equip future leaders for the digital economy.",
+  "Along with 11 disciplinary areas, we have ten centres of excellence that offer courses and conduct research on interesting questions facing various sectors of industry.",
+  "We have key partnerships and collaborations with Goldman Sachs and Kotak Bank for women entrepreneurship, with Michael and Susan Dell Foundation for incubation of non-profits, and with NITI Aayog for scaling up of new ventures.",
+  "We are committed to make deep social impact using technology-enabled education. Towards this end, we offer Massive Open Online Courses (MOOCs). We are the first management school in India to offer MOOCs on the edX platform. We are also the coordinating institute for management education for SWAYAM, GoI’s online education platform.",
+  "We have taken several steps to meet the vision set for IIMB. These include hiring high quality faculty, enhancing the quality of research, emphasizing internationalization, expanding our activities in the field of entrepreneurship, in both research and mentoring, scaling up in terms of student intake in all programmes, deepening our engagement with the alumni, improving infrastructure, and improving administration and governance.",
+  "We were accredited by the EFMD Quality Improvement System (EQUIS) for a period of five years in 2016. EQUIS is a global school accreditation system run by the European Foundation for Management Development (EFMD) that specializes in higher education institutions of management and business administration. The five-year accreditation, the highest that EQUIS confers, is testament to the fact that the evaluating team was confident of our ability to sustain efforts undertaken to achieve excellent standards in education, internationalization and research.",
+  "We have a vibrant Student Exchange Programme with several partner universities across North America, South America, Europe, Asia, and Australia.",
+  "We have a deep engagement with the international network, Global Network for Advanced Management (GNAM), which includes 32 eminent business schools around the world.",
+  "We are developing our second campus in Jigani, about 27 km from the Bannerghatta Road campus. We are on an exciting trajectory of expansion and growth, and we welcome you to join us on this journey."
+ ],
+ "guiding": [
+  "Celebrate excellence in education, thought leadership, policy and social impact in an inclusive and diverse way",
+  "Prioritize quality over quantity in both education and thought leadership",
+  "Preserve intellectual autonomy by ensuring long-term financial sustainability",
+  "Strive to achieve a fair balance while responding to the expectations of various stakeholders"
+ ],
+ "logoTab": "Inspiration, Excellence, Achievement",
+ "logoText": [
+  "IIMB has a strong brand identity with a logo that has great recall. The sun symbol has been designed by the National Institute of Design, Ahmedabad, and has been in use since 1994.",
+  "The concept of the current logo is based on a line from the Sanskrit shloka which has become the motto of IIMB: Tejasvi navadhitamastu. This line, derived from the peace invocation of several Upanishads, translates as: “Let our study be enlightening”."
+ ],
+ "invocation": {
+  "t": "Let us together be protected and let us together be nourished by God’s blessings / Let us together join our mental forces in strength for the benefit of humanity / Let our study be enlightening / Let us never be poisoned with the seeds of hatred for anyone / Let there be peace and serenity in all the three universes.",
+  "by": "Invocation from Taittiriya Upanishad"
+ },
+ "sustainReport": "https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf"
+});
+IIMB.sources.timelineOfficial = { t: "50 Years of IIMB: Timeline, IIMB Archives", u: "https://www.iimb.ac.in/archives/timeline.php" };
+/* The official timeline, transcribed from the eleven pages of iimb.ac.in/archives/timeline.php ("IIMB Timeline, June
+   2026", read 2 Dec 2026), with the archive photographs cut from those pages (assets/img/about/tl). Wording as
+   published; one entry printed twice on page 3 (2003, Wall Street Journal) is shown once. */
+IIMB.timelineOfficial = [
+ {
+  "era": "1973-1985",
+  "items": [
+   {
+    "d": "27th March 1972",
+    "t": "IIMB Society registered under Mysore Societies Registration Act"
+   },
+   {
+    "d": "28th October 1973",
+    "t": "IIMB formally inaugurated by Prime Minister Smt. Indira Gandhi"
+   },
+   {
+    "d": "12th October 1974",
+    "t": "First PGP batch launched"
+   },
+   {
+    "d": "19th January 1976",
+    "t": "First FPM batch launched"
+   },
+   {
+    "d": "10th July 1976",
+    "t": "First PGP batch (1974-76) graduates"
+   },
+   {
+    "d": "10th July 1976",
+    "t": "Board approves appointment of M/s Stein, Doshi & Bhalla and M/s. Kanvide & Rai as architects for IIMB campus"
+   },
+   {
+    "d": "27th November 1978",
+    "t": "Guddalipooja (ground-breaking ceremony) of Bannerghatta campus performed"
+   },
+   {
+    "d": "1979",
+    "t": "Separate section for PGP (Sector) introduced"
+   },
+   {
+    "d": "2nd May 1980",
+    "t": "First Fellowship Diploma awarded"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p01-1.jpg",
+    "w": 311,
+    "h": 398
+   },
+   {
+    "src": "assets/img/about/tl/tl-p01-2.jpg",
+    "w": 255,
+    "h": 328
+   },
+   {
+    "src": "assets/img/about/tl/tl-p01-3.jpg",
+    "w": 257,
+    "h": 322
+   }
+  ]
+ },
+ {
+  "era": "1985-1991",
+  "items": [
+   {
+    "d": "1985",
+    "t": "Faculty retreat to re-chart the direction of the Institute"
+   },
+   {
+    "d": "1986",
+    "t": "Formalisation of faculty workload norms and performance assessment"
+   },
+   {
+    "d": "1986",
+    "t": "Journal IIMB Management Review launched"
+   },
+   {
+    "d": "1988-89",
+    "t": "Faculty development programme initiated in partnership with the European Commission (EFMD)"
+   },
+   {
+    "d": "July 1990",
+    "t": "PGP student admission increased to 198"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p01-4.jpg",
+    "w": 479,
+    "h": 267
+   }
+  ]
+ },
+ {
+  "era": "1991-1997",
+  "items": [
+   {
+    "d": "1991-92",
+    "t": "PGP Advisory Committee set up to define PGP core curriculum"
+   },
+   {
+    "d": "1991",
+    "t": "Greening of campus initiated through sapling plantation"
+   },
+   {
+    "d": "1991-92",
+    "t": "Motto Tejaswi Navadhitamastu adopted and Logo changed"
+   },
+   {
+    "d": "1992-93",
+    "t": "Self-financing scheme by Govt. of India introduced through block grants and matching of operating surplus"
+   },
+   {
+    "d": "August 1992",
+    "t": "Management Programme for Technologists (MPT) launched"
+   },
+   {
+    "d": "December 1995",
+    "t": "IIMB becomes first management institute to have full Internet connectivity through ERNET"
+   },
+   {
+    "d": "September 1996",
+    "t": "IIMB ranked No. 11 among best business schools in the Asia Pacific Region by Asia Inc."
+   },
+   {
+    "d": "November 1996",
+    "t": "IIMB joins International Master's Programme in Practising Management (IMPM Consortium)"
+   },
+   {
+    "d": "1996-97",
+    "t": "IIMB establishes exchange programmes to provide students with international exposure"
+   },
+   {
+    "d": "1997-98",
+    "t": "IIMB placed second among the top 100 Indian business schools in the Business Today rankings"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p02-1.jpg",
+    "w": 494,
+    "h": 339
+   },
+   {
+    "src": "assets/img/about/tl/tl-p02-2.jpg",
+    "w": 439,
+    "h": 302
+   }
+  ]
+ },
+ {
+  "era": "1997-2002",
+  "items": [
+   {
+    "d": "1997-98",
+    "t": "International placement of students for the first time during final placement process"
+   },
+   {
+    "d": "1998",
+    "t": "Govt. of India selects IIMB to set up Centre for Public Policy (CPP)"
+   },
+   {
+    "d": "August 1998",
+    "t": "Post-Graduate Programme in Software Enterprise Management (PGSEM) launched"
+   },
+   {
+    "d": "1999-2000",
+    "t": "Mr. N. S. Raghavan, Joint Managing Director, Infosys Technologies donates a substantial endowment to IIMB to revamp and enhance the activities of the Centre for Entrepreneurial Studies. Nadathur S. Raghavan Centre for Entrepreneurial Learning (NSRCEL) established"
+   },
+   {
+    "d": "July 2000",
+    "t": "Centre for Public Policy (CPP) established"
+   },
+   {
+    "d": "2000",
+    "t": "IIMB first among top 100 business schools in India in Business Today rankings"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p02-3.jpg",
+    "w": 349,
+    "h": 467
+   }
+  ]
+ },
+ {
+  "era": "2002-2007",
+  "items": [
+   {
+    "d": "June 2002",
+    "t": "Post Graduate Programme in Public Policy and Management (PGPPM) launched"
+   },
+   {
+    "d": "2003",
+    "t": "The Wall Street Journal's Guide to the Top Business Schools 2003 places IIMB among the Next 50 Business Schools"
+   },
+   {
+    "d": "September 2003",
+    "t": "Centre for Corporate Governance and Citizenship set up"
+   },
+   {
+    "d": "2005",
+    "t": "IIMB awarded 'Best IT User in the Education Category for 2005' by NASSCOM"
+   },
+   {
+    "d": "2005",
+    "t": "Enhancement of usage of technology in delivery of programmes: PGSEM and EGMP courses delivered online"
+   },
+   {
+    "d": "2006-07",
+    "t": "Distinguished Alumni Awards instituted"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p03-1.jpg",
+    "w": 525,
+    "h": 379
+   }
+  ]
+ },
+ {
+  "era": "2007-2013",
+  "items": [
+   {
+    "d": "April 2008",
+    "t": "Reservation quota formally introduced into admission scheme for OBC (Other Backward Castes) students"
+   },
+   {
+    "d": "2008",
+    "t": "IIMB ranked top B-school in South and Central Asia, and Middle East by Eduniversal"
+   },
+   {
+    "d": "2009",
+    "t": "IIMB takes on mentor's role for IIM Tiruchirappalli"
+   },
+   {
+    "d": "2009-10",
+    "t": "Three Young Faculty Research Chairs instituted"
+   },
+   {
+    "d": "January 2009",
+    "t": "New Vision Document adopted"
+   },
+   {
+    "d": "April 2009",
+    "t": "One-year Executive Post Graduate Programme in Management (EPGP) launched"
+   },
+   {
+    "d": "September 2009",
+    "t": "IIMB Alumni Association Trust established"
+   },
+   {
+    "d": "2010-2011",
+    "t": "IIMB receives EQUIS accreditation"
+   },
+   {
+    "d": "2011-12",
+    "t": "Govt. of Karnataka commits 110 acres in Jigani to IIMB for expansion purposes"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p03-2.jpg",
+    "w": 640,
+    "h": 363
+   },
+   {
+    "src": "assets/img/about/tl/tl-p03-3.jpg",
+    "w": 642,
+    "h": 362
+   }
+  ]
+ },
+ {
+  "era": "2014-2016",
+  "items": [
+   {
+    "d": "August 2014",
+    "t": "IIMB signs up with edX to host IIMB MOOCS"
+   },
+   {
+    "d": "2014-15",
+    "t": "IIMB appointed as mentor for IIM Visakhapatnam"
+   },
+   {
+    "d": "2015",
+    "t": "IIMB only management school in India to figure in the FT Executive Education Open Rankings"
+   },
+   {
+    "d": "June 2015",
+    "t": "IIMB hosts the 56th edition of the Academy of International Business (AIB) Conference"
+   },
+   {
+    "d": "2015",
+    "t": "IIMB hosts the Deans and Directors of the Global Network for Advanced Management"
+   },
+   {
+    "d": "April 2016",
+    "t": "IIMB ranked Number 1 in MHRD's National Institutional Ranking Framework (NIRF) in the inaugural year"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p04-1.jpg",
+    "w": 571,
+    "h": 323
+   }
+  ]
+ },
+ {
+  "era": "2017-2020",
+  "items": [
+   {
+    "d": "8th January 2017",
+    "t": "Women's Start-up Programme launched by NSRCEL"
+   },
+   {
+    "d": "February 2017",
+    "t": "NSRCEL selected by NITI Aayog for grant of 10 crore rupees"
+   },
+   {
+    "d": "August 2017",
+    "t": "The Centre for Management Communication inaugurated"
+   },
+   {
+    "d": "16th September 2017",
+    "t": "India Japan Study Centre set up"
+   },
+   {
+    "d": "January 2018",
+    "t": "The Centre for Teaching and Learning inaugurated"
+   },
+   {
+    "d": "2017-2018",
+    "t": "N S Ramaswamy Pre-doctoral Fellowship Programme launched"
+   },
+   {
+    "d": "January 2020",
+    "t": "IIMB ranked among top nine schools in the world in the 'Transforming Schools' category in the Positive Impact Ratings"
+   },
+   {
+    "d": "February 2020",
+    "t": "IIMB MOOCs ranked Number Three globally in the MOOCLab's Business School Rankings 2020"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p04-2.jpg",
+    "w": 646,
+    "h": 367
+   }
+  ]
+ },
+ {
+  "era": "2021",
+  "items": [
+   {
+    "d": "",
+    "t": "Despite the challenges of the COVID pandemic IIMB continued with classes and activities online, and also continued to execute its social responsibility with utmost commitment."
+   },
+   {
+    "d": "August 2021",
+    "t": "IIMB campus features among 'The 25 Most Significant Works of Post-War Architecture', in The New York Times Style Magazine"
+   },
+   {
+    "d": "",
+    "t": "Committee for Future Directions set up"
+   }
+  ],
+  "photos": []
+ },
+ {
+  "era": "2022-23",
+  "items": [
+   {
+    "d": "June 2022",
+    "t": "IIMB features at the top (Level 5) in the Positive Impact Rating 2022, as a 'Pioneering School'"
+   },
+   {
+    "d": "1st July 2022",
+    "t": "IIMBx, IIMB's digital learning initiative, launches the 'Professional Certificate in Hospital Management' programme"
+   },
+   {
+    "d": "14th to 15th August 2022",
+    "t": "IIMB celebrates 'Azadi Ka Amrit Mahotsav' – 75 years of India's Independence"
+   },
+   {
+    "d": "22nd August 2022",
+    "t": "Executive Education Programmes Office signs MoU with Government of Karnataka to support SC/ST women graduates in developing their skills as entrepreneurs"
+   },
+   {
+    "d": "14th November 2022",
+    "t": "Government of Assam signs MoU with IIMB to jointly operate the 'Chief Minister's Young Professional Programme' (CMYPP)"
+   },
+   {
+    "d": "27th November 2022",
+    "t": "IIMB is Convenor of CAT 2022, witnessing increase of 11% in overall registrations and 6% rise in registrations among candidates from reserved categories"
+   },
+   {
+    "d": "28th December 2022",
+    "t": "Logo to commemorate Golden Jubilee launched by Prof. Rishikesha T Krishnan, Director, IIMB"
+   },
+   {
+    "d": "01st March 2023",
+    "t": "Vice President of India Shri Jagdeep Dhankhar inaugurates first building (MDC Block) on IIMB's second campus in Jigani in the presence of Karnataka Governor Shri Thaawar Chand Gehlot"
+   },
+   {
+    "d": "31st March 2023",
+    "t": "Release of special commemorative postal cover with India Post, Department of Post, Government of India, marking the official launch of the Golden Jubilee year"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p05-1.jpg",
+    "w": 539,
+    "h": 371
+   },
+   {
+    "src": "assets/img/about/tl/tl-p05-2.jpg",
+    "w": 539,
+    "h": 274
+   },
+   {
+    "src": "assets/img/about/tl/tl-p05-3.jpg",
+    "w": 429,
+    "h": 169
+   },
+   {
+    "src": "assets/img/about/tl/tl-p05-4.jpg",
+    "w": 365,
+    "h": 187
+   }
+  ]
+ },
+ {
+  "era": "2023",
+  "items": [
+   {
+    "d": "",
+    "t": "PGP and PGPBA admissions increased – crosses 600 students"
+   },
+   {
+    "d": "",
+    "t": "Centre for Corporate Governance and Citizenship renamed as Centre for Corporate Governance & Sustainability (CCGS) in April 2023"
+   },
+   {
+    "d": "9th October",
+    "t": "Release of IIMB Song, a Golden Jubilee milestone - written by alumni (from Class of PGP 1998), sung by faculty, students and staff"
+   },
+   {
+    "d": "26th October",
+    "t": "Inauguration of IIM Bangalore Foundation Week. Milestones include:",
+    "sub": [
+     "Foundation Day inaugural address by the Hon'ble President of India, Shrimati Droupadi Murmu",
+     "'Swarna Twaran', the 50-hour Golden Jubilee relay walkathon celebration inaugurated by the Hon'ble President of India, Shrimati Droupadi Murmu",
+     "Release of publication: 'The Making of a Campus: IIM Bangalore' and film 'IIMB: The Journey Towards Excellence' documenting the IIMB journey from inception to its 50th year, by the Hon'ble Governor of Karnataka, Shri Thaawar Chand Gehlot.",
+     "27th October 2023: The Class of PGP 2001 institutes Young Achiever Awards for children of the staff of IIMB",
+     "28th October 2023: IIMB celebrates its 50th Foundation Day.",
+     "Foundation Day Lecture 'Reimagining Capitalism in a World on Fire', by Economist Prof. Rebecca Henderson of Harvard Business School",
+     "29th October 2023: 100-member Children Orchestra at the Open Air Theatre conducted"
+    ]
+   },
+   {
+    "d": "November 2023",
+    "t": "IIMB is No.1 in Central Asia in Eduniversal Rankings and winner of the 5 Palms of Excellence"
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p06-1.jpg",
+    "w": 587,
+    "h": 370
+   },
+   {
+    "src": "assets/img/about/tl/tl-p06-2.jpg",
+    "w": 587,
+    "h": 370
+   },
+   {
+    "src": "assets/img/about/tl/tl-p06-3.jpg",
+    "w": 1000,
+    "h": 157
+   }
+  ]
+ },
+ {
+  "era": "2024",
+  "items": [
+   {
+    "d": "27th May 2024",
+    "t": "IIM Bangalore made a foray into undergraduate education with the launch of BBA in Digital Business and Entrepreneurship (BBA DBE), delivered fully online by the school's digital learning initiative IIMBx."
+   },
+   {
+    "d": "22nd July 2024",
+    "t": "IIM Bangalore hosted the opening of NSRCEL-incubated Mitti Café, run and managed by adults with physical, intellectual and psychiatric disabilities, at the institute campus. Currently, more than 35 Mitti Cafés are operating in institutions and public spaces, including Rashtrapati Bhavan and the Supreme Court of India."
+   },
+   {
+    "d": "24th August 2024",
+    "t": "IIM Bangalore signed an MoU with PGP '94 Mathew Cyriac, Executive Chairman, Florintree Advisors Pvt Ltd., to set up the country's first Global Centre of Excellence on PE & Venture Capital."
+   },
+   {
+    "d": "September 2024",
+    "t": "IIMB continued its legacy of being ranked among the global best MBAs. EPGP secured the top rank in India, placing 53rd globally in the QS Global MBA Rankings 2025. The PGP also retained the leading position in the QS Master in Management (MiM) 2025 ranking, achieving a global rank of 32."
+   },
+   {
+    "d": "14th September 2024",
+    "t": "As part of Golden Jubilee series, IIMB launches 'Exploring Nature: Flora and Fauna of IIMB' authored by Prof. G. Shainesh, Ms. Priya Venkatesh and Mr. Karthikeyan S at Bangalore International Centre (BIC)"
+   },
+   {
+    "d": "QS World Rankings 2024",
+    "t": "IIMB is No.1 in India. QS Rankings PGPEM, IIMB secures No. 1 position"
+   },
+   {
+    "d": "October 2024",
+    "t": "The Government of Karnataka officially sanctioned the creation of a Centre of Excellence (CoE) in FinTech at NSRCEL, IIMB, to support incubation and acceleration programs, as well as skilling and training efforts led by IIMBx Digital Learning Foundation."
+   },
+   {
+    "d": "29th November 2024",
+    "t": "The Real Estate Research Initiative (RERI) at IIMB, in partnership with CRE Matrix, introduced India's first scientific model-based commercial rental index for the Indian office market, known as the IIMB-Cre Matrix Commercial Property Rental Index (CPRI)."
+   },
+   {
+    "d": "3rd December 2024",
+    "t": "Two changemakers nurtured at IIMB – PGP '15 alumnus Vineet Saraiwala and NSRCEL-incubatee Alina Alam – were recipients of National Awards presented by the Hon. President of India for their pioneering and sustained contributions to disability advocacy."
+   },
+   {
+    "d": "8th December 2024",
+    "t": "The Office of International Affairs at IIMB hosted a delegation of ten students from Friedrich-Alexander University Erlangen-Nuremberg (FAU)."
+   },
+   {
+    "d": "17th December 2024",
+    "t": "TCI-IIMB Supply Chain Sustainability Lab at IIMB became India's first organization to achieve ISO 14083 certification for the development of the Transportation Emissions Measurement Tool (TEMT)."
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p07-1.jpg",
+    "w": 538,
+    "h": 339
+   },
+   {
+    "src": "assets/img/about/tl/tl-p07-2.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p07-3.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p07-4.jpg",
+    "w": 492,
+    "h": 388
+   }
+  ]
+ },
+ {
+  "era": "2025",
+  "items": [
+   {
+    "d": "16th January 2025",
+    "t": "SBI Foundation and NSRCEL unveiled 'Incubating Incubators Initiative', designed to empower entrepreneurs in underserved regions."
+   },
+   {
+    "d": "13th February 2025",
+    "t": "Prayaas, the social responsibility initiative led by EPGP students, organized a free prosthetic limb donation camp to aid Below Poverty Line (BPL) beneficiaries."
+   },
+   {
+    "d": "March 2025",
+    "t": "The Lateral and Final Placements for the PGP and PGPBA Class of 2023-25 saw the largest batch of 595 students being placed in 176 firms, receiving a record 650+ offers."
+   },
+   {
+    "d": "13th March 2025",
+    "t": "The QS World University Rankings By Subject 2025 reaffirmed IIMB's global standing, placing it among the top 50 institutes for Business and Management Studies worldwide."
+   },
+   {
+    "d": "28th March 2025",
+    "t": "The QS World University Rankings By Subject 2025 reaffirmed IIMB's global standing, placing it among the top 50 institutes for Business and Management Studies worldwide."
+   },
+   {
+    "d": "April 2025",
+    "t": "IIM Bangalore joined the Council on Business & Society (CoBS), becoming the twelfth member of a global alliance of leading business and management schools."
+   },
+   {
+    "d": "30th April 2025",
+    "t": "In the QS EMBA Rankings 2025, PGPEM retained its standing as the only Indian B-School to be ranked among the top 50 globally. It ranked 50th worldwide, 10th in APAC, and was placed first in India."
+   },
+   {
+    "d": "17th April 2026",
+    "t": "Buoyed by strong nationwide interest from 1000+ students across 359 cities, the BBA (DBE) at IIM Bangalore opened applications for its second cohort."
+   },
+   {
+    "d": "May 2025",
+    "t": "IIMB was conferred the Changemakers Award by PadCare, presented at the International Conference on Sustainability."
+   },
+   {
+    "d": "2nd June 2025",
+    "t": "IIMB hosted a roundtable on Purple Economy, where leaders from diverse industries explored the intersection of accessibility and the transformative potential of disability-related products and services for the broader economy."
+   },
+   {
+    "d": "5th June 2025",
+    "t": "The IIMB Sustainability Taskforce launched the Sustainability Report 2025, mapping the Institute's transition towards transformations that it aspires to lead, using data from 2019 to 2025."
+   },
+   {
+    "d": "9th June 2025",
+    "t": "IIMB welcomed its largest batch of 29 students, including 12 women, to the PhD programme."
+   },
+   {
+    "d": "21st June 2025",
+    "t": "Prof. Pulak Ghosh, Decision Sciences area, was appointed as a Member of the Economic Advisory Council to the Prime Minister (EAC-PM) of India."
+   },
+   {
+    "d": "3rd July 2025",
+    "t": "Muhammed Sadiq T, a Fellow from the inaugural cohort (2018–19) of the N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc), becomes the programme's first PhD after successfully defending his doctoral thesis at the IIT Madras."
+   },
+   {
+    "d": "9th July 2025",
+    "t": "The Centre for Public Policy (CPP) at IIMB celebrated its Silver Jubilee with its annual lecture series. The seventh lecture was delivered by Dr. Pramod Kumar Mishra, Principal Secretary to the Prime Minister of India."
+   },
+   {
+    "d": "14th July 2025",
+    "t": "IIMB expanded its horizons with the launch of two full-time four-year undergraduate residential programmes – BSc Hons in Economics and BSc Hons in Data Science, delivered at the Institute's Jigani campus."
+   },
+   {
+    "d": "17th July 2025",
+    "t": "IIMB was awarded the Silver Award in the \"Educational, Hospitality & Research Organizations\" category, along with the Award for Excellence in Biodiversity Management, and in Social Welfare and Community Services, at the ELCITA Sustainability Awards 2024–25."
+   },
+   {
+    "d": "July 2025",
+    "t": "IIMB expanded its portfolio of high-quality online courses, surpassing 100 MOOCs as the National Coordinator of SWAYAM."
+   },
+   {
+    "d": "6th August 2025",
+    "t": "India's first PEVC Centre of Excellence – the Tony James Centre for Private Equity and Venture Capital – established through a visionary philanthropic initiative by PGP 1994 Mathew Cyriac, was unveiled at IIMB."
+   },
+   {
+    "d": "18th August 2025",
+    "t": "IIM Bangalore's largest-ever exchange cohort of 242 PGP students embarked on their international immersion, spread across 54 universities in 25 countries."
+   },
+   {
+    "d": "19th August 2025",
+    "t": "Five BBA (DBE) students were selected for a first-of-its-kind, fully funded two-week international immersion at Hiroshima University, Japan, under the AGILE COIL initiative."
+   },
+   {
+    "d": "11th August 2025",
+    "t": "Through its digital learning arm, IIMBx, the Institute launched the FinTech Certificate Programme for Young Professionals, under the Skilling & Training pillar of the Centre of Excellence (CoE) in Fintech, established by the Department of Electronics, IT, and Bt, Government of Karnataka."
+   },
+   {
+    "d": "4th September 2025",
+    "t": "IIMB ranked #2 in the Management category of NIRF India Rankings 2025."
+   },
+   {
+    "d": "4th September 2025",
+    "t": "The Department for Promotion of Industry and Internal Trade (DPIIT), Ministry of Commerce and Industry, GoI, formally adopted the Transportation Emissions Measurement Tool (TEMT), developed by the TCI–IIMB Supply Chain Sustainability Lab for national use."
+   },
+   {
+    "d": "5th September 2025",
+    "t": "The National Teachers' Award 2025 was conferred upon Prof. Srivardhini K Jha, faculty in the Entrepreneurship area at IIMB and former chairperson of NSRCEL, by the President of India at Vigyan Bhavan, New Delhi."
+   },
+   {
+    "d": "8th September 2025",
+    "t": "The PGP at IIMB rose to #28 globally and #1 in India in the FT MiM Ranking 2025, becoming the only Indian B-school to figure in the global top 30."
+   },
+   {
+    "d": "17th September 2025",
+    "t": "EPGP once again ranked among the top three B-Schools in the APAC region and retained its position as India's No. 1 in the Bloomberg Businessweek Best B-school Rankings 2025–26."
+   },
+   {
+    "d": "17th September 2025",
+    "t": "Three IIM Bangalore MBAs – PGP, PGPBA and EPGP – ranked #1 in India in the 2026 QS Master's in Management (MiM), QS Master's in Business Analytics and QS Global MBA Rankings, respectively."
+   },
+   {
+    "d": "30th September 2025",
+    "t": "IIM Bangalore launched the Adani Accelerated Leadership Program (AALP) Scholarship, awarding full-fee scholarships worth ₹1.56 crore to six PGP students."
+   },
+   {
+    "d": "13th October 2025",
+    "t": "PGPEM propelled into the global 100 and secured the #2 position in India in the FT Executive MBA Ranking 2025."
+   },
+   {
+    "d": "14th November 2025",
+    "t": "IIMB maintained its top ranking in India and Central Asia, receiving a Gold Trophy at the 18th Eduniversal Convention for a decade-long streak in the 5 Palmes of Excellence League."
+   },
+   {
+    "d": "21st November 2025",
+    "t": "NSRCEL, IIM Bangalore's innovation and entrepreneurship hub, celebrated its silver jubilee with its flagship event, SummitUp 2025, which brought together India's most prominent founders, investors and thinkers to envision the future of innovation."
+   },
+   {
+    "d": "4th December 2025",
+    "t": "IIM Bangalore and Protean eGov Technologies Ltd. released the inaugural 'State of DPI in India' report, marking the beginning of an annual effort to document the evolution of DPI across key sectors in India."
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p08-1.jpg",
+    "w": 538,
+    "h": 339
+   },
+   {
+    "src": "assets/img/about/tl/tl-p08-2.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p08-3.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p08-4.jpg",
+    "w": 538,
+    "h": 337
+   },
+   {
+    "src": "assets/img/about/tl/tl-p09-1.jpg",
+    "w": 538,
+    "h": 339
+   },
+   {
+    "src": "assets/img/about/tl/tl-p09-2.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p09-3.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p09-4.jpg",
+    "w": 538,
+    "h": 337
+   },
+   {
+    "src": "assets/img/about/tl/tl-p10-1.jpg",
+    "w": 538,
+    "h": 297
+   },
+   {
+    "src": "assets/img/about/tl/tl-p10-2.jpg",
+    "w": 538,
+    "h": 296
+   },
+   {
+    "src": "assets/img/about/tl/tl-p10-3.jpg",
+    "w": 538,
+    "h": 296
+   },
+   {
+    "src": "assets/img/about/tl/tl-p10-4.jpg",
+    "w": 538,
+    "h": 296
+   },
+   {
+    "src": "assets/img/about/tl/tl-p10-5.jpg",
+    "w": 1000,
+    "h": 109
+   }
+  ]
+ },
+ {
+  "era": "2026",
+  "items": [
+   {
+    "d": "30th January 2026",
+    "t": "Visionary leaders Mr. N. R. Narayana Murthy, Founder of Infosys and Catamaran, and Mr. Aditya Puri, Senior Advisor of Carlyle Asia and former CEO & MD of HDFC Bank, offered a roadmap on creating and shaping enduring organizations during a fireside chat at IIMB."
+   },
+   {
+    "d": "16th February 2026",
+    "t": "Marking a decisive leap in significant parameters of evaluation, the FT MBA Rankings 2026 placed the EPGP at #34 worldwide, rising from #57 in 2025, and #3 in India."
+   },
+   {
+    "d": "27th February 2026",
+    "t": "The Supply Chain Management Centre (SCMC) at IIMB signed an MoU with the South Central Railways (SCR) to undertake a comprehensive research study on its freight services."
+   },
+   {
+    "d": "12th March 2026",
+    "t": "Swapna Mitra (PGP 1999) and Shashank Kothi (PGP 2000) instituted the Shri Raghuvir Kothi Memorial Scholarship at IIMB to support the education of one girl child of an IIMB staff member."
+   },
+   {
+    "d": "21st March 2026",
+    "t": "The Centre for Digital Public Goods (CDPG) at IIMB convened a multi-stakeholder roundtable to design an Open Network for Carbon Markets (ONCM) in partnership with Networks for Humanity (NFH)."
+   },
+   {
+    "d": "27th March 2026",
+    "t": "Strengthening its global standing, IIMB ranked among the top 30 worldwide and 5th in Asia in the QS World University Rankings by Subject 2026."
+   },
+   {
+    "d": "18th April 2026",
+    "t": "The Ninth International Conference on Future of Aviation and Aerospace, hosted by IIM Bangalore and TBS Education, France, attracted chieftains of industry to engage critically with the current and future state of the sectors."
+   },
+   {
+    "d": "21st April 2026",
+    "t": "The Centre for Teaching and Learning (CTL) announced the inaugural edition of its four-day residential Certificate Programme in Economics and Data Science for Grade XII students."
+   },
+   {
+    "d": "22nd May 2026",
+    "t": "The IIMB Development Foundation (IDF), the fundraising arm of IIMB, hosted the 'Donor Reception 2026', celebrating the generosity of individuals and organizations that continue to contribute meaningfully to the mission of the Institute."
+   },
+   {
+    "d": "26th May 2026",
+    "t": "NSRCEL, in collaboration with the German Indian Innovation Corridor (GIIC), hosted the German Indian Mobility Summit aimed at accelerating cross-border collaboration in next-generation mobility."
+   },
+   {
+    "d": "17th June 2026",
+    "t": "The Tata Trusts committed a landmark grant to IIMB's Undergraduate Campus, supporting a shared vision for multidisciplinary and globally benchmarked undergraduate education."
+   },
+   {
+    "d": "22nd June 2026",
+    "t": "IIMB achieved a 9.7 score in the Positive Impact Rating 2026, far exceeding the global average, with a Level 5 'Pioneering School' distinction for the fifth consecutive year."
+   }
+  ],
+  "photos": [
+   {
+    "src": "assets/img/about/tl/tl-p11-1.jpg",
+    "w": 538,
+    "h": 340
+   },
+   {
+    "src": "assets/img/about/tl/tl-p11-2.jpg",
+    "w": 538,
+    "h": 337
+   },
+   {
+    "src": "assets/img/about/tl/tl-p11-3.jpg",
+    "w": 538,
+    "h": 338
+   },
+   {
+    "src": "assets/img/about/tl/tl-p11-4.jpg",
+    "w": 538,
+    "h": 339
+   }
+  ]
+ }
+];

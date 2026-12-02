@@ -264,3 +264,18 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   insights C, achievements W, Our Priorities C, Campus facilities W, closing band C (automatic alternation, nothing
   forced). Priorities and facilities designs unchanged. Pushed 2 Dec.
 
+
+## 2 Dec 2026 — About page after the official About page (Dhanya)
+- New "Overview" section after the opening: the official Overview, all 13 paragraphs word for word (first four shown,
+  "Read the full overview" opens the rest). Data: IIMB.about.overviewFull (data/institute.js, end of file).
+- Vision: Guiding Principles added (official, 4). The logo section ("Inspiration, Excellence, Achievement" / The sun
+  symbol) moved up to directly after Vision, with the official text and the Taittiriya Upanishad invocation.
+- Milestones rebuilt from the official timeline (iimb.ac.in/archives/timeline.php, 11 image pages, "IIMB Timeline June
+  2026"): transcribed by hand into IIMB.timelineOfficial (14 eras, 132 entries; the 2003 WSJ entry printed twice on
+  page 3 is shown once; "17th April 2026" under 2025 kept as printed). 40 archive photos cropped from the pages into
+  assets/img/about/tl/ (scratchpad tlcrop2.py). Layout: era chips, each era = sticky side (year, counts, up to 4
+  prints) + list; extra prints in a strip below; prints open in a viewer. The old sideways pinned timeline is gone.
+- Sustainability Report: "View more" button to the official report PDF. Accreditation: full official EQUIS text.
+- About dropdown pages checked against the live official pages: all match except Office of Diversity and Inclusion,
+  whose official page now shows different stories (needs a fresh copy; the copy tool rebuilds all 565 pages).
+- Styles: src/css/zz-z-about.css. Pushed 2 Dec.

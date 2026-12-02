@@ -29,17 +29,53 @@
     $("[data-vision]").textContent = A.overview[1].replace(/^Our vision is to be/, "To be");
     $("[data-mission]").innerHTML = A.mission.map((m) => `<li>${esc(m)}</li>`).join("");
     $("[data-values]").innerHTML = A.values.map((v) => `<li>${esc(v)}</li>`).join("");
-    $("[data-vis-src]").innerHTML = `Vision, mission and values from ${J.srcLink("about", "About IIMB")}.`;
+    $("[data-guide]").innerHTML = (A.guiding || []).map((v) => `<li>${esc(v)}</li>`).join("");
+    $("[data-vis-src]").innerHTML = `Vision, mission, values and guiding principles from ${J.srcLink("about", "About IIMB")}.`;
 
-    /* timeline */
-    const yearSplit = (y) => y.replace("–", "<span class='en'>–</span>");
-    $("[data-tl-track]").innerHTML = I.timeline.map((t, i) => `<li class="tl-item${t.img ? " has-img" : ""}" data-i="${i}">
-      <span class="tl-mark" aria-hidden="true"></span>
-      <p class="tl-year num">${yearSplit(t.y)}</p>
-      ${t.img ? `<figure class="tl-img plate">${J.img(t.img, { want: 800, sizes: "(min-width: 1000px) 30vw, 90vw" })}</figure>` : ""}
-      <p class="tl-text">${esc(t.t)}</p>
-      <p class="src">${J.srcLink(t.src, "Source")}${t.img ? ` · Photo: ${esc(J.photo(t.img).credit)}` : ""}</p>
-    </li>`).join("");
+    /* overview: the official text in full; the first four paragraphs show, the rest open on request */
+    const OV = A.overviewFull || A.overview;
+    $("[data-ov]").innerHTML = OV.map((p, i) => `<p${i === 0 ? ' class="ab-ov-lead"' : ""}${i >= 4 ? " hidden data-ov-x" : ""}>${esc(p)}</p>`).join("");
+    $("[data-ov-src]").innerHTML = `From ${J.srcLink("about", "About IIMB")}, the official site.`;
+    const more = $("[data-ov-more]");
+    if (OV.length <= 4) more.remove();
+    else more.addEventListener("click", () => {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      $$("[data-ov-x]").forEach((x) => (x.hidden = !open));
+      more.setAttribute("aria-expanded", String(open));
+      more.firstChild.textContent = open ? "Show less" : "Read the full overview";
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+
+    /* the logo: official text and the invocation */
+    $("[data-logo-tab]").textContent = A.logoTab || "";
+    $("[data-logo-text]").innerHTML = (A.logoText || [A.logoNote]).map((p) => `<p>${esc(p)}</p>`).join("");
+    if (A.invocation) $("[data-logo-inv]").innerHTML = `<p>${esc(A.invocation.t)}</p><footer>${esc(A.invocation.by)}</footer>`;
+    $("[data-logo-src]").innerHTML = `From ${J.srcLink("about", "About IIMB")}.`;
+
+    /* milestones: the official timeline of the IIMB Archives, era by era, with its photographs */
+    const TL = I.timelineOfficial || [];
+    const eid = (e) => "era-" + e.era.replace(/[^0-9]+/g, "-").replace(/-$/, "");
+    $("[data-tl-nav]").innerHTML = TL.map((e) => `<a href="#${eid(e)}" class="ab-tl-chip">${esc(e.era.replace("-", "–"))}</a>`).join("");
+    // up to four photographs beside an era's list; any more sit in a strip of prints under it
+    const pic = (e, ph, i) => `<button type="button" class="ab-era-pic" data-tl-pic="${esc(ph.src)}" aria-label="Open photograph ${i + 1} from ${esc(e.era)}"><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph, ${esc(e.era)}, from the IIMB timeline" loading="lazy" decoding="async"></button>`;
+    $("[data-tl-eras]").innerHTML = TL.map((e) => { const side = e.photos.slice(0, 4), rest = e.photos.slice(4); return `<section class="ab-era" id="${eid(e)}" aria-label="${esc(e.era)}">
+        <div class="ab-era-main"><div class="ab-era-side">
+          <h3 class="ab-era-y">${esc(e.era.replace("-", "–"))}</h3>
+          <p class="ab-era-n">${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${e.photos.length ? ` · ${e.photos.length} ${e.photos.length === 1 ? "photograph" : "photographs"}` : ""}</p>
+          ${side.length ? `<div class="ab-era-ph${side.length > 1 ? " many" : ""}">${side.map((ph, i) => pic(e, ph, i)).join("")}</div>` : ""}
+        </div>
+        <ol class="ab-era-list">${e.items.map((it) => `<li class="ab-ms">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol></div>
+        ${rest.length ? `<div class="ab-era-strip">${rest.map((ph, i) => pic(e, ph, i + 4)).join("")}</div>` : ""}
+      </section>`; }).join("");
+    $("[data-tl-src]").innerHTML = `Milestones and photographs from ${J.srcLink("timelineOfficial", "50 Years of IIMB: Timeline, IIMB Archives")} (June 2026 edition, read 2 December 2026).`;
+    $$("[data-tl-nav] a").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); J.scrollTo(a.getAttribute("href"), -140); }));
+    /* photographs open large */
+    const pics = $$("[data-tl-pic]");
+    pics.forEach((b, i) => b.addEventListener("click", () => {
+      let d = $("[data-tl-lb]");
+      if (!d) { document.body.insertAdjacentHTML("beforeend", `<dialog class="ab-lb" data-tl-lb aria-label="Archive photograph"><img alt=""><button type="button" class="ab-lb-x" aria-label="Close">${icon("close")}</button></dialog>`); d = $("[data-tl-lb]"); $(".ab-lb-x", d).addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); }
+      const im = $("img", d); im.src = b.dataset.tlPic; im.alt = $("img", b).alt; d.showModal();
+    }));
 
     /* architecture */
     const ar = I.architecture;
@@ -48,7 +84,6 @@
     $("[data-arch-pass]").innerHTML = ar.passages.map((p) => `<p>${esc(p)}</p>`).join("");
     $("[data-arch-els]").innerHTML = ar.elements.map((e) => `<li><h3 class="h4">${esc(e.k)}</h3><p class="small">${esc(e.d)}</p></li>`).join("");
     $("[data-arch-cap]").innerHTML = `Above: ${J.credit("pergola")} Right: ${J.credit("corridor")}`;
-    $("[data-logo-note]").textContent = `${A.logoNote} Its concept comes from the motto, तेजस्वि नावधीतमस्तु, “let our study be enlightening”: from the logo that portrays the rays of the rising sun to the design of the campus, light plays a crucial role.`;
 
     /* leadership */
     const L = I.leadership;
@@ -60,7 +95,9 @@
     $("[data-iac]").innerHTML = IAC.map(([n, t, org]) => `<li class="iac-card"><span class="iac-mono" aria-hidden="true">${esc(n.split(" ").map((w) => w[0]).join(""))}</span><p class="iac-org">${esc(org)}</p><h3 class="iac-n">Professor ${esc(n)}</h3><p class="iac-t">${esc(t)}</p></li>`).join("");
 
     $("[data-accred]").textContent = A.accreditation;
-    $("[data-equis]").textContent = "The EFMD Quality Improvement System is a leading international system of quality assessment, improvement and accreditation of business schools, run by the European Foundation for Management Development.";
+    // official About page, "International Accreditation" (read 2 Dec 2026)
+    $("[data-equis]").textContent = "The EFMD Quality Improvement System is a leading international system of quality assessment, improvement and accreditation of business schools, run by the European Foundation for Management Development (EFMD). EQUIS has accredited some 202 institutions in 45 countries around the world. EQUIS accreditation ensures a rigorous quality control and benchmarking of a business school against international standards in terms of governance, programmes, students, faculty, research, internationalisation, ethics, responsibility and sustainability, as well as engagement with the world of practice.";
+    $("[data-gnam]").insertAdjacentHTML("beforebegin", `<p>${esc("The five-year accreditation, the highest that EQUIS confers, is a testimony to the fact that the evaluating team was confident of IIMB’s ability to sustain its efforts undertaken to achieve international standards of excellence in research and management education.")}</p>`);
     $("[data-gnam]").textContent = A.gnam;
     const C = I.campus;
     $("[data-su-lede]").textContent = "Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.";
@@ -76,23 +113,8 @@
   function intro(delay) {
     J.defaultIntro(delay);
     const g = J.gsap; if (!g) return;
-    const mm = g.matchMedia();
-    mm.add("(min-width: 1000px)", () => {
-      const sec = $("[data-tl-sec]"), track = $("[data-tl-track]");
-      const dist = () => Math.max(0, track.scrollWidth - innerWidth + 120);
-      const tw = g.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.7, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (s) => g.set("[data-tl-progress]", { scaleX: s.progress }) } });
-      $$(".tl-item").forEach((it) => {
-        ScrollTrigger.create({ trigger: it, containerAnimation: tw, start: "left 62%", end: "right 38%", toggleClass: "on" });
-        const img = it.querySelector(".tl-img img");
-        if (img) g.fromTo(img, { scale: 1.25, filter: "sepia(.6) contrast(.9)" }, { scale: 1, filter: "sepia(0) contrast(1)", ease: "none", scrollTrigger: { trigger: it, containerAnimation: tw, start: "left right", end: "center center", scrub: true } });
-      });
-      return () => g.set(track, { clearProps: "transform" });
-    });
-    mm.add("(max-width: 999px)", () => {
-      g.fromTo("[data-tl-progress]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-tl-track]", start: "top 70%", end: "bottom 70%", scrub: true } });
-      $$(".tl-item").forEach((it) => ScrollTrigger.create({ trigger: it, start: "top 70%", end: "bottom 30%", toggleClass: "on" }));
-    });
+    J.batchIn(".ab-ms");
+    J.batchIn(".ab-era-pic");
     g.fromTo(".arch-b img", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".arch-collage", start: "top bottom", end: "bottom top", scrub: true } });
     g.fromTo("[data-act-fill]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".act-docs", start: "top 70%", end: "bottom 55%", scrub: 0.4 } });
     $$(".act-docs li").forEach((li) => ScrollTrigger.create({ trigger: li, start: "top 62%", end: "bottom top", toggleClass: "lit" }));
@@ -101,6 +123,6 @@
   }
   J.page(() => {
     render();
-    J.hangIndex([["vision", "Vision and mission"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["identity", "The sun symbol"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["act", "IIM Act and Rules"], ["structure", "Organisational structure"], ["iac", "Advisory committee"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-hero" });
+    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["act", "IIM Act and Rules"], ["structure", "Organisational structure"], ["iac", "Advisory committee"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-hero" });
   }, intro);
 })();
