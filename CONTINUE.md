@@ -321,3 +321,11 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   map; CoBS membership line + immersion photo; Internationalization photo mosaic + the two official maps + GNAM link.
   The three extra policy pages (POSH Act, Handbook, D&I Grievance Committee) join the .pg30 design with "More in
   Policies". Styles at the end of zz-pg30.css (all .pg30). Pushed 2 Dec.
+- 3 Dec: GNAM, CoBS and Internationalization (page.js SECT) laid out section by section: heading + photographs on the
+  left (sticky), justified text across the rest; GNAM's tables as table cards (title from the first rows, empty
+  columns dropped, dark header row, figures and totals marked); lists as cards. Section photographs: 9 photos cut
+  from the in-site Internationalization Brochure page images (assets/img/about/intl/, scratchpad brcrop.py), none
+  repeated on a page. Internationalization Brochure and Green Playbook read as a flipbook (spreads with a page-turn,
+  slider, arrows/keys; single page on phones), "Text of these pages" for the Playbook; the Internationalization
+  brochure has no extractable text in the site data (iimb.ac.in refused a fresh download, 403), so it points to the
+  Internationalization page. Pushed 3 Dec.

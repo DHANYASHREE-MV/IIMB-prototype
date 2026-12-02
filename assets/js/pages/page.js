@@ -39,6 +39,117 @@
     "council-on-business-and-society-cobs": ["hr-exchange", "hr-epgp-paris", "gal-courtyard"], "global-network-for-advanced-management-gnam": ["hr-exchange", "hr-epgp-essec", "hr-pgpba-class"],
     "diversity-inclusion-grievance-redressal-committee": G_LIFE, "handbook-sexual-harassment": G_POLICY, "prevention-of-sexual-harassment-act": G_POLICY,
   };
+  /* 3 Dec 2026: GNAM, CoBS and Internationalization are laid out section by section (heading and photographs on the
+     left, text across the rest), with tables and lists as designed blocks. Photographs: official IIMB photographs and
+     ones cut from the Internationalization Brochure 2026 (assets/img/about/intl), none repeated on a page. */
+  const SECT = new Set(["global-network-for-advanced-management-gnam", "council-on-business-and-society-cobs", "internationalization"]);
+  const BR = (f, cap) => ({ src: `assets/img/about/intl/${f}.jpg`, cap });
+  const SEC_PH = {
+    "global-network-for-advanced-management-gnam": { "about gnam": [BR("p03-0", "Students on campus. Internationalization Brochure 2026"), BR("p17-0", "A class in session. Internationalization Brochure 2026")] },
+    "internationalization": {
+      "executive education": [BR("p10-0", "Executive Education and Global Interface. Internationalization Brochure 2026"), BR("p10-1", "A programme cohort. Internationalization Brochure 2026")],
+      "global alliances": [BR("p11-0", "Global Alliances. Internationalization Brochure 2026")],
+      "international research centres": [BR("p13-0", "International Research Centres. Internationalization Brochure 2026"), BR("p13-2", "Mizuho India Japan Study Centre. Internationalization Brochure 2026")],
+      "student exchange programmes": [BR("p03-0", "Students on campus. Internationalization Brochure 2026")],
+      "internationalization learning process": [BR("p17-0", "A class in session. Internationalization Brochure 2026")],
+      "recent collaborations": [BR("p16-0", "Recent Collaborations. Internationalization Brochure 2026")],
+      "research output": [BR("p13-1", "A book release. Internationalization Brochure 2026")],
+    },
+    "council-on-business-and-society-cobs": { "a global alliance": [BR("p11-0", "Global Alliances. Internationalization Brochure 2026")], "faculty insights": [BR("p17-0", "A class in session. Internationalization Brochure 2026")], "student achievements": [BR("p03-0", "Students on campus. Internationalization Brochure 2026")] },
+  };
+  function sections(root) {
+    const map = SEC_PH[id] || {};
+    const kids = [...root.children];
+    const groups = []; let g = null;
+    kids.forEach((el) => { if (el.tagName === "H2") { g = { h: el, rest: [] }; groups.push(g); } else if (g) g.rest.push(el); else { groups.push(g = { h: null, rest: [el] }); g = groups[groups.length - 1]; } });
+    root.innerHTML = "";
+    groups.forEach((gr) => {
+      const sec = document.createElement("section"); sec.className = "pg-sec";
+      const side = document.createElement("div"); side.className = "pg-sec-side";
+      const bodyEl = document.createElement("div"); bodyEl.className = "pg-sec-body";
+      if (gr.h) side.appendChild(gr.h);
+      gr.rest.forEach((el) => bodyEl.appendChild(el));
+      const key = gr.h ? Object.keys(map).find((k) => clean(gr.h.textContent).toLowerCase().startsWith(k)) : null;
+      const phs = key ? map[key] : [];
+      if (phs.length) side.insertAdjacentHTML("beforeend", `<div class="pg-sec-ph">${phs.map((ph) => `<figure><img src="${ph.src}" alt="" loading="lazy" decoding="async"><figcaption>${esc(ph.cap)}</figcaption></figure>`).join("")}</div>`);
+      else { // the section's own photographs move beside its text
+        const figs = $$(".pg-fig", bodyEl).slice(0, 2);
+        if (figs.length) { const box = document.createElement("div"); box.className = "pg-sec-ph"; figs.forEach((f) => box.appendChild(f)); side.appendChild(box); }
+      }
+      if (!side.children.length) sec.classList.add("no-side");
+      sec.append(side, bodyEl); root.appendChild(sec);
+    });
+  }
+  /* tables: titles out of the first rows, empty columns dropped, a header row, totals and figures marked */
+  function tableUI(root) {
+    $$("table", root).forEach((t) => {
+      const rows = [...t.rows];
+      const txt = (c) => clean(c.textContent);
+      const caps = [];
+      while (rows.length && [...rows[0].cells].filter((c) => txt(c)).length === 1 && rows[0].cells.length === 1) { caps.push(txt(rows[0].cells[0])); rows.shift().remove(); }
+      if (!rows.length) return;
+      const n = Math.max(...rows.map((r) => r.cells.length));
+      const empty = [...Array(n).keys()].filter((i) => rows.every((r) => !r.cells[i] || !txt(r.cells[i])));
+      rows.forEach((r) => empty.slice().reverse().forEach((i) => r.cells[i] && r.deleteCell(i)));
+      rows[0].classList.add("tbl-h");
+      rows.forEach((r) => { if (/^(grand\s+)?total/i.test(txt(r.cells[0] || { textContent: "" }))) r.classList.add("tbl-total"); [...r.cells].forEach((c) => { if (/^[\d,.\s]+$/.test(txt(c)) && txt(c)) c.classList.add("tbl-n"); c.querySelectorAll("h3").forEach((h) => { const sp = document.createElement("span"); sp.className = "tbl-strong"; sp.textContent = h.textContent; h.replaceWith(sp); }); }); });
+      const box = t.closest(".pg-table") || t;
+      if (caps.length) box.insertAdjacentHTML("afterbegin", `<p class="tbl-cap">${caps.map((c, i) => `<span class="${i === 0 ? "k" : "t"}">${esc(c)}</span>`).join("")}</p>`);
+      box.classList.add("tbl-card");
+    });
+  }
+  /* the two brochures read as a flipbook */
+  const FLIP = new Set(["internationalization-brochure", "the-green-playbook"]);
+  function flipbook(root, pages) {
+    const single = () => innerWidth < 860;
+    const spreads = () => single() ? pages.map((_, i) => [i]) : [[0], ...Array.from({ length: Math.ceil((pages.length - 1) / 2) }, (_, k) => [1 + 2 * k, 2 + 2 * k].filter((x) => x < pages.length))];
+    let S = spreads(), at = 0, busy = false;
+    const img = (i) => i == null || !pages[i] ? "" : `<img src="${esc(pages[i].img)}" width="${pages[i].w}" height="${pages[i].h}" alt="Page ${i + 1} of ${pages.length}" decoding="async">`;
+    root.insertAdjacentHTML("afterbegin", `<div class="fb" data-fb>
+        <div class="fb-stage" data-fb-stage></div>
+        <div class="fb-bar">
+          <button type="button" class="fb-btn" data-fb-prev aria-label="Previous pages">${icon("chev-l")}</button>
+          <input class="fb-range" type="range" min="0" value="0" data-fb-range aria-label="Go to page">
+          <span class="fb-n" data-fb-n aria-live="polite"></span>
+          <button type="button" class="fb-btn" data-fb-next aria-label="Next pages">${icon("chev-r")}</button>
+        </div>
+        <div class="fb-text" data-fb-text></div>
+      </div>`);
+    const stage = $("[data-fb-stage]", root), range = $("[data-fb-range]", root);
+    const pair = (sp) => single() ? [sp[0], null] : sp.length === 1 && sp[0] === 0 ? [null, 0] : [sp[0], sp[1] ?? null];
+    const draw = () => {
+      const [l, r] = pair(S[at]);
+      stage.className = "fb-stage" + (single() ? " one" : "") + (l == null && !single() ? " cover" : "");
+      stage.innerHTML = single() ? `<div class="fb-pg solo" data-fb-r>${img(l)}</div>` : `<div class="fb-pg l" data-fb-l>${img(l)}</div><div class="fb-pg r" data-fb-r>${img(r)}</div>`;
+      range.max = S.length - 1; range.value = at;
+      const shown = S[at].map((x) => x + 1);
+      $("[data-fb-n]", root).textContent = `${shown.length > 1 ? `Pages ${shown[0]}–${shown[1]}` : `Page ${shown[0]}`} of ${pages.length}`;
+      $("[data-fb-prev]", root).disabled = at === 0; $("[data-fb-next]", root).disabled = at === S.length - 1;
+      const tx = S[at].map((i) => pages[i].text && pages[i].text.length > 40 ? `<div class="fb-tx"><p class="fb-tx-k">Page ${i + 1}</p><p>${esc(pages[i].text)}</p></div>` : "").join("");
+      $("[data-fb-text]", root).innerHTML = tx ? `<p class="ab-k">Text of these pages</p><div class="fb-tx-in">${tx}</div>` : "";
+    };
+    const go = (to) => {
+      if (busy || to < 0 || to >= S.length || to === at) return;
+      const fwd = to > at, reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (single() || reduce || Math.abs(to - at) > 1) { at = to; draw(); return; }
+      busy = true;
+      const [ol, or] = pair(S[at]), [nl, nr] = pair(S[to]);
+      const leaf = document.createElement("div"); leaf.className = "fb-leaf " + (fwd ? "fwd" : "back");
+      leaf.innerHTML = `<div class="fb-face front">${img(fwd ? or : ol)}</div><div class="fb-face backf">${img(fwd ? nl : nr)}</div>`;
+      if (fwd) $("[data-fb-r]", stage).innerHTML = img(nr); else $("[data-fb-l]", stage).innerHTML = img(nl);
+      stage.appendChild(leaf);
+      requestAnimationFrame(() => requestAnimationFrame(() => leaf.classList.add("turn")));
+      leaf.addEventListener("transitionend", () => { at = to; busy = false; draw(); }, { once: true });
+    };
+    $("[data-fb-prev]", root).addEventListener("click", () => go(at - 1));
+    $("[data-fb-next]", root).addEventListener("click", () => go(at + 1));
+    range.addEventListener("input", () => go(+range.value));
+    stage.addEventListener("click", (e) => { const r = stage.getBoundingClientRect(); go(e.clientX > r.left + r.width / 2 ? at + 1 : at - 1); });
+    addEventListener("keydown", (e) => { if (document.querySelector("dialog[open]")) return; if (e.key === "ArrowRight") go(at + 1); if (e.key === "ArrowLeft") go(at - 1); });
+    let was = single(); addEventListener("resize", () => { if (single() !== was) { was = single(); const p0 = S[at][0]; S = spreads(); at = Math.max(0, S.findIndex((sp) => sp.includes(p0))); draw(); } });
+    draw();
+  }
+
   /* the pages Collaborations leads to open with a feature of their own */
   const FEATURE = {
     "global-network-for-advanced-management-gnam": () => `<div class="pgf pgf-gnam">
@@ -264,12 +375,18 @@
       body.innerHTML = `<ol class="pg-pages" data-stagger>${pages.map((p, i) => `<li><button class="pg-page" type="button" data-pg-page="${i}" aria-label="Open page ${i + 1} of ${pages.length}"><img src="${esc(p.img)}" width="${p.w}" height="${p.h}" alt="" loading="${i < 4 ? "eager" : "lazy"}" decoding="async"></button><span class="pg-page-n num">${String(i + 1).padStart(2, "0")}</span></li>`).join("")}</ol>`
         + (pages.some((p) => p.text && p.text.length > 40) ? `<details class="pg-textv"><summary>Text of this document, page by page<span class="faq-ic" aria-hidden="true"></span></summary><div>${pages.map((p, i) => p.text && p.text.length > 40 ? `<h3>Page ${i + 1}</h3><p>${esc(p.text)}</p>` : "").join("")}</div></details>` : "");
       const items = pages.map((p, i) => ({ src: p.img, alt: `Page ${i + 1} of ${pages.length}` }));
+      if (FLIP.has(id)) {
+        flipbook(body, pages);
+        const grid = $(".pg-pages", body); if (grid) grid.insertAdjacentHTML("beforebegin", `<p class="ab-k fb-all">All pages</p>`);
+        if (id === "internationalization-brochure") $(".fb-bar", body).insertAdjacentHTML("afterend", `<p class="fb-note">The brochure is set as images; its text is on the <a class="ulink" href="page.html?id=internationalization">Internationalization</a> page.</p>`);
+      }
       $$("[data-pg-page]", body).forEach((b) => b.addEventListener("click", () => openLb(items, +b.dataset.pgPage)));
     } else {
       body.innerHTML = P.html || "<p>The official page has no further text.</p>";
       if (P.kind === "doc") body.classList.add("pg-doc");
       tabs(body); accordions(body); media(body);
       if (M && P.kind === "html") { tiles(body); contacts(body); }
+      if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
       if (M && LETTERS.has(id)) {
         body.classList.add("pg-letter");
         // the official page ends with an icon-font glyph that has no meaning here
@@ -286,7 +403,7 @@
 
     // side of the hero: the document card, the section's jump list, or the page's photograph
     const used = new Set();
-    const heads = $$(P.kind === "doc" ? ":scope > h2" : ":scope > h2, :scope > .pg-tabs", body).filter((h) => h.tagName === "H2" ? clean(h.textContent).length > 1 : false);
+    const heads = $$(P.kind === "doc" ? ":scope > h2" : ":scope > h2, :scope > .pg-tabs, :scope > .pg-sec > .pg-sec-side > h2", body).filter((h) => h.tagName === "H2" ? clean(h.textContent).length > 1 : false);
     heads.forEach((h) => { h.id = slugify(clean(h.textContent), used); });
     const side = $("[data-pg-side]");
     if (P.pdf) {
