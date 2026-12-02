@@ -314,3 +314,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   puts each photo beside its entry. Collaborations rebuilt: GNAM feature (exchange photo, logo, 32 / 2012, official
   text, About GNAM + the two official maps) and the other agreements as rows. Equal Opportunity: ug-steps + diversity
   photos; Policies: gal-block. (Two official ODI event photos returned 403 and were not used.) Pushed 2 Dec.
+- 2 Dec (sixth pass): About — the maroon section bar removed (the red "On this page" tag stays, as on every page);
+  paragraphs under headings are justified (headings unchanged). All 19 pages under About (dropdown + Policies cards)
+  now open with their own official photo (page.js HERO) and end with a band of three official photos (BAND);
+  GNAM, CoBS and Internationalization (where Collaborations leads) get features: GNAM logo, 32/2012 and the partners
+  map; CoBS membership line + immersion photo; Internationalization photo mosaic + the two official maps + GNAM link.
+  The three extra policy pages (POSH Act, Handbook, D&I Grievance Committee) join the .pg30 design with "More in
+  Policies". Styles at the end of zz-pg30.css (all .pg30). Pushed 2 Dec.

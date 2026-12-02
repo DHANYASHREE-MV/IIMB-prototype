@@ -452,3 +452,7 @@ button.tl-img:hover img { transform: scale(1.04); }
 .tl-quote-k { font: 650 .78rem/1.3 var(--f-sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--red) !important; }
 .tl-quote-t { font: 600 clamp(1.25rem, 1rem + .9vw, 1.7rem)/1.3 var(--f-display) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
 .tl-quote:hover .tl-quote-t { color: var(--burgundy) !important; }
+/* paragraphs under every heading set justified, so each text block has straight edges (headings unchanged) */
+.ab-hero-row .lede, .ab-ov-text p, .id-pass p, .tl-sec .tl-head .dek, .ab-arch .arch-head .lede, .arch-pass p, .su-text .dek,
+.ab-accr .ac-text p, .ab-struct-t .dek, .ab-more-b p, .ab-more-h.row .dek, .cb-d, .cb-row-d, .iac-head .dek, .act-intro .dek,
+.ab-doshi-c, .ab-vc-l li, .iac-t, .ab-col-d { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }

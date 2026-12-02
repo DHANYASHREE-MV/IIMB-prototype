@@ -94,17 +94,9 @@
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") showEra(cur + 1); if (e.key === "ArrowLeft") showEra(cur - 1); });
 
-    /* the section bar mirrors the official About tabs */
-    $$("[data-ab-tabs] a").forEach((a) => a.addEventListener("click", (e) => { const t = $(a.getAttribute("href")); if (t) { e.preventDefault(); J.scrollTo(t, -130); } }));
-
     /* hero photograph */
     $("[data-ab-band]").innerHTML = J.img("aerial-top", { want: 2400, sizes: "100vw", alt: "The IIMB campus from above: stone blocks among the trees", lazy: false }) + `<figcaption class="caption wrap">${J.credit("aerial-top")}</figcaption>`;
 
-    /* the section bar: the tab of the part being read is lit */
-    const TABS = { overview: 0, vision: 0, identity: 0, timeline: 0, architecture: 0, sustainability: 2, accreditation: 0, leadership: 1, iac: 1, structure: 1, act: 1, archives: 3, collaborations: 4, "equal-opportunity": 5, policies: 6 };
-    const tabEls = $$("[data-ab-tabs] a"), secEls = Object.keys(TABS).map((k) => document.getElementById(k)).filter(Boolean);
-    const spy = () => { let cur = -1; secEls.forEach((el) => { if (el.getBoundingClientRect().top < 170) cur = TABS[el.id]; }); tabEls.forEach((a, i) => a.classList.toggle("on", i === cur)); };
-    addEventListener("scroll", spy, { passive: true }); spy();
 
     /* official graphics open full size */
     const lb = $("[data-ab-lb]");
@@ -228,6 +220,6 @@
   }
   J.page(() => {
     render();
-    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["iac", "Advisory committee"], ["structure", "Organisational structure"], ["act", "IIM Act and Rules"], ["archives", "IIMB Archives"], ["collaborations", "Collaborations"], ["equal-opportunity", "Equal Opportunity"], ["policies", "Policies"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-tabs" });
+    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["iac", "Advisory committee"], ["structure", "Organisational structure"], ["act", "IIM Act and Rules"], ["archives", "IIMB Archives"], ["collaborations", "Collaborations"], ["equal-opportunity", "Equal Opportunity"], ["policies", "Policies"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-hero" });
   }, intro);
 })();

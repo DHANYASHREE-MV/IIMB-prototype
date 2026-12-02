@@ -19,7 +19,48 @@
   const RESEARCH = [["research.html", "Research at IIMB"], [u("iimb-research"), "Research & Publications"], [u("iimb-research-working-papers"), "Working Papers"], [u("publications"), "Publications"]];
   const RX = RESEARCH.slice(1).some(([h]) => h === u(id));
   // a page linked from the main menus gets the 30 Nov design
-  const M = RX || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  // three policy pages linked from the About page's Policies cards are designed with the menu pages
+  const ABOUT_X = new Set(["diversity-inclusion-grievance-redressal-committee", "handbook-sexual-harassment", "prevention-of-sexual-harassment-act"]);
+  const M = RX || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
+     official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
+  const HERO = {
+    "iimb-archives": "archive-class", "iimb-policies": "gal-block", "library": "library-hall", "photo-gallery": "gal-canopy",
+    "student-welfare-office": "gal-lawn", "office-of-diversity-and-inclusion": "diversity", "internationalization": "gal-courtyard",
+    "global-network-for-advanced-management-gnam": "hr-epgp-paris", "diversity-inclusion-grievance-redressal-committee": "gal-walk",
+  };
+  const G_POLICY = ["gal-block", "main-block", "gal-courtyard"], G_LIFE = ["ug-steps", "gal-walk", "gal-lawn"], G_WORLD = ["hr-exchange", "hr-epgp-paris", "hr-epgp-essec"], G_PAST = ["archive-inauguration", "archive-construction", "archive-class"];
+  const BAND = {
+    "chairperson-s-message": ["aerial-top", "main-block", "gal-courtyard"], "iimb-regulations": G_POLICY, "iimb-policies": ["main-block", "gal-courtyard", "stone-bougainvillea"],
+    "iimb-brochure": ["aerial-top", "lib-floor", "ug-steps"], "iimb-archives": G_PAST, "library": ["lib-floor", "library-hall", "gal-stair"],
+    "photo-gallery": ["gal-pergola", "gal-green", "gal-tree"], "student-welfare-office": G_LIFE, "anti-ragging-policy": ["ug-walk", "gal-walk", "gal-lawn"],
+    "office-of-diversity-and-inclusion": ["ug-steps", "diversity", "gal-walk"], "policy-for-sexual-harassment-free-campus": G_POLICY,
+    "the-green-playbook": ["sustainability", "gal-green", "gal-tree"], "internationalization": ["aerial-top", "ug-walk", "gal-lawn"], "internationalization-brochure": G_WORLD,
+    "council-on-business-and-society-cobs": ["hr-exchange", "hr-epgp-paris", "gal-courtyard"], "global-network-for-advanced-management-gnam": ["hr-exchange", "hr-epgp-essec", "hr-pgpba-class"],
+    "diversity-inclusion-grievance-redressal-committee": G_LIFE, "handbook-sexual-harassment": G_POLICY, "prevention-of-sexual-harassment-act": G_POLICY,
+  };
+  /* the pages Collaborations leads to open with a feature of their own */
+  const FEATURE = {
+    "global-network-for-advanced-management-gnam": () => `<div class="pgf pgf-gnam">
+        <div class="pgf-t"><img class="pgf-logo" src="assets/img/gnam.png" width="765" height="326" alt="Global Network for Advanced Management" loading="lazy">
+          <dl class="pgf-stats"><div><dt class="num">32</dt><dd>leading business schools in the network</dd></div><div><dt class="num">2012</dt><dd>the year the network was launched</dd></div></dl>
+          <p>Launched in 2012, the Global Network for Advanced Management includes 32 leading business schools from diverse regions, countries, cultures, and economics in different phases of development.</p></div>
+        <button type="button" class="pgf-map" data-pgf-img="assets/img/about/off/gnam.jpg" aria-label="Open the GNAM partners map full size"><img src="assets/img/about/off/gnam.jpg" alt="Map: Global Network for Advanced Management partners by region" loading="lazy"><span>Partners through GNAM · open full size</span></button>
+      </div>`,
+    "council-on-business-and-society-cobs": () => `<div class="pgf pgf-cobs">
+        <div class="pgf-t"><p class="pgf-k">Member since April 2025</p><p class="pgf-big">The twelfth member of a global alliance of leading business and management schools.</p>
+          <p>IIM Bangalore joined the Council on Business &amp; Society (CoBS), becoming the twelfth member of a global alliance of leading business and management schools.</p></div>
+        <div class="pgf-ph">${J.img("hr-epgp-essec", { want: 1500, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "" })}<span class="caption">${J.credit("hr-epgp-essec")}</span></div>
+      </div>`,
+    "internationalization": () => `<div class="pgf pgf-intl">
+        <div class="pgf-mosaic">${["hr-exchange", "hr-epgp-paris", "hr-epgp-essec"].map((k, i) => `<figure class="m${i}">${J.img(k, { want: 1500, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" })}<figcaption>${esc(J.photo(k).caption || "")}</figcaption></figure>`).join("")}</div>
+        <div class="pgf-docs">
+          <button type="button" class="pgf-doc" data-pgf-img="assets/img/about/off/gnam.jpg"><img src="assets/img/about/off/gnam.jpg" alt="" loading="lazy"><span><b>Partners through GNAM</b>32 schools, by region</span></button>
+          <button type="button" class="pgf-doc" data-pgf-img="assets/img/about/off/partners.jpg"><img src="assets/img/about/off/partners.jpg" alt="" loading="lazy"><span><b>Student Exchange Collaborations</b>Partner universities, by country</span></button>
+          <a class="pgf-doc link" href="page.html?id=global-network-for-advanced-management-gnam"><span><b>Global Network for Advanced Management</b>The network page on this site</span></a>
+        </div>
+      </div>`,
+  };
   const SEC_IMG = { about: "gal-pergola", programmes: "ug-walk", admissions: "ug-steps", faculty: "lib-floor", research: "lib-floor" };
   const LETTERS = new Set(["chairperson-s-message"]);
   const ADM = { "admissions-pgp": "pgp", "admissions-pgpba": "pgpba", "admissions-epgp": "epgp", "admissions-pgpem": "pgpem", "admissions-pgppm": "pgppm", "admissions-phd": "phd", "admissions-ug": "bsc", "admissions-nsr-predoc": "nsr-predoc" };
@@ -27,6 +68,7 @@
   /* ------------------------------------------------------------ where this page sits */
   function siblings() {
     if (RX) return { h: "Research", links: RESEARCH.map(([h, t]) => ({ h, t })) };
+    if (ABOUT_X.has(id)) return { h: "Policies", links: [["iimb-policies", "IIMB Policies"], ["iimb-regulations", "IIMB Regulations"], ["anti-ragging-policy", "Anti-ragging Policy"], ["policy-for-sexual-harassment-free-campus", "Policy for a Sexual Harassment-Free Campus"], ["prevention-of-sexual-harassment-act", "Prevention of Sexual Harassment Act (POSH 2013)"], ["handbook-sexual-harassment", "Handbook on Sexual Harassment of Women at Workplace"], ["diversity-inclusion-grievance-redressal-committee", "Diversity & Inclusion Grievance Redressal Committee"]].map(([s, t]) => ({ h: u(s), t })) };
     // a link to this page in the main menu: its programme flyout or its menu column lists the siblings
     const a = $$(`.site-header .dd a[href="${u(id)}"]`)[0];
     if (a) {
@@ -234,7 +276,13 @@
         $$("em", body).forEach((e) => { if (/^[-\s]*$/.test(e.textContent)) e.replaceWith(""); });
       }
     }
-    if (M) { $("[data-pgv]").classList.add("pg30"); admissions(); }
+    if (M) {
+      $("[data-pgv]").classList.add("pg30"); admissions();
+      if (FEATURE[id]) body.insertAdjacentHTML("beforebegin", FEATURE[id]());
+      const band = (BAND[id] || []).filter((k) => J.photo(k));
+      if (band.length) $(".pg-main").insertAdjacentHTML("beforeend", `<div class="pg-band">${band.map((k) => `<figure>${J.img(k, { want: 1600, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" })}<figcaption>${esc(J.photo(k).caption || "")}</figcaption></figure>`).join("")}<p class="src">Photographs: ${[...new Set(band.map((k) => J.photo(k).credit))].map(esc).join("; ")}.</p></div>`);
+      $$("[data-pgf-img]").forEach((b) => b.addEventListener("click", () => openLb([{ src: b.dataset.pgfImg, alt: ($("b", b) || b).textContent.trim() }], 0)));
+    }
 
     // side of the hero: the document card, the section's jump list, or the page's photograph
     const used = new Set();
@@ -251,7 +299,8 @@
     } else {
       const prog = P.par && J.prog(P.par);
       const firstImg = P.img;
-      if (prog && J.photo(prog.img)) side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up">${J.img(prog.img, { want: 800, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "", lazy: false })}</figure>`;
+      if (M && HERO[id] && J.photo(HERO[id])) side.innerHTML = `<figure class="pg-heroimg">${J.img(HERO[id], { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
+      else if (prog && J.photo(prog.img)) side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up">${J.img(prog.img, { want: 800, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "", lazy: false })}</figure>`;
       else if (firstImg) {
         side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up"><img src="${esc(firstImg)}" alt="" decoding="async"></figure>`;
         const dup = $$("img", body).find((im) => im.getAttribute("src") === firstImg);
