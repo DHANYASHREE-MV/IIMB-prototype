@@ -353,3 +353,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   the full width (they had sat in the narrow left column); every policy page body is full width and justified
   (.pg-polx); Internal Committee members as cards; Handbook contents uses its numbered sections; Gazette PDFs' garbled
   Hindi-font lines, empty clauses and bare numerals are left out by docUI (English text complete). Pushed 3 Dec.
+- 3 Dec (later): the UGC Regulations 2015 page carried the Rules page's title (so "More in IIMB Policies" showed it
+  twice); page.js TITLE_FIX gives it the title the official IIMB Policies page uses. Photo Gallery: a gap-free wall of
+  the nine official Photo Gallery photographs (2400 px originals), no text, each opens in the viewer; hero = aerial.
+  Student Welfare Office laid out section by section (heading + official photos left, text right; its own Amaha and
+  YourDOST posters move beside their section); no new text. Pushed 3 Dec.

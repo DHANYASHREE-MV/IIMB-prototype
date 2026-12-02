@@ -3449,6 +3449,23 @@ body { word-spacing: .015em; }
 .pg30 .ic-r { font: 500 .84rem/1.3 var(--f-sans); color: var(--mute); }
 .pg30 .ic-members li:first-child .ic-r { color: #f0b0b0; }
 
+/* photo gallery: a wall of the official Photo Gallery photographs, no text */
+.pg30 .pg-main:has(.gw) { max-width: none; }
+.pg30 .gw { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .pg30 .gw { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 24vw, 360px); } }
+@media (min-width: 1100px) {
+  .pg30 .gw { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 17vw, 300px); }
+  .pg30 .gw .g0 { grid-column: span 2; grid-row: span 2; }
+  .pg30 .gw .g3, .pg30 .gw .g6 { grid-row: span 2; }
+  .pg30 .gw .g4 { grid-column: span 2; }
+  .pg30 .gw .g8 { grid-column: span 2; }
+}
+.pg30 .gw-i { margin: 0; overflow: hidden; background: var(--cream-2); min-height: 220px; }
+.pg30 .gw-i img { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: transform 1.1s var(--ease), filter .6s; }
+.pg30 .gw-i:hover img { transform: scale(1.04); filter: saturate(1.08); }
+.pg30 .gw + .src { margin-top: 1rem; }
+.pg30 .gw { grid-auto-flow: dense; }
+
 /* ---- zz-rx30.css ---- */
 /* 30 Nov 2026 — Research page top half (rx3-*) and the theme pages, after Stanford GSB Insights, HBS Working Knowledge
    and Columbia Business School research. Calm palette: cream, white and ink; red only as a small accent. */

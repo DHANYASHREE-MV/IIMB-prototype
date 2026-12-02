@@ -22,11 +22,13 @@
   // three policy pages linked from the About page's Policies cards are designed with the menu pages
   const POLX = ["internal-committee-july-2026", "ic-policy", "iim-visakha-guidelines", "prevention-of-sexual-harassment-act", "rules-sexual-harassment-workplace", "ugc-regulation-prevention-and-prohibition-1", "handbook-sexual-harassment", "policy-for-sexual-harassment-free-campus", "anti-ragging-policy", "iim-act", "iim-act-amendment-2023-16th-august-2023-gazettenotification", "iim-rules-gazette-notification", "iim-rules-amendment-2022", "iimb-rules-amendment-2023", "iimb-regulations", "whistle-blower-policy-kannada", "whistle-blower-policy-hindi", "whistle-blower-policy-english-0", "diversity-inclusion-grievance-redressal-committee"];
   const ABOUT_X = new Set(POLX);
+  // titles as the official IIMB Policies page lists them, where the in-site copy took a neighbouring link's text
+  const TITLE_FIX = { "ugc-regulation-prevention-and-prohibition-1": "University Grants Commission (Prevention, prohibition and redressal of sexual harassment of women employees and students in higher educational institutions) Regulations, 2015" };
   const M = RX || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
-    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "gal-lawn", "director-in-charge": "gal-block", "library": "library-hall", "photo-gallery": "gal-canopy",
+    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "gal-lawn", "director-in-charge": "gal-block", "library": "library-hall", "photo-gallery": "aerial",
     "student-welfare-office": "gal-lawn", "office-of-diversity-and-inclusion": "diversity", "internationalization": "gal-courtyard",
     "global-network-for-advanced-management-gnam": "hr-epgp-paris", "diversity-inclusion-grievance-redressal-committee": "gal-walk",
   };
@@ -34,7 +36,7 @@
   const BAND = {
     "chairperson-s-message": ["aerial-top", "main-block", "gal-courtyard"], "iimb-regulations": G_POLICY, "iimb-policies": ["main-block", "gal-courtyard", "stone-bougainvillea"],
     "iimb-brochure": ["aerial-top", "lib-floor", "ug-steps"], "iimb-archives": [], "library": [], "director-in-charge": ["lib-floor", "gal-walk", "ug-steps"],
-    "photo-gallery": ["gal-pergola", "gal-green", "gal-tree"], "student-welfare-office": G_LIFE, "anti-ragging-policy": ["ug-walk", "gal-walk", "gal-lawn"],
+    "photo-gallery": [], "student-welfare-office": ["gal-green", "gal-tree", "aerial-top"], "anti-ragging-policy": ["ug-walk", "gal-walk", "gal-lawn"],
     "office-of-diversity-and-inclusion": ["ug-steps", "gal-walk", "gal-lawn"], "policy-for-sexual-harassment-free-campus": G_POLICY,
     "the-green-playbook": ["sustainability", "gal-green", "gal-tree"], "internationalization": ["aerial-top", "ug-walk", "gal-lawn"], "internationalization-brochure": G_WORLD,
     "council-on-business-and-society-cobs": ["hr-exchange", "hr-epgp-paris", "gal-courtyard"], "global-network-for-advanced-management-gnam": ["hr-exchange", "hr-epgp-essec", "hr-pgpba-class"],
@@ -43,7 +45,7 @@
   /* 3 Dec 2026: GNAM, CoBS and Internationalization are laid out section by section (heading and photographs on the
      left, text across the rest), with tables and lists as designed blocks. Photographs: official IIMB photographs and
      ones cut from the Internationalization Brochure 2026 (assets/img/about/intl), none repeated on a page. */
-  const SECT = new Set(["global-network-for-advanced-management-gnam", "council-on-business-and-society-cobs", "internationalization"]);
+  const SECT = new Set(["global-network-for-advanced-management-gnam", "council-on-business-and-society-cobs", "internationalization", "student-welfare-office"]);
   const BR = (f, cap) => ({ src: `assets/img/about/intl/${f}.jpg`, cap });
   const SEC_PH = {
     "global-network-for-advanced-management-gnam": { "about gnam": [BR("p03-0", "Students on campus. Internationalization Brochure 2026"), BR("p17-0", "A class in session. Internationalization Brochure 2026")] },
@@ -56,6 +58,7 @@
       "recent collaborations": [BR("p16-0", "Recent Collaborations. Internationalization Brochure 2026")],
       "research output": [BR("p13-1", "A book release. Internationalization Brochure 2026")],
     },
+    "student-welfare-office": { "_intro": [{ k: "ug-steps" }, { k: "life-cohort" }], "our support resources": [{ k: "gal-walk" }], "other support resources": [{ k: "ug-walk" }] },
     "council-on-business-and-society-cobs": { "a global alliance": [BR("p11-0", "Global Alliances. Internationalization Brochure 2026")], "faculty insights": [BR("p17-0", "A class in session. Internationalization Brochure 2026")], "student achievements": [BR("p03-0", "Students on campus. Internationalization Brochure 2026")] },
   };
   function sections(root) {
@@ -70,9 +73,9 @@
       const bodyEl = document.createElement("div"); bodyEl.className = "pg-sec-body";
       if (gr.h) side.appendChild(gr.h);
       gr.rest.forEach((el) => bodyEl.appendChild(el));
-      const key = gr.h ? Object.keys(map).find((k) => clean(gr.h.textContent).toLowerCase().startsWith(k)) : null;
+      const key = gr.h ? Object.keys(map).find((k) => clean(gr.h.textContent).toLowerCase().startsWith(k)) : (map._intro ? "_intro" : null);
       const phs = key ? map[key] : [];
-      if (phs.length) side.insertAdjacentHTML("beforeend", `<div class="pg-sec-ph">${phs.map((ph) => `<figure><img src="${ph.src}" alt="" loading="lazy" decoding="async"><figcaption>${esc(ph.cap)}</figcaption></figure>`).join("")}</div>`);
+      if (phs.length) side.insertAdjacentHTML("beforeend", `<div class="pg-sec-ph">${phs.map((ph) => ph.k ? `<figure>${J.img(ph.k, { want: 1600, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" })}<figcaption>${esc(J.photo(ph.k).caption || "")}</figcaption></figure>` : `<figure><img src="${ph.src}" alt="" loading="lazy" decoding="async"><figcaption>${esc(ph.cap)}</figcaption></figure>`).join("")}</div>`);
       else { // the section's own photographs move beside its text
         const figs = $$(".pg-fig", bodyEl).slice(0, 2);
         if (figs.length) { const box = document.createElement("div"); box.className = "pg-sec-ph"; figs.forEach((f) => box.appendChild(f)); side.appendChild(box); }
@@ -196,7 +199,12 @@
       <section class="lb-end"><p class="lb-k">Everything else is on the library’s website</p><h3>Search the catalogue, open a database, renew a book.</h3><a class="btn" data-keep href="${LIB}">Visit the IIMB Library${icon("arrow-up")}</a></section>
     </div>`;
   }
-  const CUSTOM = { "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
+  function gallery() {
+    const keys = ["gal-pergola", "gal-courtyard", "gal-canopy", "gal-walk", "gal-green", "gal-stair", "gal-tree", "gal-block", "gal-lawn"].filter((k) => J.photo(k));
+    return `<div class="gw">${keys.map((k, i) => `<figure class="gw-i g${i}">${J.img(k, { want: 1600, sizes: "(min-width: 1000px) 45vw, 100vw", alt: J.photo(k).caption || "IIMB campus" })}</figure>`).join("")}</div>
+      <p class="src">Photographs from the official IIMB Photo Gallery.</p>`;
+  }
+  const CUSTOM = { "photo-gallery": gallery, "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
 
   /* documents (IIMB Regulations and the policy documents): a contents column, chapter banners, numbered sections,
      defined terms picked out, reading progress and figures at the top */
@@ -323,7 +331,7 @@
   /* ------------------------------------------------------------ where this page sits */
   function siblings() {
     if (RX) return { h: "Research", links: RESEARCH.map(([h, t]) => ({ h, t })) };
-    if (ABOUT_X.has(id) && !document.querySelector(`.site-header .dd a[href="${u(id)}"]`)) return { h: "IIMB Policies", links: [["iimb-policies", "IIMB Policies"], ...POLX.map((x) => [x, (IX[x] || {}).t || x])].map(([s, t]) => ({ h: u(s), t: /^whistle-blower-policy-(\w+)/.test(s) ? `Whistle Blower Policy (${s.split("-")[3][0].toUpperCase()}${s.split("-")[3].slice(1)})` : t })) };
+    if (ABOUT_X.has(id) && !document.querySelector(`.site-header .dd a[href="${u(id)}"]`)) return { h: "IIMB Policies", links: [["iimb-policies", "IIMB Policies"], ...POLX.map((x) => [x, TITLE_FIX[x] || (IX[x] || {}).t || x])].map(([s, t]) => ({ h: u(s), t: /^whistle-blower-policy-(\w+)/.test(s) ? `Whistle Blower Policy (${s.split("-")[3][0].toUpperCase()}${s.split("-")[3].slice(1)})` : t })) };
     // a link to this page in the main menu: its programme flyout or its menu column lists the siblings
     const a = $$(`.site-header .dd a[href="${u(id)}"]`)[0];
     if (a) {
@@ -392,7 +400,7 @@
     $$(".pg-cards, .pg-docs, .pg-gallery, .pg-films", root).forEach((g) => g.setAttribute("data-stagger", ""));
     $$("img", root).forEach((im) => im.addEventListener("error", () => { const f = im.closest("figure, li"); (f && !f.querySelector("p, h3, h4") ? f : im).remove(); }, { once: true }));
     // gallery and inline photographs open in the viewer
-    const pics = $$(".pg-gallery img, .pg-fig:not(.small) img", root);
+    const pics = $$(".pg-gallery img, .gw img, .pg-fig:not(.small) img", root);
     pics.forEach((im, i) => { im.tabIndex = 0; im.setAttribute("role", "button"); im.setAttribute("aria-label", `Open image ${i + 1} of ${pics.length}${im.alt ? ": " + im.alt : ""}`);
       const go = () => openLb(pics.map((x) => ({ src: x.currentSrc || x.src, alt: x.alt })), i);
       im.addEventListener("click", go); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
@@ -499,6 +507,7 @@
 
   function render() {
     P = I.page && I.page.s === id ? I.page : null;
+    if (P && TITLE_FIX[id]) P.t = TITLE_FIX[id];
     setupLb();
     if (!P) return notFound();
     document.title = `${P.t} — IIM Bangalore`;
