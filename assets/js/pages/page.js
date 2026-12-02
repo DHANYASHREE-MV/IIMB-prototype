@@ -125,8 +125,6 @@
       const shown = S[at].map((x) => x + 1);
       $("[data-fb-n]", root).textContent = `${shown.length > 1 ? `Pages ${shown[0]}–${shown[1]}` : `Page ${shown[0]}`} of ${pages.length}`;
       $("[data-fb-prev]", root).disabled = at === 0; $("[data-fb-next]", root).disabled = at === S.length - 1;
-      const tx = S[at].map((i) => pages[i].text && pages[i].text.length > 40 ? `<div class="fb-tx"><p class="fb-tx-k">Page ${i + 1}</p><p>${esc(pages[i].text)}</p></div>` : "").join("");
-      $("[data-fb-text]", root).innerHTML = tx ? `<p class="ab-k">Text of these pages</p><div class="fb-tx-in">${tx}</div>` : "";
     };
     const go = (to) => {
       if (busy || to < 0 || to >= S.length || to === at) return;
@@ -377,7 +375,8 @@
       const items = pages.map((p, i) => ({ src: p.img, alt: `Page ${i + 1} of ${pages.length}` }));
       if (FLIP.has(id)) {
         flipbook(body, pages);
-        const grid = $(".pg-pages", body); if (grid) grid.insertAdjacentHTML("beforebegin", `<p class="ab-k fb-all">All pages</p>`);
+        // the flipbook alone: no page grid and no text version below it (Dhanya, 3 Dec)
+        $$(".pg-pages, .pg-textv", body).forEach((el) => el.replaceWith(""));
         if (id === "internationalization-brochure") $(".fb-bar", body).insertAdjacentHTML("afterend", `<p class="fb-note">The brochure is set as images; its text is on the <a class="ulink" href="page.html?id=internationalization">Internationalization</a> page.</p>`);
       }
       $$("[data-pg-page]", body).forEach((b) => b.addEventListener("click", () => openLb(items, +b.dataset.pgPage)));

@@ -329,3 +329,5 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   slider, arrows/keys; single page on phones), "Text of these pages" for the Playbook; the Internationalization
   brochure has no extractable text in the site data (iimb.ac.in refused a fresh download, 403), so it points to the
   Internationalization page. Pushed 3 Dec.
+- 3 Dec (later): the two flipbooks show only the book: the "All pages" grid and the page-text panel are removed
+  (Internationalization Brochure, Green Playbook). Other document pages (e.g. IIMB Brochure) unchanged. Pushed 3 Dec.

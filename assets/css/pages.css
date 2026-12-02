@@ -3227,6 +3227,7 @@ body { word-spacing: .015em; }
   .pg30 .pg-sec-ph { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pg30 .pg-sec-ph figure:only-child { grid-column: 1 / -1; }
 }
+.pg30 .fb-stage.cover .fb-pg.l::after { display: none; }
 
 /* ---- zz-rx30.css ---- */
 /* 30 Nov 2026 — Research page top half (rx3-*) and the theme pages, after Stanford GSB Insights, HBS Working Knowledge
