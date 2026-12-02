@@ -458,9 +458,12 @@ Object.assign(IIMB.about, {
  "sustainReport": "https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf"
 });
 IIMB.sources.timelineOfficial = { t: "50 Years of IIMB: Timeline, IIMB Archives", u: "https://www.iimb.ac.in/archives/timeline.php" };
-/* The official timeline, transcribed from the eleven pages of iimb.ac.in/archives/timeline.php ("IIMB Timeline, June
-   2026", read 2 Dec 2026), with the archive photographs cut from those pages (assets/img/about/tl). Wording as
-   published; one entry printed twice on page 3 (2003, Wall Street Journal) is shown once. */
+/* The timeline as in Dhanya's document (timeline.pdf, 2 Dec 2026), which follows the official timeline of
+   iimb.ac.in/archives/timeline.php ("IIMB Timeline, June 2026") with three changes: 28 March 2025 is Dr S. Somanath's
+   address at the 50th Convocation, and the 14 September 2024 (Exploring Nature) and "QS World Rankings 2024" entries
+   are not included. Archive photographs are cut from the official pages; "ph" ties a photograph to the entry it shows
+   (only where the photograph makes that clear); "photos" are the period's other photographs; "lead" is the entry on
+   the period's card. */
 IIMB.timelineOfficial = [
  {
   "era": "1973-1985",
@@ -471,7 +474,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "28th October 1973",
-    "t": "IIMB formally inaugurated by Prime Minister Smt. Indira Gandhi"
+    "t": "IIMB formally inaugurated by Prime Minister Smt. Indira Gandhi",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p01-1.jpg",
+      "w": 311,
+      "h": 398
+     }
+    ]
    },
    {
     "d": "12th October 1974",
@@ -491,7 +501,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "27th November 1978",
-    "t": "Guddalipooja (ground-breaking ceremony) of Bannerghatta campus performed"
+    "t": "Guddalipooja (ground-breaking ceremony) of Bannerghatta campus performed",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p01-2.jpg",
+      "w": 255,
+      "h": 328
+     }
+    ]
    },
    {
     "d": "1979",
@@ -504,21 +521,12 @@ IIMB.timelineOfficial = [
   ],
   "photos": [
    {
-    "src": "assets/img/about/tl/tl-p01-1.jpg",
-    "w": 311,
-    "h": 398
-   },
-   {
-    "src": "assets/img/about/tl/tl-p01-2.jpg",
-    "w": 255,
-    "h": 328
-   },
-   {
     "src": "assets/img/about/tl/tl-p01-3.jpg",
     "w": 257,
     "h": 322
    }
-  ]
+  ],
+  "lead": 1
  },
  {
   "era": "1985-1991",
@@ -550,7 +558,8 @@ IIMB.timelineOfficial = [
     "w": 479,
     "h": 267
    }
-  ]
+  ],
+  "lead": null
  },
  {
   "era": "1991-1997",
@@ -607,7 +616,8 @@ IIMB.timelineOfficial = [
     "w": 439,
     "h": 302
    }
-  ]
+  ],
+  "lead": null
  },
  {
   "era": "1997-2002",
@@ -634,16 +644,18 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "2000",
-    "t": "IIMB first among top 100 business schools in India in Business Today rankings"
+    "t": "IIMB first among top 100 business schools in India in Business Today rankings",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p02-3.jpg",
+      "w": 349,
+      "h": 467
+     }
+    ]
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p02-3.jpg",
-    "w": 349,
-    "h": 467
-   }
-  ]
+  "photos": [],
+  "lead": 5
  },
  {
   "era": "2002-2007",
@@ -657,8 +669,19 @@ IIMB.timelineOfficial = [
     "t": "The Wall Street Journal's Guide to the Top Business Schools 2003 places IIMB among the Next 50 Business Schools"
    },
    {
+    "d": "2003",
+    "t": "The Wall Street Journal's Guide to the Top Business Schools 2003 places IIMB among the Next 50 Business Schools"
+   },
+   {
     "d": "September 2003",
-    "t": "Centre for Corporate Governance and Citizenship set up"
+    "t": "Centre for Corporate Governance and Citizenship set up",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p03-1.jpg",
+      "w": 525,
+      "h": 379
+     }
+    ]
    },
    {
     "d": "2005",
@@ -673,13 +696,8 @@ IIMB.timelineOfficial = [
     "t": "Distinguished Alumni Awards instituted"
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p03-1.jpg",
-    "w": 525,
-    "h": 379
-   }
-  ]
+  "photos": [],
+  "lead": 3
  },
  {
   "era": "2007-2013",
@@ -706,7 +724,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "April 2009",
-    "t": "One-year Executive Post Graduate Programme in Management (EPGP) launched"
+    "t": "One-year Executive Post Graduate Programme in Management (EPGP) launched",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p03-2.jpg",
+      "w": 640,
+      "h": 363
+     }
+    ]
    },
    {
     "d": "September 2009",
@@ -718,28 +743,32 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "2011-12",
-    "t": "Govt. of Karnataka commits 110 acres in Jigani to IIMB for expansion purposes"
+    "t": "Govt. of Karnataka commits 110 acres in Jigani to IIMB for expansion purposes",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p03-3.jpg",
+      "w": 642,
+      "h": 362
+     }
+    ]
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p03-2.jpg",
-    "w": 640,
-    "h": 363
-   },
-   {
-    "src": "assets/img/about/tl/tl-p03-3.jpg",
-    "w": 642,
-    "h": 362
-   }
-  ]
+  "photos": [],
+  "lead": 5
  },
  {
   "era": "2014-2016",
   "items": [
    {
     "d": "August 2014",
-    "t": "IIMB signs up with edX to host IIMB MOOCS"
+    "t": "IIMB signs up with edX to host IIMB MOOCS",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p04-1.jpg",
+      "w": 571,
+      "h": 323
+     }
+    ]
    },
    {
     "d": "2014-15",
@@ -762,13 +791,8 @@ IIMB.timelineOfficial = [
     "t": "IIMB ranked Number 1 in MHRD's National Institutional Ranking Framework (NIRF) in the inaugural year"
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p04-1.jpg",
-    "w": 571,
-    "h": 323
-   }
-  ]
+  "photos": [],
+  "lead": 0
  },
  {
   "era": "2017-2020",
@@ -806,20 +830,22 @@ IIMB.timelineOfficial = [
     "t": "IIMB MOOCs ranked Number Three globally in the MOOCLab's Business School Rankings 2020"
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p04-2.jpg",
-    "w": 646,
-    "h": 367
-   }
-  ]
+  "photos": [],
+  "lead": null
  },
  {
   "era": "2021",
   "items": [
    {
     "d": "",
-    "t": "Despite the challenges of the COVID pandemic IIMB continued with classes and activities online, and also continued to execute its social responsibility with utmost commitment."
+    "t": "Despite the challenges of the COVID pandemic IIMB continued with classes and activities online, and also continued to execute its social responsibility with utmost commitment.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p04-2.jpg",
+      "w": 646,
+      "h": 367
+     }
+    ]
    },
    {
     "d": "August 2021",
@@ -830,7 +856,8 @@ IIMB.timelineOfficial = [
     "t": "Committee for Future Directions set up"
    }
   ],
-  "photos": []
+  "photos": [],
+  "lead": 0
  },
  {
   "era": "2022-23",
@@ -865,35 +892,39 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "01st March 2023",
-    "t": "Vice President of India Shri Jagdeep Dhankhar inaugurates first building (MDC Block) on IIMB's second campus in Jigani in the presence of Karnataka Governor Shri Thaawar Chand Gehlot"
+    "t": "Vice President of India Shri Jagdeep Dhankhar inaugurates first building (MDC Block) on IIMB's second campus in Jigani in the presence of Karnataka Governor Shri Thaawar Chand Gehlot",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p05-1.jpg",
+      "w": 539,
+      "h": 371
+     },
+     {
+      "src": "assets/img/about/tl/tl-p05-2.jpg",
+      "w": 539,
+      "h": 274
+     }
+    ]
    },
    {
     "d": "31st March 2023",
-    "t": "Release of special commemorative postal cover with India Post, Department of Post, Government of India, marking the official launch of the Golden Jubilee year"
+    "t": "Release of special commemorative postal cover with India Post, Department of Post, Government of India, marking the official launch of the Golden Jubilee year",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p05-3.jpg",
+      "w": 429,
+      "h": 169
+     },
+     {
+      "src": "assets/img/about/tl/tl-p05-4.jpg",
+      "w": 365,
+      "h": 187
+     }
+    ]
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p05-1.jpg",
-    "w": 539,
-    "h": 371
-   },
-   {
-    "src": "assets/img/about/tl/tl-p05-2.jpg",
-    "w": 539,
-    "h": 274
-   },
-   {
-    "src": "assets/img/about/tl/tl-p05-3.jpg",
-    "w": 429,
-    "h": 169
-   },
-   {
-    "src": "assets/img/about/tl/tl-p05-4.jpg",
-    "w": 365,
-    "h": 187
-   }
-  ]
+  "photos": [],
+  "lead": 7
  },
  {
   "era": "2023",
@@ -921,6 +952,13 @@ IIMB.timelineOfficial = [
      "28th October 2023: IIMB celebrates its 50th Foundation Day.",
      "Foundation Day Lecture 'Reimagining Capitalism in a World on Fire', by Economist Prof. Rebecca Henderson of Harvard Business School",
      "29th October 2023: 100-member Children Orchestra at the Open Air Theatre conducted"
+    ],
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p06-2.jpg",
+      "w": 587,
+      "h": 370
+     }
     ]
    },
    {
@@ -935,27 +973,37 @@ IIMB.timelineOfficial = [
     "h": 370
    },
    {
-    "src": "assets/img/about/tl/tl-p06-2.jpg",
-    "w": 587,
-    "h": 370
-   },
-   {
     "src": "assets/img/about/tl/tl-p06-3.jpg",
     "w": 1000,
     "h": 157
    }
-  ]
+  ],
+  "lead": 3
  },
  {
   "era": "2024",
   "items": [
    {
     "d": "27th May 2024",
-    "t": "IIM Bangalore made a foray into undergraduate education with the launch of BBA in Digital Business and Entrepreneurship (BBA DBE), delivered fully online by the school's digital learning initiative IIMBx."
+    "t": "IIM Bangalore made a foray into undergraduate education with the launch of BBA in Digital Business and Entrepreneurship (BBA DBE), delivered fully online by the school's digital learning initiative IIMBx.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p07-1.jpg",
+      "w": 538,
+      "h": 339
+     }
+    ]
    },
    {
     "d": "22nd July 2024",
-    "t": "IIM Bangalore hosted the opening of NSRCEL-incubated Mitti Café, run and managed by adults with physical, intellectual and psychiatric disabilities, at the institute campus. Currently, more than 35 Mitti Cafés are operating in institutions and public spaces, including Rashtrapati Bhavan and the Supreme Court of India."
+    "t": "IIM Bangalore hosted the opening of NSRCEL-incubated Mitti Café, run and managed by adults with physical, intellectual and psychiatric disabilities, at the institute campus. Currently, more than 35 Mitti Cafés are operating in institutions and public spaces, including Rashtrapati Bhavan and the Supreme Court of India.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p07-2.jpg",
+      "w": 538,
+      "h": 338
+     }
+    ]
    },
    {
     "d": "24th August 2024",
@@ -964,14 +1012,6 @@ IIMB.timelineOfficial = [
    {
     "d": "September 2024",
     "t": "IIMB continued its legacy of being ranked among the global best MBAs. EPGP secured the top rank in India, placing 53rd globally in the QS Global MBA Rankings 2025. The PGP also retained the leading position in the QS Master in Management (MiM) 2025 ranking, achieving a global rank of 32."
-   },
-   {
-    "d": "14th September 2024",
-    "t": "As part of Golden Jubilee series, IIMB launches 'Exploring Nature: Flora and Fauna of IIMB' authored by Prof. G. Shainesh, Ms. Priya Venkatesh and Mr. Karthikeyan S at Bangalore International Centre (BIC)"
-   },
-   {
-    "d": "QS World Rankings 2024",
-    "t": "IIMB is No.1 in India. QS Rankings PGPEM, IIMB secures No. 1 position"
    },
    {
     "d": "October 2024",
@@ -996,26 +1036,12 @@ IIMB.timelineOfficial = [
   ],
   "photos": [
    {
-    "src": "assets/img/about/tl/tl-p07-1.jpg",
-    "w": 538,
-    "h": 339
-   },
-   {
-    "src": "assets/img/about/tl/tl-p07-2.jpg",
-    "w": 538,
-    "h": 338
-   },
-   {
     "src": "assets/img/about/tl/tl-p07-3.jpg",
     "w": 538,
     "h": 338
-   },
-   {
-    "src": "assets/img/about/tl/tl-p07-4.jpg",
-    "w": 492,
-    "h": 388
    }
-  ]
+  ],
+  "lead": 0
  },
  {
   "era": "2025",
@@ -1026,7 +1052,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "13th February 2025",
-    "t": "Prayaas, the social responsibility initiative led by EPGP students, organized a free prosthetic limb donation camp to aid Below Poverty Line (BPL) beneficiaries."
+    "t": "Prayaas, the social responsibility initiative led by EPGP students, organized a free prosthetic limb donation camp to aid Below Poverty Line (BPL) beneficiaries.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p08-1.jpg",
+      "w": 538,
+      "h": 339
+     }
+    ]
    },
    {
     "d": "March 2025",
@@ -1038,7 +1071,7 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "28th March 2025",
-    "t": "The QS World University Rankings By Subject 2025 reaffirmed IIMB's global standing, placing it among the top 50 institutes for Business and Management Studies worldwide."
+    "t": "Dr. S. Somanath, Dr. Vikram Sarabhai Professor and Former Chairman, ISRO, delivered the special address at IIM Bangalore’s 50th Convocation ceremony."
    },
    {
     "d": "April 2025",
@@ -1058,7 +1091,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "2nd June 2025",
-    "t": "IIMB hosted a roundtable on Purple Economy, where leaders from diverse industries explored the intersection of accessibility and the transformative potential of disability-related products and services for the broader economy."
+    "t": "IIMB hosted a roundtable on Purple Economy, where leaders from diverse industries explored the intersection of accessibility and the transformative potential of disability-related products and services for the broader economy.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p08-3.jpg",
+      "w": 538,
+      "h": 338
+     }
+    ]
    },
    {
     "d": "5th June 2025",
@@ -1078,7 +1118,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "9th July 2025",
-    "t": "The Centre for Public Policy (CPP) at IIMB celebrated its Silver Jubilee with its annual lecture series. The seventh lecture was delivered by Dr. Pramod Kumar Mishra, Principal Secretary to the Prime Minister of India."
+    "t": "The Centre for Public Policy (CPP) at IIMB celebrated its Silver Jubilee with its annual lecture series. The seventh lecture was delivered by Dr. Pramod Kumar Mishra, Principal Secretary to the Prime Minister of India.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p09-1.jpg",
+      "w": 538,
+      "h": 339
+     }
+    ]
    },
    {
     "d": "14th July 2025",
@@ -1094,11 +1141,25 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "6th August 2025",
-    "t": "India's first PEVC Centre of Excellence – the Tony James Centre for Private Equity and Venture Capital – established through a visionary philanthropic initiative by PGP 1994 Mathew Cyriac, was unveiled at IIMB."
+    "t": "India's first PEVC Centre of Excellence – the Tony James Centre for Private Equity and Venture Capital – established through a visionary philanthropic initiative by PGP 1994 Mathew Cyriac, was unveiled at IIMB.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p09-2.jpg",
+      "w": 538,
+      "h": 338
+     }
+    ]
    },
    {
     "d": "18th August 2025",
-    "t": "IIM Bangalore's largest-ever exchange cohort of 242 PGP students embarked on their international immersion, spread across 54 universities in 25 countries."
+    "t": "IIM Bangalore's largest-ever exchange cohort of 242 PGP students embarked on their international immersion, spread across 54 universities in 25 countries.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p09-3.jpg",
+      "w": 538,
+      "h": 338
+     }
+    ]
    },
    {
     "d": "19th August 2025",
@@ -1118,7 +1179,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "5th September 2025",
-    "t": "The National Teachers' Award 2025 was conferred upon Prof. Srivardhini K Jha, faculty in the Entrepreneurship area at IIMB and former chairperson of NSRCEL, by the President of India at Vigyan Bhavan, New Delhi."
+    "t": "The National Teachers' Award 2025 was conferred upon Prof. Srivardhini K Jha, faculty in the Entrepreneurship area at IIMB and former chairperson of NSRCEL, by the President of India at Vigyan Bhavan, New Delhi.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p10-1.jpg",
+      "w": 538,
+      "h": 297
+     }
+    ]
    },
    {
     "d": "8th September 2025",
@@ -1146,26 +1214,30 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "21st November 2025",
-    "t": "NSRCEL, IIM Bangalore's innovation and entrepreneurship hub, celebrated its silver jubilee with its flagship event, SummitUp 2025, which brought together India's most prominent founders, investors and thinkers to envision the future of innovation."
+    "t": "NSRCEL, IIM Bangalore's innovation and entrepreneurship hub, celebrated its silver jubilee with its flagship event, SummitUp 2025, which brought together India's most prominent founders, investors and thinkers to envision the future of innovation.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p10-4.jpg",
+      "w": 538,
+      "h": 296
+     }
+    ]
    },
    {
     "d": "4th December 2025",
-    "t": "IIM Bangalore and Protean eGov Technologies Ltd. released the inaugural 'State of DPI in India' report, marking the beginning of an annual effort to document the evolution of DPI across key sectors in India."
+    "t": "IIM Bangalore and Protean eGov Technologies Ltd. released the inaugural 'State of DPI in India' report, marking the beginning of an annual effort to document the evolution of DPI across key sectors in India.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p10-3.jpg",
+      "w": 538,
+      "h": 296
+     }
+    ]
    }
   ],
   "photos": [
    {
-    "src": "assets/img/about/tl/tl-p08-1.jpg",
-    "w": 538,
-    "h": 339
-   },
-   {
     "src": "assets/img/about/tl/tl-p08-2.jpg",
-    "w": 538,
-    "h": 338
-   },
-   {
-    "src": "assets/img/about/tl/tl-p08-3.jpg",
     "w": 538,
     "h": 338
    },
@@ -1175,42 +1247,12 @@ IIMB.timelineOfficial = [
     "h": 337
    },
    {
-    "src": "assets/img/about/tl/tl-p09-1.jpg",
-    "w": 538,
-    "h": 339
-   },
-   {
-    "src": "assets/img/about/tl/tl-p09-2.jpg",
-    "w": 538,
-    "h": 338
-   },
-   {
-    "src": "assets/img/about/tl/tl-p09-3.jpg",
-    "w": 538,
-    "h": 338
-   },
-   {
     "src": "assets/img/about/tl/tl-p09-4.jpg",
     "w": 538,
     "h": 337
    },
    {
-    "src": "assets/img/about/tl/tl-p10-1.jpg",
-    "w": 538,
-    "h": 297
-   },
-   {
     "src": "assets/img/about/tl/tl-p10-2.jpg",
-    "w": 538,
-    "h": 296
-   },
-   {
-    "src": "assets/img/about/tl/tl-p10-3.jpg",
-    "w": 538,
-    "h": 296
-   },
-   {
-    "src": "assets/img/about/tl/tl-p10-4.jpg",
     "w": 538,
     "h": 296
    },
@@ -1219,14 +1261,22 @@ IIMB.timelineOfficial = [
     "w": 1000,
     "h": 109
    }
-  ]
+  ],
+  "lead": 1
  },
  {
   "era": "2026",
   "items": [
    {
     "d": "30th January 2026",
-    "t": "Visionary leaders Mr. N. R. Narayana Murthy, Founder of Infosys and Catamaran, and Mr. Aditya Puri, Senior Advisor of Carlyle Asia and former CEO & MD of HDFC Bank, offered a roadmap on creating and shaping enduring organizations during a fireside chat at IIMB."
+    "t": "Visionary leaders Mr. N. R. Narayana Murthy, Founder of Infosys and Catamaran, and Mr. Aditya Puri, Senior Advisor of Carlyle Asia and former CEO & MD of HDFC Bank, offered a roadmap on creating and shaping enduring organizations during a fireside chat at IIMB.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p11-1.jpg",
+      "w": 538,
+      "h": 340
+     }
+    ]
    },
    {
     "d": "16th February 2026",
@@ -1234,7 +1284,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "27th February 2026",
-    "t": "The Supply Chain Management Centre (SCMC) at IIMB signed an MoU with the South Central Railways (SCR) to undertake a comprehensive research study on its freight services."
+    "t": "The Supply Chain Management Centre (SCMC) at IIMB signed an MoU with the South Central Railways (SCR) to undertake a comprehensive research study on its freight services.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p11-2.jpg",
+      "w": 538,
+      "h": 337
+     }
+    ]
    },
    {
     "d": "12th March 2026",
@@ -1250,7 +1307,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "18th April 2026",
-    "t": "The Ninth International Conference on Future of Aviation and Aerospace, hosted by IIM Bangalore and TBS Education, France, attracted chieftains of industry to engage critically with the current and future state of the sectors."
+    "t": "The Ninth International Conference on Future of Aviation and Aerospace, hosted by IIM Bangalore and TBS Education, France, attracted chieftains of industry to engage critically with the current and future state of the sectors.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p11-3.jpg",
+      "w": 538,
+      "h": 338
+     }
+    ]
    },
    {
     "d": "21st April 2026",
@@ -1262,7 +1326,14 @@ IIMB.timelineOfficial = [
    },
    {
     "d": "26th May 2026",
-    "t": "NSRCEL, in collaboration with the German Indian Innovation Corridor (GIIC), hosted the German Indian Mobility Summit aimed at accelerating cross-border collaboration in next-generation mobility."
+    "t": "NSRCEL, in collaboration with the German Indian Innovation Corridor (GIIC), hosted the German Indian Mobility Summit aimed at accelerating cross-border collaboration in next-generation mobility.",
+    "ph": [
+     {
+      "src": "assets/img/about/tl/tl-p11-4.jpg",
+      "w": 538,
+      "h": 339
+     }
+    ]
    },
    {
     "d": "17th June 2026",
@@ -1273,27 +1344,7 @@ IIMB.timelineOfficial = [
     "t": "IIMB achieved a 9.7 score in the Positive Impact Rating 2026, far exceeding the global average, with a Level 5 'Pioneering School' distinction for the fifth consecutive year."
    }
   ],
-  "photos": [
-   {
-    "src": "assets/img/about/tl/tl-p11-1.jpg",
-    "w": 538,
-    "h": 340
-   },
-   {
-    "src": "assets/img/about/tl/tl-p11-2.jpg",
-    "w": 538,
-    "h": 337
-   },
-   {
-    "src": "assets/img/about/tl/tl-p11-3.jpg",
-    "w": 538,
-    "h": 338
-   },
-   {
-    "src": "assets/img/about/tl/tl-p11-4.jpg",
-    "w": 538,
-    "h": 339
-   }
-  ]
+  "photos": [],
+  "lead": 0
  }
 ];

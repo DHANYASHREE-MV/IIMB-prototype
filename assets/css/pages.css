@@ -3707,3 +3707,64 @@ button.tl-img:hover img { transform: scale(1.04); }
   .ab-col-ph img { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
   .ab-col-docs { margin-top: .6rem; }
 }
+
+/* ================================================================ 2 Dec (fifth pass) */
+/* timeline: a period with no photograph of its headline gets a quiet text card in the photograph's place */
+.tl-quote { display: grid; align-content: end; gap: .4rem; width: 100%; max-width: 560px; aspect-ratio: 16 / 10; padding: 1.4rem; background: var(--cream); border-top: 4px solid var(--burgundy); }
+.bg-cream .tl-quote { background: var(--white); }
+.tl-quote-k { font: 600 clamp(2rem, 1.4rem + 2vw, 3.2rem)/1 var(--f-display); color: var(--burgundy); font-variant-numeric: lining-nums; }
+.tl-quote-t { font: 650 .76rem/1.2 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.tl-quote:hover .tl-quote-k { color: var(--red); }
+/* detailed timeline: each photograph beside the entry it shows */
+.tl-dlg-list { margin-top: .4rem; }
+.tl-dlg-list .ab-ms { display: grid; gap: .8rem; }
+.tl-dlg-list .ab-ms-tx { display: grid; gap: .3rem; }
+.tl-dlg-list .ab-ms.has-ph { padding-bottom: 1.3rem; }
+@media (min-width: 760px) { .tl-dlg-list .ab-ms.has-ph { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); column-gap: 1.6rem; align-items: start; } }
+.ab-ms-ph { display: grid; gap: 8px; }
+.ab-ms-ph figure, .tl-dlg-ph figure { margin: 0; padding: 6px 6px 12px; background: var(--cream); }
+.ab-ms-ph img, .tl-dlg-ph img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.tl-dlg-more { margin-top: 1.6rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.tl-dlg-more .ab-k { margin-bottom: .8rem; }
+.tl-dlg-more .tl-dlg-ph { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); padding-top: 0; position: static; }
+
+/* collaborations: GNAM as one feature, then the agreements as clean rows */
+.cb-feature { display: grid; gap: 0; margin-bottom: clamp(2.2rem, 4vw, 3.4rem); background: var(--white); border: 1px solid var(--rule); }
+.bg-white .cb-feature { background: var(--cream); border-color: transparent; }
+@media (min-width: 1000px) { .cb-feature { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); } }
+.cb-ph { margin: 0; position: relative; min-height: 320px; }
+.cb-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cb-ph .caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 2.2rem 1rem .7rem; color: var(--white); background: linear-gradient(to top, rgba(14, 14, 14, .7), rgba(14, 14, 14, 0)); }
+.cb-ph .caption a { color: var(--white); }
+.cb-gnam { display: grid; gap: 1.1rem; align-content: center; padding: clamp(1.6rem, 3.4vw, 3rem); }
+.cb-logo { height: 54px; width: auto; justify-self: start; }
+.cb-h { margin: 0; font: 600 clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem)/1.1 var(--f-display); }
+.cb-stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 1rem 0; border-block: 1px solid var(--rule-strong); }
+.cb-stats dt { font: 600 clamp(2.2rem, 1.6rem + 1.8vw, 3.2rem)/1 var(--f-display); color: var(--burgundy); }
+.cb-stats dd { margin: .35rem 0 0; font-size: .86rem; color: var(--mute); }
+.cb-d { margin: 0; font: 400 1rem/1.6 var(--f-serif); }
+.cb-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+.cb-sub { margin: 0 0 .8rem; font: 600 clamp(1.3rem, 1.1rem + .6vw, 1.7rem)/1.2 var(--f-display); }
+.cb-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.cb-row { display: grid; gap: .5rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--rule-strong); align-items: start; }
+@media (min-width: 900px) { .cb-row { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 44px; } }
+.cb-row-h { display: grid; gap: .3rem; }
+.cb-row-k { font: 650 .72rem/1.2 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.cb-row-t { font: 600 1.2rem/1.25 var(--f-display); }
+.cb-row-d { margin: 0; font-size: .95rem; line-height: 1.6; color: var(--mute); }
+.cb-row-go { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--rule-strong); color: var(--ink); transition: background .3s, color .3s, border-color .3s; }
+.cb-row-go .ico { width: 16px; height: 16px; }
+.cb-row-go:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.cb-row-go.none { visibility: hidden; }
+
+/* equal opportunity: a large photograph with a smaller one beside it */
+.ab-eo-ph { display: grid; grid-template-columns: 3fr 2fr; gap: 8px; align-items: end; }
+.ab-eo-ph img { border-top: 0 !important; }
+.ab-eo-a img { display: block; width: 100%; aspect-ratio: 4 / 5 !important; object-fit: cover; border-top: 4px solid var(--red) !important; }
+.ab-eo-b img { display: block; width: 100%; aspect-ratio: 3 / 4 !important; object-fit: cover; }
+.ab-eo-ph .caption { grid-column: 1 / -1; }
+/* a period without a photograph of its headline: the headline itself fills the card */
+.tl-quote { align-content: center; gap: .8rem; }
+.tl-quote-k { font: 650 .78rem/1.3 var(--f-sans) !important; letter-spacing: .08em; text-transform: uppercase; color: var(--red) !important; }
+.tl-quote-t { font: 600 clamp(1.25rem, 1rem + .9vw, 1.7rem)/1.3 var(--f-display) !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--ink) !important; }
+.tl-quote:hover .tl-quote-t { color: var(--burgundy) !important; }

@@ -305,3 +305,12 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Opportunity: heading, then text beside the official diversity photo. Policies: an official Photo Gallery image
   (gal-stair) beside the 8 policy cards (4 x 2). Note: the Architecture collage still uses two Wikimedia photos
   (pergola, corridor) from before. Pushed 2 Dec.
+- 2 Dec (fifth pass): Milestones follow Dhanya's document (Documents/timeline.pdf): 28 March 2025 = Dr S. Somanath's
+  address at the 50th Convocation; "14th September 2024 Exploring Nature" and "QS World Rankings 2024" removed; the
+  2003 WSJ entry appears twice as in the document (131 entries). Photographs are tied to the entry they show (item.ph,
+  27 confident matches: banners, screens, covers, the 1973 inauguration); others are "More photographs from this
+  period"; the Exploring Nature book photo dropped. A period card shows its matched photo with that entry as the
+  headline; periods with none (1985–1991, 1991–1997, 2017–2020) show their first entry as a text card. The detail view
+  puts each photo beside its entry. Collaborations rebuilt: GNAM feature (exchange photo, logo, 32 / 2012, official
+  text, About GNAM + the two official maps) and the other agreements as rows. Equal Opportunity: ug-steps + diversity
+  photos; Policies: gal-block. (Two official ODI event photos returned 403 and were not used.) Pushed 2 Dec.

@@ -51,28 +51,35 @@
     if (A.invocation) $("[data-logo-inv]").innerHTML = `<p>${esc(A.invocation.t)}</p><footer>${esc(A.invocation.by)}</footer>`;
     $("[data-logo-src]").innerHTML = `From ${J.srcLink("about", "About IIMB")}.`;
 
-    /* milestones: one card per period of the official timeline (the earlier sideways design); the photograph or the
-       headline opens the detailed timeline of that period, with all its entries and photographs */
+    /* milestones: one card per period (the timeline as in Dhanya's document). A card's photograph is the one that shows
+       its headline entry; periods with no such photograph get a text card. The photograph, headline or count opens
+       the detailed timeline: each entry with its own photographs, then the period's other photographs. */
     const TL = I.timelineOfficial || [];
-    const best = (e) => [...e.photos].sort((x, y) => y.w * y.h - x.w * x.h)[0];
     const HERO = { "1973-1985": "archive-inauguration" };   // the sharper print of the 1973 inauguration in IIMB.photos
     const yr = (t) => esc(t.replace("-", "–")).replace("–", "<span class='en'>–</span>");
-    $("[data-tl-track]").innerHTML = TL.map((e, i) => { const ph = best(e), key = HERO[e.era] && J.photo(HERO[e.era]) ? HERO[e.era] : null; const lead = e.items[0]; return `<li class="tl-item${ph || key ? " has-img" : ""}" data-i="${i}">
+    const nPh = (e) => e.items.reduce((n, it) => n + (it.ph || []).length, 0) + e.photos.length;
+    const count = (e, long) => `${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${nPh(e) ? ` · ${nPh(e)} ${nPh(e) === 1 ? (long ? "photograph" : "photo") : (long ? "photographs" : "photos")}` : ""}`;
+    $("[data-tl-track]").innerHTML = TL.map((e, i) => {
+      const L = e.lead != null ? e.items[e.lead] : e.items[0];
+      const key = HERO[e.era] && J.photo(HERO[e.era]) ? HERO[e.era] : null;
+      const ph = e.lead != null && L.ph ? L.ph[0] : null;
+      const open = `data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}"`;
+      return `<li class="tl-item${key || ph ? " has-img" : " no-img"}" data-i="${i}">
       <span class="tl-mark" aria-hidden="true"></span>
       <p class="tl-year num">${yr(e.era)}</p>
-      ${key ? `<button type="button" class="tl-img plate tl-open" data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}">${J.img(key, { want: 1600, sizes: "(min-width: 1000px) 34vw, 90vw", alt: "" })}</button>`
-        : ph ? `<button type="button" class="tl-img plate tl-open" data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}"><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="" loading="lazy" decoding="async"></button>` : ""}
-      <button type="button" class="tl-text tl-open tl-head-b" data-tl-open="${i}">${lead.d ? `<span class="tl-d">${esc(lead.d)}</span>` : ""}${esc(lead.t)}</button>
-      <button type="button" class="tl-more tl-open" data-tl-open="${i}"><span>${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${e.photos.length ? ` · ${e.photos.length} ${e.photos.length === 1 ? "photo" : "photos"}` : ""}</span>${icon("arrow")}</button>
+      ${key ? `<button type="button" class="tl-img plate tl-open" ${open}>${J.img(key, { want: 1600, sizes: "(min-width: 1000px) 34vw, 90vw", alt: "" })}</button>`
+        : ph ? `<button type="button" class="tl-img plate tl-open" ${open}><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="" loading="lazy" decoding="async"></button>`
+        : `<button type="button" class="tl-quote tl-open" ${open}>${L.d ? `<span class="tl-quote-k">${esc(L.d)}</span>` : ""}<span class="tl-quote-t">${esc(L.t)}</span></button>`}
+      ${key || ph ? `<button type="button" class="tl-text tl-open tl-head-b" data-tl-open="${i}">${L.d ? `<span class="tl-d">${esc(L.d)}</span>` : ""}${esc(L.t)}</button>` : ""}
+      <button type="button" class="tl-more tl-open" data-tl-open="${i}"><span>${count(e)}</span>${icon("arrow")}</button>
     </li>`; }).join("");
-    $("[data-tl-src]").innerHTML = `Milestones and photographs from ${J.srcLink("timelineOfficial", "50 Years of IIMB: Timeline, IIMB Archives")} (June 2026 edition, read 2 December 2026).`;
+    $("[data-tl-src]").innerHTML = `Milestones as in the IIMB timeline document (December 2026), after ${J.srcLink("timelineOfficial", "50 Years of IIMB: Timeline, IIMB Archives")}; photographs from the official timeline.`;
     const dlg = $("[data-tl-dlg]");
     let cur = 0;
-    const era = (e) => `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="ab-era-n">${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${e.photos.length ? ` · ${e.photos.length} ${e.photos.length === 1 ? "photograph" : "photographs"}` : ""}</p></header>
-      <div class="tl-dlg-in">
-        <ol class="ab-era-list">${e.items.map((it) => `<li class="ab-ms">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>
-        ${e.photos.length ? `<div class="tl-dlg-ph">${e.photos.map((ph) => `<figure><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph, ${esc(e.era)}, from the IIMB timeline" loading="lazy" decoding="async"></figure>`).join("")}</div>` : ""}
-      </div>`;
+    const fig = (e, ph) => `<figure><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph, ${esc(e.era)}, from the IIMB timeline" loading="lazy" decoding="async"></figure>`;
+    const era = (e) => `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="ab-era-n">${count(e, true)}</p></header>
+      <ol class="ab-era-list tl-dlg-list">${e.items.map((it) => `<li class="ab-ms${it.ph ? " has-ph" : ""}"><div class="ab-ms-tx">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>${it.ph ? `<div class="ab-ms-ph">${it.ph.map((ph) => fig(e, ph)).join("")}</div>` : ""}</li>`).join("")}</ol>
+      ${e.photos.length ? `<div class="tl-dlg-more"><p class="ab-k">More photographs from this period</p><div class="tl-dlg-ph">${e.photos.map((ph) => fig(e, ph)).join("")}</div></div>` : ""}`;
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
@@ -101,17 +108,17 @@
 
     /* official graphics open full size */
     const lb = $("[data-ab-lb]");
-    $$("[data-ab-doc]").forEach((b) => b.addEventListener("click", () => { $("img", lb).src = b.dataset.abDoc; $("img", lb).alt = $(".ab-doc-t", b).textContent; lb.showModal(); }));
+    $$("[data-ab-doc]").forEach((b) => b.addEventListener("click", () => { $("img", lb).src = b.dataset.abDoc; $("img", lb).alt = b.dataset.abDocT || ($(".ab-doc-t", b) || b).textContent; lb.showModal(); }));
     $("[data-ab-lb-x]").addEventListener("click", () => lb.close());
     lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
 
     /* photographs for collaborations, equal opportunity and policies (official photographs, IIMB.photos) */
     $("[data-col-ph]").innerHTML = J.img("hr-exchange", { want: 1600, sizes: "(min-width: 1000px) 55vw, 100vw", alt: "" }) + `<figcaption class="caption">${J.credit("hr-exchange")}</figcaption>`;
-    $("[data-eo-ph]").innerHTML = J.img("diversity", { want: 900, sizes: "(min-width: 1000px) 35vw, 100vw", alt: "" }) + `<figcaption class="caption">${J.credit("diversity")}</figcaption>`;
-    $("[data-pol-ph]").innerHTML = J.img("gal-stair", { want: 1600, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" }) + `<figcaption class="caption">${J.credit("gal-stair")}</figcaption>`;
+    $("[data-eo-ph]").innerHTML = `<span class="ab-eo-a">${J.img("ug-steps", { want: 1600, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" })}</span><span class="ab-eo-b">${J.img("diversity", { want: 900, sizes: "(min-width: 1000px) 16vw, 50vw", alt: "" })}</span><figcaption class="caption">${J.credit("ug-steps")} Right: ${J.credit("diversity")}</figcaption>`;
+    $("[data-pol-ph]").innerHTML = J.img("gal-block", { want: 1600, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" }) + `<figcaption class="caption">${J.credit("gal-block")}</figcaption>`;
 
     /* B V Doshi: the official film from the About page */
-    $("[data-doshi-q]").innerHTML = `“${esc(I.architecture.quote.text)}”`;
+
     const dfilm = (I.films || []).find((f) => f.id === "7AuZ1cebqGU");
     $("[data-doshi-film]").innerHTML = dfilm ? J.filmTile(dfilm.id, dfilm.t) : "";
 
@@ -122,18 +129,17 @@
       <p class="src">From the IIMB Archives (iimb.ac.in/archives).</p>`;
     $$('[data-archives] a[href="#timeline"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#timeline", -90); }));
 
-    /* Collaborations */
-    $("[data-col-lede]").textContent = "Launched in 2012, the Global Network for Advanced Management includes 32 leading business schools from diverse regions, countries, cultures, and economics in different phases of development.";
+    /* Collaborations: GNAM as the feature, the other agreements as rows (official text, iimb.ac.in/about-institute/collaborations) */
+    $("[data-col-gnam]").textContent = "A Common motivation of member schools to connect is to position their students, faculty, staff, alumni ad other constituencies so that they can deepen their understanding of differences and commonalities in their economies and increase their effectiveness. Member schools recognize that leaders in all sectors will be asked to contribute to the solutions of major problems that are typically complex and global.";
     const COL = [
-      ["Global Network for Advanced Management", "A Common motivation of member schools to connect is to position their students, faculty, staff, alumni ad other constituencies so that they can deepen their understanding of differences and commonalities in their economies and increase their effectiveness.", "page.html?id=global-network-for-advanced-management-gnam", "assets/img/gnam.png"],
-      ["IIMB-SMU MoU", "IIMB signed a Memorandum of Understanding (MoU) in management research and education with Singapore Management University (SMU). The MoU will facilitate joint research and publication by faculty of SMU and IIMB, the organization of research seminars and workshops, and support for research projects in research centers at both institutions in areas of mutual interest.", "", ""],
-      ["IIMB-University of Exeter MoU", "University of Exeter Business School formalized an MoU with IIM Bangalore and reviewed the progress of ongoing research and education exchange in areas of mutual interest, which include Corporate Governance and Corporate Social Responsibility (CSR), Service Management, Entrepreneurship and Innovation, Sustainability, Economics and Heath Care.", "", ""],
-      ["Harvard Business Publishing and Richard Ivey School of Business", "IIMB is the first school in India to enter into an agreement with Harvard Business Publishing for distributing teaching cases globally. IIMB has partnered with the Richard Ivey School of Business, University of Western Ontario to co-brand and distribute IIMB-authored cases on a global basis.", "", ""],
-      ["IIMB-IISC MoU", "The Indian Institute of Science, Bangalore (IISc) and the Indian Institute of Management Bangalore (IIMB) signed a Memorandum of Understanding (MOU) to formalize academic exchange and collaboration between the two Institutes.", "", ""],
-      ["Council on Business & Society", "IIM Bangalore joined the Council on Business & Society (CoBS), becoming the twelfth member of a global alliance of leading business and management schools.", "page.html?id=council-on-business-and-society-cobs", ""],
+      ["Singapore Management University", "IIMB-SMU MoU", "IIMB signed a Memorandum of Understanding (MoU) in management research and education with Singapore Management University (SMU). The MoU will facilitate joint research and publication by faculty of SMU and IIMB, the organization of research seminars and workshops, and support for research projects in research centers at both institutions in areas of mutual interest.", ""],
+      ["University of Exeter Business School", "IIMB-University of Exeter MoU", "University of Exeter Business School formalized an MoU with IIM Bangalore and reviewed the progress of ongoing research and education exchange in areas of mutual interest, which include Corporate Governance and Corporate Social Responsibility (CSR), Service Management, Entrepreneurship and Innovation, Sustainability, Economics and Heath Care.", ""],
+      ["Harvard Business Publishing and Richard Ivey School of Business", "Teaching cases", "IIMB is the first school in India to enter into an agreement with Harvard Business Publishing for distributing teaching cases globally. IIMB has partnered with the Richard Ivey School of Business, University of Western Ontario to co-brand and distribute IIMB-authored cases on a global basis.", ""],
+      ["Indian Institute of Science, Bangalore", "IIMB-IISC MoU", "The Indian Institute of Science, Bangalore (IISc) and the Indian Institute of Management Bangalore (IIMB) signed a Memorandum of Understanding (MOU) to formalize academic exchange and collaboration between the two Institutes.", ""],
+      ["Council on Business & Society", "Member since April 2025", "IIM Bangalore joined the Council on Business & Society (CoBS), becoming the twelfth member of a global alliance of leading business and management schools.", "page.html?id=council-on-business-and-society-cobs"],
     ];
-    $("[data-collab]").innerHTML = COL.map(([t, d, h, img], i) => `<article class="ab-col${i === 0 ? " lead" : ""}">${img ? `<img class="ab-col-logo" src="${img}" alt="" loading="lazy">` : ""}<h3 class="ab-col-t">${esc(t)}</h3><p class="ab-col-d">${esc(d)}</p>${h ? `<a class="arrow-link" href="${h}"><span>Read more</span>${icon("arrow")}</a>` : ""}</article>`).join("");
-    $("[data-col-src]").innerHTML = `From <a class="ulink" href="https://www.iimb.ac.in/about-institute/collaborations">Collaborations, iimb.ac.in</a> (read 2 December 2026); the CoBS line from the official timeline.`;
+    $("[data-collab]").innerHTML = COL.map(([who, k, d, h]) => `<li class="cb-row"><div class="cb-row-h"><span class="cb-row-k">${esc(k)}</span><span class="cb-row-t">${esc(who)}</span></div><p class="cb-row-d">${esc(d)}</p>${h ? `<a class="cb-row-go" href="${h}" aria-label="Read more: ${esc(who)}">${icon("arrow")}</a>` : `<span class="cb-row-go none" aria-hidden="true"></span>`}</li>`).join("");
+    $("[data-col-src]").innerHTML = `From <a class="ulink" href="https://www.iimb.ac.in/about-institute/collaborations">Collaborations, iimb.ac.in</a> (read 2 December 2026); the CoBS line from the IIMB timeline.`;
 
     /* Equal Opportunity */
     $("[data-eo]").innerHTML = `<p class="ab-more-lead">The Office of Diversity and Inclusion (ODI) was established in January 2010 to address the needs of students with disabilities on the IIMB campus. It is the single point of contact for students with disabilities.</p>
