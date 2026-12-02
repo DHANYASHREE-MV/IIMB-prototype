@@ -331,3 +331,14 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Internationalization page. Pushed 3 Dec.
 - 3 Dec (later): the two flipbooks show only the book: the "All pages" grid and the page-text panel are removed
   (Internationalization Brochure, Green Playbook). Other document pages (e.g. IIMB Brochure) unchanged. Pushed 3 Dec.
+- 3 Dec (later): pages under About, each with its own layout (page.js PERSON / CUSTOM, styles at the end of
+  zz-pg30.css): Chairperson's Message (official portrait card on the left, the letter justified across the page);
+  NEW Director-in-charge page (data/pages/director-in-charge.js + a pageIndex entry, from his official faculty profile:
+  roles, research, books, awards, positions, appointments, education; About menu now links here, the Faculty menu
+  still goes to his profile); Regulations full width, justified; IIMB Brochure is a flipbook too; IIMB Archives in five
+  sections with the official archive photographs, one call to write in; Office of Diversity and Inclusion: official
+  ODI text + stories/media mentions as cards; IIMB Policies: grouped document cards; Library: bright warm design
+  (search to Summon, the 18 databases as book spines on a shelf, journal and e-book covers on a stand, the reading
+  room, guides, quick links, address). About > IIMB Archives keeps one button ("Explore the IIMB Archives").
+  IIM Act and Rules: the official page lists 5 documents (snapshot research/scrape-oct26/sub2/act.json) and all 5 are
+  on About, each readable in-site. iimb.ac.in now answers 403 to scripted requests; nothing was re-fetched. Pushed 3 Dec.

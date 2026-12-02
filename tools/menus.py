@@ -14,7 +14,7 @@ ABOUT = [
         ("About IIMB", "about.html", [
             ("Board", "about.html#leadership"),
             ("Chairperson's Message", "page.html?id=chairperson-s-message"),
-            ("Director-in-charge", "person.html?id=u-dinesh-kumar"),
+            ("Director-in-charge", "page.html?id=director-in-charge"),
             ("IIM Act and Rules", "about.html#act"),
             ("IIMB Regulations", "page.html?id=iimb-regulations"),
             ("IIMB Brochure", "page.html?id=iimb-brochure"),

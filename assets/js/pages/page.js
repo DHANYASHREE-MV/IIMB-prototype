@@ -25,16 +25,16 @@
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
-    "iimb-archives": "archive-class", "iimb-policies": "gal-block", "library": "library-hall", "photo-gallery": "gal-canopy",
+    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "gal-lawn", "director-in-charge": "gal-block", "library": "library-hall", "photo-gallery": "gal-canopy",
     "student-welfare-office": "gal-lawn", "office-of-diversity-and-inclusion": "diversity", "internationalization": "gal-courtyard",
     "global-network-for-advanced-management-gnam": "hr-epgp-paris", "diversity-inclusion-grievance-redressal-committee": "gal-walk",
   };
   const G_POLICY = ["gal-block", "main-block", "gal-courtyard"], G_LIFE = ["ug-steps", "gal-walk", "gal-lawn"], G_WORLD = ["hr-exchange", "hr-epgp-paris", "hr-epgp-essec"], G_PAST = ["archive-inauguration", "archive-construction", "archive-class"];
   const BAND = {
     "chairperson-s-message": ["aerial-top", "main-block", "gal-courtyard"], "iimb-regulations": G_POLICY, "iimb-policies": ["main-block", "gal-courtyard", "stone-bougainvillea"],
-    "iimb-brochure": ["aerial-top", "lib-floor", "ug-steps"], "iimb-archives": G_PAST, "library": ["lib-floor", "library-hall", "gal-stair"],
+    "iimb-brochure": ["aerial-top", "lib-floor", "ug-steps"], "iimb-archives": [], "library": [], "director-in-charge": ["lib-floor", "gal-walk", "ug-steps"],
     "photo-gallery": ["gal-pergola", "gal-green", "gal-tree"], "student-welfare-office": G_LIFE, "anti-ragging-policy": ["ug-walk", "gal-walk", "gal-lawn"],
-    "office-of-diversity-and-inclusion": ["ug-steps", "diversity", "gal-walk"], "policy-for-sexual-harassment-free-campus": G_POLICY,
+    "office-of-diversity-and-inclusion": ["ug-steps", "gal-walk", "gal-lawn"], "policy-for-sexual-harassment-free-campus": G_POLICY,
     "the-green-playbook": ["sustainability", "gal-green", "gal-tree"], "internationalization": ["aerial-top", "ug-walk", "gal-lawn"], "internationalization-brochure": G_WORLD,
     "council-on-business-and-society-cobs": ["hr-exchange", "hr-epgp-paris", "gal-courtyard"], "global-network-for-advanced-management-gnam": ["hr-exchange", "hr-epgp-essec", "hr-pgpba-class"],
     "diversity-inclusion-grievance-redressal-committee": G_LIFE, "handbook-sexual-harassment": G_POLICY, "prevention-of-sexual-harassment-act": G_POLICY,
@@ -98,8 +98,104 @@
       box.classList.add("tbl-card");
     });
   }
+  /* 3 Dec 2026: pages under About with a layout of their own, built from the page's official content */
+  const tmp = (h) => { const d = document.createElement("div"); d.innerHTML = h; return d; };
+  const T = (el) => clean(el ? el.textContent : "");
+  const PERSON = {
+    "chairperson-s-message": { img: "assets/img/about/off/chairperson.jpg", name: "Dr. Devi Prasad Shetty", role: "Chairperson, Board of Governors, IIMB", org: "Chairman and Founder, Narayana Health", mail: "chair@iimb.ac.in", k: "Message from the Chairperson" },
+    "director-in-charge": { img: "assets/img/about/off/director.jpg", name: "Professor U Dinesh Kumar", role: "Director-in-charge, IIMB", org: "Chairperson, Data Centre and Analytics Lab · Decision Sciences", mail: "director@iimb.ac.in", k: "Director-in-charge", profile: "person.html?id=u-dinesh-kumar" },
+  };
+  function person(c, html) {
+    const d = tmp(html);
+    // the chairperson's page repeats the portrait, the heading and the name above the letter: they move to the side
+    $$("img", d).forEach((im) => (im.closest("p") || im).remove());
+    if (id === "chairperson-s-message") { const h2 = $("h2", d), h3 = $("h3", d); if (h2) h2.remove(); if (h3) { const nx = h3.nextElementSibling; h3.remove(); if (nx && /Narayana/.test(nx.textContent)) nx.remove(); } }
+    $$("em", d).forEach((e) => { if (!/[A-Za-z0-9]/.test(e.textContent)) e.remove(); });
+    return `<div class="pp30">
+      <aside class="pp30-side"><figure class="pp30-ph"><img src="${c.img}" width="500" height="500" alt="${esc(c.name)}"></figure>
+        <p class="pp30-k">${esc(c.k)}</p><h2 class="pp30-n">${esc(c.name)}</h2><p class="pp30-r">${esc(c.role)}</p><p class="pp30-o">${esc(c.org)}</p>
+        <p class="pp30-links"><a class="ulink" href="mailto:${c.mail}">${c.mail}</a>${c.profile ? `<a class="arrow-link" href="${c.profile}"><span>Full faculty profile</span>${icon("arrow")}</a>` : ""}</p></aside>
+      <div class="pp30-body ${id === "chairperson-s-message" ? "letter" : "bio"}">${d.innerHTML}</div></div>`;
+  }
+  function archives(html) {
+    const ps = $$("p", tmp(html)).map((x) => x.innerHTML);
+    const ph = (k) => J.photo(k) ? `<figure>${J.img(k, { want: 1600, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "" })}<figcaption>${esc(J.photo(k).caption || "")}</figcaption></figure>` : "";
+    const sec = (h, body, phs) => `<section class="pg-sec"><div class="pg-sec-side"><h2>${h}</h2><div class="pg-sec-ph">${phs.map(ph).join("")}</div></div><div class="pg-sec-body">${body}</div></section>`;
+    return `<div class="pg-sect">
+      ${sec("The beginning", `<p class="ar-lead">${esc(P.lede || "")}</p><p>${ps[0] || ""}</p>`, ["archive-inauguration", "archive-groundbreaking"])}
+      ${sec("The IIMB Archives", `<p>${ps[1] || ""}</p>`, ["archive-construction"])}
+      ${sec("Oral History Project", `<p>${ps[2] || ""}</p>`, ["archive-class"])}
+      ${sec("For researchers", `<p>${ps[3] || ""}</p>`, ["archive-site"])}
+      ${sec("Share your memories", `<p>${ps[4] || ""}</p><p class="ar-cta"><a class="btn" href="mailto:archives@iimb.ac.in">Write to the Archives${icon("arrow")}</a><a class="btn ghost" href="about.html#timeline">50 years of milestones${icon("arrow")}</a><a class="btn ghost" href="https://www.iimb.ac.in/archives/">IIMB Archives on iimb.ac.in${icon("arrow-up")}</a></p>`, [])}
+    </div>`;
+  }
+  function odi(html) {
+    const d = tmp(html), items = []; let cur = null;
+    [...d.children].forEach((el) => {
+      if (el.tagName === "H2") { cur = { t: T(el), u: "", x: [] }; items.push(cur); return; }
+      if (el.tagName !== "P") return;
+      const a = $("a", el), txt = T(el);
+      if (a && txt === T(a)) { if (cur && !cur.u) cur.u = a.getAttribute("href"); else { cur = { t: "", u: a.getAttribute("href"), x: [] }; items.push(cur); } }
+      else if (txt) { if (!cur) { cur = { t: "", u: "", x: [] }; items.push(cur); } cur.x.push(txt); }
+    });
+    const src = (u) => { if (!u) return ""; if (u.startsWith("page.html")) return "On this site"; try { const h = new URL(u).hostname.replace(/^www\./, ""); return /safelinks|bit\.ly|cudasvc/.test(h) ? "Media coverage" : h; } catch (e) { return ""; } };
+    const list = items.filter((i) => i.t || i.x.length);
+    return `<div class="odi-intro"><p class="odi-lead">The Office of Diversity and Inclusion (ODI) was established in January 2010 to address the needs of students with disabilities on the IIMB campus. It is the single point of contact for students with disabilities.</p>
+        <p>These disabilities include visual/hearing impairment, locomotor disabilities, and intellectual disabilities, and other disabilities such as Thalassemia. Our goal is to provide students with disabilities an environment where they can learn and perform to their full potential. ODI works with Programme Offices and faculty to ensure that students’ learning experiences are excellent both inside and outside the classroom.</p>
+        <p class="odi-cta"><a class="btn" href="mailto:odi@iimb.ac.in">odi@iimb.ac.in${icon("arrow")}</a><a class="btn ghost" href="page.html?id=diversity-inclusion-grievance-redressal-committee">Grievance Redressal Committee${icon("arrow")}</a></p>
+        <p class="src">From the official Equal Opportunity page.</p></div>
+      <h2 class="odi-h">Stories and media mentions <span class="num">${list.length}</span></h2>
+      <ol class="odi-grid">${list.map((i, k) => `<li class="odi-c${k % 7 === 0 ? " big" : ""}">${i.u ? `<a href="${esc(i.u)}">` : "<div>"}<span class="odi-src">${esc(src(i.u))}</span><span class="odi-t">${esc(i.t || i.x[0] || "")}</span>${i.t && i.x.length ? `<span class="odi-x">${esc(i.x.join(" "))}</span>` : ""}${i.u ? `<span class="odi-go">Read${icon(i.u.startsWith("page.html") ? "arrow" : "arrow-up")}</span></a>` : "</div>"}</li>`).join("")}</ol>`;
+  }
+  function policies(html) {
+    const d = tmp(html), groups = []; let g = { h: "Policies on a safe and respectful campus", items: [] }; groups.push(g);
+    [...d.children].forEach((el) => {
+      if (el.tagName === "H2") { g = { h: T(el), items: [] }; groups.push(g); return; }
+      if (el.tagName === "UL") $$("a", el).forEach((a) => g.items.push({ t: T(a), u: a.getAttribute("href") }));
+      if (el.tagName === "H3" && /Diversity/.test(T(el))) { g = { h: "Diversity & Inclusion", items: [] }; groups.push(g); g.pending = T(el); }
+      if (el.tagName === "P") { const a = $("a", el); if (a) g.items.push({ t: g.pending || g.h, u: a.getAttribute("href") }); }
+    });
+    const lang = /^(Kannada|Hindi|English)$/;
+    return `<div class="pol30">${groups.filter((x) => x.items.length).map((x, gi) => `<section class="pol30-g"><h2 class="pol30-h"><span class="num">${String(gi + 1).padStart(2, "0")}</span>${esc(x.h)}</h2>
+      <ul class="pol30-list${x.items.every((i) => lang.test(i.t)) ? " langs" : ""}">${x.items.map((i) => `<li><a class="pol30-c" href="${esc(i.u)}"><span class="pol30-ic" aria-hidden="true">${lang.test(i.t) ? esc(i.t.slice(0, 2)) : "§"}</span><span class="pol30-t">${esc(lang.test(i.t) ? `${x.h} · ${i.t}` : i.t)}</span><span class="pol30-ar" aria-hidden="true">${icon("arrow")}</span></a></li>`).join("")}</ul></section>`).join("")}</div>`;
+  }
+  function library(html) {
+    const d = tmp(html);
+    const dbs = $$("p > a", d).filter((a) => T(a) && !$("img", a) && T(a.closest("p")) === T(a) && /^https?:/.test(a.getAttribute("href") || "")).map((a) => ({ t: T(a), u: a.getAttribute("href") }));
+    const journals = $$("a > img", d).filter((im) => !im.closest("p")).map((im) => ({ src: im.getAttribute("src"), u: im.parentNode.getAttribute("href") }));
+    const ebooks = $$("p > a > img", d).map((im) => ({ src: im.getAttribute("src"), u: im.parentNode.getAttribute("href") }));
+    const news = $$("h3", d).map(T).filter((t) => t && !/UPCOMING/i.test(t));
+    const lists = $$("ul", d).filter((u) => $("a", u)).map((u) => $$("li", u).map((li) => { const a = $("a", li); return { t: T(li), u: a ? a.getAttribute("href") : "" }; }));
+    const sep = $$("p", d).filter((x) => /\|\|/.test(x.textContent)).map((x) => $$("a", x).map((a) => ({ t: T(a), u: a.getAttribute("href") })));
+    const guides = $$("p", d).filter((x) => !$("a", x) && T(x) && T(x).length < 40 && !/^(SERVICES|QUICK LINKS|IIMB Library|Guides|Copyright|\d)/i.test(T(x))).map(T);
+    const addr = $$("p", d).find((x) => /library@iimb/.test(x.textContent));
+    const SPINE = ["#631111", "#a92d2d", "#8a5a2b", "#2f4a3a", "#c98b2b", "#3b3b5c", "#7a2e3a", "#b5651d", "#4a6a7a", "#5c3d2e"];
+    const tile = (l) => `<a class="lb-link" href="${esc(l.u)}">${esc(l.t)}${icon(/^https?:/.test(l.u) ? "arrow-up" : "arrow")}</a>`;
+    return `<div class="lb">
+      <section class="lb-hero">
+        <div class="lb-hero-t"><p class="lb-k">IIMB Library</p><h2 class="lb-h">Find books, journals, databases and data.</h2>
+          <form class="lb-search" action="https://iimb.summon.serialssolutions.com/" method="get" target="_blank" rel="noopener"><label class="sr" for="lb-q">Search the library</label><input id="lb-q" name="q" type="search" placeholder="Search books, articles and more" autocomplete="off"><button class="btn" type="submit">Search${icon("search")}</button></form>
+          <p class="lb-note">Powered by Summon Discovery · <a class="ulink" href="https://iimb.summon.serialssolutions.com/#!/advanced">Advanced search</a></p></div>
+        <div class="lb-hero-ph">${J.img("lib-floor", { want: 2400, sizes: "(min-width: 1000px) 50vw, 100vw", alt: "The IIMB library" })}</div>
+      </section>
+      <section class="lb-sec"><div class="lb-sec-h"><p class="lb-k">Popular databases</p><h3>${dbs.length} databases, on the shelf</h3></div>
+        <ul class="lb-shelf">${dbs.map((x, i) => `<li style="--c:${SPINE[i % SPINE.length]};--h:${78 + ((i * 37) % 22)}%"><a class="lb-spine" href="${esc(x.u)}"><span>${esc(x.t)}</span></a></li>`).join("")}</ul></section>
+      <section class="lb-sec cream"><div class="lb-sec-h"><p class="lb-k">Popular journals</p><h3>On the journals stand</h3></div>
+        <ul class="lb-covers">${journals.map((x) => `<li><a href="${esc(x.u)}"><img src="${esc(x.src)}" alt="Journal cover" loading="lazy"></a></li>`).join("")}</ul></section>
+      <section class="lb-sec"><div class="lb-sec-h"><p class="lb-k">E-books new arrivals</p><h3>Just in</h3>${sep[0] ? `<p class="lb-inline">${sep[0].map(tile).join("")}</p>` : ""}</div>
+        <ul class="lb-covers books">${ebooks.map((x) => `<li><a href="${esc(x.u)}"><img src="${esc(x.src)}" alt="E-book cover" loading="lazy"></a></li>`).join("")}</ul></section>
+      <section class="lb-sec dark"><div class="lb-sec-h"><p class="lb-k">E-newspapers and magazines</p><h3>The reading room</h3>${sep[1] ? `<p class="lb-inline">${sep[1].map(tile).join("")}</p>` : ""}</div>
+        <ul class="lb-papers">${news.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
+      ${guides.length ? `<section class="lb-sec"><div class="lb-sec-h"><p class="lb-k">Guides and services</p><h3>How to find what you need</h3></div><ul class="lb-guides">${guides.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : ""}
+      <section class="lb-sec cream"><div class="lb-sec-h"><p class="lb-k">Quick links</p><h3>The library, at a glance</h3></div>
+        <div class="lb-cols">${lists.map((l, i) => `<div><p class="lb-col-h">${["About the library", "Collections and policies", "IIMB research"][i] || ""}</p><ul>${l.map((x) => `<li>${x.u ? tile(x) : `<span class="lb-link off">${esc(x.t)}</span>`}</li>`).join("")}</ul></div>`).join("")}
+          ${addr ? `<div class="lb-addr"><p class="lb-col-h">Visit or write</p><p>${addr.innerHTML}</p></div>` : ""}</div></section>
+    </div>`;
+  }
+  const CUSTOM = { "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
+
   /* the two brochures read as a flipbook */
-  const FLIP = new Set(["internationalization-brochure", "the-green-playbook"]);
+  const FLIP = new Set(["internationalization-brochure", "the-green-playbook", "iimb-brochure"]);
   function flipbook(root, pages) {
     const single = () => innerWidth < 860;
     const spreads = () => single() ? pages.map((_, i) => [i]) : [[0], ...Array.from({ length: Math.ceil((pages.length - 1) / 2) }, (_, k) => [1 + 2 * k, 2 + 2 * k].filter((x) => x < pages.length))];
@@ -381,12 +477,13 @@
       }
       $$("[data-pg-page]", body).forEach((b) => b.addEventListener("click", () => openLb(items, +b.dataset.pgPage)));
     } else {
-      body.innerHTML = P.html || "<p>The official page has no further text.</p>";
+      body.innerHTML = PERSON[id] ? person(PERSON[id], P.html) : CUSTOM[id] ? CUSTOM[id](P.html) : (P.html || "<p>The official page has no further text.</p>");
+      if (PERSON[id] || CUSTOM[id]) body.classList.add("pg-own", "own-" + id);
       if (P.kind === "doc") body.classList.add("pg-doc");
       tabs(body); accordions(body); media(body);
-      if (M && P.kind === "html") { tiles(body); contacts(body); }
+      if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id]) { tiles(body); contacts(body); }
       if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
-      if (M && LETTERS.has(id)) {
+      if (M && LETTERS.has(id) && !PERSON[id]) {
         body.classList.add("pg-letter");
         // the official page ends with an icon-font glyph that has no meaning here
         $$("em", body).forEach((e) => { if (/^[-\s]*$/.test(e.textContent)) e.replaceWith(""); });
