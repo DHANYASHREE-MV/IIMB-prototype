@@ -1,4 +1,7 @@
-/* Research — research-focused redesign (29 Nov 2026).
+/* Research — 30 Nov 2026: the top half redesigned after Stanford GSB Insights, HBS Working Knowledge and Columbia
+   Business School research: a magazine cover (lead story, two more, the newest working paper), a sticky topic bar
+   that filters one research feed (papers, journal articles, research news), big figures, a faculty film and an
+   editorial theme index. Below it, from the 29 Nov design: 
    A research portal rather than a magazine: a search-first hero with the latest working paper and key figures, five
    themes as cards (counts + newest paper), the newest papers with their IIMB authors, the publication index with
    filters (type, theme, year) and copy-ready citations, the theme chart, a research calendar (seminars, workshops,
@@ -17,50 +20,99 @@
     : `${p.by}. ${p.t}. Journal article listed by the Indian Institute of Management Bangalore. ${p.u}`;
 
   function render() {
-    /* hero: latest paper, quick searches, figures */
-    const L = byNewest[0];
-    const la = authorsOf(L.authors);
-    $("[data-rx-latest]").innerHTML = `<p class="rx-latest-n num">WP ${L.no} · ${L.year}</p>
-      <h2 class="rx-latest-t"><a href="${L.url}">${esc(L.title)}</a></h2>
-      <p class="rx-latest-by">${esc(L.authors)}</p>
-      ${la.length ? `<div class="rx-faces">${la.map((f) => `<a href="${u.person(f.id)}" title="${esc(f.name)}">${J.face(f.id, { cls: "rx-face" })}</a>`).join("")}</div>` : ""}
-      <a class="rx-latest-go" href="${L.url}"><span>Read on iimb.ac.in</span>${icon("arrow-up")}</a>`;
-    const tries = ["inflation", "caste", "language model", "credit", "health"].filter((k) => WP.some((p) => p.title.toLowerCase().includes(k)));
-    $("[data-rx-try]").innerHTML = tries.length ? `Try: ${tries.map((k) => `<button type="button" class="rx-try-b" data-try="${esc(k)}">${esc(k)}</button>`).join(" ")}` : "";
-    const upcoming = I.events.filter((e) => /Seminar|Workshop|Conference/.test(e.kind) && (e.end || e.start) >= J.today);
-    $("[data-rx-figs]").innerHTML = [
-      ["743", "working papers published through SSRN by IIMB scholars", SER.source],
-      [String(I.faculty.length), `faculty members across ${new Set(I.faculty.flatMap((f) => f.areas)).size} academic areas`, "faculty.html"],
-      [String(I.centres.length), "centres and initiatives", "centres.html"],
-      [String(upcoming.length), "research seminars, workshops and conferences ahead", "#calendar"],
-    ].map(([v, l, h]) => `<div class="rx-fig"><dt class="num" data-count>${v}</dt><dd>${h ? `<a href="${h}">${esc(l)}</a>` : esc(l)}</dd></div>`).join("");
+    /* ---- 30 Nov 2026 redesign, after Stanford GSB Insights, HBS Working Knowledge and Columbia's research pages ---- */
+    const COVER = ["new-case-study-gujarat-india-water-lessons-world", "doctoral-student-research-paper-award-2026", "cpp-host-xxi-conference-2026", "node-9520"].map(J.story).filter(Boolean);
+    const RESEARCH_NEWS = I.news.filter((n) => /^(Research|Faculty|Centres)$/.test(n.category)).sort((a, b) => b.date.localeCompare(a.date));
+    const themesOfStory = (n) => J.themesOf(n.title + " " + (n.standfirst || ""));
 
-    /* themes as cards */
-    $("[data-rx-themes]").innerHTML = I.themes.map((th, i) => {
-      const papers = [...WP, ...JA.map((p) => ({ ...p, authors: p.by }))].filter((p) => J.themesOf(p.title).includes(th.id));
+    /* cover: one lead story, two more, and the newest working paper */
+    const L = byNewest[0], la = authorsOf(L.authors);
+    const [lead, ...rest] = COVER;
+    const kick = (n) => `<span class="rx3-k">${esc(n.category === "Research" ? "Research" : n.category === "Centres" ? "Centres" : "Faculty")}</span><span class="rx3-d">${J.date(n.date)}</span>`;
+    $("[data-rx-front]").innerHTML = `${lead ? `<article class="rx3-lead">
+        <a class="rx3-lead-img" href="${u.story(lead.id)}" tabindex="-1" aria-hidden="true">${J.newsImg(lead)}</a>
+        <div class="rx3-lead-txt"><p class="rx3-meta">${kick(lead)}</p>
+          <h2 class="rx3-lead-t"><a href="${u.story(lead.id)}">${esc(lead.title)}</a></h2>
+          ${lead.standfirst ? `<p class="rx3-lead-d">${esc(lead.standfirst)}</p>` : ""}
+          <a class="arrow-link" href="${u.story(lead.id)}"><span>Read the story</span>${icon("arrow")}</a></div></article>` : ""}
+      <div class="rx3-side">
+        ${rest.slice(0, 2).map((n) => `<article class="rx3-s"><a class="rx3-s-img" href="${u.story(n.id)}" tabindex="-1" aria-hidden="true">${J.newsImg(n)}</a><div><p class="rx3-meta">${kick(n)}</p><h3 class="rx3-s-t"><a href="${u.story(n.id)}">${esc(n.title)}</a></h3></div></article>`).join("")}
+        <article class="rx3-wp"><p class="rx3-meta"><span class="rx3-k"><span class="rx-live" aria-hidden="true"></span>Latest working paper</span><span class="rx3-d num">WP ${L.no} · ${L.year}</span></p>
+          <h3 class="rx3-wp-t"><a href="${L.url}">${esc(L.title)}</a></h3>
+          <p class="rx3-wp-by">${esc(L.authors)}</p>
+          ${la.length ? `<div class="rx-faces">${la.map((f) => `<a href="${u.person(f.id)}" title="${esc(f.name)}">${J.face(f.id, { cls: "rx-face" })}</a>`).join("")}</div>` : ""}</article>
+      </div>`;
+
+    /* the research feed: working papers, journal articles and research news, filtered by theme */
+    const wpItems = byNewest.map((p) => ({ k: "wp", th: J.themesOf(p.title), html: () => {
+      const fs = authorsOf(p.authors);
+      return `<article class="rx3-c wp"><p class="rx3-meta"><span class="rx3-k">Working paper</span><span class="rx3-d num">WP ${p.no} · ${p.year}</span></p>
+        <h3 class="rx3-c-t"><a href="${p.url}">${esc(p.title)}</a></h3><p class="rx3-c-by">${esc(p.authors)}</p>
+        ${fs.length ? `<ul class="rx3-c-people">${fs.slice(0, 3).map((f) => `<li><a href="${u.person(f.id)}">${J.face(f.id, { cls: "rx-face" })}<span>${esc(f.name)}</span></a></li>`).join("")}</ul>` : ""}
+        <a class="rx3-c-go" href="${p.url}" aria-label="Read on iimb.ac.in: ${esc(p.title)}"><span>Read on iimb.ac.in</span>${icon("arrow-up")}</a></article>`; } }));
+    const jaItems = [...(I.insights || []).map((x) => ({ t: x.t, j: x.journal, u: x.u, fac: x.fac })), ...JA.map((p) => ({ t: p.title, j: "", u: p.url, by: p.by }))].map((x) => ({ k: "ja", th: J.themesOf(x.t), html: () => {
+      const f = x.fac && J.fac(x.fac);
+      return `<article class="rx3-c ja"><p class="rx3-meta"><span class="rx3-k">Journal article</span>${x.j ? `<span class="rx3-d rx3-j">${esc(x.j)}</span>` : ""}</p>
+        <h3 class="rx3-c-t"><a href="${x.u}">${esc(x.t)}</a></h3>
+        ${f ? `<a class="rx3-c-by-p" href="${u.person(f.id)}">${J.face(f.id, { cls: "rx-face" })}<span><span class="rx3-pn">Prof. ${esc(f.name)}</span><span class="rx3-pa">${esc(f.areas.join(", "))}</span></span></a>` : x.by ? `<p class="rx3-c-by">${esc(x.by)}</p>` : ""}
+        <a class="rx3-c-go" href="${x.u}" aria-label="Read on iimb.ac.in: ${esc(x.t)}"><span>Read on iimb.ac.in</span>${icon("arrow-up")}</a></article>`; } }));
+    const nwItems = RESEARCH_NEWS.map((n) => ({ k: "news", th: themesOfStory(n), html: () => `<article class="rx3-c news">
+        ${n.image ? `<a class="rx3-c-img" href="${u.story(n.id)}" tabindex="-1" aria-hidden="true">${J.newsImg(n)}</a>` : ""}
+        <p class="rx3-meta">${kick(n)}</p><h3 class="rx3-c-t"><a href="${u.story(n.id)}">${esc(n.title)}</a></h3>
+        ${n.standfirst ? `<p class="rx3-c-by">${esc(n.standfirst)}</p>` : ""}
+        <a class="rx3-c-go" href="${u.story(n.id)}"><span>Read the story</span>${icon("arrow")}</a></article>` }));
+    /* interleave: a story, two papers, an article, and so on */
+    const feedAll = (() => { const out = [], q = [nwItems.slice(), wpItems.slice(), jaItems.slice()], pat = [0, 1, 1, 2, 1, 0, 1, 2, 1]; let i = 0; while (q.some((x) => x.length)) { const k = pat[i++ % pat.length]; const it = q[k].shift() || q.find((x) => x.length).shift(); out.push(it); } return out; })();
+    const feed = { theme: "all", n: 9 };
+    const drawFeed = (anim) => {
+      const list = feedAll.filter((it) => feed.theme === "all" || it.th.includes(feed.theme));
+      const box = $("[data-rx-feed]");
+      const doit = () => { box.innerHTML = list.slice(0, feed.n).map((it) => it.html()).join("") || `<p class="mute">Nothing matches this theme yet.</p>`; };
+      anim && J.gsap ? J.gsap.to(box, { autoAlpha: 0, y: 12, duration: 0.25, onComplete: () => { doit(); J.gsap.fromTo(box, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: J.ease }); if (window.ScrollTrigger) ScrollTrigger.refresh(); } }) : doit();
+      const th = feed.theme !== "all" && J.theme(feed.theme);
+      $("[data-rx-feed-note]").textContent = th ? `${th.t}: ${th.d}` : "New working papers, journal articles and research news from IIMB, newest first.";
+      $("[data-rx-feed-more]").innerHTML = `${list.length > feed.n ? `<button class="btn ghost" type="button" data-feed-more>Show more research${icon("plus")}</button>` : ""}${th ? `<a class="btn" href="${u.theme(th.id)}">Explore ${esc(short(th.t))}${icon("arrow")}</a>` : `<a class="btn" href="#papers" data-feed-index>The full publication index${icon("arrow")}</a>`}`;
+      const m = $("[data-feed-more]"); if (m) m.addEventListener("click", () => { feed.n += 9; drawFeed(false); });
+      const ix = $("[data-feed-index]"); if (ix) ix.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#papers", -90); });
+    };
+    $("[data-rx-topics]").innerHTML = `<div class="wrap rx3-topics-in"><span class="rx3-topics-l">Topics</span>${[{ id: "all", t: "All research" }, ...I.themes].map((t) => `<button type="button" class="rx3-topic" aria-pressed="${t.id === "all"}" data-topic="${t.id}">${esc(t.id === "all" ? t.t : short(t.t))}</button>`).join("")}</div>`;
+    $$("[data-topic]").forEach((b) => b.addEventListener("click", () => { feed.theme = b.dataset.topic; feed.n = 9; $$("[data-topic]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawFeed(true); }));
+    drawFeed(false);
+
+    /* figures, in the manner of Columbia's research pages */
+    const upcoming = I.events.filter((e) => /Seminar|Workshop|Conference/.test(e.kind) && (e.end || e.start) >= J.today);
+    const nAreas = new Set(I.faculty.flatMap((f) => f.areas)).size;
+    $("[data-rx-figs]").innerHTML = [
+      ["743", "working papers by IIMB scholars on SSRN", SER.ssrn || SER.source],
+      [String(I.faculty.length), "faculty members", "faculty.html"],
+      [String(nAreas), "academic areas", "faculty.html"],
+      [String(I.centres.length), "centres and initiatives", "#centres"],
+      [String(upcoming.length), "research events ahead", "#calendar"],
+    ].map(([v, l, h]) => `<div class="rx3-fig"><dt class="num" data-count>${v}</dt><dd><a href="${h}">${esc(l)}</a></dd></div>`).join("");
+
+    /* a faculty voice: the official film on breakthrough innovation */
+    const film = (I.films || []).find((f) => f.id === "fwiY2G1ji3M");
+    const sai = J.fac("sai-yayavaram");
+    if (film) {
+      $("[data-rx-film]").innerHTML = J.filmTile(film.id, film.t);
+      $("[data-rx-voice]").innerHTML = `<p class="rx3-kicker dark">In conversation</p>
+        <h2 class="h2 rx3-voice-t" id="rxv-h">${esc(film.t)}</h2>
+        ${sai ? `<a class="rx3-voice-p" href="${u.person(sai.id)}">${J.face(sai.id, { cls: "rx-face" })}<span><span class="rx3-pn">Prof. ${esc(sai.name)}</span><span class="rx3-pa">${esc(sai.title)}, ${esc(sai.areas.join(", "))}</span></span></a>` : ""}
+        <p class="small mute">${esc(film.note)}.</p>`;
+    } else $(".rx3-voice").remove();
+
+    /* research by theme: an editorial index */
+    $("[data-rx-themes]").innerHTML = I.themes.map((th) => {
+      const papers = [...WP, ...JA].filter((p) => J.themesOf(p.title).includes(th.id)).length;
       const newest = byNewest.find((p) => J.themesOf(p.title).includes(th.id));
       const fac = J.facultyInTheme(th).length;
-      const stories = I.news.filter((n) => J.themesOf(n.title + " " + (n.standfirst || "")).includes(th.id)).length;
-      return `<li class="rx-theme t${i}"><a class="rx-theme-a" href="${u.theme(th.id)}">
-        <span class="rx-theme-n num">${String(i + 1).padStart(2, "0")}</span>
-        <span class="rx-theme-t">${esc(th.t)}</span>
-        <span class="rx-theme-d">${esc(th.d)}</span>
-        <span class="rx-theme-s"><span><b class="num">${papers.length}</b> papers</span><span><b class="num">${fac}</b> faculty</span><span><b class="num">${stories}</b> stories</span></span>
-        ${newest ? `<span class="rx-theme-p"><span class="rx-theme-pk">Newest paper</span>${esc(newest.title)}</span>` : ""}
-        <span class="rx-theme-kw">${th.kw.slice(0, 4).map((k) => `<span>${esc(k)}</span>`).join("")}</span>
-        <span class="rx-theme-go">${icon("arrow")}</span></a></li>`;
-    }).join("");
-
-    /* newest papers with their IIMB authors */
-    $("[data-rx-new]").innerHTML = byNewest.slice(0, 3).map((p, i) => {
-      const fs = authorsOf(p.authors);
-      return `<article class="rx-paper${i === 0 ? " lead" : ""}">
-        <p class="rx-paper-n num">WP ${p.no} <span>· ${p.year}</span></p>
-        <h3 class="rx-paper-t"><a href="${p.url}">${esc(p.title)}</a></h3>
-        <p class="rx-paper-by">${esc(p.authors)}</p>
-        <p class="rx-paper-th">${J.themesOf(p.title).map((t) => `<a class="tag" href="${u.theme(t)}">${esc(short(J.theme(t).t))}</a>`).join(" ")}</p>
-        ${fs.length ? `<ul class="rx-people">${fs.map((f) => `<li><a class="rx-person" href="${u.person(f.id)}">${J.face(f.id, { cls: "rx-face" })}<span><span class="rx-person-n">${esc(f.name)}</span><span class="rx-person-r">${esc(f.title)} · ${esc(f.areas[0] || "")}</span></span></a></li>`).join("")}</ul>` : ""}
-      </article>`;
+      const stories = I.news.filter((n) => themesOfStory(n).includes(th.id)).length;
+      return `<li><a class="rx3-t" href="${u.theme(th.id)}">
+        <span class="rx3-t-t">${esc(th.t)}</span>
+        <span class="rx3-t-d">${esc(th.d)}</span>
+        <span class="rx3-t-s"><span><b class="num">${papers}</b> papers</span><span><b class="num">${fac}</b> faculty</span><span><b class="num">${stories}</b> stories</span></span>
+        ${newest ? `<span class="rx3-t-p"><span>Newest paper</span>${esc(newest.title)}</span>` : ""}
+        <span class="rx3-t-ar" aria-hidden="true">${icon("arrow")}</span></a></li>`;
     }).join("");
 
     /* publication index */
@@ -86,7 +138,6 @@
     /* hero search and quick searches drive the index */
     const go = (q) => { state.q = q; $("[data-idx-q]").value = q; if (state.tab !== "wp" && !q) return; drawPubs(); J.scrollTo("#papers", -90); };
     $("[data-rx-search]").addEventListener("submit", (e) => { e.preventDefault(); go($("#rx-q").value.trim()); });
-    $$("[data-try]").forEach((b) => b.addEventListener("click", () => { $("#rx-q").value = b.dataset.try; go(b.dataset.try); }));
 
     /* chart: papers per theme (derived), one hue, neutral for "none" */
     const counts = I.themes.map((th) => ({ id: th.id, t: th.t, n: WP.filter((p) => J.themesOf(p.title).includes(th.id)), none: false }));
@@ -224,7 +275,7 @@
       </a>
       <ul class="rx-res-rows">${res.map(([k, t, d, h]) => `<li><a class="rx-res-row" href="${h}"><span class="rx-res-k">${esc(k)}</span><span class="rx-res-t">${esc(t)}</span><span class="rx-res-d">${esc(d)}</span><span class="rx-res-go">${icon("arrow")}</span></a></li>`).join("")}</ul>`;
 
-    J.hangIndex([["themes", "Themes"], ["new", "New papers"], ["papers", "Publication index"], ["trends", "Trends"], ["calendar", "Research calendar"], ["centres", "Centres"], ["stories", "In the news"], ["map", "Disciplines"], ["resources", "For researchers"]].map(([id, t]) => ({ id, t })), { label: "Research · on this page", after: ".rx-hero" });
+    J.hangIndex([["feed", "Latest research"], ["themes", "By theme"], ["papers", "Publication index"], ["trends", "Trends"], ["calendar", "Research calendar"], ["centres", "Centres"], ["map", "Disciplines"], ["resources", "For researchers"]].map(([id, t]) => ({ id, t })), { label: "Research · on this page", after: ".rx3-cover" });
   }
 
   function moveInk() {
@@ -264,10 +315,10 @@
   function intro(delay) {
     J.defaultIntro(delay);
     const g = J.gsap; if (!g) return;
-    g.fromTo(".rx-grid-bg", { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 2, ease: "expo.out", delay });
-    g.fromTo(".rx-fig", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08, ease: J.ease, delay: delay + 0.5, clearProps: "transform" });
-    J.batchIn(".rx-theme");
-    J.batchIn(".rx-paper");
+    g.fromTo(".rx3-lead, .rx3-side > *", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.1, ease: J.ease, delay: delay + 0.3, clearProps: "transform" });
+    g.fromTo(".rx3-lead-img img", { scale: 1.12 }, { scale: 1, duration: 1.8, ease: "expo.out", delay });
+    J.batchIn(".rx3-fig");
+    J.batchIn(".rx3-t");
     J.batchIn(".rx-evc");
     J.batchIn(".rx-ce-row");
     J.batchIn(".rx-res-row");
@@ -275,7 +326,6 @@
     g.fromTo(".vbar", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: "[data-bars]", start: "top 80%", once: true } });
     g.fromTo(".bar-v", { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.08, delay: 0.5, scrollTrigger: { trigger: "[data-bars]", start: "top 80%", once: true } });
     g.fromTo(".rx-yr-bar", { scaleY: 0 }, { scaleY: 1, duration: 1.2, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: "[data-years]", start: "top 85%", once: true } });
-    g.utils.toArray(".feat-plate img").forEach((im) => g.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: im.closest(".feat"), start: "top bottom", end: "bottom top", scrub: true } }));
   }
   J.page(render, intro);
 })();

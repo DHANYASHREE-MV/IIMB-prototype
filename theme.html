@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/journal.css?v=35a1d905">
-<link rel="stylesheet" href="assets/css/pages.css?v=fb285e16">
+<link rel="stylesheet" href="assets/css/pages.css?v=03531d58">
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){h.classList.add('mp');setTimeout(function(){h.classList.remove('mp');h.classList.remove('leaf-in')},3500)}try{if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){h.lang='hi';h.classList.add('lang-hi')}}catch(e){}})(document)</script>
 </head>
 <body data-page="theme">
@@ -110,37 +110,59 @@
 </div>
 
 <main id="main" tabindex="-1">
-<section class="th-hero" aria-labelledby="th-title">
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb" data-intro><a href="research.html">Research</a><span aria-hidden="true">/</span><span>Themes</span></nav>
-    <div class="th-switch" role="tablist" aria-label="Research themes" data-switch data-intro></div>
-    <div class="th-head">
-      <h1 class="th-title" id="th-title" data-th-title></h1>
-      <div class="th-side" data-intro>
-        <p class="dek" data-th-desc></p>
-        <dl class="th-stats" data-th-stats></dl>
-      </div>
-    </div>
+<section class="th3-hero" aria-labelledby="th-title" data-keep-bg>
+  <div class="th3-pic" data-th-pic aria-hidden="true"></div>
+  <div class="wrap th3-hero-in">
+    <nav class="crumbs" aria-label="Breadcrumb" data-intro><a href="research.html">Research</a><span aria-hidden="true">/</span><span>Research by theme</span></nav>
+    <p class="th3-k" data-intro>Research theme</p>
+    <h1 class="th-title" id="th-title" data-th-title></h1>
+    <p class="th3-desc" data-intro data-th-desc></p>
   </div>
 </section>
 
+<div class="th3-bar" data-keep-bg>
+  <div class="wrap"><div class="th-switch" role="tablist" aria-label="Research themes" data-switch></div></div>
+</div>
+
 <div class="th-body" data-th-body aria-live="polite">
-  <section class="section th-papers" aria-labelledby="thp-h">
-    <div class="wrap grid">
-      <div class="th-col-h"><h2 class="h2" id="thp-h">Papers</h2><p class="small mute">Matched by title keywords (derived).</p></div>
-      <ol class="index-list th-plist" data-th-papers></ol>
+  <section class="th3-stats-sec" aria-label="This theme in numbers" data-keep-bg>
+    <div class="wrap"><dl class="th-stats" data-th-stats></dl></div>
+  </section>
+
+  <section class="section th3-feat" aria-labelledby="thft-h" data-keep-bg>
+    <div class="wrap th3-feat-in">
+      <h2 class="sr" id="thft-h">Featured paper</h2>
+      <div data-th-feat></div>
     </div>
   </section>
-  <section class="section th-people" aria-labelledby="thf-h">
+
+  <section class="section th-papers" aria-labelledby="thp-h" data-keep-bg>
     <div class="wrap">
-      <div class="th-row-h"><h2 class="h2" id="thf-h">People</h2><p class="small mute" data-th-areas></p></div>
-      <ul class="th-faces" data-th-faces></ul>
+      <div class="th3-row-h"><h2 class="h2" id="thp-h">Papers in this theme</h2><p class="small mute">Matched by title keywords (derived).</p></div>
+      <div class="th3-years" role="group" aria-label="Filter papers by year" data-th-years></div>
+      <ol class="th3-plist" data-th-papers></ol>
+      <div class="th3-pmore" data-th-pmore></div>
     </div>
   </section>
-  <section class="section th-more" aria-labelledby="ths-h">
-    <div class="wrap grid">
+
+  <section class="section th-people" aria-labelledby="thf-h" data-keep-bg>
+    <div class="wrap">
+      <div class="th3-row-h"><h2 class="h2" id="thf-h">The people behind it</h2><p class="small mute" data-th-areas></p></div>
+      <ul class="th3-faces" data-th-faces></ul>
+    </div>
+  </section>
+
+  <section class="section th3-more" aria-labelledby="ths-h" data-keep-bg>
+    <div class="wrap th3-more-in">
       <div class="th-centres"><h2 class="h3">Centres working here</h2><ul class="th-clist" data-th-centres></ul></div>
-      <div class="th-stories"><h2 class="h3" id="ths-h">Stories</h2><div data-th-stories></div></div>
+      <div class="th-stories"><h2 class="h3" id="ths-h">Stories</h2><div class="th3-stories" data-th-stories></div></div>
+    </div>
+  </section>
+
+  <section class="section th3-others" aria-labelledby="tho-h" data-keep-bg>
+    <div class="wrap">
+      <div class="th3-row-h"><h2 class="h2" id="tho-h">Other research themes</h2><a class="arrow-link" href="research.html#themes"><span>All research</span><svg class="ico"><use href="#i-arrow"/></svg></a></div>
+      <ul class="th3-olist" data-th-others></ul>
     </div>
   </section>
 </div>
@@ -227,6 +249,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js?v=7c53b58b" defer></script>
 <script src="assets/vendor/lenis.min.js?v=752f4a28" defer></script>
 <script src="assets/js/core.js?v=2c1654c8" defer></script>
-<script src="assets/js/pages/theme.js?v=23016b2b" defer></script>
+<script src="assets/js/pages/theme.js?v=22ebdad2" defer></script>
 </body>
 </html>

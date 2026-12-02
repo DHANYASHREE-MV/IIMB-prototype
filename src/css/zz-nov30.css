@@ -49,3 +49,17 @@
   .dd-col > .dd-h { align-self: end; }
   .dd-col > ul { align-self: start; align-content: start; }
 }
+
+/* Home, Our Priorities (30 Nov, later): no maroon band. The section takes the page's own white/cream alternation,
+   dark text, and the photo panels use a neutral charcoal shade instead of a red-tinted one; red stays a thin accent. */
+.priorities { background: var(--white); color: var(--ink); }
+.priorities.bg-cream { background: var(--cream); }
+.pri-head .h1 { color: var(--ink); }
+.pri-head .dek { color: var(--mute); }
+.pri-shade { background: linear-gradient(180deg, rgba(14, 14, 14, .05) 0%, rgba(14, 14, 14, .35) 50%, rgba(14, 14, 14, .82) 100%); }
+.pri-p:not(.on) .pri-shade { background: rgba(14, 14, 14, .5); }
+.pri-txt { border-left: 0; }
+.pri-txt::before { content: ""; width: 36px; height: 3px; background: var(--red); }
+.pri-p:not(.on) .pri-txt::before { display: none; }
+.priorities .src { color: var(--mute); }
+.priorities .src a { color: var(--ink); }

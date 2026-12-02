@@ -30,32 +30,6 @@
     /* programmes carousel (after the second design) */
     $("[data-pc-track]").innerHTML = I.programmes.map(J.progCard).join("");
 
-    /* featured essay */
-    const e = J.story(I.cover.essay);
-    $("[data-essay]").innerHTML = `
-      <a class="ef-plate plate" href="${u.story(e.id)}" data-plate="left" tabindex="-1" aria-hidden="true">${J.newsImg(e)}</a>
-      <div class="ef-text">
-        <p class="meta ef-meta"><span class="tag">${esc(e.category)}</span> ${J.date(e.date)} · ${esc(e.place || "Bengaluru")}</p>
-        <h3 class="h2 ef-title"><a class="draw" href="${u.story(e.id)}">${esc(e.title)}</a></h3>
-        <p class="dek">${esc(e.standfirst || "")}</p>
-        <a class="arrow-link" href="${u.story(e.id)}"><span>Read the story</span>${icon("arrow")}</a>
-      </div>`;
-
-    /* people and ideas */
-    const yay = J.fac("sai-yayavaram"), gd = J.fac("gopal-das"), ad = J.fac("anirudh-dhawan");
-    const n1 = J.story("node-9520"), n2 = J.story("node-7556");
-    $("[data-spotlights]").innerHTML = `
-      <article class="spot spot-film" data-fade>
-        ${J.filmTile("fwiY2G1ji3M", "Does the market undervalue breakthrough innovation? Prof. Sai Yayavaram weighs in")}
-        <div class="spot-by"><a href="${u.person(yay.id)}">${J.face(yay.id, { cls: "spot-face" })}</a><p><a class="draw h4" href="${u.person(yay.id)}">${esc(yay.name)}</a><br><span class="small mute">${esc(yay.title)}, ${esc(yay.areas.join(", "))} · Official IIMB film</span></p></div>
-      </article>
-      ${[[gd, n1], [ad, n2]].map(([f, n]) => `<article class="spot" data-fade>
-        <a class="spot-portrait" href="${u.person(f.id)}">${J.face(f.id, { cls: "sp-face" })}</a>
-        <p class="meta mute">${J.date(n.date)} · ${esc(n.category)}</p>
-        <h3 class="h3"><a class="draw" href="${u.story(n.id)}">${esc(n.title)}</a></h3>
-        <p class="small"><a class="ulink" href="${u.person(f.id)}">${esc(f.name)}</a>, ${esc(f.areas.join(", "))}</p>
-      </article>`).join("")}`;
-
     /* insights from our faculty (iimb.ac.in homepage) */
     $("[data-insights]").innerHTML = (I.insights || []).map((x) => { const f = J.fac(x.fac); return `<article class="in2">
         <a class="in2-img" href="${x.u}" tabindex="-1" aria-hidden="true">${f ? J.face(f.id) : ""}${f ? `<span class="in2-who"><span class="in2-n">Prof. ${esc(f.name)}</span><span class="in2-r">${esc(f.areas.join(", "))}</span></span>` : ""}</a>
@@ -144,8 +118,6 @@
     J.carousel($(".prog-sec"));
     J.inkReveal($("[data-brief]"));
 
-    /* essay plate drifts */
-    g.fromTo(".ef-plate img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: ".essay-feature", start: "top bottom", end: "bottom top", scrub: true } });
 
     /* events: rows and day numerals roll up together */
     g.fromTo(".cal-item", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.7, ease: J.ease, stagger: 0.06, scrollTrigger: { trigger: ".cal-list", start: "top 95%", once: true } });

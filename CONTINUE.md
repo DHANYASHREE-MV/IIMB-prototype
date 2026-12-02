@@ -246,3 +246,21 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Message as a letter; admissions-* pages open with colour-block facts (data/admissions.js, progOfficial) and the four
   steps (progSteps) plus buttons; "More in <menu column>" cards with "You are here" replace the side list. Pushed 30 Nov.
 
+- 30 Nov (later): Home "Our Priorities" no longer a maroon band: section joins the page's white/cream alternation
+  (data-keep-bg removed), dark heading, neutral charcoal shade on the photo panels, a short red line as the only
+  accent. Overrides at the end of zz-nov30.css. Pushed 2 Dec.
+- 30 Nov (later): Research redesigned again (Dhanya: "creatively, refer some ivy league colleges"), after Stanford GSB
+  Insights, HBS Working Knowledge and Columbia: research.html top half = magazine cover (lead research story, two more,
+  latest working paper on ink), a sticky topic bar filtering one "Latest research" feed (working papers, journal
+  articles incl. IIMB.insights, Research/Faculty/Centres news, interleaved), a figures strip on ink, the official
+  Sai Yayavaram film, and "Research by theme" as an editorial index. Kept below: publication index, trends, calendar,
+  centres, disciplines map, for researchers. Removed: old hero, theme cards, "New papers", the empty "Research in the
+  news". theme.html/theme.js rebuilt (photo opening per theme from official campus photos, sticky theme bar, figures,
+  featured paper, papers by year, portraits, centres + stories, other themes). page.js: the 3 research pages
+  (iimb-research, iimb-research-working-papers, publications) get the .pg30 look with Research crumbs/nav and
+  "More in Research" cards. Styles: src/css/zz-rx30.css. Calm palette (ink/cream/white, red as accent). Pushed 2 Dec.
+- 2 Dec 2026: Home: "Ideas in Focus" and "People and Ideas" removed (markup in src/pages/index.html and their code in
+  home.js). Sections now alternate white/cream all the way down: brief W, rankings C, programmes W, news C, events W,
+  insights C, achievements W, Our Priorities C, Campus facilities W, closing band C (automatic alternation, nothing
+  forced). Priorities and facilities designs unchanged. Pushed 2 Dec.
+

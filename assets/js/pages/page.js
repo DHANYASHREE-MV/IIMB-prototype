@@ -15,14 +15,18 @@
   const u = (slug) => `page.html?id=${encodeURIComponent(slug)}`;
   const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
   let P = null, lbItems = [], lbAt = 0;
+  // the three research pages linked from research.html also get the 30 Nov design, filed under Research
+  const RESEARCH = [["research.html", "Research at IIMB"], [u("iimb-research"), "Research & Publications"], [u("iimb-research-working-papers"), "Working Papers"], [u("publications"), "Publications"]];
+  const RX = RESEARCH.slice(1).some(([h]) => h === u(id));
   // a page linked from the main menus gets the 30 Nov design
-  const M = !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
-  const SEC_IMG = { about: "gal-pergola", programmes: "ug-walk", admissions: "ug-steps", faculty: "lib-floor" };
+  const M = RX || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  const SEC_IMG = { about: "gal-pergola", programmes: "ug-walk", admissions: "ug-steps", faculty: "lib-floor", research: "lib-floor" };
   const LETTERS = new Set(["chairperson-s-message"]);
   const ADM = { "admissions-pgp": "pgp", "admissions-pgpba": "pgpba", "admissions-epgp": "epgp", "admissions-pgpem": "pgpem", "admissions-pgppm": "pgppm", "admissions-phd": "phd", "admissions-ug": "bsc", "admissions-nsr-predoc": "nsr-predoc" };
 
   /* ------------------------------------------------------------ where this page sits */
   function siblings() {
+    if (RX) return { h: "Research", links: RESEARCH.map(([h, t]) => ({ h, t })) };
     // a link to this page in the main menu: its programme flyout or its menu column lists the siblings
     const a = $$(`.site-header .dd a[href="${u(id)}"]`)[0];
     if (a) {
@@ -40,6 +44,7 @@
   }
 
   function crumbs() {
+    if (RX) return [`<a href="index.html">Home</a>`, `<a href="research.html">Research</a>`, `<span aria-current="page">${esc(P.t)}</span>`].join('<span aria-hidden="true">/</span>');
     const sec = SEC[P.sec] || SEC.about;
     const parts = [`<a href="index.html">Home</a>`, `<a href="${sec[1]}">${esc(sec[0])}</a>`];
     const prog = P.dep === 1 && P.par && J.prog(P.par);
@@ -201,7 +206,7 @@
     if (!P) return notFound();
     document.title = `${P.t} — IIM Bangalore`;
     $$(".site-header .nav a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
-    const top = $(`.site-header .nav [data-dd="${P.sec}"] > a`); if (top) top.setAttribute("aria-current", "page");
+    const top = RX ? $('.site-header .nav a[href="research.html"]') : $(`.site-header .nav [data-dd="${P.sec}"] > a`); if (top) top.setAttribute("aria-current", "page");
     const desc = $('meta[name="description"]'); if (desc) desc.setAttribute("content", (P.lede || (IX[id] || {}).d || P.t).slice(0, 160));
     $("[data-pg-crumbs]").innerHTML = crumbs();
     $("[data-pg-title]").textContent = P.t;
@@ -252,7 +257,7 @@
         const dup = $$("img", body).find((im) => im.getAttribute("src") === firstImg);
         if (dup && !dup.closest(".pg-cards, .pg-gallery, .pg-docs")) (dup.closest(".pg-fig") || dup).remove();
       }
-      else if (M && J.photo(SEC_IMG[P.sec] || SEC_IMG.about)) side.innerHTML = `<figure class="pg-heroimg">${J.img(SEC_IMG[P.sec] || SEC_IMG.about, { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
+      else if (M && J.photo(SEC_IMG[RX ? "research" : P.sec] || SEC_IMG.about)) side.innerHTML = `<figure class="pg-heroimg">${J.img(SEC_IMG[RX ? "research" : P.sec] || SEC_IMG.about, { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
       else side.remove();
     }
     if (M) {
