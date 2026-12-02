@@ -279,3 +279,11 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - About dropdown pages checked against the live official pages: all match except Office of Diversity and Inclusion,
   whose official page now shows different stories (needs a fresh copy; the copy tool rebuilds all 565 pages).
 - Styles: src/css/zz-z-about.css. Pushed 2 Dec.
+- 2 Dec (later): About — Organisational Structure removed. International Advisory Committee shows the official
+  portraits (500 px, from the official About page; assets/img/about/iac/<slug>.jpg). Board redesigned: Chairperson
+  (portrait from the official Chairperson's Message) and Director-in-charge as lead cards; Board of Governors as cards
+  (faculty portraits where the member is IIMB faculty, initials otherwise; IIMB/Chairperson tags); Special Invitees
+  (the four deans) with portraits. Milestones back on the earlier sideways pinned track, one card per official period
+  (14), each with its best photograph (1973–1985 uses the sharper archive-inauguration print) and its first entry as
+  the headline; the photograph, headline or "N milestones" opens the detailed timeline of that period in a dialog
+  (all entries and photographs, previous/next, arrow keys). check.mjs test updated. Pushed 2 Dec.

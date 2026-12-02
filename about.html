@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/journal.css?v=35a1d905">
-<link rel="stylesheet" href="assets/css/pages.css?v=fdae4452">
+<link rel="stylesheet" href="assets/css/pages.css?v=b17e8ff5">
 <script>(function(d){var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){h.classList.add('mp');setTimeout(function(){h.classList.remove('mp');h.classList.remove('leaf-in')},3500)}try{if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){h.lang='hi';h.classList.add('lang-hi')}}catch(e){}})(document)</script>
 </head>
 <body data-page="about">
@@ -177,18 +177,28 @@
   </div>
 </section>
 
-<section class="section ab-tl" id="timeline" aria-labelledby="tl-h">
-  <div class="wrap">
-    <header class="ab-tl-head">
-      <p class="ab-k">50 years of IIMB</p>
-      <h2 class="h1" id="tl-h" data-split>Milestones</h2>
-      <p class="dek" data-fade>From the registration of the IIMB Society in March 1972 to 2026, as recorded in the official timeline of the IIMB Archives, with photographs from it.</p>
-    </header>
-    <nav class="ab-tl-nav" aria-label="Jump to an era" data-tl-nav></nav>
-    <div class="ab-tl-eras" data-tl-eras></div>
-    <p class="src" data-tl-src></p>
+<section class="tl-sec" id="timeline" aria-labelledby="tl-h" data-tl-sec>
+  <div class="wrap tl-head">
+    <p class="ab-k">50 years of IIMB</p>
+    <h2 class="h1" id="tl-h" data-split>Milestones</h2>
+    <p class="dek" data-fade>From the registration of the IIMB Society in March 1972 to 2026. Open a period, by its photograph or its headline, for the full timeline of that period.</p>
   </div>
+  <div class="tl-progress" aria-hidden="true"><span data-tl-progress></span></div>
+  <div class="tl-viewport" data-overflow-ok>
+    <ol class="tl-track" data-tl-track></ol>
+  </div>
+  <div class="wrap"><p class="src" data-tl-src></p></div>
 </section>
+
+<dialog class="tl-dlg" data-tl-dlg aria-labelledby="tl-dlg-h">
+  <div class="tl-dlg-bar">
+    <button type="button" class="tl-dlg-nav" data-tl-prev aria-label="Previous period"><svg class="ico"><use href="#i-chev-l"/></svg></button>
+    <p class="tl-dlg-k">Detailed timeline</p>
+    <button type="button" class="tl-dlg-nav" data-tl-next aria-label="Next period"><svg class="ico"><use href="#i-chev-r"/></svg></button>
+    <button type="button" class="tl-dlg-x" data-tl-close aria-label="Close the timeline"><svg class="ico"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="tl-dlg-body" data-tl-body></div>
+</dialog>
 
 <section class="section ab-arch" id="architecture" aria-labelledby="arch-h">
   <div class="wrap">
@@ -246,10 +256,11 @@
 <section class="section ab-lead" id="leadership" aria-labelledby="lead-h">
   <div class="wrap">
     <h2 class="h1" id="lead-h" data-split>Board</h2>
-    <div class="lead-grid" data-lead></div>
-    <div class="board grid">
-      <div class="board-h"><h3 class="h3">Board of Governors</h3><p class="small mute" data-board-note></p></div>
-      <ol class="board-list" data-board data-stagger></ol>
+    <div class="bd-lead" data-lead></div>
+    <div class="bd-head"><h3 class="h2">Board of Governors</h3><p class="small mute" data-board-note></p></div>
+    <ol class="bd-grid" data-board></ol>
+    <div class="bd-head"><h3 class="h3">Special Invitees</h3></div>
+    <ul class="bd-inv" data-invitees></ul>
     </div>
   </div>
 </section>
@@ -262,18 +273,6 @@
       <p class="src">Documents as listed on <a class="ulink" href="https://www.iimb.ac.in/iim-act-rules">IIM Act and Rules, iimb.ac.in</a>.</p>
     </div>
     <div class="act-line-wrap"><span class="act-fill" aria-hidden="true"><i data-act-fill></i></span><ol class="act-docs" data-act data-stagger></ol></div>
-  </div>
-</section>
-
-<section class="section ab-org" id="structure" aria-labelledby="org-h">
-  <div class="wrap org-in">
-    <figure class="org-plate" data-plate="left"><span class="plate" data-photo="main-block"></span><figcaption class="caption" data-org-cap></figcaption></figure>
-    <div class="org-text">
-      <h2 class="h2" id="org-h" data-split>Organisational Structure</h2>
-      <p class="dek" data-fade>The Board, the Director, the Deans, and the academic areas, centres and offices that run the Institute, as set out in IIMB’s organisational chart.</p>
-      <a class="btn" href="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Organizational-Chart-2026.pdf">View the structure (PDF)<svg class="ico"><use href="#i-arrow-up"/></svg></a>
-      <ul class="gov-docs org-docs" data-docs data-stagger></ul>
-    </div>
   </div>
 </section>
 
@@ -372,6 +371,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js?v=7c53b58b" defer></script>
 <script src="assets/vendor/lenis.min.js?v=752f4a28" defer></script>
 <script src="assets/js/core.js?v=2c1654c8" defer></script>
-<script src="assets/js/pages/about.js?v=ca2ddc7d" defer></script>
+<script src="assets/js/pages/about.js?v=c6ac3e25" defer></script>
 </body>
 </html>

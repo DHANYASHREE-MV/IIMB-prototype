@@ -118,7 +118,7 @@ await b.goto(BASE + "centre.html?id=csitm", 3000);
 ok("CSITM page: focus areas, upcoming events, people", await ev("document.querySelectorAll('.cn-focus li').length===12 && document.querySelectorAll('.cn-up').length===4 && document.querySelectorAll('.cn-people li').length===4"));
 
 await b.goto(BASE + "about.html", 3000);
-ok("about milestones show every official timeline entry and era", await ev("document.querySelectorAll('.ab-ms').length === IIMB.timelineOfficial.reduce((n, e) => n + e.items.length, 0) && document.querySelectorAll('.ab-era').length === IIMB.timelineOfficial.length"));
+ok("about milestones: one card per official period, and a card opens that period's full timeline", await ev("(() => { const T = IIMB.timelineOfficial, b = document.querySelectorAll('[data-tl-open]'); if (document.querySelectorAll('.tl-item').length !== T.length || !b.length) return false; b[0].click(); const n = document.querySelectorAll('[data-tl-body] .ab-ms').length; document.querySelector('[data-tl-close]').click(); return n === T[0].items.length; })()"));
 
 // reduced motion: content visible without animation, no smooth-scroll
 const rm = await launch({ width: 1440, height: 900, reducedMotion: true });

@@ -52,30 +52,41 @@
     if (A.invocation) $("[data-logo-inv]").innerHTML = `<p>${esc(A.invocation.t)}</p><footer>${esc(A.invocation.by)}</footer>`;
     $("[data-logo-src]").innerHTML = `From ${J.srcLink("about", "About IIMB")}.`;
 
-    /* milestones: the official timeline of the IIMB Archives, era by era, with its photographs */
+    /* milestones: one card per period of the official timeline (the earlier sideways design); the photograph or the
+       headline opens the detailed timeline of that period, with all its entries and photographs */
     const TL = I.timelineOfficial || [];
-    const eid = (e) => "era-" + e.era.replace(/[^0-9]+/g, "-").replace(/-$/, "");
-    $("[data-tl-nav]").innerHTML = TL.map((e) => `<a href="#${eid(e)}" class="ab-tl-chip">${esc(e.era.replace("-", "–"))}</a>`).join("");
-    // up to four photographs beside an era's list; any more sit in a strip of prints under it
-    const pic = (e, ph, i) => `<button type="button" class="ab-era-pic" data-tl-pic="${esc(ph.src)}" aria-label="Open photograph ${i + 1} from ${esc(e.era)}"><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph, ${esc(e.era)}, from the IIMB timeline" loading="lazy" decoding="async"></button>`;
-    $("[data-tl-eras]").innerHTML = TL.map((e) => { const side = e.photos.slice(0, 4), rest = e.photos.slice(4); return `<section class="ab-era" id="${eid(e)}" aria-label="${esc(e.era)}">
-        <div class="ab-era-main"><div class="ab-era-side">
-          <h3 class="ab-era-y">${esc(e.era.replace("-", "–"))}</h3>
-          <p class="ab-era-n">${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${e.photos.length ? ` · ${e.photos.length} ${e.photos.length === 1 ? "photograph" : "photographs"}` : ""}</p>
-          ${side.length ? `<div class="ab-era-ph${side.length > 1 ? " many" : ""}">${side.map((ph, i) => pic(e, ph, i)).join("")}</div>` : ""}
-        </div>
-        <ol class="ab-era-list">${e.items.map((it) => `<li class="ab-ms">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol></div>
-        ${rest.length ? `<div class="ab-era-strip">${rest.map((ph, i) => pic(e, ph, i + 4)).join("")}</div>` : ""}
-      </section>`; }).join("");
+    const best = (e) => [...e.photos].sort((x, y) => y.w * y.h - x.w * x.h)[0];
+    const HERO = { "1973-1985": "archive-inauguration" };   // the sharper print of the 1973 inauguration in IIMB.photos
+    const yr = (t) => esc(t.replace("-", "–")).replace("–", "<span class='en'>–</span>");
+    $("[data-tl-track]").innerHTML = TL.map((e, i) => { const ph = best(e), key = HERO[e.era] && J.photo(HERO[e.era]) ? HERO[e.era] : null; const lead = e.items[0]; return `<li class="tl-item${ph || key ? " has-img" : ""}" data-i="${i}">
+      <span class="tl-mark" aria-hidden="true"></span>
+      <p class="tl-year num">${yr(e.era)}</p>
+      ${key ? `<button type="button" class="tl-img plate tl-open" data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}">${J.img(key, { want: 1600, sizes: "(min-width: 1000px) 34vw, 90vw", alt: "" })}</button>`
+        : ph ? `<button type="button" class="tl-img plate tl-open" data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}"><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="" loading="lazy" decoding="async"></button>` : ""}
+      <button type="button" class="tl-text tl-open tl-head-b" data-tl-open="${i}">${lead.d ? `<span class="tl-d">${esc(lead.d)}</span>` : ""}${esc(lead.t)}</button>
+      <button type="button" class="tl-more tl-open" data-tl-open="${i}"><span>${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${e.photos.length ? ` · ${e.photos.length} ${e.photos.length === 1 ? "photo" : "photos"}` : ""}</span>${icon("arrow")}</button>
+    </li>`; }).join("");
     $("[data-tl-src]").innerHTML = `Milestones and photographs from ${J.srcLink("timelineOfficial", "50 Years of IIMB: Timeline, IIMB Archives")} (June 2026 edition, read 2 December 2026).`;
-    $$("[data-tl-nav] a").forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); J.scrollTo(a.getAttribute("href"), -140); }));
-    /* photographs open large */
-    const pics = $$("[data-tl-pic]");
-    pics.forEach((b, i) => b.addEventListener("click", () => {
-      let d = $("[data-tl-lb]");
-      if (!d) { document.body.insertAdjacentHTML("beforeend", `<dialog class="ab-lb" data-tl-lb aria-label="Archive photograph"><img alt=""><button type="button" class="ab-lb-x" aria-label="Close">${icon("close")}</button></dialog>`); d = $("[data-tl-lb]"); $(".ab-lb-x", d).addEventListener("click", () => d.close()); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); }
-      const im = $("img", d); im.src = b.dataset.tlPic; im.alt = $("img", b).alt; d.showModal();
-    }));
+    const dlg = $("[data-tl-dlg]");
+    let cur = 0;
+    const era = (e) => `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="ab-era-n">${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${e.photos.length ? ` · ${e.photos.length} ${e.photos.length === 1 ? "photograph" : "photographs"}` : ""}</p></header>
+      <div class="tl-dlg-in">
+        <ol class="ab-era-list">${e.items.map((it) => `<li class="ab-ms">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>
+        ${e.photos.length ? `<div class="tl-dlg-ph">${e.photos.map((ph) => `<figure><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph, ${esc(e.era)}, from the IIMB timeline" loading="lazy" decoding="async"></figure>`).join("")}</div>` : ""}
+      </div>`;
+    const showEra = (i) => {
+      cur = (i + TL.length) % TL.length;
+      $("[data-tl-body]").innerHTML = era(TL[cur]);
+      $("[data-tl-body]").scrollTop = 0;
+      $("[data-tl-prev]").setAttribute("aria-label", `Previous period: ${TL[(cur - 1 + TL.length) % TL.length].era}`);
+      $("[data-tl-next]").setAttribute("aria-label", `Next period: ${TL[(cur + 1) % TL.length].era}`);
+    };
+    $$("[data-tl-open]").forEach((b) => b.addEventListener("click", () => { showEra(+b.dataset.tlOpen); if (!dlg.open) dlg.showModal(); }));
+    $("[data-tl-prev]").addEventListener("click", () => showEra(cur - 1));
+    $("[data-tl-next]").addEventListener("click", () => showEra(cur + 1));
+    $("[data-tl-close]").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") showEra(cur + 1); if (e.key === "ArrowLeft") showEra(cur - 1); });
 
     /* architecture */
     const ar = I.architecture;
@@ -88,11 +99,27 @@
     /* leadership */
     const L = I.leadership;
     const person = (name, role, id) => { const f = id && J.fac(id); return `<article class="lead-p">${f ? `<a href="${u.person(id)}" class="lead-face">${J.face(id)}</a>` : `<span class="lead-face lead-mono mono">${J.initials(name)}</span>`}<h3 class="h4">${f ? `<a class="draw" href="${u.person(id)}">${esc(name)}</a>` : esc(name)}</h3><p class="small mute">${esc(role)}</p></article>`; };
-    $("[data-lead]").innerHTML = `<figure class="lead-chair"><blockquote class="pullquote"><span class="mark">“</span>${esc(L.chair.quote)}<span class="mark">”</span></blockquote><figcaption><span class="h4">${esc(L.chair.name)}</span><br><span class="small">${esc(L.chair.role)} · ${esc(L.chair.org)}</span><br><span class="src">${J.srcLink(L.chair.quoteSrc, "Message from the Chairperson")}</span></figcaption></figure>
-      <div class="lead-people" data-stagger>${person(L.director.name, L.director.role, L.director.facultyId)}${L.deans.map((d) => person(d.name, d.role, d.facultyId)).join("")}</div>`;
+    const fid = (name) => { const f = I.faculty.find((x) => name.replace(/^(Professor|Prof\.|Dr\.)\s+/, "").split(" ").filter((w) => w.length > 1).every((w) => x.name.includes(w))); return f ? f.id : null; };
+    const mono = (name) => `<span class="bd-mono" aria-hidden="true">${J.initials(name.replace(/^(Professor|Dr\.|Mr\.|Ms\.)\s+/, ""))}</span>`;
+    $("[data-lead]").innerHTML = `<article class="bd-l chair">
+        <a class="bd-l-img" href="page.html?id=chairperson-s-message"><img src="assets/img/pages/x/b7ea44b8f7.jpg" width="250" height="300" alt="Dr. Devi Prasad Shetty" loading="lazy"></a>
+        <div class="bd-l-t"><p class="ab-k">Chairperson</p><h3 class="bd-l-n">${esc(L.chair.name)}</h3><p class="bd-l-r">${esc(L.chair.org)}</p>
+          <blockquote class="bd-l-q">“${esc(L.chair.quote)}”</blockquote>
+          <p class="bd-l-links"><a class="arrow-link" href="page.html?id=chairperson-s-message"><span>Message from the Chairperson</span>${icon("arrow")}</a><a class="ulink small" href="mailto:${esc(L.chair.email)}">${esc(L.chair.email)}</a></p></div>
+      </article>
+      <article class="bd-l dir">
+        <a class="bd-l-img" href="${u.person(L.director.facultyId)}">${J.face(L.director.facultyId)}</a>
+        <div class="bd-l-t"><p class="ab-k">Director-in-charge</p><h3 class="bd-l-n">${esc(L.director.name)}</h3>
+          <p class="bd-l-links"><a class="arrow-link" href="${u.person(L.director.facultyId)}"><span>Profile</span>${icon("arrow")}</a><a class="ulink small" href="mailto:${esc(L.director.email)}">${esc(L.director.email)}</a></p></div>
+      </article>`;
     $("[data-board-note]").textContent = L.boardNote;
-    $("[data-board]").innerHTML = L.board.map(([n, r]) => `<li><span class="b-n">${esc(n)}</span><span class="b-r">${esc(r)}</span></li>`).join("");
-    $("[data-iac]").innerHTML = IAC.map(([n, t, org]) => `<li class="iac-card"><span class="iac-mono" aria-hidden="true">${esc(n.split(" ").map((w) => w[0]).join(""))}</span><p class="iac-org">${esc(org)}</p><h3 class="iac-n">Professor ${esc(n)}</h3><p class="iac-t">${esc(t)}</p></li>`).join("");
+    $("[data-board]").innerHTML = L.board.map(([n, r]) => { const id = fid(n); const ext = !/IIMB/.test(r); return `<li class="bd-c${ext ? "" : " in"}">
+        ${id ? `<a class="bd-face" href="${u.person(id)}">${J.face(id)}</a>` : mono(n)}
+        <div class="bd-c-t"><span class="bd-c-n">${id ? `<a href="${u.person(id)}">${esc(n)}</a>` : esc(n)}</span><span class="bd-c-r">${esc(r)}</span></div>
+        ${n.includes("Shetty") ? `<span class="bd-tag">Chairperson</span>` : !ext ? `<span class="bd-tag">IIMB</span>` : ""}
+      </li>`; }).join("");
+    $("[data-invitees]").innerHTML = L.deans.map((d) => `<li><a class="bd-inv-a" href="${u.person(d.facultyId)}"><span class="bd-face">${J.face(d.facultyId)}</span><span class="bd-c-t"><span class="bd-c-n">${esc(d.name)}</span><span class="bd-c-r">${esc(d.role)}, IIMB</span></span></a></li>`).join("");
+    $("[data-iac]").innerHTML = IAC.map(([n, t, org]) => `<li class="iac-card"><span class="iac-ph"><img src="assets/img/about/iac/${J.slug(n)}.jpg" width="500" height="500" alt="Professor ${esc(n)}" loading="lazy" decoding="async"></span><p class="iac-org">${esc(org)}</p><h3 class="iac-n">Professor ${esc(n)}</h3><p class="iac-t">${esc(t)}</p></li>`).join("");
 
     $("[data-accred]").textContent = A.accreditation;
     // official About page, "International Accreditation" (read 2 Dec 2026)
@@ -104,17 +131,31 @@
     $("[data-su-facts]").innerHTML = C.sustainability.map((x) => `<div><dt class="num">${esc(x.v)}</dt><dd>${esc(x.l)}</dd></div>`).join("");
     $("[data-su-docs]").innerHTML = [["IIMB Sustainability Report 2025", "https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf"], ["Carbon Footprint Report 2025", "https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Carbon-Footprint-Report_2025.pdf"]].map(([t, h]) => `<li><a class="off-link" href="${h}"><span class="h4">${esc(t)}</span><span class="small mute">PDF · iimb.ac.in</span>${icon("arrow-up")}</a></li>`).join("");
     $("[data-su-cap]").innerHTML = `${J.credit("sustainability")} ${esc(C.sustainabilityNote)}`;
-    $("[data-org-cap]").innerHTML = J.credit("main-block");
     $("[data-act]").innerHTML = ACT.map(([y, kind, t, h, note]) => `<li><a class="act-doc" href="${h}"><span class="act-y num">${y}</span><span class="act-kind">${esc(kind)}</span><span class="act-t">${esc(t)}</span>${note ? `<span class="act-note">${esc(note)}</span>` : ""}<span class="act-pdf">PDF · iimb.ac.in ${icon("arrow-up")}</span></a></li>`).join("");
     $("[data-ab-figs]").innerHTML = [["105", "full-time faculty members"], ["1,200", "students across degree programmes (about)"], ["5,000", "Executive Education participants a year (nearly)"]].map(([v, l]) => `<div><dt class="num" data-count>${v}</dt><dd>${l}</dd></div>`).join("") + `<p class="src">From ${J.srcLink("about", "About IIMB")}.</p>`;
-    $("[data-docs]").innerHTML = L.governanceDocs.filter((d) => !/IIM Act|IIM Rules|Institutes of Management|Regulations/.test(d.t)).map((d) => `<li><a class="off-link" href="${d.u}"><span class="h4">${esc(d.t)}</span><span class="small mute">iimb.ac.in</span>${icon("arrow-up")}</a></li>`).join("");
   }
 
   function intro(delay) {
     J.defaultIntro(delay);
     const g = J.gsap; if (!g) return;
-    J.batchIn(".ab-ms");
-    J.batchIn(".ab-era-pic");
+    const mm = g.matchMedia();
+    mm.add("(min-width: 1000px)", () => {
+      const sec = $("[data-tl-sec]"), track = $("[data-tl-track]");
+      const dist = () => Math.max(0, track.scrollWidth - innerWidth + 120);
+      const tw = g.to(track, { x: () => -dist(), ease: "none", scrollTrigger: { trigger: sec, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.7, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: (s) => g.set("[data-tl-progress]", { scaleX: s.progress }) } });
+      $$(".tl-item").forEach((it) => {
+        ScrollTrigger.create({ trigger: it, containerAnimation: tw, start: "left 62%", end: "right 38%", toggleClass: "on" });
+        const img = it.querySelector(".tl-img img");
+        if (img) g.fromTo(img, { scale: 1.25, filter: "sepia(.6) contrast(.9)" }, { scale: 1, filter: "sepia(0) contrast(1)", ease: "none", scrollTrigger: { trigger: it, containerAnimation: tw, start: "left right", end: "center center", scrub: true } });
+      });
+      return () => g.set(track, { clearProps: "transform" });
+    });
+    mm.add("(max-width: 999px)", () => {
+      g.fromTo("[data-tl-progress]", { scaleX: 0 }, { scaleX: 1, ease: "none", scrollTrigger: { trigger: "[data-tl-track]", start: "top 70%", end: "bottom 70%", scrub: true } });
+      $$(".tl-item").forEach((it) => ScrollTrigger.create({ trigger: it, start: "top 70%", end: "bottom 30%", toggleClass: "on" }));
+    });
+    J.batchIn(".bd-c");
     g.fromTo(".arch-b img", { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: ".arch-collage", start: "top bottom", end: "bottom top", scrub: true } });
     g.fromTo("[data-act-fill]", { scaleY: 0 }, { scaleY: 1, ease: "none", scrollTrigger: { trigger: ".act-docs", start: "top 70%", end: "bottom 55%", scrub: 0.4 } });
     $$(".act-docs li").forEach((li) => ScrollTrigger.create({ trigger: li, start: "top 62%", end: "bottom top", toggleClass: "lit" }));
@@ -123,6 +164,6 @@
   }
   J.page(() => {
     render();
-    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["act", "IIM Act and Rules"], ["structure", "Organisational structure"], ["iac", "Advisory committee"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-hero" });
+    J.hangIndex([["overview", "Overview"], ["vision", "Vision and mission"], ["identity", "The sun symbol"], ["timeline", "Milestones"], ["architecture", "Architecture"], ["sustainability", "Sustainability"], ["accreditation", "Accreditation and rankings"], ["leadership", "Board"], ["act", "IIM Act and Rules"], ["iac", "Advisory committee"]].map(([id, t]) => ({ id, t })), { label: "About · on this page", after: ".ab-hero" });
   }, intro);
 })();
