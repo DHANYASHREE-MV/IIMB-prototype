@@ -200,7 +200,16 @@
 
   /* documents (IIMB Regulations and the policy documents): a contents column, chapter banners, numbered sections,
      defined terms picked out, reading progress and figures at the top */
+  /* the Gazette PDFs carry their Hindi text in a legacy font, which the text extraction turned into Latin gibberish
+     ("izkf/kdkj ls izdkf'kr"): those lines are unreadable, so they are left out (the English text is complete) */
+  const garbled = (t) => {
+    const w = t.split(/\s+/).filter((x) => /[A-Za-z]/.test(x));
+    if (!w.length) return false;
+    const bad = w.filter((x) => /[a-z][A-Z]|[\/\[\]\\`~¼½¾ñöª@&]|[a-z][;'”][a-z]|^[a-z]{1,3}[A-Z]|[kK]{2}|[A-Z]kk|\bls\b|\bdk\b|\bds\b|\bgS\b/.test(x)).length;
+    return bad / w.length > 0.34;
+  };
   function docUI(root) {
+    $$(":scope > p, :scope > h2, :scope > h3", root).forEach((el) => { const t = clean(el.textContent); if (t && (garbled(t) || /^\(?[ivxlc]+[.)]?$/i.test(t))) el.remove(); });
     const h2s = $$(":scope > h2", root), h3s = $$(":scope > h3", root);
     const chapters = h2s.filter((h) => /chapter/i.test(h.textContent));
     h2s.forEach((h) => {
@@ -210,9 +219,12 @@
     });
     h3s.forEach((h) => { const m = clean(h.textContent).match(/^(\d+[A-Z]?)\.\s*(.*)$/); if (m) { h.innerHTML = `<span class="dz-no">${esc(m[1])}</span><span>${esc(m[2])}</span>`; h.classList.add("dz-sec"); } });
     // a clause is its marker and one text block, so a highlighted term stays inside the text column
-    $$(".cl", root).forEach((c) => { const mk = $(".mk", c); if (!mk) return; const t = document.createElement("span"); t.className = "cl-t"; while (mk.nextSibling) t.appendChild(mk.nextSibling); c.appendChild(t); });
+    $$(".cl", root).forEach((c) => { const mk = $(".mk", c); if (!mk) return; const t = document.createElement("span"); t.className = "cl-t"; while (mk.nextSibling) t.appendChild(mk.nextSibling); c.appendChild(t); if (!clean(t.textContent) || garbled(clean(t.textContent))) c.remove(); });
     $$(".cl", root).forEach((c) => { c.innerHTML = c.innerHTML.replace(/^(\s*<span class="mk">[^<]*<\/span>\s*<span class="cl-t">\s*)([‘“'"])([^’”'"]{2,80})([’”'"])(\s*(?:or\s+[‘“'"][^’”'"]{1,30}[’”'"]\s*)?means)/, '$1<b class="dz-term">$2$3$4</b>$5'); });
-    const used = new Set(), toc = (chapters.length ? h2s : h3s.length ? h3s : h2s).filter((h) => clean(h.textContent));
+    // contents: chapters, else numbered sections, else section headings of a sensible length
+    const numbered = h3s.filter((h) => h.classList.contains("dz-sec") || /^(section|chapter|part)\s/i.test(clean(h.textContent)));
+    const named = h3s.filter((h) => clean(h.textContent).split(" ").length >= 2 && clean(h.textContent).length < 90);
+    const toc = (chapters.length ? h2s : numbered.length >= 2 ? numbered : named.length ? named : h2s).filter((h) => clean(h.textContent));
     toc.forEach((h, i) => { if (!h.id) h.id = `dz-${i}`; });
     const n = (P.pdf || {}).n;
     const figs = [[chapters.length, chapters.length === 1 ? "chapter" : "chapters"], [h3s.length, h3s.length === 1 ? "section" : "sections"], [$$(".cl", root).length, "clauses"], [n, n === 1 ? "page" : "pages"]].filter(([v]) => v);
@@ -521,6 +533,10 @@
       tabs(body); accordions(body); media(body);
       if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id]) { tiles(body); contacts(body); }
       if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
+      if (ABOUT_X.has(id)) body.classList.add("pg-polx");
+      if (id === "internal-committee-july-2026") { // the members, one card each (the official list runs on in one line)
+        $$("p", body).forEach((p) => { const t = clean(p.textContent); if (/Chairperson \(Faculty\)/.test(t) && !/following persons/.test(t)) { const parts = t.split(/(?<=\))\s+(?=[A-Z])/); const tail = parts[parts.length - 1].match(/^(.*?\))\s*(The Committee.*)$/); if (tail) parts.splice(-1, 1, tail[1], tail[2]); const note = parts.filter((x) => /^The Committee/.test(x)); p.outerHTML = `<ul class="ic-members">${parts.filter((x) => !/^The Committee/.test(x)).map((x) => { const m = x.match(/^(.*?)\s+(Chairperson|Member|External Member)\s*\((.*)\)$/); return m ? `<li><span class="ic-n">${esc(m[1])}</span><span class="ic-r">${esc(m[2])} · ${esc(m[3])}</span></li>` : `<li><span class="ic-n">${esc(x)}</span></li>`; }).join("")}</ul>${note.map((x) => `<p>${esc(x)}</p>`).join("")}`; } });
+      }
       if (P.kind === "doc" && ABOUT_X.has(id)) { body.classList.add("pg-dz"); docUI(body); }
       if (M && LETTERS.has(id) && !PERSON[id]) {
         body.classList.add("pg-letter");

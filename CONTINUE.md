@@ -349,3 +349,7 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   reading-progress bar, figures (chapters/sections/clauses/pages), chapter banners, numbered section badges, defined
   terms highlighted, justified text. Note: the IIM Act page's first lines are garbled in the source text (Hindi gazette
   font in the PDF extraction); untouched. Pushed 3 Dec.
+- 3 Dec (later): every IIMB Policies page rechecked (20 incl. the hub). Short documents with no contents list now take
+  the full width (they had sat in the narrow left column); every policy page body is full width and justified
+  (.pg-polx); Internal Committee members as cards; Handbook contents uses its numbered sections; Gazette PDFs' garbled
+  Hindi-font lines, empty clauses and bare numerals are left out by docUI (English text complete). Pushed 3 Dec.
