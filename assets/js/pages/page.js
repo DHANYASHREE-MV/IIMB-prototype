@@ -20,7 +20,8 @@
   const RX = RESEARCH.slice(1).some(([h]) => h === u(id));
   // a page linked from the main menus gets the 30 Nov design
   // three policy pages linked from the About page's Policies cards are designed with the menu pages
-  const ABOUT_X = new Set(["diversity-inclusion-grievance-redressal-committee", "handbook-sexual-harassment", "prevention-of-sexual-harassment-act"]);
+  const POLX = ["internal-committee-july-2026", "ic-policy", "iim-visakha-guidelines", "prevention-of-sexual-harassment-act", "rules-sexual-harassment-workplace", "ugc-regulation-prevention-and-prohibition-1", "handbook-sexual-harassment", "policy-for-sexual-harassment-free-campus", "anti-ragging-policy", "iim-act", "iim-act-amendment-2023-16th-august-2023-gazettenotification", "iim-rules-gazette-notification", "iim-rules-amendment-2022", "iimb-rules-amendment-2023", "iimb-regulations", "whistle-blower-policy-kannada", "whistle-blower-policy-hindi", "whistle-blower-policy-english-0", "diversity-inclusion-grievance-redressal-committee"];
+  const ABOUT_X = new Set(POLX);
   const M = RX || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
@@ -170,32 +171,69 @@
     const guides = $$("p", d).filter((x) => !$("a", x) && T(x) && T(x).length < 40 && !/^(SERVICES|QUICK LINKS|IIMB Library|Guides|Copyright|\d)/i.test(T(x))).map(T);
     const addr = $$("p", d).find((x) => /library@iimb/.test(x.textContent));
     const SPINE = ["#631111", "#a92d2d", "#8a5a2b", "#2f4a3a", "#c98b2b", "#3b3b5c", "#7a2e3a", "#b5651d", "#4a6a7a", "#5c3d2e"];
-    const tile = (l) => `<a class="lb-link" href="${esc(l.u)}">${esc(l.t)}${icon(/^https?:/.test(l.u) ? "arrow-up" : "arrow")}</a>`;
+    const LIB = "https://library.iimb.ac.in/library";
+    const tile = (l) => `<span class="lb-link">${esc(l.t)}</span>`;
     return `<div class="lb">
       <section class="lb-hero">
-        <div class="lb-hero-t"><p class="lb-k">IIMB Library</p><h2 class="lb-h">Find books, journals, databases and data.</h2>
-          <form class="lb-search" action="https://iimb.summon.serialssolutions.com/" method="get" target="_blank" rel="noopener"><label class="sr" for="lb-q">Search the library</label><input id="lb-q" name="q" type="search" placeholder="Search books, articles and more" autocomplete="off"><button class="btn" type="submit">Search${icon("search")}</button></form>
-          <p class="lb-note">Powered by Summon Discovery · <a class="ulink" href="https://iimb.summon.serialssolutions.com/#!/advanced">Advanced search</a></p></div>
+        <div class="lb-hero-t"><p class="lb-k">IIMB Library</p><h2 class="lb-h">Books, journals, databases and data, under one roof.</h2>
+          <p class="lb-intro">A glance at what the library holds and offers. Searching, borrowing and every database open on the library’s own website.</p>
+          <p><a class="btn" data-keep href="${LIB}">Visit the IIMB Library${icon("arrow-up")}</a></p>
+          <dl class="lb-glance">${[[dbs.length, "popular databases"], [journals.length, "journals on the stand"], [news.length, "e-newspapers and magazines"], [guides.length, "guides and services"]].map(([v, l]) => `<div><dt class="num">${v}</dt><dd>${l}</dd></div>`).join("")}</dl></div>
         <div class="lb-hero-ph">${J.img("lib-floor", { want: 2400, sizes: "(min-width: 1000px) 50vw, 100vw", alt: "The IIMB library" })}</div>
       </section>
       <section class="lb-sec"><div class="lb-sec-h"><p class="lb-k">Popular databases</p><h3>${dbs.length} databases, on the shelf</h3></div>
-        <ul class="lb-shelf">${dbs.map((x, i) => `<li style="--c:${SPINE[i % SPINE.length]};--h:${78 + ((i * 37) % 22)}%"><a class="lb-spine" href="${esc(x.u)}"><span>${esc(x.t)}</span></a></li>`).join("")}</ul></section>
+        <ul class="lb-shelf">${dbs.map((x, i) => `<li style="--c:${SPINE[i % SPINE.length]};--h:${78 + ((i * 37) % 22)}%"><span class="lb-spine"><span>${esc(x.t)}</span></span></li>`).join("")}</ul></section>
       <section class="lb-sec cream"><div class="lb-sec-h"><p class="lb-k">Popular journals</p><h3>On the journals stand</h3></div>
-        <ul class="lb-covers">${journals.map((x) => `<li><a href="${esc(x.u)}"><img src="${esc(x.src)}" alt="Journal cover" loading="lazy"></a></li>`).join("")}</ul></section>
+        <ul class="lb-covers">${journals.map((x) => `<li><img src="${esc(x.src)}" alt="Journal cover" loading="lazy"></li>`).join("")}</ul></section>
       <section class="lb-sec"><div class="lb-sec-h"><p class="lb-k">E-books new arrivals</p><h3>Just in</h3>${sep[0] ? `<p class="lb-inline">${sep[0].map(tile).join("")}</p>` : ""}</div>
-        <ul class="lb-covers books">${ebooks.map((x) => `<li><a href="${esc(x.u)}"><img src="${esc(x.src)}" alt="E-book cover" loading="lazy"></a></li>`).join("")}</ul></section>
+        <ul class="lb-covers books">${ebooks.map((x) => `<li><img src="${esc(x.src)}" alt="E-book cover" loading="lazy"></li>`).join("")}</ul></section>
       <section class="lb-sec dark"><div class="lb-sec-h"><p class="lb-k">E-newspapers and magazines</p><h3>The reading room</h3>${sep[1] ? `<p class="lb-inline">${sep[1].map(tile).join("")}</p>` : ""}</div>
         <ul class="lb-papers">${news.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>
       ${guides.length ? `<section class="lb-sec"><div class="lb-sec-h"><p class="lb-k">Guides and services</p><h3>How to find what you need</h3></div><ul class="lb-guides">${guides.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></section>` : ""}
       <section class="lb-sec cream"><div class="lb-sec-h"><p class="lb-k">Quick links</p><h3>The library, at a glance</h3></div>
-        <div class="lb-cols">${lists.map((l, i) => `<div><p class="lb-col-h">${["About the library", "Collections and policies", "IIMB research"][i] || ""}</p><ul>${l.map((x) => `<li>${x.u ? tile(x) : `<span class="lb-link off">${esc(x.t)}</span>`}</li>`).join("")}</ul></div>`).join("")}
-          ${addr ? `<div class="lb-addr"><p class="lb-col-h">Visit or write</p><p>${addr.innerHTML}</p></div>` : ""}</div></section>
+        <div class="lb-cols">${lists.map((l, i) => `<div><p class="lb-col-h">${["About the library", "Collections and policies", "IIMB research"][i] || ""}</p><ul>${l.map((x) => `<li>${tile(x)}</li>`).join("")}</ul></div>`).join("")}
+          ${addr ? `<div class="lb-addr"><p class="lb-col-h">Visit or write</p><p>${clean(addr.textContent).replace(/(IIM Bangalore|Bannerghatta Road|560 076)/g, "$1<br>")}</p></div>` : ""}</div></section>
+      <section class="lb-end"><p class="lb-k">Everything else is on the library’s website</p><h3>Search the catalogue, open a database, renew a book.</h3><a class="btn" data-keep href="${LIB}">Visit the IIMB Library${icon("arrow-up")}</a></section>
     </div>`;
   }
   const CUSTOM = { "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
 
+  /* documents (IIMB Regulations and the policy documents): a contents column, chapter banners, numbered sections,
+     defined terms picked out, reading progress and figures at the top */
+  function docUI(root) {
+    const h2s = $$(":scope > h2", root), h3s = $$(":scope > h3", root);
+    const chapters = h2s.filter((h) => /chapter/i.test(h.textContent));
+    h2s.forEach((h) => {
+      const m = clean(h.textContent).match(/^(chapter\s+[ivxlc\d]+)\s*[·\-–:\uFFFD]?\s*(.*)$/i);
+      if (m) h.innerHTML = `<span class="dz-ch-n">${esc(m[1])}</span><span class="dz-ch-t">${esc(m[2] || "")}</span>`;
+      h.classList.add(m ? "dz-ch" : "dz-h2");
+    });
+    h3s.forEach((h) => { const m = clean(h.textContent).match(/^(\d+[A-Z]?)\.\s*(.*)$/); if (m) { h.innerHTML = `<span class="dz-no">${esc(m[1])}</span><span>${esc(m[2])}</span>`; h.classList.add("dz-sec"); } });
+    // a clause is its marker and one text block, so a highlighted term stays inside the text column
+    $$(".cl", root).forEach((c) => { const mk = $(".mk", c); if (!mk) return; const t = document.createElement("span"); t.className = "cl-t"; while (mk.nextSibling) t.appendChild(mk.nextSibling); c.appendChild(t); });
+    $$(".cl", root).forEach((c) => { c.innerHTML = c.innerHTML.replace(/^(\s*<span class="mk">[^<]*<\/span>\s*<span class="cl-t">\s*)([‘“'"])([^’”'"]{2,80})([’”'"])(\s*(?:or\s+[‘“'"][^’”'"]{1,30}[’”'"]\s*)?means)/, '$1<b class="dz-term">$2$3$4</b>$5'); });
+    const used = new Set(), toc = (chapters.length ? h2s : h3s.length ? h3s : h2s).filter((h) => clean(h.textContent));
+    toc.forEach((h, i) => { if (!h.id) h.id = `dz-${i}`; });
+    const n = (P.pdf || {}).n;
+    const figs = [[chapters.length, chapters.length === 1 ? "chapter" : "chapters"], [h3s.length, h3s.length === 1 ? "section" : "sections"], [$$(".cl", root).length, "clauses"], [n, n === 1 ? "page" : "pages"]].filter(([v]) => v);
+    const body = document.createElement("div"); body.className = "dz-body";
+    while (root.firstChild) body.appendChild(root.firstChild);
+    root.innerHTML = `<div class="dz"><aside class="dz-toc"><p class="dz-toc-k">Contents</p><ol>${toc.map((h) => `<li><a href="#${h.id}">${esc(h.classList.contains("dz-ch") ? `${T($(".dz-ch-n", h))} · ${T($(".dz-ch-t", h))}` : h.classList.contains("dz-sec") ? `${T($(".dz-no", h))}. ${T(h.lastElementChild)}` : clean(h.textContent))}</a></li>`).join("")}</ol></aside><div class="dz-main"><div class="dz-bar" aria-hidden="true"><i data-dz-bar></i></div><dl class="dz-figs">${figs.map(([v, l]) => `<div><dt class="num">${v}</dt><dd>${l}</dd></div>`).join("")}</dl></div></div>`;
+    $(".dz-main", root).appendChild(body);
+    if (toc.length < 2) $(".dz-toc", root).remove();
+    $$(".dz-toc a", root).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo(a.getAttribute("href"), -100); }));
+    const bar = $("[data-dz-bar]", root), links = $$(".dz-toc a", root);
+    const onScroll = () => {
+      const r = body.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight * 0.3 - r.top) / Math.max(1, r.height - innerHeight * 0.4)));
+      bar.style.transform = `scaleX(${p})`;
+      let cur = 0; toc.forEach((h, i) => { if (h.getBoundingClientRect().top < 160) cur = i; });
+      links.forEach((a, i) => a.classList.toggle("on", i === cur));
+    };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  }
+
   /* the two brochures read as a flipbook */
-  const FLIP = new Set(["internationalization-brochure", "the-green-playbook", "iimb-brochure"]);
+  const FLIP = new Set(["internationalization-brochure", "the-green-playbook", "iimb-brochure", "prevention-of-sexual-harassment-act", "rules-sexual-harassment-workplace", "whistle-blower-policy-hindi"]);
   function flipbook(root, pages) {
     const single = () => innerWidth < 860;
     const spreads = () => single() ? pages.map((_, i) => [i]) : [[0], ...Array.from({ length: Math.ceil((pages.length - 1) / 2) }, (_, k) => [1 + 2 * k, 2 + 2 * k].filter((x) => x < pages.length))];
@@ -273,7 +311,7 @@
   /* ------------------------------------------------------------ where this page sits */
   function siblings() {
     if (RX) return { h: "Research", links: RESEARCH.map(([h, t]) => ({ h, t })) };
-    if (ABOUT_X.has(id)) return { h: "Policies", links: [["iimb-policies", "IIMB Policies"], ["iimb-regulations", "IIMB Regulations"], ["anti-ragging-policy", "Anti-ragging Policy"], ["policy-for-sexual-harassment-free-campus", "Policy for a Sexual Harassment-Free Campus"], ["prevention-of-sexual-harassment-act", "Prevention of Sexual Harassment Act (POSH 2013)"], ["handbook-sexual-harassment", "Handbook on Sexual Harassment of Women at Workplace"], ["diversity-inclusion-grievance-redressal-committee", "Diversity & Inclusion Grievance Redressal Committee"]].map(([s, t]) => ({ h: u(s), t })) };
+    if (ABOUT_X.has(id) && !document.querySelector(`.site-header .dd a[href="${u(id)}"]`)) return { h: "IIMB Policies", links: [["iimb-policies", "IIMB Policies"], ...POLX.map((x) => [x, (IX[x] || {}).t || x])].map(([s, t]) => ({ h: u(s), t: /^whistle-blower-policy-(\w+)/.test(s) ? `Whistle Blower Policy (${s.split("-")[3][0].toUpperCase()}${s.split("-")[3].slice(1)})` : t })) };
     // a link to this page in the main menu: its programme flyout or its menu column lists the siblings
     const a = $$(`.site-header .dd a[href="${u(id)}"]`)[0];
     if (a) {
@@ -483,6 +521,7 @@
       tabs(body); accordions(body); media(body);
       if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id]) { tiles(body); contacts(body); }
       if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
+      if (P.kind === "doc" && ABOUT_X.has(id)) { body.classList.add("pg-dz"); docUI(body); }
       if (M && LETTERS.has(id) && !PERSON[id]) {
         body.classList.add("pg-letter");
         // the official page ends with an icon-font glyph that has no meaning here

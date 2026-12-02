@@ -342,3 +342,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   room, guides, quick links, address). About > IIMB Archives keeps one button ("Explore the IIMB Archives").
   IIM Act and Rules: the official page lists 5 documents (snapshot research/scrape-oct26/sub2/act.json) and all 5 are
   on About, each readable in-site. iimb.ac.in now answers 403 to scripted requests; nothing was re-fetched. Pushed 3 Dec.
+- 3 Dec (later): Library: nothing clickable inside (spines, covers, links are plain); "at a glance" figures; two
+  buttons to https://library.iimb.ac.in/library (data-keep so it is not internalised). Every page an IIMB Policies card
+  opens (page.js POLX, 19 pages) joins the .pg30 design with "More in IIMB Policies"; the three PDF-image ones are
+  flipbooks; all the document ones (and IIMB Regulations) get docUI: sticky Contents with the current part lit,
+  reading-progress bar, figures (chapters/sections/clauses/pages), chapter banners, numbered section badges, defined
+  terms highlighted, justified text. Note: the IIM Act page's first lines are garbled in the source text (Hindi gazette
+  font in the PDF extraction); untouched. Pushed 3 Dec.

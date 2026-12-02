@@ -432,3 +432,66 @@
 }
 .pg30 .lb { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 999px) { .pg30 .lb-hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* ================================================================ 3 Dec (later): documents (Regulations + policy pages)
+   contents column, chapter banners, numbered sections, defined terms, reading progress, figures */
+.pg30 .pg-main:has(.pg-dz) { max-width: none; }
+.pg30 .pg-dz { max-width: none !important; }
+.pg30 .dz { display: grid; gap: 1.6rem var(--g); }
+@media (min-width: 1000px) { .pg30 .dz { grid-template-columns: minmax(0, 3.4fr) minmax(0, 8.6fr); column-gap: clamp(2rem, 4vw, 4rem); } }
+.pg30 .dz-toc { align-self: start; padding: 1.2rem 1.1rem 1.3rem; background: var(--cream); border-top: 4px solid var(--burgundy); }
+@media (min-width: 1000px) { .pg30 .dz-toc { position: sticky; top: calc(var(--header-h, 76px) + 1.2rem); max-height: calc(100vh - var(--header-h, 76px) - 2.4rem); overflow: auto; scrollbar-width: thin; } }
+.pg30 .dz-toc-k { margin: 0 0 .8rem !important; font: 650 .72rem/1 var(--f-sans) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.pg30 .dz-toc ol { list-style: none; padding: 0 !important; margin: 0; display: grid; gap: 2px; max-width: none !important; }
+.pg30 .dz-toc li { margin: 0 !important; }
+.pg30 .dz-toc a { display: block; padding: .5rem .6rem; border-left: 3px solid transparent; text-decoration: none !important; color: var(--ink) !important; font: 500 .88rem/1.35 var(--f-sans); transition: background .3s, border-color .3s; }
+.pg30 .dz-toc a:hover { background: var(--white); }
+.pg30 .dz-toc a.on { background: var(--white); border-left-color: var(--red); font-weight: 650; }
+.pg30 .dz-main { min-width: 0; }
+.pg30 .dz-bar { position: sticky; top: var(--header-h, 76px); z-index: 5; height: 4px; background: var(--rule); margin-bottom: 1.2rem; }
+.pg30 .dz-bar i { display: block; height: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+.pg30 .dz-figs { margin: 0 0 1.6rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 10px; }
+.pg30 .dz-figs > div { padding: .9rem 1rem; background: var(--ink); color: var(--white); }
+.pg30 .dz-figs > div:nth-child(2) { background: var(--burgundy); }
+.pg30 .dz-figs > div:nth-child(3) { background: var(--red); }
+.pg30 .dz-figs > div:nth-child(4) { background: var(--burgundy-deep); }
+.pg30 .dz-figs dt { font: 600 clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem)/1 var(--f-display); }
+.pg30 .dz-figs dd { margin: .3rem 0 0; font: 600 .74rem/1.2 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+.pg30 .dz-body { font: 400 1.02rem/1.72 var(--f-serif); }
+.pg30 .dz-body > * { max-width: none !important; }
+.pg30 .dz-body p, .pg30 .dz-body .cl > :last-child { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.pg30 .dz-body h2 { scroll-margin-top: 120px; }
+.pg30 .dz-body h2.dz-ch { display: grid; gap: .3rem; margin: 2.4rem 0 1.2rem !important; padding: 1.4rem 1.5rem !important; background: var(--burgundy-ink); color: var(--white); border: 0 !important; }
+.pg30 .dz-body h2.dz-ch:first-child { margin-top: 0 !important; }
+.pg30 .dz-body h2.dz-ch::before { display: none !important; }
+.pg30 .dz-ch-n { font: 650 .76rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: #f0b0b0; }
+.pg30 .dz-ch-t { font: 600 clamp(1.5rem, 1.2rem + 1vw, 2.2rem)/1.15 var(--f-display); }
+.pg30 .dz-body h2.dz-h2 { margin: 1.8rem 0 1rem !important; padding: 1rem 1.2rem !important; background: var(--cream); border-left: 4px solid var(--red) !important; border-top: 0 !important; font: 600 clamp(1.3rem, 1.1rem + .7vw, 1.8rem)/1.2 var(--f-display); }
+.pg30 .dz-body h2.dz-h2::before { display: none !important; }
+.pg30 .dz-body h2.dz-h2:first-child { margin-top: 0 !important; }
+.pg30 .dz-body h3 { scroll-margin-top: 120px; margin-top: 1.8em !important; font: 650 1.12rem/1.35 var(--f-sans); }
+.pg30 .dz-body h3.dz-sec { display: flex; align-items: center; gap: .8rem; padding-bottom: .5rem; border-bottom: 1px solid var(--rule-strong); }
+.pg30 .dz-no { display: grid; place-items: center; flex: none; min-width: 34px; height: 34px; padding: 0 .4rem; background: var(--red); color: var(--white); font: 650 .9rem/1 var(--f-sans); font-variant-numeric: lining-nums; }
+.pg30 .dz-body .cl { padding: .35rem 0 .35rem .2rem; border-radius: 0; }
+.pg30 .dz-body .cl.l2, .pg30 .dz-body .cl.l3 { border-left: 2px solid var(--rule); }
+.pg30 .dz-body .cl:hover { background: rgba(232, 227, 219, .45); }
+.pg30 .dz-term { color: var(--burgundy); font-weight: 700; background: rgba(169, 45, 45, .08); padding: 0 .2em; }
+@media (max-width: 999px) { .pg30 .dz-toc ol { max-height: 14rem; overflow: auto; } }
+
+/* library: a glance, nothing clickable except the way to the library's site */
+.pg30 .lb-intro { margin: 0 !important; font: 400 1.05rem/1.6 var(--f-serif); }
+.pg30 .lb-hero-t > p:has(.btn) { margin: 0 !important; }
+.pg30 .lb-glance { margin: .4rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pg30 .lb-glance > div { padding: .8rem .9rem; background: var(--white); border-top: 3px solid var(--wood); }
+.pg30 .lb-glance dt { font: 600 2rem/1 var(--f-display); color: var(--burgundy); }
+.pg30 .lb-glance dd { margin: .3rem 0 0; font-size: .82rem; color: var(--mute); }
+.pg30 .lb-spine { cursor: default; }
+.pg30 .lb-spine:hover { transform: none; }
+.pg30 .lb-covers img:hover { transform: none; }
+.pg30 .lb-link { cursor: default; }
+.pg30 .lb-link:hover { background: var(--white); color: var(--ink) !important; }
+.pg30 .lb-sec.dark .lb-link:hover { background: rgba(255, 255, 255, .06); color: var(--white) !important; }
+.pg30 .lb-end { display: grid; gap: .8rem; justify-items: start; padding: clamp(2rem, 4vw, 3.2rem) clamp(1rem, 3vw, 2.4rem); background: var(--burgundy-ink); color: var(--white); }
+.pg30 .lb-end .lb-k { color: #f0b0b0; }
+.pg30 .lb-end h3 { margin: 0 !important; font: 600 clamp(1.5rem, 1.2rem + 1vw, 2.2rem)/1.2 var(--f-display); }
+.pg30 .lb-end .btn { background: var(--white); color: var(--burgundy); border-color: var(--white); }
