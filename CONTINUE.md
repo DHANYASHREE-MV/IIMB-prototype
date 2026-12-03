@@ -405,3 +405,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   the menu; page.js WAS_MENU keeps the designs of the three page.html ones. Pushed 3 Dec.
 - 3 Dec: Faculty menu redone per Dhanya: Institute Heads (5) + Faculty (A to Z, Area-Wise, Overview, Areas, Profile
   Book, Recruitments, Thought Leadership Articles); the 11-area column stays out. Pushed 3 Dec.
+- 3 Dec (About > Milestones, detailed timeline): the mouse wheel now scrolls inside the timeline window (body has
+  data-lenis-prevent; Lenis stops while it is open). Each period is redesigned (about.js era(), zz-z-about.css .tlx*):
+  milestone cards in balanced columns (3/2/1), the timeline's own photo on top of its card, then a gap-free wall of the
+  period's photographs: the timeline's extra photos plus the IIMB Archives albums (archives/photographs.php: 1973
+  inauguration, city campus, early convocations, FPM and sugar programme 1976, 1978 ground-breaking, 1980
+  convocation, campus under construction, campus in the 2000s, Doshi 2019, The Making of a Campus, Donor Reception
+  2026), shown from iimb.ac.in with the album titles as captions. tools/check.mjs counts .tlx-c now. Pushed 3 Dec.

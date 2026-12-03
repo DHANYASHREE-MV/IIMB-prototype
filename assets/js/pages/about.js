@@ -77,9 +77,36 @@
     const dlg = $("[data-tl-dlg]");
     let cur = 0;
     const fig = (e, ph) => `<figure><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph, ${esc(e.era)}, from the IIMB timeline" loading="lazy" decoding="async"></figure>`;
-    const era = (e) => `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="ab-era-n">${count(e, true)}</p></header>
-      <ol class="ab-era-list tl-dlg-list">${e.items.map((it) => `<li class="ab-ms${it.ph ? " has-ph" : ""}"><div class="ab-ms-tx">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div>${it.ph ? `<div class="ab-ms-ph">${it.ph.map((ph) => fig(e, ph)).join("")}</div>` : ""}</li>`).join("")}</ol>
-      ${e.photos.length ? `<div class="tl-dlg-more"><p class="ab-k">More photographs from this period</p><div class="tl-dlg-ph">${e.photos.map((ph) => fig(e, ph)).join("")}</div></div>` : ""}`;
+    /* photographs from the IIMB Archives albums (iimb.ac.in/archives/photographs.php), shown from iimb.ac.in, each in
+       the period its album belongs to; captions are the album titles */
+    const AR = "https://www.iimb.ac.in/archives/images/photo/";
+    const ALB = {
+      "1973-1985": [["Inauguration of IIMB, 28 October 1973", ["Bannerghatta-Inauguration1.jpg", "Bannerghatta-Inauguration.png", "campus-2.png"]],
+        ["The city campus, 1973–1982", ["citycampus-2.png", "citycampus-6.png", "city-campus-10.jpg", "citycampus-7.png", "citycampus-4.png", "citycampus-3.png", "citycampus-10.png", "citycampus-12.png"]],
+        ["Convocation, the early years", ["early-1.png", "early-2.png", "early-3.png"]],
+        ["Inauguration of the Fellowship Programme, 1976", ["fellowship-programme-2.png", "fellowship-programme-6.png"]],
+        ["Management of Sugar Industry programme, 1976", ["sugar-industry-1.png", "sugar-industry-3.png"]],
+        ["Ground-breaking ceremony, Bannerghatta Road campus, 27 November 1978", ["guddali-pooja-6.png", "guddali-pooja-2.png", "guddali-pooja-3.png", "guddali-pooja-8.png"]],
+        ["5th Annual Convocation, 1980", ["annual-1.png", "annual-2.png", "citycampus-8.png"]]],
+      "1985-1991": [["The Bannerghatta Road campus under construction, 1980s", ["banneratta-15.png", "banneratta-16.png", "banneratta-17.png", "banneratta-2.png", "banneratta-12.jpg", "banneratta-13.jpg", "banneratta-11.jpg", "banneratta-4.jpg"]]],
+      "1991-1997": [["The Bannerghatta Road campus under construction", ["banneratta-18.png", "banneratta-19.png", "banneratta-20.png", "banneratta-5.jpg"]]],
+      "1997-2002": [["The Bannerghatta Road campus, 2000s", ["banneratta-6.png", "banneratta-7.png"]]],
+      "2002-2007": [["The Bannerghatta Road campus, 2000s", ["banneratta-8.png", "banneratta-9.png"]]],
+      "2007-2013": [["The Bannerghatta Road campus, 2000s", ["banneratta-10.png"]]],
+      "2017-2020": [["Dr. B.V. Doshi, the campus's architect, on campus in 2019", ["banneratta-5.png"]]],
+      "2022-23": [["The Making of a Campus: IIM Bangalore, the Golden Jubilee book", ["making-campus-photo1.jpg", "making-campus-photo2.jpg", "making-campus-photo3.jpg", "making-campus-photo5.jpg"]]],
+      "2026": [["Donor Reception 2026: Profs. Indira Rajaraman, Shyamal Roy, S. Venkatesh", ["Donor-Reception1.jpg", "Donor-Reception2.JPG", "Donor-Reception3.jpg", "Donor-Reception4.jpg", "Donor-Reception5.JPG", "Donor-Reception7.jpg", "Donor-Reception6.jpg", "Donor-Reception8.JPG"]],
+        ["The Making of a Campus, reprinted in March 2026", ["making-campus-photo6.jpg", "making-campus-photo7.jpg", "making-campus-photo8.jpg", "making-campus-photo9.jpg"]]],
+    };
+    const ms = (e, it) => `<li class="tlx-c${it.ph ? " has-ph" : ""}">${it.ph ? `<div class="tlx-ph">${it.ph.map((ph) => `<img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph: ${esc(it.t)}" loading="lazy" decoding="async">`).join("")}</div>` : ""}<div class="tlx-tx">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t${it.t.length > 120 ? " long" : ""}">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`;
+    const era = (e) => {
+      const alb = ALB[e.era] || [];
+      const pics = e.photos.map((ph) => ({ src: ph.src, cap: "From the IIMB timeline" })).concat(...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, cap }))));
+      return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="ab-era-n">${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${(() => { const n = nPh(e) + pics.length - e.photos.length; return n ? ` · ${n} ${n === 1 ? "photograph" : "photographs"}` : ""; })()}</p></header>
+      <ol class="tlx">${e.items.map((it) => ms(e, it)).join("")}</ol>
+      ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tlx-wall${pics.length < 3 ? " few n" + pics.length : ""}">${pics.map((x, k) => `<figure class="w${k % 7}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>
+        ${alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : ""}</section>` : ""}`;
+    };
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
@@ -87,7 +114,9 @@
       $("[data-tl-prev]").setAttribute("aria-label", `Previous period: ${TL[(cur - 1 + TL.length) % TL.length].era}`);
       $("[data-tl-next]").setAttribute("aria-label", `Next period: ${TL[(cur + 1) % TL.length].era}`);
     };
-    $$("[data-tl-open]").forEach((b) => b.addEventListener("click", () => { showEra(+b.dataset.tlOpen); if (!dlg.open) dlg.showModal(); }));
+    // the page's smooth scrolling (Lenis) pauses while the timeline is open, so the mouse wheel scrolls the timeline itself
+    $$("[data-tl-open]").forEach((b) => b.addEventListener("click", () => { showEra(+b.dataset.tlOpen); if (!dlg.open) { dlg.showModal(); J.lenis && J.lenis.stop(); $("[data-tl-body]").focus({ preventScroll: true }); } }));
+    dlg.addEventListener("close", () => { J.lenis && J.lenis.start(); });
     $("[data-tl-prev]").addEventListener("click", () => showEra(cur - 1));
     $("[data-tl-next]").addEventListener("click", () => showEra(cur + 1));
     $("[data-tl-close]").addEventListener("click", () => dlg.close());

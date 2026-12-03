@@ -4424,3 +4424,38 @@ button.tl-img:hover img { transform: scale(1.04); }
 .ab-hero-row .lede, .ab-ov-text p, .id-pass p, .tl-sec .tl-head .dek, .ab-arch .arch-head .lede, .arch-pass p, .su-text .dek,
 .ab-accr .ac-text p, .ab-struct-t .dek, .ab-more-b p, .ab-more-h.row .dek, .cb-d, .cb-row-d, .iac-head .dek, .act-intro .dek,
 .ab-doshi-c, .ab-vc-l li, .iac-t, .ab-col-d { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* 3 Dec: detailed timeline, a period at a time: milestone cards in balanced columns (no gaps), each with its own
+   photograph on top where the timeline has one; then a wall of the period's photographs (timeline + IIMB Archives) */
+.tl-dlg { width: min(1320px, 100vw); }
+.tl-dlg-body { overscroll-behavior: contain; scroll-behavior: smooth; }
+.tl-dlg-body:focus { outline: none; }
+.tlx { list-style: none; margin: .4rem 0 0; padding: 0; columns: 1; column-gap: 12px; }
+@media (min-width: 700px) { .tlx { columns: 2; } }
+@media (min-width: 1100px) { .tlx { columns: 3; } }
+.tlx-c { break-inside: avoid; margin: 0 0 12px; background: var(--cream); border-top: 3px solid var(--red); }
+.tlx-c:nth-child(3n + 2) { background: var(--white); border: 1px solid var(--rule-strong); border-top: 3px solid var(--burgundy); }
+.tlx-c.has-ph { background: var(--burgundy-ink); color: var(--white); border-top-color: var(--gold, #b8893b); }
+.tlx-ph { display: grid; grid-auto-flow: column; gap: 4px; }
+.tlx-ph img { display: block; width: 100%; height: auto; max-height: 22rem; object-fit: cover; object-position: top; }
+.tlx-tx { display: grid; gap: .35rem; padding: 1rem 1.1rem 1.1rem; }
+.tlx .ab-ms-d { font: 650 .78rem/1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.tlx-c.has-ph .ab-ms-d { color: #f0c9a0; }
+.tlx .ab-ms-t { font: 500 1.02rem/1.5 var(--f-sans); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.tlx .ab-ms-sub { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .92rem; line-height: 1.5; }
+.tlx-more { margin-top: 1.8rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.tlx-more .ab-k { margin: 0 0 .9rem; }
+.tlx-wall { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+@media (min-width: 800px) { .tlx-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 170px; } .tlx-wall .w0 { grid-column: span 2; grid-row: span 2; } .tlx-wall .w4 { grid-column: span 2; } }
+.tlx-wall figure { position: relative; margin: 0; overflow: hidden; background: var(--cream-2); aspect-ratio: 8 / 5; }
+@media (min-width: 800px) { .tlx-wall figure { aspect-ratio: auto; } }
+.tlx-wall img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.tlx-wall figure:hover img { transform: scale(1.05); }
+.tlx-wall figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2rem .7rem .5rem; background: linear-gradient(transparent, rgba(20, 8, 8, .8)); color: var(--white); font: 500 .76rem/1.3 var(--f-sans); opacity: 0; transition: opacity .3s; }
+.tlx-wall figure:hover figcaption { opacity: 1; }
+@media (hover: none) { .tlx-wall figcaption { opacity: 1; } }
+.tlx-src { margin: .8rem 0 0; font-size: .85rem; color: var(--mute); }
+@media (max-width: 599px) { .tlx .ab-ms-t { text-align: left; } }
+.tlx .ab-ms-t { text-align: left; hyphens: manual; }
+.tlx .ab-ms-t.long { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+@media (min-width: 800px) { .tlx-wall.few { grid-auto-rows: 320px; } .tlx-wall.n1 { grid-template-columns: 1fr; } .tlx-wall.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tlx-wall.few figure { grid-column: auto !important; grid-row: auto !important; } }
