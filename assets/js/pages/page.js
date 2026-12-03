@@ -33,7 +33,9 @@
     "faculty-obhrm": ["Organisational Behaviour & HRM", "55f6d72acb", "#6b3a6e"], "faculty-production-operations": ["Production & Operations Management", "ff68db9cbf", "#4b5a2a"],
     "centres-of-excellence-cpp-people": ["Public Policy", "a24e55e057", "#8a5a1a"], "faculty-strategy": ["Strategy", "20aa88370a", "#2a2f45"],
   };
-  const M = RX || id === "giving" || !!AREAS[id] || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  // pages once in the Faculty menu (now cut to the official eight links) keep their design
+  const WAS_MENU = new Set(["faculty-profile-book", "faculty-recruitments", "thought-leadership-articles"]);
+  const M = RX || id === "giving" || !!AREAS[id] || WAS_MENU.has(id) || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
