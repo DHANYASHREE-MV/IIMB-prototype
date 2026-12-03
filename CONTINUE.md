@@ -412,3 +412,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   inauguration, city campus, early convocations, FPM and sugar programme 1976, 1978 ground-breaking, 1980
   convocation, campus under construction, campus in the 2000s, Doshi 2019, The Making of a Campus, Donor Reception
   2026), shown from iimb.ac.in with the album titles as captions. tools/check.mjs counts .tlx-c now. Pushed 3 Dec.
+- 3 Dec (timeline, later): "N milestones · N photos" counts removed (period cards now say "Open the timeline"; the
+  window's header has no count). The three periods with no timeline photo take a cover from the IIMB Archives albums
+  (1985-91 banneratta-15, 1991-97 banneratta-18, 2017-20 banneratta-5.png), so every card has its own photo; those two
+  construction shots and a near-identical one (banneratta-2) left the walls. All timeline photos shown whole (contain,
+  masonry columns), no cropping. Note: iimb.ac.in now refuses images to the headless test browser (tools/cdp.mjs) after
+  many requests; they load in a normal browser. Pushed 3 Dec.

@@ -62,7 +62,9 @@
     $("[data-tl-track]").innerHTML = TL.map((e, i) => {
       const L = e.lead != null ? e.items[e.lead] : e.items[0];
       const key = HERO[e.era] && J.photo(HERO[e.era]) ? HERO[e.era] : null;
-      const ph = e.lead != null && L.ph ? L.ph[0] : null;
+      // every period card carries a photograph of its own; the three periods the timeline has none for take one from the IIMB Archives albums
+      const COVER = { "1985-1991": "banneratta-15.png", "1991-1997": "banneratta-18.png", "2017-2020": "banneratta-5.png" };
+      const ph = e.lead != null && L.ph ? L.ph[0] : COVER[e.era] ? { src: "https://www.iimb.ac.in/archives/images/photo/" + COVER[e.era], w: 800, h: 500 } : null;
       const open = `data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}"`;
       return `<li class="tl-item${key || ph ? " has-img" : " no-img"}" data-i="${i}">
       <span class="tl-mark" aria-hidden="true"></span>
@@ -71,7 +73,7 @@
         : ph ? `<button type="button" class="tl-img plate tl-open" ${open}><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="" loading="lazy" decoding="async"></button>`
         : `<button type="button" class="tl-quote tl-open" ${open}>${L.d ? `<span class="tl-quote-k">${esc(L.d)}</span>` : ""}<span class="tl-quote-t">${esc(L.t)}</span></button>`}
       ${key || ph ? `<button type="button" class="tl-text tl-open tl-head-b" data-tl-open="${i}">${L.d ? `<span class="tl-d">${esc(L.d)}</span>` : ""}${esc(L.t)}</button>` : ""}
-      <button type="button" class="tl-more tl-open" data-tl-open="${i}"><span>${count(e)}</span>${icon("arrow")}</button>
+      <button type="button" class="tl-more tl-open" data-tl-open="${i}"><span>Open the timeline</span>${icon("arrow")}</button>
     </li>`; }).join("");
     $("[data-tl-src]").innerHTML = `Milestones as in the IIMB timeline document (December 2026), after ${J.srcLink("timelineOfficial", "50 Years of IIMB: Timeline, IIMB Archives")}; photographs from the official timeline.`;
     const dlg = $("[data-tl-dlg]");
@@ -88,8 +90,8 @@
         ["Management of Sugar Industry programme, 1976", ["sugar-industry-1.png", "sugar-industry-3.png"]],
         ["Ground-breaking ceremony, Bannerghatta Road campus, 27 November 1978", ["guddali-pooja-6.png", "guddali-pooja-2.png", "guddali-pooja-3.png", "guddali-pooja-8.png"]],
         ["5th Annual Convocation, 1980", ["annual-1.png", "annual-2.png", "citycampus-8.png"]]],
-      "1985-1991": [["The Bannerghatta Road campus under construction, 1980s", ["banneratta-15.png", "banneratta-16.png", "banneratta-17.png", "banneratta-2.png", "banneratta-12.jpg", "banneratta-13.jpg", "banneratta-11.jpg", "banneratta-4.jpg"]]],
-      "1991-1997": [["The Bannerghatta Road campus under construction", ["banneratta-18.png", "banneratta-19.png", "banneratta-20.png", "banneratta-5.jpg"]]],
+      "1985-1991": [["The Bannerghatta Road campus under construction, 1980s", ["banneratta-16.png", "banneratta-17.png", "banneratta-12.jpg", "banneratta-13.jpg", "banneratta-11.jpg", "banneratta-4.jpg"]]],
+      "1991-1997": [["The Bannerghatta Road campus under construction", ["banneratta-19.png", "banneratta-20.png", "banneratta-5.jpg"]]],
       "1997-2002": [["The Bannerghatta Road campus, 2000s", ["banneratta-6.png", "banneratta-7.png"]]],
       "2002-2007": [["The Bannerghatta Road campus, 2000s", ["banneratta-8.png", "banneratta-9.png"]]],
       "2007-2013": [["The Bannerghatta Road campus, 2000s", ["banneratta-10.png"]]],
@@ -102,7 +104,7 @@
     const era = (e) => {
       const alb = ALB[e.era] || [];
       const pics = e.photos.map((ph) => ({ src: ph.src, cap: "From the IIMB timeline" })).concat(...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, cap }))));
-      return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="ab-era-n">${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${(() => { const n = nPh(e) + pics.length - e.photos.length; return n ? ` · ${n} ${n === 1 ? "photograph" : "photographs"}` : ""; })()}</p></header>
+      return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3></header>
       <ol class="tlx">${e.items.map((it) => ms(e, it)).join("")}</ol>
       ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tlx-wall${pics.length < 3 ? " few n" + pics.length : ""}">${pics.map((x, k) => `<figure class="w${k % 7}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>
         ${alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : ""}</section>` : ""}`;

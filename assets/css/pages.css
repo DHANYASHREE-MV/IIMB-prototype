@@ -4459,3 +4459,16 @@ button.tl-img:hover img { transform: scale(1.04); }
 .tlx .ab-ms-t { text-align: left; hyphens: manual; }
 .tlx .ab-ms-t.long { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 @media (min-width: 800px) { .tlx-wall.few { grid-auto-rows: 320px; } .tlx-wall.n1 { grid-template-columns: 1fr; } .tlx-wall.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tlx-wall.few figure { grid-column: auto !important; grid-row: auto !important; } }
+/* photographs uncropped: the whole picture, on a dark mount, in the cards and inside the timeline */
+button.tl-img { background: #1e0909; }
+button.tl-img img { object-fit: contain; }
+.tlx-ph { grid-auto-flow: row; background: #1e0909; }
+.tlx-ph img { max-height: none; object-fit: contain; height: auto; }
+.tlx-wall { display: block; columns: 2; column-gap: 8px; }
+@media (min-width: 800px) { .tlx-wall { columns: 3; } }
+@media (min-width: 1100px) { .tlx-wall { columns: 4; } }
+.tlx-wall.n1 { columns: 1; } .tlx-wall.n2 { columns: 2; }
+.tlx-wall figure, .tlx-wall.few figure { break-inside: avoid; margin: 0 0 8px; aspect-ratio: auto !important; display: block; }
+.tlx-wall img { height: auto; object-fit: contain; display: block; }
+.tlx-wall.n1 img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
+.tlx-wall.n1 figure { background: #1e0909; }
