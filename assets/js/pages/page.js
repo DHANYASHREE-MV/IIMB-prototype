@@ -23,8 +23,17 @@
   const POLX = ["internal-committee-july-2026", "ic-policy", "iim-visakha-guidelines", "prevention-of-sexual-harassment-act", "rules-sexual-harassment-workplace", "ugc-regulation-prevention-and-prohibition-1", "handbook-sexual-harassment", "policy-for-sexual-harassment-free-campus", "anti-ragging-policy", "iim-act", "iim-act-amendment-2023-16th-august-2023-gazettenotification", "iim-rules-gazette-notification", "iim-rules-amendment-2022", "iimb-rules-amendment-2023", "iimb-regulations", "whistle-blower-policy-kannada", "whistle-blower-policy-hindi", "whistle-blower-policy-english-0", "diversity-inclusion-grievance-redressal-committee"];
   const ABOUT_X = new Set(POLX);
   // titles as the official IIMB Policies page lists them, where the in-site copy took a neighbouring link's text
-  const TITLE_FIX = { "ugc-regulation-prevention-and-prohibition-1": "University Grants Commission (Prevention, prohibition and redressal of sexual harassment of women employees and students in higher educational institutions) Regulations, 2015" };
-  const M = RX || id === "giving" || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  const TITLE_FIX = { "faculty-decision-sciences": "Decision Sciences", "economics-area": "Economics", "faculty-information-systems": "Information Systems", "faculty-marketing": "Marketing", "faculty-obhrm": "Organisational Behaviour & Human Resources Management", "faculty-production-operations": "Production & Operations Management", "centres-of-excellence-cpp-people": "Public Policy", "faculty-strategy": "Strategy", "ugc-regulation-prevention-and-prohibition-1": "University Grants Commission (Prevention, prohibition and redressal of sexual harassment of women employees and students in higher educational institutions) Regulations, 2015" };
+  /* the ten area pages linked from Faculty > Areas: area name (as in the faculty data), the photograph the official Areas
+     page uses for it, and an accent of its own */
+  const AREAS = {
+    "faculty-decision-sciences": ["Decision Sciences", "49c46ae131", "#7a1f1f"], "economics-area": ["Economics", "cf424c705a", "#2f5f73"],
+    "entrepreneurship-area": ["Entrepreneurship", "530372ae5a", "#a7652a"], "finance-accounting-area": ["Finance & Accounting", "eaadec8013", "#1f5a46"],
+    "faculty-information-systems": ["Information Systems", "6dbfe47e64", "#3c4f8a"], "faculty-marketing": ["Marketing", "fc3ba3a522", "#a92d2d"],
+    "faculty-obhrm": ["Organisational Behaviour & HRM", "55f6d72acb", "#6b3a6e"], "faculty-production-operations": ["Production & Operations Management", "ff68db9cbf", "#4b5a2a"],
+    "centres-of-excellence-cpp-people": ["Public Policy", "a24e55e057", "#8a5a1a"], "faculty-strategy": ["Strategy", "20aa88370a", "#2a2f45"],
+  };
+  const M = RX || id === "giving" || !!AREAS[id] || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
@@ -308,6 +317,29 @@
       const go = () => openLb(pics.map((x) => ({ src: x.currentSrc || x.src, alt: x.alt })), i);
       im.addEventListener("click", go); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
   }
+  function area(html) {
+    const [name, , ac] = AREAS[id], slug = J.slug(name);
+    const people = (I.faculty || []).filter((f) => f.areas.includes(name));
+    const lead = people.filter((f) => f.roles.length), rest = people.filter((f) => !f.roles.length);
+    const rank = (t) => people.filter((f) => new RegExp("^" + t, "i").test(f.title)).length;
+    const ranks = [["Professors", rank("Professor")], ["Associate Professors", rank("Associate")], ["Assistant Professors", rank("Assistant")]].filter(([, n]) => n);
+    const other = people.length - ranks.reduce((a, [, n]) => a + n, 0);
+    if (other > 0) ranks.push(["Other faculty", other]);
+    // the official text about the area, where the official page has any (several list only their faculty)
+    const d = document.createElement("div"); d.innerHTML = html;
+    const paras = $$("p", d).map((x) => clean(x.textContent)).filter((t) => t.length > 140 && !/View Details|Upcoming|Forthcoming|Journal of .* Volume/.test(t));
+    const card = (f) => `<a class="ar-f" href="${J.u.person(f.id)}">${J.face(f.id, { cls: "ar-face", duo: false })}<span class="ar-f-t"><b>${esc(f.name)}</b><i>${esc(f.title)}</i>${f.roles.length ? `<small>${esc(f.roles.slice(0, 2).join(" · "))}</small>` : ""}</span>${icon("arrow")}</a>`;
+    const tiles = Object.entries(AREAS).map(([k, [n, img, c]]) => `<a class="ar-o${k === id ? " on" : ""}" href="${u(k)}" style="--ac:${c}"${k === id ? ' aria-current="page"' : ""}><img src="assets/img/pages/x/${img}.jpg" alt="" loading="lazy" decoding="async"><span>${esc(n)}</span></a>`).join("");
+    return `<div class="ar" style="--ac:${ac}">
+      <section class="ar-top"><dl class="ar-figs"><div class="big"><dt class="num">${people.length}</dt><dd>faculty in ${esc(name)}</dd></div>${ranks.map(([l, n]) => `<div><dt class="num">${n}</dt><dd>${esc(l)}</dd></div>`).join("")}${lead.length ? `<div><dt class="num">${lead.length}</dt><dd>hold chairs and roles</dd></div>` : ""}</dl>
+        <div class="ar-bar" aria-hidden="true">${ranks.map(([l, n], i) => `<span class="r${i}" style="flex:${n}">${n}</span>`).join("")}</div></section>
+      ${paras.length ? `<section class="ar-sec"><h2>About the area</h2><div class="ar-text">${paras.map((t) => `<p>${esc(t)}</p>`).join("")}</div></section>` : ""}
+      ${lead.length ? `<section class="ar-sec"><h2>Chairs and roles</h2><div class="ar-grid lead">${lead.map(card).join("")}</div></section>` : ""}
+      <section class="ar-sec"><h2>${lead.length ? "Faculty" : `The ${people.length} faculty`}</h2><div class="ar-grid">${(lead.length ? rest : people).map(card).join("")}</div>
+        <p class="ar-cta"><a class="btn" href="faculty.html?area=${slug}#directory">Search ${esc(name)} faculty${icon("arrow")}</a><a class="btn ghost" data-keep href="${esc(P.src)}">The official page${icon("arrow-up")}</a></p></section>
+      <section class="ar-sec"><h2>All areas</h2><nav class="ar-others" aria-label="Academic areas">${tiles}</nav></section>
+    </div>`;
+  }
   const CUSTOM = { "giving": giving, "photo-gallery": gallery, "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
 
   /* documents (IIMB Regulations and the policy documents): a contents column, chapter banners, numbered sections,
@@ -446,7 +478,7 @@
     // a page reached from inside another page: its parent and the parent's other linked pages
     const par = P.par && IX[P.par];
     if (par) {
-      const kids = Object.entries(IX).filter(([, m]) => m.p === P.par && m.dep === 2).map(([s, m]) => ({ t: m.t, h: u(s) }));
+      const kids = Object.entries(IX).filter(([, m]) => m.p === P.par && m.dep === 2).map(([s, m]) => ({ t: TITLE_FIX[s] || m.t, h: u(s) }));
       return { h: par.t, parent: { t: par.t, h: u(P.par) }, links: kids };
     }
     return null;
@@ -620,7 +652,7 @@
     const desc = $('meta[name="description"]'); if (desc) desc.setAttribute("content", (P.lede || (IX[id] || {}).d || P.t).slice(0, 160));
     $("[data-pg-crumbs]").innerHTML = crumbs();
     $("[data-pg-title]").textContent = P.t;
-    if (P.lede) { const l = $("[data-pg-lede]"); l.textContent = P.lede; l.hidden = false; }
+    if (P.lede) { const l = $("[data-pg-lede]"); l.textContent = P.lede.replace(/&amp;/g, "&"); l.hidden = false; }
     const official = P.official && clean(P.official).toLowerCase() !== clean(P.t).toLowerCase() && P.official.length < 90 ? ` (published there as “${esc(clean(P.official))}”)` : "";
     $("[data-pg-src]").innerHTML = P.pdf
       ? `Rebuilt from the <a class="ulink" href="${esc(P.pdf.u)}">official PDF</a> on iimb.ac.in, read ${esc(P.read)}.`
@@ -641,12 +673,13 @@
       $$("[data-pg-page]", body).forEach((b) => b.addEventListener("click", () => openLb(items, +b.dataset.pgPage)));
     } else {
       body.innerHTML = PERSON[id] ? person(PERSON[id], P.html) : CUSTOM[id] ? CUSTOM[id](P.html) : (P.html || "<p>The official page has no further text.</p>");
+      if (AREAS[id]) { body.innerHTML = area(P.html || ""); body.classList.add("pg-own", "own-area"); }
       if (PERSON[id] || CUSTOM[id]) body.classList.add("pg-own", "own-" + id);
       if (id === "photo-gallery") galleryUI(body);
       if (id === "giving") givingUI(body);
       if (P.kind === "doc") body.classList.add("pg-doc");
       tabs(body); accordions(body); media(body);
-      if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id]) { tiles(body); contacts(body); }
+      if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id] && !AREAS[id]) { tiles(body); contacts(body); }
       if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
       if (ABOUT_X.has(id) || id === "faculty-recruitments" || id === "thought-leadership-articles") body.classList.add("pg-polx");
       if (id === "thought-leadership-articles") $$(".pg-tab", body).forEach((tab) => { // one card per article: photo, author, headline, text, link
@@ -695,7 +728,8 @@
     } else {
       const prog = P.par && J.prog(P.par);
       const firstImg = P.img;
-      if (M && HERO[id] && /^https:/.test(HERO[id])) side.innerHTML = `<figure class="pg-heroimg"><img src="${esc(HERO[id])}" alt="" decoding="async"></figure>`;
+      if (M && AREAS[id]) side.innerHTML = `<figure class="pg-heroimg"><img src="assets/img/pages/x/${AREAS[id][1]}.jpg" alt="" decoding="async"></figure>`;
+      else if (M && HERO[id] && /^https:/.test(HERO[id])) side.innerHTML = `<figure class="pg-heroimg"><img src="${esc(HERO[id])}" alt="" decoding="async"></figure>`;
       else if (M && HERO[id] && J.photo(HERO[id])) side.innerHTML = `<figure class="pg-heroimg">${J.img(HERO[id], { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
       else if (prog && J.photo(prog.img)) side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up">${J.img(prog.img, { want: 800, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "", lazy: false })}</figure>`;
       else if (firstImg) {

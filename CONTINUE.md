@@ -394,3 +394,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Faculty Overview paragraphs justified to their column; Faculty Recruitments and Thought Leadership Articles full
   width, justified (.pg-polx); Thought Leadership articles regrouped into cards (photo, author, headline, text, Read
   More), two to a row; Faculty Profile Book is a flipbook (FLIP), page grid gone. Pushed 3 Dec.
+- 3 Dec (Areas): the ten area pages behind Faculty > Areas get one designed layout (page.js AREAS + area()), each with
+  its own accent and the photo the official Areas page uses: correct area title (TITLE_FIX; "MBA Faculty" etc. fixed),
+  figures (faculty count, ranks, chairs/roles) with a rank bar, the official "About the area" text where the official
+  page has any (justified, two columns), Chairs and roles cards, Faculty cards (portraits from data/faculty.js), Search
+  button to faculty.html?area=, and an "All areas" photo-tile strip (the generic "More in Areas" block is hidden there).
+  Lede "&amp;" decoded. Pushed 3 Dec.
