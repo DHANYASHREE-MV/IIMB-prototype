@@ -16,6 +16,7 @@ NAV = [
     ("centres", "Centres", "centres.html"),
     ("campus", "Campus Life", "campus.html"),
     ("partnerships", "Partnerships", "partnerships.html"),
+    ("giving", "Giving", "page.html?id=giving"),
 ]
 
 ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
@@ -201,7 +202,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
       <a href="industry.html#alumni">Alumni</a>
       <a class="ext" href="https://eep.iimb.ac.in/">Executive Education</a>
       <a class="ext" href="https://library.iimb.ac.in/library">Library</a>
-      <a class="ext" href="https://www.iimb.ac.in/giving/">Giving</a>
+      <a href="page.html?id=giving">Giving</a>
     </nav>
     <div class="util-tools">
       <button class="lang-btn" type="button" data-lang-toggle>हिन्दी</button>

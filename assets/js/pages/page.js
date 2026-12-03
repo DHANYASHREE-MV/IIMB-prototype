@@ -11,7 +11,7 @@
   const { I, $, $$, esc, icon } = J;
   const id = J.param("id") || "";
   const IX = I.pageIndex || {};
-  const SEC = { about: ["About", "about.html"], programmes: ["Programmes", "programmes.html"], admissions: ["Admissions", "admissions.html"], faculty: ["Faculty", "faculty.html"] };
+  const SEC = { giving: ["Giving", "page.html?id=giving"], about: ["About", "about.html"], programmes: ["Programmes", "programmes.html"], admissions: ["Admissions", "admissions.html"], faculty: ["Faculty", "faculty.html"] };
   const u = (slug) => `page.html?id=${encodeURIComponent(slug)}`;
   const clean = (s) => String(s || "").replace(/\s+/g, " ").trim();
   let P = null, lbItems = [], lbAt = 0;
@@ -24,11 +24,11 @@
   const ABOUT_X = new Set(POLX);
   // titles as the official IIMB Policies page lists them, where the in-site copy took a neighbouring link's text
   const TITLE_FIX = { "ugc-regulation-prevention-and-prohibition-1": "University Grants Commission (Prevention, prohibition and redressal of sexual harassment of women employees and students in higher educational institutions) Regulations, 2015" };
-  const M = RX || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  const M = RX || id === "giving" || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
-    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "gal-lawn", "director-in-charge": "gal-block", "library": "library-hall", "photo-gallery": "aerial",
+    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "gal-lawn", "director-in-charge": "gal-block", "library": "library-hall", "photo-gallery": "aerial", "giving": "https://www.iimb.ac.in/giving/images/DJI_0043.jpg",
     "student-welfare-office": "gal-lawn", "office-of-diversity-and-inclusion": "diversity", "internationalization": "gal-courtyard",
     "global-network-for-advanced-management-gnam": "hr-epgp-paris", "diversity-inclusion-grievance-redressal-committee": "gal-walk",
   };
@@ -199,12 +199,116 @@
       <section class="lb-end"><p class="lb-k">Everything else is on the library’s website</p><h3>Search the catalogue, open a database, renew a book.</h3><a class="btn" data-keep href="${LIB}">Visit the IIMB Library${icon("arrow-up")}</a></section>
     </div>`;
   }
+  /* the official Photo Gallery's photographs first, then the best official photographs from across the site and the
+     IIMB Giving gallery (shown from iimb.ac.in), grouped by theme with filter chips; every one opens in the viewer */
   function gallery() {
-    const keys = ["gal-pergola", "gal-courtyard", "gal-canopy", "gal-walk", "gal-green", "gal-stair", "gal-tree", "gal-block", "gal-lawn"].filter((k) => J.photo(k));
-    return `<div class="gw">${keys.map((k, i) => `<figure class="gw-i g${i}">${J.img(k, { want: 1600, sizes: "(min-width: 1000px) 45vw, 100vw", alt: J.photo(k).caption || "IIMB campus" })}</figure>`).join("")}</div>
-      <p class="src">Photographs from the official IIMB Photo Gallery.</p>`;
+    const GIV = "https://www.iimb.ac.in/giving/gallery/";
+    const groups = [
+      ["campus", "Campus", ["gal-pergola", "gal-courtyard", "gal-canopy", "gal-walk", "gal-green", "gal-stair", "gal-tree", "gal-block", "gal-lawn", "aerial-top", "main-block", "stone-bougainvillea", "pergola", "hr-about-avenue", "hr-ee-avenue", "hr-ee-corridor", "lawn", "main-gate"]],
+      ["people", "Students and campus life", ["ug-walk", "ug-steps", "hr-pgp-batch", "pgp-cohort", "ug", "hr-pgp-group", "hr-pgpem-steps", "hr-predoc-steps", "predoc", "hr-predoc-walk", "phd", "hr-exchange", "hr-epgp-paris", "hr-epgp-essec", "sport", "music", "hockey", "cafeteria", "life-cohort"]],
+      ["learning", "Learning spaces", ["lib-floor", "library-hall", "auditorium", "hr-pgpba-class", "hr-pgppm-class", "hr-recruiters"]],
+      ["events", "Ceremonies and giving", (I.page && I.page.s === "photo-gallery" ? [] : []).concat([["DAA-Ceremony-2026.JPG", "DAA Ceremony 2026"], ["Sundar-Central-Pergola-2026.jpg", "Unveiling of the Prof. Sundar Venkatesh Central Pergola, Donor Reception 2026"], ["Narayana-Murthy.jpg", "Fireside chat with N.R. Narayana Murthy and Aditya Puri"], ["Foundation-Day-2025.jpg", "Foundation Day 2025"], ["tony-james-centre.jpg", "Inauguration of the Tony James Centre for Private Equity and Venture Capital"], ["daa-2025.JPG", "The 2025 Distinguished Alumni Awards"], ["indira-rajaraman-classroom-2026.jpg", "Unveiling of the Dr. Indira Rajaraman classroom, 2026"], ["Inauguration-NeSL.jpg", "Inauguration of the NeSL EV bus"], ["PGP-orientation-June-2022.JPG", "PGP orientation, June 2022"], ["PGP-1997-2022.jpg", "PGP 1997, 25th-year reunion, 2022"], ["FPM.JPG", "FPM reunion"], ["PGP-1984.JPG", "PGP 1984 reunion"]].map(([f, c]) => ({ src: GIV + f, cap: c })))],
+      ["archives", "From the Archives", ["archive-inauguration", "archive-groundbreaking", "archive-site", "archive-construction", "archive-class", "archive-plaque"]],
+    ];
+    const items = [];
+    groups.forEach(([g, , list]) => list.forEach((k) => {
+      if (typeof k === "string") { if (J.photo(k) && k !== HERO["photo-gallery"]) items.push({ g, html: J.img(k, { want: 1600, sizes: "(min-width: 1100px) 25vw, (min-width: 700px) 50vw, 100vw", alt: J.photo(k).caption || "IIM Bangalore" }), cap: J.photo(k).caption || "" }); }
+      else items.push({ g, html: `<img src="${esc(k.src)}" alt="${esc(k.cap)}" loading="lazy" decoding="async">`, cap: k.cap });
+    }));
+    const count = (g) => items.filter((x) => x.g === g).length;
+    return `<div class="gw-bar" role="toolbar" aria-label="Show photographs of"><button type="button" class="on" data-gw="all" aria-pressed="true">All <span>${items.length}</span></button>${groups.map(([g, t]) => `<button type="button" data-gw="${g}" aria-pressed="false">${esc(t)} <span>${count(g)}</span></button>`).join("")}</div>
+      <div class="gw gw-all">${items.map((x, i) => `<figure class="gw-i g${i % 12}" data-g="${x.g}">${x.html}<figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>
+      <p class="src">Photographs from the official IIMB Photo Gallery, the IIMB website, the IIMB Archives and the IIMB Giving gallery.</p>`;
   }
-  const CUSTOM = { "photo-gallery": gallery, "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
+  function galleryUI(root) {
+    const btns = $$("[data-gw]", root), figs = $$(".gw-i", root);
+    btns.forEach((b) => b.addEventListener("click", () => {
+      btns.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      figs.forEach((f) => { f.hidden = b.dataset.gw !== "all" && f.dataset.g !== b.dataset.gw; });
+      $(".gw", root).classList.toggle("gw-all", b.dataset.gw === "all");
+    }));
+  }
+
+  /* ---------------------------------------------------------------- Giving: the official IIMB Giving site, in one page */
+  function giving() {
+    const G = P.giving, X = (f) => (/^https:/.test(f) ? f : G.img + f), ext = (h, t, cls = "btn") => `<a class="${cls}" data-keep href="${esc(h)}">${t}${icon("arrow-up")}</a>`;
+    const donate = (cls) => ext(G.donate, "Donate now", cls);
+    const nCauses = G.causes.reduce((a, c) => a + c.items.length, 0);
+    return `
+    <section class="gv-hero">
+      <div class="gv-hero-t"><p class="gv-k">IIMB Development Foundation</p>
+        <p class="gv-big">Every gift, at any scale, moves this mission forward.</p>
+        <div class="gv-cta">${donate("btn")}<a class="btn ghost" data-keep href="mailto:${esc(G.email)}">Write to IDF${icon("arrow")}</a></div>
+        <p class="gv-contact">${esc(G.email)} · ${esc(G.phone)}</p></div>
+      <dl class="gv-stats">${G.stats.map(([v, l]) => `<div><dt class="num">${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>
+      <dl class="gv-ways"><div><dt class="num">${nCauses}</dt><dd>causes to give to</dd></div><div><dt class="num">${G.schol.items.length}</dt><dd>kinds of scholarship</dd></div><div><dt class="num">${G.thanks.length}</dt><dd>thank-you notes from scholars</dd></div><div><dt class="num">${G.gallery.length}</dt><dd>moments of giving, photographed</dd></div></dl>
+    </section>
+
+    <section class="gv-sec"><h2>Our mission</h2>
+      <div class="gv-mission">${G.mission.map((m, i) => `<article class="gv-m"><figure><img src="${esc(X(m.img))}" alt="" loading="lazy" decoding="async"></figure><div><span class="gv-n">0${i + 1}</span><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p></div></article>`).join("")}</div>
+    </section>
+
+    <section class="gv-sec gv-why"><h2>Why give to IIMB</h2>
+      <div class="gv-why-in"><div class="gv-why-l">${G.why.intro.map((t, i) => `<p${i ? "" : ' class="gv-lead"'}>${esc(t)}</p>`).join("")}${G.glance.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      <ol class="gv-why-r">${G.why.items.map((w) => `<li><h3>${esc(w.h)}</h3><p>${esc(w.p)}</p></li>`).join("")}</ol></div>
+    </section>
+
+    <section class="gv-sec"><h2>Ways to give</h2>
+      <div class="gv-choose">${G.choose.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      <div class="gv-causes">${G.causes.map((c, i) => `<article class="gv-c gc${i}"><header><span class="num">${c.items.length}</span><h3>${esc(c.h)}</h3></header><ul>${c.items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("")}</div>
+      <div class="gv-recog">${G.recog.map((r) => `<article><h3>${esc(r.h)}</h3>${r.p.map((t) => `<p>${esc(t)}</p>`).join("")}</article>`).join("")}</div>
+    </section>
+
+    <section class="gv-sec"><h2>Scholarships you can fund</h2>
+      <div class="gv-choose">${G.schol.intro.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      <div class="gv-schol">${G.schol.items.map((x, i) => `<article class="${i === G.schol.items.length - 1 ? "wide" : ""}"><span class="gv-n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></article>`).join("")}</div>
+    </section>
+
+    <section class="gv-sec gv-wall"><h2>Donor Wall of Fame</h2>
+      <div class="gv-wall-in"><div>${G.wall.intro.map((t) => `<p>${esc(t)}</p>`).join("")}
+        <ol class="gv-tiers">${G.wall.tiers.map(([t, v], i) => `<li class="t${i}"><b>${esc(t)}</b><span>${esc(v)}</span></li>`).join("")}</ol></div>
+        <div class="gv-tax">${G.wall.tax.map((x) => `<article><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p></article>`).join("")}</div></div>
+      <div class="gv-fame">${G.wall.fame.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+      <div class="gv-boards" tabindex="0" aria-label="The donor boards, scroll sideways">${G.wall.boards.map((b, i) => `<figure><img class="gv-zoom" src="${esc(X(b))}" alt="IIMB donor board ${i + 1} of ${G.wall.boards.length}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+      <p class="gv-hint">${G.wall.boards.length} donor boards · open any board to read every name</p>
+    </section>
+
+    <section class="gv-sec"><h2>Why our donors give</h2>
+      <div class="gv-donors">${G.donors.map((d) => `<figure class="gv-d"><img src="${esc(X(d.img))}" alt="${esc(d.n)}" loading="lazy" decoding="async"><blockquote><p>${esc(d.q)}</p></blockquote><figcaption><b>${esc(d.n)}</b><span>${esc(d.r)}</span></figcaption></figure>`).join("")}</div>
+    </section>
+
+    <section class="gv-sec gv-dark"><h2>${G.thanks.length} thank-you notes</h2>
+      <p class="gv-lead">Students who have been awarded scholarships funded by IIM Bangalore alumni and corporate partners, in their own words.</p>
+      <ul class="gv-thanks">${G.thanks.map(([n, s, f, q]) => `<li><details><summary><img src="${esc(G.img + "images/beneficiary/" + f)}" alt="" loading="lazy" decoding="async"><span><b>${esc(n)}</b><i>${esc(s)}</i></span></summary><p>“${esc(q)}”</p></details></li>`).join("")}</ul>
+      <p class="gv-more">${ext(G.img + "beneficiary-messages.php", "Read every note in full", "ulink")}</p>
+    </section>
+
+    <section class="gv-sec"><h2>Giving, in pictures</h2>
+      <div class="gv-gal">${G.gallery.map(([f, c], i) => `<figure class="q${i % 9}"><img class="gv-zoom" src="${esc(G.img + "gallery/" + f)}" alt="${esc(c)}" loading="lazy" decoding="async"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
+    </section>
+
+    <section class="gv-sec"><h2>IDF in the news</h2>
+      <div class="gv-news">${G.news.map(([t, h, im]) => `<a class="gv-nw" data-keep href="${esc(h)}"><figure><img src="${esc(im)}" alt="" loading="lazy" decoding="async"></figure><span>${esc(t)}</span>${icon("arrow-up")}</a>`).join("")}</div>
+    </section>
+
+    <section class="gv-sec"><h2>About IDF, reports and questions</h2>
+      <div class="gv-about"><div>${G.idf.map((t) => `<p>${esc(t)}</p>`).join("")}
+        <p class="gv-k2">Reports</p><p>${esc(G.reportNote)}</p>
+        <ul class="gv-reports">${G.reports.map(([t, f]) => `<li>${ext(G.img + f, esc(t), "gv-rep")}</li>`).join("")}</ul></div>
+        <div class="gv-faq">${G.faq.map(([q, a]) => `<details><summary>${esc(q)}<span class="faq-ic" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join("")}</div></div>
+    </section>
+
+    <section class="gv-end"><figure><img src="${esc(X(G.banner[0]))}" alt="" loading="lazy" decoding="async"></figure>
+      <div><p class="gv-k">Give back today</p><p class="gv-big">The impact starts with you.</p><div class="gv-cta">${donate("btn")}<a class="btn ghost" data-keep href="${esc(G.img)}">The IIMB Giving website${icon("arrow-up")}</a></div><p class="gv-contact">${esc(G.email)} · ${esc(G.phone)}</p></div>
+    </section>`;
+  }
+  function givingUI(root) {
+    const pics = $$(".gv-zoom", root);
+    pics.forEach((im, i) => { im.tabIndex = 0; im.setAttribute("role", "button");
+      const go = () => openLb(pics.map((x) => ({ src: x.currentSrc || x.src, alt: x.alt })), i);
+      im.addEventListener("click", go); im.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); });
+  }
+  const CUSTOM = { "giving": giving, "photo-gallery": gallery, "iimb-archives": archives, "office-of-diversity-and-inclusion": odi, "iimb-policies": policies, "library": library };
 
   /* documents (IIMB Regulations and the policy documents): a contents column, chapter banners, numbered sections,
      defined terms picked out, reading progress and figures at the top */
@@ -512,7 +616,7 @@
     if (!P) return notFound();
     document.title = `${P.t} — IIM Bangalore`;
     $$(".site-header .nav a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
-    const top = RX ? $('.site-header .nav a[href="research.html"]') : $(`.site-header .nav [data-dd="${P.sec}"] > a`); if (top) top.setAttribute("aria-current", "page");
+    const top = RX ? $('.site-header .nav a[href="research.html"]') : id === "giving" ? $('.site-header .nav a[href="page.html?id=giving"]') : $(`.site-header .nav [data-dd="${P.sec}"] > a`); if (top) top.setAttribute("aria-current", "page");
     const desc = $('meta[name="description"]'); if (desc) desc.setAttribute("content", (P.lede || (IX[id] || {}).d || P.t).slice(0, 160));
     $("[data-pg-crumbs]").innerHTML = crumbs();
     $("[data-pg-title]").textContent = P.t;
@@ -538,6 +642,8 @@
     } else {
       body.innerHTML = PERSON[id] ? person(PERSON[id], P.html) : CUSTOM[id] ? CUSTOM[id](P.html) : (P.html || "<p>The official page has no further text.</p>");
       if (PERSON[id] || CUSTOM[id]) body.classList.add("pg-own", "own-" + id);
+      if (id === "photo-gallery") galleryUI(body);
+      if (id === "giving") givingUI(body);
       if (P.kind === "doc") body.classList.add("pg-doc");
       tabs(body); accordions(body); media(body);
       if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id]) { tiles(body); contacts(body); }
@@ -576,7 +682,8 @@
     } else {
       const prog = P.par && J.prog(P.par);
       const firstImg = P.img;
-      if (M && HERO[id] && J.photo(HERO[id])) side.innerHTML = `<figure class="pg-heroimg">${J.img(HERO[id], { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
+      if (M && HERO[id] && /^https:/.test(HERO[id])) side.innerHTML = `<figure class="pg-heroimg"><img src="${esc(HERO[id])}" alt="" decoding="async"></figure>`;
+      else if (M && HERO[id] && J.photo(HERO[id])) side.innerHTML = `<figure class="pg-heroimg">${J.img(HERO[id], { want: 1600, sizes: "(min-width: 1000px) 40vw, 100vw", alt: "", lazy: false })}</figure>`;
       else if (prog && J.photo(prog.img)) side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up">${J.img(prog.img, { want: 800, sizes: "(min-width: 1000px) 30vw, 100vw", alt: "", lazy: false })}</figure>`;
       else if (firstImg) {
         side.innerHTML = `<figure class="pg-heroimg plate" data-plate="up"><img src="${esc(firstImg)}" alt="" decoding="async"></figure>`;

@@ -358,3 +358,34 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   the nine official Photo Gallery photographs (2400 px originals), no text, each opens in the viewer; hero = aerial.
   Student Welfare Office laid out section by section (heading + official photos left, text right; its own Amaha and
   YourDOST posters move beside their section); no new text. Pushed 3 Dec.
+
+## NEXT (started 3 Dec, not built yet) — Dhanya's request
+1. Photo Gallery: add ALL official photos — the nine gallery photos plus the best official ones from other pages
+   (IIMB.photos entries credited to iimb.ac.in / IIMB Archives: aerial, aerial-top, ug-walk, ug-steps, lib-floor,
+   life-*, hr-* programme photos, archive-*; skip Wikimedia ones), grouped (Campus, Students, Library, Events,
+   Archives) with filter chips; keep the gap-free wall + viewer (page.js gallery()).
+2. Giving: add "Giving" to the main nav (tools/build_pages.py NAV; footer already links the official site) and build a
+   full in-site Giving page with photos, best UI/UX, "feel like there are many ways to give".
+   Official site https://www.iimb.ac.in/giving/ (iimb.ac.in answers 403 to scripts; read it in the app's browser).
+   Read so far (home): title "Giving to IIMB – Investing in the Next Generation of Thinkers and Leaders"; lede "Support
+   that shapes the future. Giving to IIMB connects alumni and donors with a mission — advancing education, research, and
+   leadership at one of the world’s top management institutes. The impact starts with you."; Our Mission: Empowering
+   Students / Fostering Innovation / Driving Social Impact (full texts on the page); IDF in the News (Tata Trusts grant
+   to UG campus; Donor Reception 2026; AALP Scholarship; Tony James Centre for PE & VC); "Every gift, at any scale, moves
+   this mission forward." Choose Your Cause (scholarships, frontier research, entrepreneurship, campus development);
+   IIMB at a glance: 110 faculty, 11 disciplines, 1,505 degree students, 6,000+ Exec Ed a year, 10 Centres of
+   Excellence; contact idf@iimb.ac.in, +91-80-2699 3157; Donate Now → https://enidhi.iimb.ac.in/?p_id=9610656ECD94F2F76B720ED6CB235800
+   Sub-pages still to read: about-idf.php, why-give.php, giving-causes.php, recognition-contributions.php,
+   scholarships.php, donor-wall.php, report.php, donor-messages.php, beneficiary-messages.php, gallery.php, faq.php,
+   contact.php (all under https://www.iimb.ac.in/giving/). Photos seen: giving/images/New-Campus2.jpg, DJI_0043.jpg
+   (1920x600 banners), Empowering-Students-2026.JPG, Fostering-Innovation-2026.jpg, Driving-Social-Impact-2026.JPG
+   (1500x1000).
+- 3 Dec (Giving): NEW in-site Giving page (page.html?id=giving; data/pages/giving.js, read from https://www.iimb.ac.in/giving/
+  and its 12 sub-pages in the app's browser on 3 Dec). "Giving" added to the main nav (tools/build_pages.py NAV) and the
+  top quick link now opens it. page.js giving(): stats + ways-to-give figures, mission photo cards, why give, 20 causes in
+  4 groups, recognition, 7 scholarships, Donor Wall tiers + tax + the 9 official donor boards (viewer), 12 donor
+  messages, 35 scholars' thank-you notes (shortened quotes; link to the full page), 35-photo gallery (viewer), IDF in the
+  news, About IDF, reports, 13 FAQs, Donate now (official eNidhi link). Photos are shown from iimb.ac.in/giving/ itself
+  (hotlinked; they load from github.io — checked). Photo Gallery: 61 official photos in 5 themes with filter chips
+  (Campus, Students and campus life, Learning spaces, Ceremonies and giving, From the Archives). The NEXT block above
+  is done. Pushed 3 Dec.
