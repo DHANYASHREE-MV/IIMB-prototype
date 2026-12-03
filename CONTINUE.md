@@ -403,3 +403,5 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - 3 Dec: Faculty menu cut to the official eight links (tools/menus.py): Institute Heads (5) + Faculty List A to Z,
   Faculty List Area-Wise, Areas. Overview, Profile Book, Recruitments, Thought Leadership and the area-wise list left
   the menu; page.js WAS_MENU keeps the designs of the three page.html ones. Pushed 3 Dec.
+- 3 Dec: Faculty menu redone per Dhanya: Institute Heads (5) + Faculty (A to Z, Area-Wise, Overview, Areas, Profile
+  Book, Recruitments, Thought Leadership Articles); the 11-area column stays out. Pushed 3 Dec.

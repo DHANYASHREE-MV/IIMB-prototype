@@ -155,7 +155,11 @@ FACULTY = [
     {"h": "Faculty", "links": [
         ("Faculty List A to Z", "faculty.html#directory"),
         ("Faculty List Area-Wise", "faculty.html#areas"),
+        ("Faculty Overview", "faculty.html#overview"),
         ("Areas", "page.html?id=areas"),
+        ("Faculty Profile Book", "page.html?id=faculty-profile-book"),
+        ("Faculty Recruitments", "page.html?id=faculty-recruitments"),
+        ("Thought Leadership Articles", "page.html?id=thought-leadership-articles"),
     ]},
 ]
 
@@ -164,5 +168,5 @@ MENUS = {
     "about": (ABOUT, "The institution: governance, policies, life on campus and IIMB's global links.", ("About IIMB", "about.html")),
     "programmes": (PROGRAMMES, "Programme details: degree, undergraduate, certificate and executive programmes. Admissions are a separate menu.", ("All programmes", "programmes.html")),
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
-    "faculty": (FACULTY, "109 faculty across 11 academic areas, and the institute heads.", ("Faculty List A to Z", "faculty.html")),
+    "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
 }
