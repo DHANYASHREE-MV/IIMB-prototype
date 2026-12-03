@@ -725,3 +725,29 @@
 .pg30 .gv-stats { grid-template-columns: repeat(auto-fit, minmax(7.4rem, 1fr)); }
 .pg30 .gv-stats dt { font-size: clamp(1.7rem, 1.1rem + 1.3vw, 2.5rem); white-space: nowrap; }
 .pg30 .gv-stats > div { min-height: 7.5rem; }
+
+/* 3 Dec: Faculty menu pages. Institute Heads' profiles: text across the page, justified, in two columns */
+.pp-wide .pp-summary { max-width: none; text-align: left; }
+.pp-wide .pp-lede p { max-width: none; margin-inline: 0; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+@media (min-width: 1000px) { .pp-wide .pp-lede { columns: 2; column-gap: clamp(2rem, 4vw, 3.6rem); column-rule: 1px solid var(--rule); } .pp-wide .pp-lede p { break-inside: avoid-column; } .pp-wide .pp-lede p + p { margin-top: 0; } }
+.pp-wide .pp-summary .src { text-align: left; }
+/* Faculty overview: paragraphs fill their column, justified */
+.fc-ov-text p { max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+@media (max-width: 599px) { .pp-wide .pp-lede p, .fc-ov-text p { text-align: left; } }
+/* Thought Leadership Articles: one card per article, two to a row */
+.pg30 .tl-grid { display: grid; gap: 14px; }
+@media (min-width: 1000px) { .pg30 .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pg30 .tl-c { display: grid; gap: 1.1rem; align-items: start; padding: 1.2rem; background: var(--white); border: 1px solid var(--rule-strong); border-top: 3px solid var(--burgundy); }
+@media (min-width: 600px) { .pg30 .tl-c { grid-template-columns: 120px minmax(0, 1fr); } }
+.pg30 .tl-c figure { margin: 0; }
+.pg30 .tl-c figure img { display: block; width: 120px !important; height: 120px !important; max-width: none; object-fit: cover; object-position: top; border-radius: 50%; border: 3px solid var(--cream); }
+.pg30 .tl-c > div > * { max-width: none !important; }
+.pg30 .tl-c h3 { margin: 0 0 .6rem !important; font: 600 1.2rem/1.3 var(--f-display); }
+.pg30 .tl-c p { margin: 0 0 .7rem !important; font-size: .97rem; }
+.pg30 .tl-c .tl-by { margin: 0 0 .3rem !important; font: 650 .74rem/1.2 var(--f-sans) !important; letter-spacing: .12em; text-transform: uppercase; color: var(--red); text-align: left !important; }
+.pg30 .tl-c p:last-child { margin-bottom: 0 !important; }
+.pg30 .pg-polx .pg-tabs { max-width: none !important; }
+.pg30 .tl-c .pg-tiles { display: block; margin: .4rem 0 0; padding: 0; list-style: none; }
+.pg30 .tl-c .pg-tiles li { display: inline-block; margin: 0 !important; }
+.pg30 .tl-c .pg-tile { display: inline-flex; align-items: center; gap: .6rem; width: auto; min-height: 0; padding: .55rem .9rem; white-space: nowrap; }
+.pg30 .tl-c .pg-tile br { display: none; }

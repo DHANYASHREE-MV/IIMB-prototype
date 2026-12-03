@@ -25,6 +25,8 @@
     $("[data-pp-name]").textContent = f.name;
     try { const r = new URL(document.referrer); if (r.origin === location.origin && /faculty\.html$/.test(r.pathname)) $$("[data-pp-back]").forEach((a) => (a.href = "faculty.html" + r.search + r.hash)); } catch (_) {}
     $("[data-pp-title]").textContent = f.title;
+    // the Institute Heads in the Faculty menu: profile text across the page, justified
+    if (["u-dinesh-kumar", "vasanthi-srinivasan", "sourav-mukherji", "mukta-kulkarni"].includes(f.id)) $(".pp-body").classList.add("pp-wide");
     $("[data-pp-areas]").innerHTML = f.areas.map((a) => `<li><span class="pp-area">${esc(a)}</span></li>`).join("");
     const roles = rolesOf(f);
     $("[data-pp-roles]").innerHTML = roles.map((r) => `<li>${r.u ? `<a class="ulink" href="${r.u}">${esc(r.t)}</a>` : esc(r.t)}</li>`).join("");

@@ -357,7 +357,7 @@
   }
 
   /* the two brochures read as a flipbook */
-  const FLIP = new Set(["internationalization-brochure", "the-green-playbook", "iimb-brochure", "prevention-of-sexual-harassment-act", "rules-sexual-harassment-workplace", "whistle-blower-policy-hindi"]);
+  const FLIP = new Set(["internationalization-brochure", "the-green-playbook", "iimb-brochure", "prevention-of-sexual-harassment-act", "rules-sexual-harassment-workplace", "whistle-blower-policy-hindi", "faculty-profile-book"]);
   function flipbook(root, pages) {
     const single = () => innerWidth < 860;
     const spreads = () => single() ? pages.map((_, i) => [i]) : [[0], ...Array.from({ length: Math.ceil((pages.length - 1) / 2) }, (_, k) => [1 + 2 * k, 2 + 2 * k].filter((x) => x < pages.length))];
@@ -648,7 +648,20 @@
       tabs(body); accordions(body); media(body);
       if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id]) { tiles(body); contacts(body); }
       if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
-      if (ABOUT_X.has(id)) body.classList.add("pg-polx");
+      if (ABOUT_X.has(id) || id === "faculty-recruitments" || id === "thought-leadership-articles") body.classList.add("pg-polx");
+      if (id === "thought-leadership-articles") $$(".pg-tab", body).forEach((tab) => { // one card per article: photo, author, headline, text, link
+        const cards = [];
+        [...tab.childNodes].forEach((n) => {
+          if (n.nodeType === 1 && n.tagName === "IMG") { const c = document.createElement("article"); c.className = "tl-c"; const f = document.createElement("figure"); f.appendChild(n); c.appendChild(f); c.appendChild(document.createElement("div")); cards.push(c); return; }
+          if (!cards.length) return;
+          const box = cards[cards.length - 1].lastChild;
+          if (n.nodeType === 3 && !n.textContent.trim()) return;
+          if (n.nodeType === 1 && n.tagName === "STRONG") { const h = document.createElement("h3"); while (n.firstChild) h.appendChild(n.firstChild); n.replaceWith(h); box.appendChild(h); return; }
+          box.appendChild(n);
+        });
+        cards.forEach((c) => { const first = $("p", c.lastChild); if (first && !$("a", first) && clean(first.textContent).split(" ").length <= 4) first.classList.add("tl-by"); });
+        if (cards.length) { const g = document.createElement("div"); g.className = "tl-grid"; cards.forEach((c) => g.appendChild(c)); tab.prepend(g); }
+      });
       if (id === "internal-committee-july-2026") { // the members, one card each (the official list runs on in one line)
         $$("p", body).forEach((p) => { const t = clean(p.textContent); if (/Chairperson \(Faculty\)/.test(t) && !/following persons/.test(t)) { const parts = t.split(/(?<=\))\s+(?=[A-Z])/); const tail = parts[parts.length - 1].match(/^(.*?\))\s*(The Committee.*)$/); if (tail) parts.splice(-1, 1, tail[1], tail[2]); const note = parts.filter((x) => /^The Committee/.test(x)); p.outerHTML = `<ul class="ic-members">${parts.filter((x) => !/^The Committee/.test(x)).map((x) => { const m = x.match(/^(.*?)\s+(Chairperson|Member|External Member)\s*\((.*)\)$/); return m ? `<li><span class="ic-n">${esc(m[1])}</span><span class="ic-r">${esc(m[2])} · ${esc(m[3])}</span></li>` : `<li><span class="ic-n">${esc(x)}</span></li>`; }).join("")}</ul>${note.map((x) => `<p>${esc(x)}</p>`).join("")}`; } });
       }

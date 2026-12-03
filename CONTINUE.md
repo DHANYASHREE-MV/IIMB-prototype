@@ -389,3 +389,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   (hotlinked; they load from github.io — checked). Photo Gallery: 61 official photos in 5 themes with filter chips
   (Campus, Students and campus life, Learning spaces, Ceremonies and giving, From the Archives). The NEXT block above
   is done. Pushed 3 Dec.
+- 3 Dec (Faculty menu pages): Institute Heads' profiles (u-dinesh-kumar, vasanthi-srinivasan, sourav-mukherji,
+  mukta-kulkarni only; person.js adds .pp-wide) show the profile text across the page in two justified columns;
+  Faculty Overview paragraphs justified to their column; Faculty Recruitments and Thought Leadership Articles full
+  width, justified (.pg-polx); Thought Leadership articles regrouped into cards (photo, author, headline, text, Read
+  More), two to a row; Faculty Profile Book is a flipbook (FLIP), page grid gone. Pushed 3 Dec.
