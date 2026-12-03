@@ -418,3 +418,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   construction shots and a near-identical one (banneratta-2) left the walls. All timeline photos shown whole (contain,
   masonry columns), no cropping. Note: iimb.ac.in now refuses images to the headless test browser (tools/cdp.mjs) after
   many requests; they load in a normal browser. Pushed 3 Dec.
+- 3 Dec (timeline corrections, per Dhanya "correct all mistakes"): data/institute.js timelineOfficial checked against
+  all 13 pages of timeline.pdf (131 entries, all present). Fixed: duplicate WSJ 2003 entry removed (130 now);
+  BBA second cohort "17th April 2026" -> 17th April 2025 (official iimb.ac.in news: "to open applications for second
+  cohort on 17 April 2025") and put in date order; 11 Aug 2025 before 18 Aug; "1991" before "1991-92"; "2009-10" after
+  September 2009; "5 Palms" -> "5 Palmes" (Eduniversal's term, as in the 2025 entry); "IT, and Bt" -> "IT, and BT".
+  Card leads re-pointed to the same entries. Pushed 3 Dec.
