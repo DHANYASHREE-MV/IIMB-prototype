@@ -25,13 +25,13 @@
   // titles as the official IIMB Policies page lists them, where the in-site copy took a neighbouring link's text
   const TITLE_FIX = { "faculty-decision-sciences": "Decision Sciences", "economics-area": "Economics", "faculty-information-systems": "Information Systems", "faculty-marketing": "Marketing", "faculty-obhrm": "Organisational Behaviour & Human Resources Management", "faculty-production-operations": "Production & Operations Management", "centres-of-excellence-cpp-people": "Public Policy", "faculty-strategy": "Strategy", "ugc-regulation-prevention-and-prohibition-1": "University Grants Commission (Prevention, prohibition and redressal of sexual harassment of women employees and students in higher educational institutions) Regulations, 2015" };
   /* the ten area pages linked from Faculty > Areas: area name (as in the faculty data), the photograph the official Areas
-     page uses for it, and an accent of its own */
+     page uses for it, and its accent (all the Decision Sciences maroon, as Dhanya asked) */
   const AREAS = {
-    "faculty-decision-sciences": ["Decision Sciences", "49c46ae131", "#7a1f1f"], "economics-area": ["Economics", "cf424c705a", "#2f5f73"],
-    "entrepreneurship-area": ["Entrepreneurship", "530372ae5a", "#a7652a"], "finance-accounting-area": ["Finance & Accounting", "eaadec8013", "#1f5a46"],
-    "faculty-information-systems": ["Information Systems", "6dbfe47e64", "#3c4f8a"], "faculty-marketing": ["Marketing", "fc3ba3a522", "#a92d2d"],
-    "faculty-obhrm": ["Organisational Behaviour & HRM", "55f6d72acb", "#6b3a6e"], "faculty-production-operations": ["Production & Operations Management", "ff68db9cbf", "#4b5a2a"],
-    "centres-of-excellence-cpp-people": ["Public Policy", "a24e55e057", "#8a5a1a"], "faculty-strategy": ["Strategy", "20aa88370a", "#2a2f45"],
+    "faculty-decision-sciences": ["Decision Sciences", "49c46ae131", "#7a1f1f"], "economics-area": ["Economics", "cf424c705a", "#7a1f1f"],
+    "entrepreneurship-area": ["Entrepreneurship", "530372ae5a", "#7a1f1f"], "finance-accounting-area": ["Finance & Accounting", "eaadec8013", "#7a1f1f"],
+    "faculty-information-systems": ["Information Systems", "6dbfe47e64", "#7a1f1f"], "faculty-marketing": ["Marketing", "fc3ba3a522", "#7a1f1f"],
+    "faculty-obhrm": ["Organisational Behaviour & HRM", "55f6d72acb", "#7a1f1f"], "faculty-production-operations": ["Production & Operations Management", "ff68db9cbf", "#7a1f1f"],
+    "centres-of-excellence-cpp-people": ["Public Policy", "a24e55e057", "#7a1f1f"], "faculty-strategy": ["Strategy", "20aa88370a", "#7a1f1f"],
   };
   // pages once in the Faculty menu (now cut to the official eight links) keep their design
   const WAS_MENU = new Set(["faculty-profile-book", "faculty-recruitments", "thought-leadership-articles"]);

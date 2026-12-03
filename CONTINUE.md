@@ -424,3 +424,5 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   cohort on 17 April 2025") and put in date order; 11 Aug 2025 before 18 Aug; "1991" before "1991-92"; "2009-10" after
   September 2009; "5 Palms" -> "5 Palmes" (Eduniversal's term, as in the 2025 entry); "IT, and Bt" -> "IT, and BT".
   Card leads re-pointed to the same entries. Pushed 3 Dec.
+- 3 Dec: all ten area pages now use the Decision Sciences maroon (#7a1f1f) instead of one accent each (page.js AREAS).
+  Pushed 3 Dec.
