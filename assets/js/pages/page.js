@@ -35,7 +35,9 @@
   };
   // pages once in the Faculty menu (now cut to the official eight links) keep their design
   const WAS_MENU = new Set(["faculty-profile-book", "faculty-recruitments", "thought-leadership-articles"]);
-  const M = RX || id === "giving" || !!AREAS[id] || WAS_MENU.has(id) || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
+  // every page under a programme (Programmes menu: PhD, PGP ... Executive Education) gets the designed layout too
+  const PROGSUB = (IX[id] || {}).sec === "programmes" && !!(IX[id] || {}).p && !!J.prog((IX[id] || {}).p);
+  const M = RX || PROGSUB || id === "giving" || !!AREAS[id] || WAS_MENU.has(id) || ABOUT_X.has(id) || !!document.querySelector(`.site-header .dd a[href="${u(id)}"]`);
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
@@ -241,6 +243,46 @@
   }
 
   /* ---------------------------------------------------------------- Giving: the official IIMB Giving site, in one page */
+  /* programme sub-pages (PhD, PGP ... Executive Education): a chairperson's message reads as a letter beside the
+     portrait; pages made of repeated items with a photograph or film (testimonials, news, stories) become cards */
+  function progUI(root) {
+    const kids = () => [...root.children];
+    const media = (el) => !!(el.matches && !el.matches(".pg-cards, .pg-tabs, ul, ol, table") && (el.matches(".pg-film, img") || el.querySelector(".pg-film, img")));
+    const first = kids()[0];
+    if (/message-from-the-chairperson/.test(id) && first && (first.tagName === "FIGURE" || first.tagName === "P") && first.querySelector("img") && !clean(first.textContent)) {
+      const wrap = document.createElement("div"); wrap.className = "pc-chair";
+      const side = document.createElement("aside"); side.className = "pc-chair-side"; side.appendChild(first);
+      const sig = kids().find((p) => p.tagName === "P" && /Chairperson/i.test(p.textContent) && p.querySelector("a"));
+      if (sig) side.appendChild(sig);
+      const letter = document.createElement("div"); letter.className = "pc-chair-letter";
+      kids().forEach((k) => letter.appendChild(k));
+      wrap.append(side, letter); root.appendChild(wrap);
+      return;
+    }
+    // a list of person cards followed by loose items of the same kind: unpack the list so every item becomes the same card
+    if (kids().some(media)) $$(":scope > ul.pg-cards", root).forEach((ul) => { const frag = document.createDocumentFragment(); $$(".pg-card", ul).forEach((c) => [...c.children].forEach((x) => frag.appendChild(x))); ul.replaceWith(frag); });
+    // split the page into items: at each heading (or rule); where films/photographs come before their headings, at each film
+    const all = kids(), firstH = all.findIndex((k) => /^H[23]$/.test(k.tagName)), firstM = all.findIndex(media);
+    const mediaFirst = firstM > -1 && (firstH === -1 || firstM < firstH);
+    const groups = []; let g = null;
+    all.forEach((k) => {
+      const start = mediaFirst ? media(k) && (!g || g.some(media)) : /^H[23]$/.test(k.tagName) || k.tagName === "HR";
+      if (start || !g) { g = []; groups.push(g); }
+      if (k.tagName !== "HR") g.push(k);
+    });
+    const cardy = groups.filter((x) => x.some(media) && x.some((k) => clean(k.textContent).length > 3) && x.reduce((n, k) => n + clean(k.textContent).length, 0) < 1100);
+    if (cardy.length < 3) return;
+    let grid = null;
+    groups.forEach((x) => {
+      if (!cardy.includes(x)) { grid = null; return; }
+      if (!grid) { grid = document.createElement("div"); grid.className = "pc-grid"; x[0].before(grid); }
+      const card = document.createElement("article"); card.className = "pc-card";
+      const m = document.createElement("div"); m.className = "pc-m"; const t = document.createElement("div"); t.className = "pc-t";
+      x.forEach((k) => (media(k) && !m.childNodes.length ? m : t).appendChild(k));
+      card.append(m, t); grid.appendChild(card);
+    });
+  }
+
   function giving() {
     const G = P.giving, X = (f) => (/^https:/.test(f) ? f : G.img + f), ext = (h, t, cls = "btn") => `<a class="${cls}" data-keep href="${esc(h)}">${t}${icon("arrow-up")}</a>`;
     const donate = (cls) => ext(G.donate, "Donate now", cls);
@@ -683,7 +725,8 @@
       tabs(body); accordions(body); media(body);
       if (M && P.kind === "html" && !PERSON[id] && !CUSTOM[id] && !AREAS[id]) { tiles(body); contacts(body); }
       if (SECT.has(id)) { tableUI(body); sections(body); body.classList.add("pg-sect"); }
-      if (ABOUT_X.has(id) || id === "faculty-recruitments" || id === "thought-leadership-articles") body.classList.add("pg-polx");
+      if (ABOUT_X.has(id) || PROGSUB || id === "faculty-recruitments" || id === "thought-leadership-articles") body.classList.add("pg-polx");
+      if (PROGSUB) progUI(body);
       if (id === "thought-leadership-articles") $$(".pg-tab", body).forEach((tab) => { // one card per article: photo, author, headline, text, link
         const cards = [];
         [...tab.childNodes].forEach((n) => {

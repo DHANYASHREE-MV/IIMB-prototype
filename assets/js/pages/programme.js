@@ -23,7 +23,8 @@
   function chairOf(p, D) {
     const id = (D.chair && D.chair.id) || p.chair;
     const f = id && J.fac(id);
-    if (f) return { f, role: `Chairperson, ${p.short}`, label: "Programme chairperson", msg: D.chair && D.chair.msg, src: D.chair && D.chair.src };
+    const OF = (I.progOfficial || {})[p.id];
+    if (f) return { f, role: `Chairperson, ${p.short}`, label: "Programme chairperson", msg: (OF && OF.chair) || (D.chair && D.chair.msg), src: OF && OF.chair ? null : D.chair && D.chair.src, srcU: OF && OF.chair ? OF.src : null };
     if (/^bsc-/.test(p.id) && J.fac("mukta-kulkarni")) return { f: J.fac("mukta-kulkarni"), role: "Officiating Dean, UG Programmes", label: "Programme leadership" };
     return null;
   }
@@ -64,8 +65,12 @@
           <p class="pdc-title">${esc(f.title)}, ${esc(f.areas.join(" · "))}</p>
           ${words}
           <a class="arrow-link" href="${u.person(f.id)}"><span>Faculty profile</span>${icon("arrow")}</a>
-        </div></div>${lead.msg ? src(lead.src) : `<p class="src">${bio ? "From the chair’s official IIMB profile. " : ""}Role as listed on <a class="ulink" href="${f.url}">iimb.ac.in</a>.</p>`}`, "", { wide: true }]);
+        </div></div>${lead.msg ? (lead.srcU ? `<p class="src">The chairperson’s message as published on <a class="ulink" href="${lead.srcU}">the official programme page</a>.</p>` : src(lead.src)) : `<p class="src">${bio ? "From the chair’s official IIMB profile. " : ""}Role as listed on <a class="ulink" href="${f.url}">iimb.ac.in</a>.</p>`}`, "", { wide: true }]);
     }
+
+    /* the rest of the official programme page, verbatim (data/prog-official.js) */
+    const OFF = (I.progOfficial || {})[p.id];
+    if (OFF && OFF.html) out.push(["official", "From the programme page", `<div class="po">${OFF.html}</div><p class="src">As published on <a class="ulink" href="${OFF.src}">the official ${esc(p.short)} page</a> on iimb.ac.in.</p>`, "", { wide: true }]);
 
     if (D.profile) out.push(["profile", "Current batch profile", profileHtml(D.profile), esc(D.profile.title.replace(/^Current batch profile, (\d{4})$/, "The $1 batch, as published on the programme page.").replace(/^Batch profile, /, "Batch of ").replace(/^Batch of 2026–27$/, "The 2026–27 batch.")), { wide: true }]);
 
@@ -124,7 +129,8 @@
 
     if (D.faq) out.push(["faq", "FAQs", `<div class="faq">${D.faq.map(([q, a], i) => `<div class="faq-i"><h3 class="faq-q"><button type="button" aria-expanded="false" aria-controls="pfaq-a${i}" id="pfaq-q${i}" data-faq-q><span>${esc(q)}</span><span class="faq-ic" aria-hidden="true"></span></button></h3><div class="faq-a" id="pfaq-a${i}" role="region" aria-labelledby="pfaq-q${i}"><div><p>${esc(a)}</p></div></div></div>`).join("")}</div>${src(D.faqSrc)}`]);
 
-    if (M.disability) out.push(["disability", "Disability policy statement", paras(M.disability, "pd-p"), "As stated on the programme page."]);
+    const OFD = ((I.progOfficial || {})[p.id] || {}).disability;
+    if (OFD || M.disability) out.push(["disability", "Disability policy statement", OFD ? `<div class="po">${OFD}</div>` : paras(M.disability, "pd-p"), "As stated on the programme page."]);
     return out;
   }
 
@@ -177,7 +183,7 @@
     const mv = $("[data-more-vf]"); if (mv) mv.addEventListener("click", () => { $$(".pd-film.is-more-f").forEach((f) => (f.hidden = false)); mv.remove(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
     const more = $("[data-more-films]");
     if (more) more.addEventListener("click", () => { $$(".pd-film.is-more").forEach((f) => (f.hidden = false)); more.remove(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
-    const SHORT = { overview: "Overview", chair: "Chairperson", profile: "Batch profile", rankings: "Accreditation and rankings", news: "In the news", achievements: "Student achievements", videos: "Videos", voices: "Testimonials", careers: "Placements", admissions: "Admission", curriculum: "Programme structure", global: p.id === "epgp" ? "International immersion" : "Student exchange", fees: "Fees and aid", upcoming: "Upcoming programmes", faq: "FAQs", disability: "Disability policy" };
+    const SHORT = { overview: "Overview", chair: "Chairperson", official: "From the programme page", profile: "Batch profile", rankings: "Accreditation and rankings", news: "In the news", achievements: "Student achievements", videos: "Videos", voices: "Testimonials", careers: "Placements", admissions: "Admission", curriculum: "Programme structure", global: p.id === "epgp" ? "International immersion" : "Student exchange", fees: "Fees and aid", upcoming: "Upcoming programmes", faq: "FAQs", disability: "Disability policy" };
     J.hangIndex(secs.map(([id]) => ({ id, t: SHORT[id] || id })).concat([{ id: "apply", t: "Contact and apply" }, { id: "more-progs", t: "Other programmes" }]), { label: `${p.short} · on this page`, after: ".pd-facts-sec" });
   }
 

@@ -426,3 +426,13 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Card leads re-pointed to the same entries. Pushed 3 Dec.
 - 3 Dec: all ten area pages now use the Decision Sciences maroon (#7a1f1f) instead of one accent each (page.js AREAS).
   Pushed 3 Dec.
+- 4 Dec (Programmes audit + fixes): all 60 Programmes pages checked against iimb.ac.in (sentence comparison run in
+  the app's browser; ours carried across via window.name). Sub-pages: every page under a programme now uses the
+  designed layout (page.js PROGSUB -> M, .pg-polx full width + justified) with progUI(): chairperson message as
+  portrait card + letter; testimonials/news/stories/films as cards. Programme pages: data/prog-official.js (loaded on
+  programme.html) = the rest of each official programme landing page, verbatim (PhD testimonials, PGPPM overview,
+  PGPEM about/conferences/FAQ, EPGP highlights/testimonials/31 FAQs, PGP about/edge, NSR overview etc.), shown as
+  "From the programme page"; chair = full official chairperson message (replaces excerpt); disability = full
+  statement for PGP/PGPBA. Batch tables left out (already charts). pgppm-faqs: 12 official questions (was 5);
+  phd-events: current event (Ganesh J, 9 Dec 2026). Coverage after: ~98% of official sentences (rest = tables shown
+  as charts, obfuscated emails). 60/60 pages no overflow or broken images, desktop + phone. Pushed 4 Dec.

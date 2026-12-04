@@ -798,3 +798,59 @@
 .pg30:has(.own-area) .pg-more { display: none; }
 @media (max-width: 899px) { .pg30 .ar-others { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pg30 .ar-o span { font-size: .9rem; } }
 @media (max-width: 599px) { .pg30 .ar-text p { text-align: left; } }
+
+/* ================================================================ 3 Dec: programme sub-pages */
+.pg30 .pg-polx img { max-width: min(100%, 640px); height: auto; }
+.pg30 .pc-chair { display: grid; gap: 1.6rem clamp(2rem, 4vw, 4rem); }
+@media (min-width: 900px) { .pg30 .pc-chair { grid-template-columns: minmax(0, 3.2fr) minmax(0, 8.8fr); } .pg30 .pc-chair-side { position: sticky; top: calc(var(--header-h, 76px) + 1.4rem); align-self: start; } }
+.pg30 .pc-chair-side { display: grid; gap: .8rem; padding: 1rem; background: var(--cream); border-top: 4px solid var(--burgundy); }
+.pg30 .pc-chair-side img { width: 100%; max-width: none; aspect-ratio: 1; object-fit: cover; object-position: top; }
+.pg30 .pc-chair-side p { margin: 0 !important; text-align: left !important; font-size: .95rem; line-height: 1.45; }
+.pg30 .pc-chair-letter p { font: 400 1.08rem/1.75 var(--f-serif); }
+.pg30 .pc-chair-letter p:first-child::first-letter { float: left; font: 600 3.6rem/.85 var(--f-display); color: var(--burgundy); margin: .35rem .5rem 0 0; }
+.pg30 .pc-grid { display: grid; gap: 14px; margin: 0 0 1.6rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .pg30 .pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .pg30 .pc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pg30 .pc-card { display: grid; grid-template-rows: auto 1fr; background: var(--white); border: 1px solid var(--rule-strong); border-top: 3px solid var(--burgundy); overflow: hidden; }
+.pg30 .pc-m p, .pg30 .pc-m figure { margin: 0 !important; }
+.pg30 .pc-m img { display: block; width: 100%; max-width: none; aspect-ratio: 16 / 10; object-fit: cover; }
+.pg30 .pc-m .pg-film, .pg30 .pc-m .film { margin: 0 !important; width: 100%; }
+.pg30 .pc-t { padding: 1rem 1.1rem 1.2rem; display: grid; gap: .5rem; align-content: start; }
+.pg30 .pc-t > * { margin: 0 !important; }
+.pg30 .pc-t h2, .pg30 .pc-t h3 { font: 600 1.15rem/1.3 var(--f-display) !important; padding: 0 !important; border: 0 !important; }
+.pg30 .pc-t h2::before, .pg30 .pc-t h3::before { display: none !important; }
+.pg30 .pc-t p { font-size: .96rem; }
+
+/* 3 Dec: programme pages, the rest of the official programme page (data/prog-official.js) */
+.po { display: grid; gap: .2rem; }
+.po > h3 { margin: 2rem 0 .8rem; font: 600 clamp(1.4rem, 1.15rem + .9vw, 1.9rem)/1.15 var(--f-display); padding-left: .8rem; border-left: 4px solid var(--burgundy); }
+.po > h3:first-child { margin-top: 0; }
+.po > p, .po li, .po .po-cards p, .po details p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; line-height: 1.7; }
+.po > p { margin: 0 0 .9rem; max-width: none; }
+.po > ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+.po-cards { display: grid; gap: 12px; margin: .4rem 0 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.po-cards article { padding: 1.1rem 1.2rem; background: var(--cream); border-top: 3px solid var(--burgundy); }
+.po-cards h4 { margin: 0 0 .5rem; font: 600 1.08rem/1.3 var(--f-display); }
+.po-cards p { margin: 0 0 .5rem; font-size: .96rem; }
+.po-cards p:last-child { margin-bottom: 0; }
+.po-tables { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); align-items: start; margin: .4rem 0 1rem; }
+.po-tables h4, .po > h4 { margin: 0 0 .5rem; font: 650 .8rem/1.2 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--burgundy); }
+.po .pd-table { width: 100%; margin: 0 0 1rem; }
+.po-qs { columns: 1; column-gap: 14px; margin: .4rem 0 1rem; }
+@media (min-width: 760px) { .po-qs { columns: 2; } }
+@media (min-width: 1200px) { .po-qs { columns: 3; } }
+.po-q { break-inside: avoid; margin: 0 0 14px; padding: 1.2rem 1.3rem; background: var(--white); border: 1px solid var(--rule-strong); border-top: 3px solid var(--burgundy); }
+.po-q blockquote { margin: 0; padding: 0; border: 0; }
+.po-q blockquote p { margin: 0 0 .6rem; font: 400 1rem/1.6 var(--f-serif); text-align: justify; hyphens: auto; }
+.po-q blockquote p:first-child::before { content: "“"; display: block; height: .45em; font: 600 2.6rem/1 var(--f-display); color: var(--burgundy); }
+.po-q figcaption { display: grid; gap: .15rem; font-size: .85rem; color: var(--mute); }
+.po-q figcaption b { font: 600 1rem/1.25 var(--f-display); color: var(--ink); }
+.po-faq { border-top: 1px solid var(--rule-strong); }
+.po-faq-k { margin: 1.2rem 0 .3rem; font: 650 .78rem/1.2 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--burgundy); }
+.po-faq details { border-bottom: 1px solid var(--rule-strong); }
+.po-faq summary { cursor: pointer; padding: .9rem 2rem .9rem 0; position: relative; list-style: none; font: 600 1rem/1.4 var(--f-sans); }
+.po-faq summary::-webkit-details-marker { display: none; }
+.po-faq summary::after { content: "+"; position: absolute; right: .3rem; top: .7rem; font: 400 1.4rem/1 var(--f-sans); color: var(--burgundy); }
+.po-faq details[open] summary::after { content: "–"; }
+.po-faq details > *:not(summary) { margin: 0 0 .9rem; }
+@media (max-width: 599px) { .po > p, .po li, .po-cards p, .po details p, .po-q blockquote p { text-align: left; } }
