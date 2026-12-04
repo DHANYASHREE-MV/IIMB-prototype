@@ -436,3 +436,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   statement for PGP/PGPBA. Batch tables left out (already charts). pgppm-faqs: 12 official questions (was 5);
   phd-events: current event (Ganesh J, 9 Dec 2026). Coverage after: ~98% of official sentences (rest = tables shown
   as charts, obfuscated emails). 60/60 pages no overflow or broken images, desktop + phone. Pushed 4 Dec.
+- 4 Dec: NOTE the GitHub repo moved to DHANYASHREE-MV/IIMB-prototype; live site is now
+  https://dhanyashree-mv.github.io/IIMB-prototype/ (the old shreyasd2006 address returns 404; pushes still work via
+  redirect). Timeline window: every milestone card the same cream (photo cards were dark maroon, every third white);
+  about.js balanceCols() puts cards (and wall photos) into even columns, shortest first, and stretches each column's
+  last card so all columns end level (0 px gap in all 14 periods); window opens before layout so the first period is
+  measured. Official timeline page images (archives/images/IIMB Timeline_June 2026_Page_NN.jpg, 1654x2339) checked
+  by image matching: our tl-pNN crops are at the same scale (1.0), so no sharper copies exist there. Pushed 4 Dec.

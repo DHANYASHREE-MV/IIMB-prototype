@@ -109,15 +109,32 @@
       ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tlx-wall${pics.length < 3 ? " few n" + pics.length : ""}">${pics.map((x, k) => `<figure class="w${k % 7}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>
         ${alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : ""}</section>` : ""}`;
     };
+    /* even columns, no empty space: each item goes to the shortest column (measured at the column's width); with
+       stretch, the last card of every column grows so all columns end level */
+    const balanceCols = (L, stretch) => {
+      if (!L || L.classList.contains("few")) return;
+      const items = [...L.children], W = L.getBoundingClientRect().width;
+      const n = stretch ? (W >= 1000 ? 3 : W >= 640 ? 2 : 1) : (W >= 1000 ? 4 : W >= 700 ? 3 : 2);
+      if (items.length <= 1 || n === 1 && stretch) return;
+      L.classList.add("bal"); L.style.setProperty("--n", Math.min(n, items.length));
+      const cols = [...Array(Math.min(n, items.length))].map(() => { const c = document.createElement("div"); c.className = "bal-col"; L.appendChild(c); return c; });
+      items.forEach((it) => cols[0].appendChild(it));
+      const hs = items.map((it) => it.getBoundingClientRect().height);
+      const H = cols.map(() => 0);
+      items.forEach((it, k) => { const j = H.indexOf(Math.min(...H)); cols[j].appendChild(it); H[j] += hs[k] + 12; });
+      if (stretch) L.classList.add("bal-stretch");
+    };
+    let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (dlg.open) { const t = $("[data-tl-body]").scrollTop; showEra(cur); $("[data-tl-body]").scrollTop = t; } }, 250); });
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
+      balanceCols($(".tlx", dlg), true); balanceCols($(".tlx-wall", dlg), false);
       $("[data-tl-body]").scrollTop = 0;
       $("[data-tl-prev]").setAttribute("aria-label", `Previous period: ${TL[(cur - 1 + TL.length) % TL.length].era}`);
       $("[data-tl-next]").setAttribute("aria-label", `Next period: ${TL[(cur + 1) % TL.length].era}`);
     };
     // the page's smooth scrolling (Lenis) pauses while the timeline is open, so the mouse wheel scrolls the timeline itself
-    $$("[data-tl-open]").forEach((b) => b.addEventListener("click", () => { showEra(+b.dataset.tlOpen); if (!dlg.open) { dlg.showModal(); J.lenis && J.lenis.stop(); $("[data-tl-body]").focus({ preventScroll: true }); } }));
+    $$("[data-tl-open]").forEach((b) => b.addEventListener("click", () => { if (!dlg.open) { dlg.showModal(); J.lenis && J.lenis.stop(); } showEra(+b.dataset.tlOpen); $("[data-tl-body]").focus({ preventScroll: true }); }));
     dlg.addEventListener("close", () => { J.lenis && J.lenis.start(); });
     $("[data-tl-prev]").addEventListener("click", () => showEra(cur - 1));
     $("[data-tl-next]").addEventListener("click", () => showEra(cur + 1));
