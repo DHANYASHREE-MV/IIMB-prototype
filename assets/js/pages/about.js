@@ -128,7 +128,7 @@
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
-      balanceCols($(".tlx", dlg), true); balanceCols($(".tlx-wall", dlg), false);
+      // rows, as in the timeline document: no columns to balance
       $("[data-tl-body]").scrollTop = 0;
       $("[data-tl-prev]").setAttribute("aria-label", `Previous period: ${TL[(cur - 1 + TL.length) % TL.length].era}`);
       $("[data-tl-next]").setAttribute("aria-label", `Next period: ${TL[(cur + 1) % TL.length].era}`);

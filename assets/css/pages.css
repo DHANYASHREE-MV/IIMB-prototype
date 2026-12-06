@@ -4540,3 +4540,31 @@ button.tl-img img { object-fit: contain; }
 .tlx-wall .bal-col { gap: 8px; }
 .bal-col > * { margin: 0 !important; }
 .bal-stretch .bal-col > :last-child { flex: 1 1 auto; }
+
+/* 6 Dec: the detailed timeline as in the timeline document: a full-screen window, one milestone per row (date,
+   then the text, then its photograph at a size you can see), all cream; the period's photographs below in a
+   masonry wall at their natural proportions */
+.tl-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
+.tl-dlg-body { padding-inline: clamp(1rem, 4vw, 4rem); }
+.tlx, .tlx.bal { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; columns: auto; }
+.tlx-c { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0 !important; }
+@media (min-width: 760px) {
+  .tlx-c { grid-template-columns: 13rem minmax(0, 1fr); align-items: start; }
+  .tlx-c.has-ph { grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 26rem); }
+  .tlx-c .tlx-tx { display: contents; }
+  .tlx-c .ab-ms-d { grid-column: 1; grid-row: 1; padding: 1.1rem 0 1.1rem 1.2rem; font-size: .82rem; }
+  .tlx-c .ab-ms-t, .tlx-c .ab-ms-sub { grid-column: 2; padding: 1rem 1.4rem 0 0; }
+  .tlx-c .ab-ms-t { grid-row: 1; padding-bottom: 1rem; font-size: 1.05rem; }
+  .tlx-c .ab-ms-sub { grid-row: 2; margin: -.4rem 0 1rem; padding-left: 1.2rem; }
+  .tlx-c.has-ph .tlx-ph { grid-column: 3; grid-row: 1 / span 2; padding: .8rem; }
+  .tlx-c:not(:has(.ab-ms-d)) .ab-ms-t, .tlx-c:not(:has(.ab-ms-d)) .ab-ms-sub { grid-column: 1 / 3; padding-left: 1.2rem; }
+}
+.tlx-ph { order: 3; display: grid; gap: 6px; }
+.tlx-ph img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.tlx .ab-ms-t, .tlx .ab-ms-t.long { text-align: left; }
+.tlx-wall, .tlx-wall.bal { display: block; columns: 2; column-gap: 8px; grid-auto-rows: auto; }
+@media (min-width: 800px) { .tlx-wall, .tlx-wall.bal { columns: 3; } }
+@media (min-width: 1300px) { .tlx-wall, .tlx-wall.bal { columns: 4; } }
+.tlx-wall figure, .tlx-wall .w0, .tlx-wall .w4 { break-inside: avoid; margin: 0 0 8px !important; height: auto; aspect-ratio: auto !important; grid-column: auto; grid-row: auto; }
+.tlx-wall img { width: 100%; height: auto !important; object-fit: contain; }
+.tlx-wall.n1 { columns: 1; } .tlx-wall.n2 { columns: 2; }

@@ -443,3 +443,7 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   last card so all columns end level (0 px gap in all 14 periods); window opens before layout so the first period is
   measured. Official timeline page images (archives/images/IIMB Timeline_June 2026_Page_NN.jpg, 1654x2339) checked
   by image matching: our tl-pNN crops are at the same scale (1.0), so no sharper copies exist there. Pushed 4 Dec.
+- 6 Dec: timeline window redone as in the timeline document: full-screen window; one milestone per row (date column,
+  text, its photograph up to 26rem wide, uncropped), all cream; column balancing dropped (it squashed the photo wall
+  into strips via an old 170px grid row and left empty stretched cards). Photo wall = plain masonry at natural
+  proportions. All 14 periods: every milestone shown, no squashed photos, no overflow, desktop + phone. Pushed 6 Dec.
