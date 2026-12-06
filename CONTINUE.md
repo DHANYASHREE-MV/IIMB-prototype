@@ -461,3 +461,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   + EPGP cohort photo (Apr 2009) + 4 Making-of-a-Campus photos. 2014-2016: + 3 photos of the IIM Visakhapatnam
   launch (2014-15 milestone). Photo notes ("Photograph: ... today") say when a photo is not from the year itself.
   Pushed 6 Dec.
+- 6 Dec: programme pages (programme.html) and the Programmes page (programmes.html): text under headings justified
+  and full width (.pd-p max-width removed), headings/labels/captions/source lines unchanged; narrow cards (dg-card,
+  pd-cards, news, achievements, related, admission steps) stay left-aligned to avoid gaps; phones left-aligned.
+  Programme sub-pages were already justified (.pg-polx). check.mjs: 107/107 (two runs had one unrelated page time out).
+  Pushed 6 Dec.

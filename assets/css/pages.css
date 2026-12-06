@@ -3796,6 +3796,19 @@ body { word-spacing: .015em; }
 .po-faq details > *:not(summary) { margin: 0 0 .9rem; }
 @media (max-width: 599px) { .po > p, .po li, .po-cards p, .po details p, .po-q blockquote p { text-align: left; } }
 
+/* 6 Dec: programme pages and the Programmes page: text under headings justified (headings unchanged), as on About
+   and Faculty */
+:is(body[data-page="programme"], body[data-page="programmes"]) main :is(p, li, dd, blockquote) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:is(body[data-page="programme"], body[data-page="programmes"]) main :is(.src, figcaption, figcaption *, .eyebrow, .meta, button, nav *, .chips li, .pd-chart-t, .num, h1, h2, h3, h4) { text-align: left; hyphens: manual; }
+@media (max-width: 599px) { :is(body[data-page="programme"], body[data-page="programmes"]) main :is(p, li, dd, blockquote) { text-align: left; } }
+/* programme pages: text runs the full width under its heading, as on About and Faculty */
+body[data-page="programme"] main :is(.pd-p, .pd-p:first-child, .pd-body > p, .pdc-quote p, .pdc-bio p) { max-width: none; }
+/* short card lines (titles, subtitles) stay left-aligned so a two-line title never shows wide gaps */
+body[data-page="programmes"] main :is(.dg-card, .prog-row, .pr-more-in) :is(p, li):not(.pr-sum):not(.pr-line) { text-align: left; }
+body[data-page="programmes"] main .dg-card p { text-align: left; }
+/* narrow cards (about 240px) read better left-aligned: justification there leaves wide gaps */
+:is(body[data-page="programme"], body[data-page="programmes"]) main :is(.dg-card, .dg-card *, .pd-cards li, .pd-cards li *, .pd-news li, .pd-news li *, .pd-ach li, .pd-ach li *, .rel-list li, .rel-list li *, .adm-step, .adm-step *) { text-align: left; }
+
 /* ---- zz-rx30.css ---- */
 /* 30 Nov 2026 — Research page top half (rx3-*) and the theme pages, after Stanford GSB Insights, HBS Working Knowledge
    and Columbia Business School research. Calm palette: cream, white and ink; red only as a small accent. */
