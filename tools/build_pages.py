@@ -21,13 +21,16 @@ NAV = [
 
 ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
 
+RX_DATA = ["research-official", "research-hub", "research-ui"]
+
 # name, <title>, description, nav key, leaf title, leaf sub, data files, page script
 PAGES = [
     ("index", "IIM Bangalore — The Global Leadership Journal", "A concept website for the Indian Institute of Management Bangalore, art-directed as a journal of leadership: programmes, research, faculty, centres and the life of the institute.", "home", "The Global Leadership Journal", "IIM Bangalore", ALL_DATA, "home"),
     ("about", "About IIMB — The institutional story", "IIM Bangalore from 1972 to today: mission, history, the B V Doshi campus, leadership and governance.", "about", "About IIMB", "The institutional story", ALL_DATA, "about"),
     ("programmes", "Programmes & Admissions — IIM Bangalore", "Find an IIMB programme by who you are, compare up to three, and reach the official admissions pages.", "programmes", "Programmes & Admissions", "The decision journey", ALL_DATA, "programmes"),
     ("programme", "Programme — IIM Bangalore", "Eligibility, curriculum, admissions and official application links for an IIMB programme.", "programmes", "Programmes & Admissions", "The decision journey", ALL_DATA + ["prog-official"], "programme"),
-    ("research", "Research — Ideas in Focus — IIM Bangalore", "IIMB research by theme: long-form features, working papers, journal articles and the people behind them.", "research", "Research", "Ideas in focus", ALL_DATA, "research"),
+    ("research", "Research & Publications — IIM Bangalore", "IIMB Research & Publications: journal publications, working papers, cases, books, research projects, seminars, workshops and annual reports.", "research", "Research", "Research & Publications", ALL_DATA + RX_DATA, "research"),
+    ("research-list", "Research & Publications — IIM Bangalore", "A Research & Publications list from IIM Bangalore: every item from iimb.ac.in, searchable and filterable.", "research", "Research", "Research & Publications", ALL_DATA + RX_DATA, "research-list"),
     ("theme", "Research theme — IIM Bangalore", "A research theme at IIMB: papers, faculty, centres and stories.", "research", "Research", "Ideas in focus", ALL_DATA, "theme"),
     ("faculty", "Faculty — People and Ideas — IIM Bangalore", "Search 109 IIMB faculty by name, area or research interest.", "faculty", "Faculty", "People and ideas", ALL_DATA, "faculty"),
     ("person", "Faculty profile — IIM Bangalore", "An IIMB faculty profile: research, roles, publications and colleagues.", "faculty", "Faculty", "People and ideas", ALL_DATA + ["accomplishments"], "person"),
@@ -91,7 +94,7 @@ def _dd_img(key):
 # 29 Nov 2026 (Dhanya): About and Programmes drawn like Faculty and Admissions — plain headed columns of links, no side
 # panel. About lists every page of each section in its column; Programmes lists the programmes (their sub-pages are on
 # each programme page).
-FLAT_MENUS = {"about": "pages", "programmes": "links"}
+FLAT_MENUS = {"about": "pages", "programmes": "links", "research": "links"}
 
 
 def dropdown_flat(key, label):

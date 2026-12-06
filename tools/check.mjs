@@ -17,7 +17,7 @@ const facIds = ids(read("faculty.js"), /"id": "([a-z0-9-]+)"/g);
 const newsIds = ids(read("news.js"), /^"id": "([^"]+)"/gm);
 const eventIds = ids(read("events.js"), /^"id": "([^"]+)"/gm);
 
-const pages = ["index.html", "about.html", "programmes.html", "research.html", "faculty.html", "partnerships.html", "news.html", "centres.html", "campus.html", "industry.html", "search.html?q=pgp", "credits.html",
+const pages = ["index.html", "about.html", "programmes.html", "research.html", "research-list.html?id=cases", "faculty.html", "partnerships.html", "news.html", "centres.html", "campus.html", "industry.html", "search.html?q=pgp", "credits.html",
   ...progIds.map((i) => `programme.html?id=${i}`), ...centreIds.map((i) => `centre.html?id=${i}`), ...themeIds.map((i) => `theme.html?id=${i}`),
   ...facIds.filter((_, i) => i % 9 === 0).map((i) => `person.html?id=${i}`), ...newsIds.filter((_, i) => i % 4 === 0).map((i) => `story.html?id=${i}`), ...eventIds.map((i) => `story.html?id=${i}`)];
 
@@ -89,14 +89,18 @@ ok("faculty area filter: Information Systems = 5", await ev("document.querySelec
 await ev("document.querySelector('.fc-groups').scrollIntoView()"); await sleep(1500);
 ok("portraits load", await ev("[...document.querySelectorAll('.fcard img')].every(i=>i.complete&&i.naturalWidth>0)"));
 
-await b.goto(BASE + "research.html", 3000);
-ok("research chart has 6 bars", await ev("document.querySelectorAll('.bar-row').length") === 6);
-await ev("document.querySelector('[data-tab=ja]').click()"); await sleep(900);
-ok("research tab: journal articles show 12 + Show all", await ev("document.querySelectorAll('.pub').length===12 && !!document.querySelector('[data-more]')"));
-await ev("document.querySelector('[data-more]').click()"); await sleep(900);
-ok("research Show all reveals 20 articles", await ev("document.querySelectorAll('.pub').length") === 20);
-await ev("document.querySelector('[data-tab=wp]').click(); document.querySelector('[data-idx-theme=digital]').click()"); await sleep(900);
-ok("research theme filter narrows papers", await ev("document.querySelectorAll('.pub').length>0 && document.querySelectorAll('.pub').length<20"));
+await b.goto(BASE + "research.html", 3500);
+ok("research hub: 6 figures, 3 paths, 3 seminars, 11 events", await ev("document.querySelectorAll('.rh-figs li').length===6 && document.querySelectorAll('.rh-path').length===3 && document.querySelectorAll('.rh-semc').length===3 && document.querySelectorAll('.rh-evi').length===11"));
+await ev("const q=document.querySelector('#rh-q'); q.value='supply chain'; q.dispatchEvent(new Event('input'))"); await sleep(700);
+ok("research hub search finds items across lists", await ev("document.querySelectorAll('.rh-res-l li a').length>0 && document.querySelectorAll('.rh-res-chips a').length>1"));
+await b.goto(BASE + "research-list.html?id=working-papers", 3500);
+ok("working papers: all 694, 24 shown + load more", await ev("document.querySelector('[data-rl-found]').textContent.startsWith('694') && document.querySelectorAll('[data-rl-list] > *').length===24 && !!document.querySelector('[data-more]')"));
+await ev("document.querySelector('.rl-bar[data-y=\"2020\"]').click()"); await sleep(900);
+ok("working papers: year bar filters", await ev("/^\\d+ of 694/.test(document.querySelector('[data-rl-found]').textContent)"));
+for (const [id, n] of [["journal", 50], ["cases", 319], ["internal", 219], ["external", 3], ["books", 2], ["reports", 13], ["stories", 224], ["videos", 20]]) {
+  await b.goto(BASE + "research-list.html?id=" + id, 3000);
+  ok(`research list ${id}: ${n} items`, await ev(`document.querySelector('[data-rl-found]').textContent.startsWith('${n} ')`), await ev("document.querySelector('[data-rl-found]').textContent"));
+}
 
 await b.goto(BASE + "theme.html?id=markets", 3000);
 await ev("document.querySelector('[data-th=digital]').click()"); await sleep(1800);

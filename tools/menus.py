@@ -164,9 +164,32 @@ FACULTY = [
 ]
 
 # nav key -> (menu, intro line shown in the panel, where the panel's "view all" goes)
+RESEARCH = [
+    {"h": "R&P Links", "links": [
+        ("Research & Publications", "research.html"),
+        ("Journal Publications", "research-list.html?id=journal"),
+        ("Books", "research-list.html?id=books"),
+        ("Annual Reports", "research-list.html?id=reports"),
+        ("Working Papers", "research-list.html?id=working-papers"),
+        ("Management Cases (HBP, IVEY)", "research-list.html?id=cases"),
+    ]},
+    {"h": "Research Projects", "links": [
+        ("Internal Research Projects", "research-list.html?id=internal"),
+        ("External Research Projects", "research-list.html?id=external"),
+    ]},
+    {"h": "Read, watch and attend", "links": [
+        ("Journal Articles", "research-list.html?id=stories"),
+        ("Research Video", "research-list.html?id=videos"),
+        ("IIMB Seminar Series", "research.html#seminars"),
+        ("Upcoming events", "research.html#events"),
+        ("Research Methodology Workshops", "research.html#workshops"),
+    ]},
+]
+
 MENUS = {
     "about": (ABOUT, "The institution: governance, policies, life on campus and IIMB's global links.", ("About IIMB", "about.html")),
     "programmes": (PROGRAMMES, "Programme details: degree, undergraduate, certificate and executive programmes. Admissions are a separate menu.", ("All programmes", "programmes.html")),
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
+    "research": (RESEARCH, "Research & Publications at IIMB: journal publications, books, annual reports, working papers, cases and research projects.", ("Research & Publications", "research.html")),
     "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
 }

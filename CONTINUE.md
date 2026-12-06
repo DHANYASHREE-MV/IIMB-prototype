@@ -473,3 +473,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Section intros (.pd-dek), Design/structure blocks (.pd-blocks dd), the programmes finder foot note and intro now run full width (zz-pg30.css).
 - Short fact values (degree, duration etc.) are left-aligned so justification does not stretch them; text-wrap: pretty to avoid lone words.
 - Tests: 106/107 (centre.html?id=cpp timed out in the run; renders fine on its own).
+
+## Dec 6 — Research & Publications rebuilt (research.html + research-list.html?id=…)
+- Scraped every list page ("Load More") and every item page of iimb.ac.in/iimb-research and its 7 sub-pages: tools/research_dec06.py -> data/research-official.js (694 working papers with abstracts and PDFs, 50 journal publications, 319 cases, 219 internal + 3 external projects, 2 books, 13 annual reports); tools/research_hub_dec06.py -> data/research-hub.js (intro, notice, 224 journal-article stories, 12 research + 8 testimonial videos, 11 events, 3 seminars, 3 partners, reports text, contact and R&P committee). Raw HTML cached in research/scrape-dec06/raw.
+- Shared helpers data/research-ui.js (collections use the official R&P Links names, cards, citations, lite YouTube, tilt).
+- Hub: canvas "ideas network" hero with search across all items, figures band, three ways in for research students, official intro, seminars, events timeline, workshops + testimonial films, stories, R&P Links tiles with year sparklines, videos, partnerships, annual-report shelf, contact.
+- Sub-pages: one template, 9 lists (journal, working-papers, cases, internal, external, books, reports, stories, videos): sticky tabs, year chart that filters, search with highlight, area/status/year filters, abstracts in place, copy citation, load more. Project years = year initiated (status line).
+- Research dropdown menu added (tools/menus.py RESEARCH, flat "links"). Styles: src/css/zz-rx6.css. Tests updated: 116/116.
