@@ -164,6 +164,33 @@ FACULTY = [
 ]
 
 # nav key -> (menu, intro line shown in the panel, where the panel's "view all" goes)
+CENTRES = [
+    {"h": "Centres of Excellence", "links": [
+        ("Management Communication", "centre.html?id=cencomm"),
+        ("Public Policy", "centre.html?id=cpp"),
+        ("Capital Markets & Risk Management", "centre.html?id=ccmrm"),
+        ("Corporate Governance & Sustainability", "centre.html?id=ccgs"),
+        ("Digital Public Goods", "centre.html?id=cdpg"),
+        ("Israel", "centre.html?id=israel-centre"),
+    ]},
+    {"h": " ", "links": [
+        ("Mizuho India Japan Study Centre", "centre.html?id=mijsc"),
+        ("NSRCEL", "centre.html?id=nsrcel"),
+        ("Software & IT Management", "centre.html?id=csitm"),
+        ("Supply Chain Management", "centre.html?id=scmc"),
+        ("Teaching & Learning", "centre.html?id=ctl"),
+        ("Tony James Centre for Private Equity and Venture Capital", "centre.html?id=tony-james"),
+    ]},
+    {"h": "Initiatives", "links": [
+        ("Behavioural Sciences Lab", "centre.html?id=behavioural-lab"),
+        ("Consumer Insights", "centre.html?id=consumer-insights"),
+        ("Data Centre & Analytics Lab", "centre.html?id=dcal"),
+        ("Health Economics & Policy", "centre.html?id=health-economics-policy"),
+        ("PHC4UHC", "centre.html?id=phc4uhc"),
+        ("Real Estate Research", "centre.html?id=reri"),
+    ]},
+]
+
 RESEARCH = [
     {"h": "R&P Links", "links": [
         ("Research & Publications", "research.html"),
@@ -190,6 +217,7 @@ MENUS = {
     "about": (ABOUT, "The institution: governance, policies, life on campus and IIMB's global links.", ("About IIMB", "about.html")),
     "programmes": (PROGRAMMES, "Programme details: degree, undergraduate, certificate and executive programmes. Admissions are a separate menu.", ("All programmes", "programmes.html")),
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
+    "centres": (CENTRES, "Centres of Excellence and initiatives at IIMB, with every page of their official sites.", ("Centres of Excellence", "centres.html")),
     "research": (RESEARCH, "Research & Publications at IIMB: journal publications, books, annual reports, working papers, cases and research projects.", ("Research & Publications", "research.html")),
     "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
 }

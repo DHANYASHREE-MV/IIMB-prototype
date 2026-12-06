@@ -1,104 +1,61 @@
-/* Centres — Research Communities */
+/* Centres of Excellence — 6 Dec 2026 rebuild from iimb.ac.in/centres-of-excellence (IIMB.centresIndex, tools/centres_dec06.py).
+   A drifting photo mosaic hero, the official overview, then every centre with its official summary and photo, and the
+   initiatives; filter by kind and search across centre names and the titles of all their pages. */
 (() => {
-  const { I, $, $$, esc, icon, u } = J;
-  const KINDS = [
-    { id: "all", t: "All" },
-    { id: "faculty", t: "With full-time faculty", test: (c) => /full-time/i.test(c.kind) },
-    { id: "excellence", t: "Centres of excellence", test: (c) => /^Centre of excellence$/i.test(c.kind) },
-    { id: "initiative", t: "Initiatives", test: (c) => /initiative/i.test(c.kind) },
-    { id: "incubator", t: "Incubator", test: (c) => /incubator/i.test(c.kind) },
-  ];
-  const state = { kind: "all", theme: "all" };
+  const { $, $$, esc, icon } = J;
+  const X = IIMB.centresIndex;
+  const KIND = { centre: "Centre of Excellence", initiative: "Initiative", incubator: "Incubator" };
+  const st = { kind: "all", q: "" };
+  const norm = (u) => String(u || "").replace(/^http:/, "https:").replace("//nsrcel", "//www.nsrcel").replace(/\/$/, "");
 
-  const plate = (c) => {
-    const chair = c.chairId && J.fac(c.chairId);
-    return `<li class="cp cp-${I.centreStyle[c.id] || "cream"}" data-key="${c.id}"><a href="${u.centre(c.id)}">
-      <span class="cp-abbr">${esc(c.abbr)}</span>
-      <span class="cp-name">${esc(c.name)}</span>
-      <span class="cp-kind">${esc(c.kind)}${c.since ? ` · since ${esc(c.since)}` : ""}</span>
-      <span class="cp-about">${esc(c.about.split(". ")[0])}.</span>
-      <span class="cp-foot">${chair ? `${J.face(chair.id, { cls: "cp-face" })}<span class="small">${esc(chair.name)}</span>` : `<span class="small">${esc(c.areas.slice(0, 2).join(" · "))}</span>`}<span class="cp-go">${icon("arrow")}</span></span>
-    </a></li>`;
-  };
-
-  function draw(anim = true) {
-    const k = KINDS.find((x) => x.id === state.kind);
-    const list = I.centres.filter((c) => (!k.test || k.test(c)) && (state.theme === "all" || (I.centreThemes[c.id] || []).includes(state.theme)));
-    const grid = $("[data-ct-grid]");
-    const doit = () => { grid.innerHTML = list.map(plate).join("") || `<li class="empty"><p class="h3">No centre matches both filters.</p></li>`; };
-    anim ? J.flip(grid, doit) : doit();
-    $("[data-ct-count]").innerHTML = `<b class="num">${list.length}</b> of ${I.centres.length}`;
+  /* the official overview: intro paragraphs, then per centre a photo, a name, a summary and a link */
+  function parse() {
+    const t = document.createElement("template"); t.innerHTML = X.landing;
+    const intro = [], by = {}; let img = null, curC = null, seenOverview = false;
+    [...t.content.children].forEach((el) => {
+      if (el.tagName === "H2") { const s = el.textContent.trim(); if (s === "Overview") { seenOverview = true; return; } if (s === "Centres of Excellence") return; curC = { name: s, img, sum: [] }; img = null; return; }
+      if (el.tagName === "IMG") { img = el.getAttribute("src"); return; }
+      if (el.tagName === "A" && curC) { const c = X.centres.find((k) => norm(k.url) === norm(el.getAttribute("href")) || norm(el.getAttribute("href")).startsWith(norm(k.url))); if (c) by[c.id] = curC; curC = null; return; }
+      if (el.tagName === "P") { if (curC) curC.sum.push(el.textContent.trim()); else if (seenOverview) intro.push(el.textContent.trim()); }
+    });
+    return { intro, by };
   }
 
   function render() {
-    const byKind = (id) => I.centres.filter(KINDS.find((k) => k.id === id).test).length;
-    $("[data-ct-intro]").textContent = `${I.centres.length} centres, initiatives and an incubator, from the Centre for Public Policy (2000) to the Centre for Digital Public Goods. ${byKind("faculty")} have their own full-time faculty.`;
-    const cs = J.centre("csitm"), chair = J.fac(cs.chairId);
-    $("[data-ct-feature]").innerHTML = `
-      <span class="cf-plate plate">${J.img("csitm-summit", { lazy: false, sizes: "(min-width: 1000px) 60vw, 100vw" })}</span>
-      <span class="cf-text">
-        <span class="cf-abbr">CSITM</span>
-        <span class="cf-name">${esc(cs.name)}</span>
-        <span class="cf-dek">Since ${I.csitm.founded}, IIMB’s centre of excellence on digital technology management: AI, product management, digital governance and platforms. Next: the 9th India Software Product Management Summit, 11–13 February 2027.</span>
-        <span class="cf-foot">${J.face(chair.id, { cls: "cp-face" })}<span class="small">${esc(chair.name)}, Chairperson</span><span class="arrow-link"><span>Enter CSITM</span>${icon("arrow")}</span></span>
-      </span>`;
-    $("[data-ct-kinds]").innerHTML = KINDS.map((k) => `<button type="button" class="chip" aria-pressed="${k.id === "all"}" data-kind="${k.id}">${esc(k.t)}${k.test ? ` <span class="count">${byKind(k.id)}</span>` : ""}</button>`).join("");
-    $("[data-ct-themes]").innerHTML = `<button type="button" class="chip" aria-pressed="true" data-ctheme="all">Any theme</button>` + I.themes.map((t) => `<button type="button" class="chip" aria-pressed="false" data-ctheme="${t.id}">${esc(t.t.split(",")[0])}</button>`).join("");
-    draw(false);
-    $("[data-ct-kinds]").addEventListener("click", (e) => { const b = e.target.closest("[data-kind]"); if (!b) return; state.kind = b.dataset.kind; $$("[data-kind]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
-    $("[data-ct-themes]").addEventListener("click", (e) => { const b = e.target.closest("[data-ctheme]"); if (!b) return; state.theme = b.dataset.ctheme; $$("[data-ctheme]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); draw(); });
-    graph();
-  }
+    const { intro, by } = parse();
+    const cs = X.centres.map((c) => ({ ...c, off: by[c.id], hay: (c.name + " " + c.pages.map((p) => p.t).join(" ")).toLowerCase() }));
+    const centres = cs.filter((c) => by[c.id]), inits = cs.filter((c) => !by[c.id]);
+    const total = cs.reduce((a, c) => a + c.n, 0);
 
-  /* Bipartite graph: themes ↔ centres, drawn as SVG curves between measured node positions. */
-  function graph() {
-    const box = $("[data-graph]");
-    box.innerHTML = `<svg class="g-lines" aria-hidden="true"></svg>
-      <ol class="g-col g-themes">${I.themes.map((t) => `<li><button type="button" class="g-node g-t" data-gt="${t.id}">${esc(t.t)}</button></li>`).join("")}</ol>
-      <ol class="g-col g-centres">${I.centres.map((c) => `<li><a class="g-node g-c" href="${u.centre(c.id)}" data-gc="${c.id}"><span class="g-ab">${esc(c.abbr)}</span><span class="g-nm">${esc(c.name)}</span></a></li>`).join("")}</ol>`;
-    const svg = $(".g-lines", box);
-    const drawLines = () => {
-      const R = box.getBoundingClientRect();
-      svg.setAttribute("viewBox", `0 0 ${R.width} ${R.height}`);
-      svg.innerHTML = I.centres.flatMap((c) => (I.centreThemes[c.id] || []).map((tid) => {
-        const a = $(`[data-gt="${tid}"]`, box).getBoundingClientRect(), b = $(`[data-gc="${c.id}"]`, box).getBoundingClientRect();
-        const x1 = a.right - R.left + 8, y1 = a.top + a.height / 2 - R.top, x2 = b.left - R.left - 8, y2 = b.top + b.height / 2 - R.top, mx = (x1 + x2) / 2;
-        return `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" data-lt="${tid}" data-lc="${c.id}"/>`;
-      })).join("");
-      $$("path", svg).forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = box.classList.contains("drawn") ? 0 : L; });
+    $("[data-cl-figs]").innerHTML = [[centres.length, "Centres"], [inits.length, "Initiatives"], [total, "official pages, all here"]].map(([n, l]) => `<li><span class="num" data-count>${n}</span><span>${l}</span></li>`).join("");
+    const pics = cs.map((c) => (c.off && c.off.img) || c.img).filter(Boolean);
+    $("[data-cl-mosaic]").innerHTML = [0, 1, 2].map((col) => `<div class="cl-col cl-col-${col}">${[...pics, ...pics].filter((_, i) => i % 3 === col).map((s) => `<span><img src="${esc(s)}" alt="" loading="lazy"></span>`).join("")}</div>`).join("");
+    $("[data-cl-ov]").innerHTML = intro.map((p) => `<p data-fade>${esc(p)}</p>`).join("");
+    $("[data-cl-kinds]").innerHTML = [["all", "All", cs.length], ["centre", "Centres", centres.length], ["initiative", "Initiatives", inits.length]].map(([k, l, n]) => `<button type="button" data-k="${k}" aria-pressed="${k === st.kind}">${l} <span>${n}</span></button>`).join("");
+
+    const card = (c, i) => { const ph = (c.off && c.off.img) || c.img; const sum = c.off ? c.off.sum.join(" ") : "";
+      return `<li class="cl-card" data-key="${c.id}"><a href="centre.html?id=${c.id}"><span class="cl-ph">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : ""}<span class="cl-n">${String(i + 1).padStart(2, "0")}</span></span>
+        <span class="cl-k">${esc(KIND[c.kind] || "")}${c.kind === "incubator" ? "" : ` · ${c.n} page${c.n > 1 ? "s" : ""}`}</span><span class="cl-t">${esc(c.off ? c.off.name : c.name)}</span>${sum ? `<span class="cl-s">${esc(sum)}</span>` : ""}
+        <span class="cl-hit" data-hit></span><span class="cl-go">Read More${icon("arrow")}</span></a></li>`; };
+    const draw = () => {
+      const q = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      const ok = (c) => (st.kind === "all" || (st.kind === "centre" ? !!c.off : !c.off)) && q.every((w) => c.hay.includes(w));
+      const A = centres.filter(ok), B = inits.filter(ok);
+      $("[data-cl-found]").textContent = A.length + B.length === cs.length ? "" : `${A.length + B.length} of ${cs.length}`;
+      $("[data-cl-groups]").innerHTML = `${A.length ? `<h3 class="cl-gh">Centres of Excellence <span>${A.length}</span></h3><ul class="cl-grid">${A.map(card).join("")}</ul>` : ""}${B.length ? `<h3 class="cl-gh">Initiatives <span>${B.length}</span></h3><ul class="cl-grid cl-grid-i">${B.map(card).join("")}</ul>` : ""}${!A.length && !B.length ? `<p class="rl-none">Nothing matches.</p>` : ""}`;
+      if (q.length) $$("[data-hit]").forEach((h) => { const c = cs.find((x) => x.id === h.closest("[data-key]").dataset.key); const hits = c.pages.filter((p) => q.every((w) => p.t.toLowerCase().includes(w))).slice(0, 3); h.innerHTML = hits.map((p) => `<span>Page: ${esc(p.t)}</span>`).join(""); });
+      const g = J.gsap; if (g && !J.rm) g.fromTo($$(".cl-card"), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.035, ease: J.ease });
     };
-    const light = (t, c) => {
-      box.classList.toggle("lit", !!(t || c));
-      const themes = new Set(t ? [t] : c ? I.centreThemes[c] || [] : []);
-      const centres = new Set(c ? [c] : t ? I.centres.filter((x) => (I.centreThemes[x.id] || []).includes(t)).map((x) => x.id) : []);
-      $$("path", svg).forEach((p) => p.classList.toggle("on", (t && p.dataset.lt === t) || (c && p.dataset.lc === c)));
-      $$("[data-gt]", box).forEach((n) => n.classList.toggle("on", themes.has(n.dataset.gt)));
-      $$("[data-gc]", box).forEach((n) => n.classList.toggle("on", centres.has(n.dataset.gc)));
-    };
-    $$("[data-gt]", box).forEach((n) => { ["mouseenter", "focus", "click"].forEach((ev) => n.addEventListener(ev, () => light(n.dataset.gt, null))); });
-    $$("[data-gc]", box).forEach((n) => { ["mouseenter", "focus"].forEach((ev) => n.addEventListener(ev, () => light(null, n.dataset.gc))); });
-    box.addEventListener("mouseleave", () => light(null, null));
-    requestAnimationFrame(drawLines);
-    addEventListener("resize", () => requestAnimationFrame(drawLines));
-    addEventListener("load", drawLines);
-    J._drawGraph = drawLines;
+    draw();
+    $("[data-cl-kinds]").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (!b) return; st.kind = b.dataset.k; $$("[data-cl-kinds] button").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); });
+    let tm; $("[data-cl-q]").addEventListener("input", (e) => { clearTimeout(tm); tm = setTimeout(() => { st.q = e.target.value.trim(); draw(); }, 150); });
   }
 
   function intro(delay) {
-    J.defaultIntro(delay);
-    const g = J.gsap;
-    if (!g) { $("[data-graph]").classList.add("drawn"); J._drawGraph && J._drawGraph(); return; }
-    const f = $("[data-ct-feature]");
-    const tl = g.timeline({ delay: delay + 0.3, defaults: { ease: J.ease } });
-    tl.add(J.plateIn($(".cf-plate", f), { from: "aperture", dur: 1.5 }), 0)
-      .fromTo(".cf-abbr", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.2 }, 0.5)
-      .fromTo(".cf-name, .cf-dek, .cf-foot", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.08 }, 0.7);
-    J.batchIn(".cp");
-    ScrollTrigger.create({ trigger: "[data-graph]", start: "top 70%", once: true, onEnter: () => {
-      $("[data-graph]").classList.add("drawn");
-      g.to("[data-graph] path", { strokeDashoffset: 0, duration: 1.8, ease: "expo.inOut", stagger: 0.025 });
-      g.fromTo("[data-graph] .g-node", { autoAlpha: 0, x: (i, el) => (el.classList.contains("g-t") ? -20 : 20) }, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.02, ease: J.ease });
-    } });
+    const tl = J.defaultIntro(delay); const g = J.gsap; if (!g) return;
+    g.fromTo(".cl-col", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, stagger: 0.2, delay });
+    if (!J.rm) { g.to(".cl-col-0, .cl-col-2", { yPercent: -50, duration: 60, ease: "none", repeat: -1 }); g.fromTo(".cl-col-1", { yPercent: -50 }, { yPercent: 0, duration: 60, ease: "none", repeat: -1 }); }
+    return tl;
   }
   J.page(render, intro);
 })();

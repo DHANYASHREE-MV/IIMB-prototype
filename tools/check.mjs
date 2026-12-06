@@ -11,7 +11,8 @@ const ok = (name, cond, info = "") => { results.push(`${cond ? "PASS" : "FAIL"} 
 const read = (f) => readFileSync("data/" + f, "utf8");
 const ids = (src, re) => [...src.matchAll(re)].map((m) => m[1]);
 const progIds = ids(read("institute.js"), /\{ id: "([a-z0-9-]+)", short:/g);
-const centreIds = ids(read("institute.js"), /\{ id: "([a-z0-9-]+)", name: "[^"]+", abbr:/g);
+const oldCentreIds = ids(read("institute.js"), /\{ id: "([a-z0-9-]+)", name: "[^"]+", abbr:/g);
+const centreIds = ids(read("centres-index.js"), /"id":"([a-z0-9-]+)","name"/g);
 const themeIds = ids(read("institute.js"), /\{ id: "([a-z]+)", t: "[^"]+", d:/g);
 const facIds = ids(read("faculty.js"), /"id": "([a-z0-9-]+)"/g);
 const newsIds = ids(read("news.js"), /^"id": "([^"]+)"/gm);
@@ -37,7 +38,7 @@ for (const p of pages) {
 }
 
 // internal links: file exists, and id parameters point at real records
-const known = { programme: progIds, centre: centreIds, theme: themeIds, person: facIds, story: [...newsIds, ...eventIds] };
+const known = { programme: progIds, centre: [...centreIds, ...oldCentreIds], theme: themeIds, person: facIds, story: [...newsIds, ...eventIds] };
 let bad = [];
 for (const l of links) {
   const [path, query = ""] = l.split("#")[0].split("?");
@@ -118,8 +119,14 @@ await b.goto(BASE + "partnerships.html", 3000);
 await ev("document.querySelector('[data-enq] button[type=submit]').click()"); await sleep(500);
 ok("enquiry form shows validation errors", await ev("!document.getElementById('err-name').hidden && document.activeElement.id==='enq-name'"));
 
-await b.goto(BASE + "centre.html?id=csitm", 3000);
-ok("CSITM page: focus areas, upcoming events, people", await ev("document.querySelectorAll('.cn-focus li').length===12 && document.querySelectorAll('.cn-up').length===4 && document.querySelectorAll('.cn-people li').length===4"));
+await b.goto(BASE + "centres.html", 3500);
+ok("centres landing: 18 cards, 12 centres + 6 initiatives, official summaries", await ev("document.querySelectorAll('.cl-card').length===18 && document.querySelectorAll('.cl-grid:not(.cl-grid-i) .cl-card').length===12 && document.querySelectorAll('.cl-s').length===12 && document.querySelectorAll('[data-cl-ov] p').length>0"));
+await ev("const i=document.querySelector('[data-cl-q]'); i.value='mizuho'; i.dispatchEvent(new Event('input'))"); await sleep(600);
+ok("centres search narrows the list", await ev("document.querySelectorAll('.cl-card').length===1"));
+await b.goto(BASE + "centre.html?id=csitm", 4000);
+ok("centre page: a tab per official page, content shown", await ev("document.querySelectorAll('[data-cx-tabs] li').length===IIMB.centresIndex.centres.find(c=>c.id==='csitm').n && document.querySelector('.cx-prose').textContent.trim().length>200"));
+await ev("document.querySelectorAll('[data-cx-tabs] li')[1].querySelector('a,button').click()"); await sleep(1500);
+ok("centre page: switching tabs updates the URL", await ev("/[?&]p=/.test(location.search) && document.querySelector('.cx-prose').textContent.trim().length>20"));
 
 await b.goto(BASE + "about.html", 3000);
 ok("about milestones: one card per official period, and a card opens that period's full timeline", await ev("(() => { const T = IIMB.timelineOfficial, b = document.querySelectorAll('[data-tl-open]'); if (document.querySelectorAll('.tl-item').length !== T.length || !b.length) return false; b[0].click(); const n = document.querySelectorAll('[data-tl-body] .tlx-c').length; document.querySelector('[data-tl-close]').click(); return n === T[0].items.length; })()"));

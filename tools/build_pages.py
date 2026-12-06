@@ -37,8 +37,8 @@ PAGES = [
     ("partnerships", "Partnership Studio — IIM Bangalore", "How organisations work with IIMB: recruitment, executive education, research with centres, ventures, cases and giving.", "partnerships", "Business Engagement", "Partnership studio", ALL_DATA, "partnerships"),
     ("news", "News & Events — IIM Bangalore", "The living institution: stories, announcements and upcoming events at IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "news"),
     ("story", "Story — IIM Bangalore", "A story from IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "story"),
-    ("centres", "Centres — Research Communities — IIM Bangalore", "IIMB's centres of excellence, initiatives and incubator: missions, people, events and connections.", "centres", "Centres", "Research communities", ALL_DATA, "centres"),
-    ("centre", "Centre — IIM Bangalore", "A centre of excellence at IIM Bangalore.", "centres", "Centres", "Research communities", ALL_DATA, "centre"),
+    ("centres", "Centres of Excellence — IIM Bangalore", "IIMB's Centres of Excellence and initiatives, with every page of their official sites.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centres"),
+    ("centre", "Centre — IIM Bangalore", "A centre of excellence at IIM Bangalore.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centre"),
     ("campus", "Campus & Student Life — The IIMB Experience", "Student life at IIM Bangalore: clubs, festivals, facilities, films and stories from the Bannerghatta Road campus.", "campus", "Campus & Student Life", "The IIMB experience", ALL_DATA, "campus"),
     ("industry", "Recruiters & Alumni — IIM Bangalore", "For recruiters and alumni: placement calendar, programmes to hire from, alumni stories and ways to give.", "industry", "Recruiters & Alumni", "Beyond the classroom", ALL_DATA, "industry"),
     ("admissions", "Admissions 2027 — IIM Bangalore", "Admissions to every IIMB programme: eligibility, selection, the IIMB Test, dates, questions and the official application.", "admissions", "Admissions", "Admissions 2027", ALL_DATA + ["pages-index"], "admissions"),
@@ -94,7 +94,7 @@ def _dd_img(key):
 # 29 Nov 2026 (Dhanya): About and Programmes drawn like Faculty and Admissions — plain headed columns of links, no side
 # panel. About lists every page of each section in its column; Programmes lists the programmes (their sub-pages are on
 # each programme page).
-FLAT_MENUS = {"about": "pages", "programmes": "links", "research": "links"}
+FLAT_MENUS = {"about": "pages", "programmes": "links", "research": "links", "centres": "links"}
 
 
 def dropdown_flat(key, label):

@@ -480,3 +480,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Hub: canvas "ideas network" hero with search across all items, figures band, three ways in for research students, official intro, seminars, events timeline, workshops + testimonial films, stories, R&P Links tiles with year sparklines, videos, partnerships, annual-report shelf, contact.
 - Sub-pages: one template, 9 lists (journal, working-papers, cases, internal, external, books, reports, stories, videos): sticky tabs, year chart that filters, search with highlight, area/status/year filters, abstracts in place, copy citation, load more. Project years = year initiated (status line).
 - Research dropdown menu added (tools/menus.py RESEARCH, flat "links"). Styles: src/css/zz-rx6.css. Tests updated: 116/116.
+
+## 6 Dec 2026 — Centres of Excellence rebuilt from iimb.ac.in
+- tools/centres_dec06.py crawls the 12 centres + 6 initiatives listed on iimb.ac.in/centres-of-excellence (277 official pages, verbatim, sanitised; repeated menu/footer blocks dropped) -> data/centres/<id>.js (IIMB.centrePages) and data/centres-index.js (IIMB.centresIndex: official overview + per-centre page list and photos). NSRCEL: its nsrcel.org main page only, with a link out. Raw HTML cached in research/scrape-centres/raw (ignored).
+- centres.html: drifting photo mosaic hero with count-up figures, official overview, Centres/Initiatives filter, search across centre names and all their page titles; cards carry the official summary and photo.
+- centre.html?id=X&p=slug: photo hero that cross-fades, sticky tab per official page, on-this-page index + documents + pages sidebar, galleries with lightbox (logos fit, not cropped), embeds, tables; tabs update the URL; "Other Centres" rail. Duplicate official titles fall back to the page address name.
+- Centres dropdown menu matches the official menu (tools/menus.py CENTRES). Styles: src/css/zz-cx6.css. Tests updated: 121/121.
