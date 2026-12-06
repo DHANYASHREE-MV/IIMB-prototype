@@ -447,3 +447,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   text, its photograph up to 26rem wide, uncropped), all cream; column balancing dropped (it squashed the photo wall
   into strips via an old 170px grid row and left empty stretched cards). Photo wall = plain masonry at natural
   proportions. All 14 periods: every milestone shown, no squashed photos, no overflow, desktop + phone. Pushed 6 Dec.
+- 6 Dec (later): timeline periods = all milestones as text rows on top (date | text | sub-points, nothing else in
+  the row), then every photograph of the period below in a justified gallery (.tg: rows fill the width, photos
+  whole, aspect from the file), each named underneath: milestone photos with their date + milestone text, the
+  timeline's other photos, then the IIMB Archives albums. Doc re-checked: all 130 entries + 7 sub-points present.
+  Pushed 6 Dec.

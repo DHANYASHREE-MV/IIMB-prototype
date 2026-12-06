@@ -544,3 +544,17 @@ button.tl-img img { object-fit: contain; }
 .tlx-wall figure, .tlx-wall .w0, .tlx-wall .w4 { break-inside: avoid; margin: 0 0 8px !important; height: auto; aspect-ratio: auto !important; grid-column: auto; grid-row: auto; }
 .tlx-wall img { width: 100%; height: auto !important; object-fit: contain; }
 .tlx-wall.n1 { columns: 1; } .tlx-wall.n2 { columns: 2; }
+
+/* 6 Dec (later): text rows on top (no photographs inside rows), photographs below in justified rows, each named */
+.tlx-c, .tlx-c.has-ph { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 760px) { .tlx-c { grid-template-columns: 13rem minmax(0, 1fr) !important; } }
+.tlx-more { margin-top: 2rem; }
+.tg { display: flex; flex-wrap: wrap; gap: 10px; }
+.tg::after { content: ""; flex: 9999 1 0; }
+.tg-i { margin: 0; flex: var(--r) 1 calc(var(--r) * 230px); min-width: 0; display: flex; flex-direction: column; background: var(--cream); }
+@media (max-width: 599px) { .tg-i { flex-basis: calc(var(--r) * 150px); } }
+.tg-img { aspect-ratio: var(--r); background: var(--cream-2); overflow: hidden; }
+.tg-img img { display: block; width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.tg-i figcaption { display: grid; gap: .2rem; padding: .6rem .7rem .7rem; font: 500 .84rem/1.35 var(--f-sans); color: var(--ink); border-top: 3px solid var(--red); flex: 1; }
+.tg-i figcaption b { font: 650 .72rem/1.2 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+.tg::after { flex: 2 1 0; }

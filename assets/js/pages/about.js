@@ -100,14 +100,23 @@
       "2026": [["Donor Reception 2026: Profs. Indira Rajaraman, Shyamal Roy, S. Venkatesh", ["Donor-Reception1.jpg", "Donor-Reception2.JPG", "Donor-Reception3.jpg", "Donor-Reception4.jpg", "Donor-Reception5.JPG", "Donor-Reception7.jpg", "Donor-Reception6.jpg", "Donor-Reception8.JPG"]],
         ["The Making of a Campus, reprinted in March 2026", ["making-campus-photo6.jpg", "making-campus-photo7.jpg", "making-campus-photo8.jpg", "making-campus-photo9.jpg"]]],
     };
-    const ms = (e, it) => `<li class="tlx-c${it.ph ? " has-ph" : ""}">${it.ph ? `<div class="tlx-ph">${it.ph.map((ph) => `<img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="Archive photograph: ${esc(it.t)}" loading="lazy" decoding="async">`).join("")}</div>` : ""}<div class="tlx-tx">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t${it.t.length > 120 ? " long" : ""}">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`;
+    /* a period: every milestone as a text row (date, text, sub-points), as in the timeline document; then all of the
+       period's photographs, each named below: a milestone's own photograph by its date and text, the timeline's other
+       photographs, then the IIMB Archives albums. The photographs sit in justified rows: each row fills the width,
+       every photograph whole, none cropped. */
+    const ms = (it) => `<li class="tlx-c"><div class="tlx-tx">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`;
     const era = (e) => {
       const alb = ALB[e.era] || [];
-      const pics = e.photos.map((ph) => ({ src: ph.src, cap: "From the IIMB timeline" })).concat(...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, cap }))));
+      const short = (t) => (t.length > 150 ? t.slice(0, t.lastIndexOf(" ", 147)) + "…" : t);
+      const pics = [].concat(
+        ...e.items.map((it) => (it.ph || []).map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: it.d, cap: short(it.t) }))),
+        e.photos.map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })),
+        ...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, w: 800, h: 500, d: "", cap }))));
+      const fig = (x) => { const r = (x.w / x.h).toFixed(3); return `<figure class="tg-i" style="--r:${r}"><div class="tg-img"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async" onload="this.closest('.tg-i').style.setProperty('--r',(this.naturalWidth/this.naturalHeight).toFixed(3))"></div><figcaption>${x.d ? `<b>${esc(x.d)}</b>` : ""}<span>${esc(x.cap)}</span></figcaption></figure>`; };
       return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3></header>
-      <ol class="tlx">${e.items.map((it) => ms(e, it)).join("")}</ol>
-      ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tlx-wall${pics.length < 3 ? " few n" + pics.length : ""}">${pics.map((x, k) => `<figure class="w${k % 7}"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><figcaption>${esc(x.cap)}</figcaption></figure>`).join("")}</div>
-        ${alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : ""}</section>` : ""}`;
+      <ol class="tlx">${e.items.map(ms).join("")}</ol>
+      ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tg">${pics.map(fig).join("")}</div>
+        ${alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a> and the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a>.</p>`}</section>` : ""}`;
     };
     /* even columns, no empty space: each item goes to the shortest column (measured at the column's width); with
        stretch, the last card of every column grows so all columns end level */
