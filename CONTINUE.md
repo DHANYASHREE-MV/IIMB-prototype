@@ -466,3 +466,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   pd-cards, news, achievements, related, admission steps) stay left-aligned to avoid gaps; phones left-aligned.
   Programme sub-pages were already justified (.pg-polx). check.mjs: 107/107 (two runs had one unrelated page time out).
   Pushed 6 Dec.
+
+## Dec 6 — Programme pages: even text and no empty spaces
+- Body text under every heading on programme pages and programmes.html is one size (17px Inter, 1.7 line height), justified, including the first overview paragraph, quotes, admission steps and achievement lists.
+- Empty "Programme details" box removed when a programme has no official sub-pages (programme.js); Admissions then takes the full row.
+- Section intros (.pd-dek), Design/structure blocks (.pd-blocks dd), the programmes finder foot note and intro now run full width (zz-pg30.css).
+- Short fact values (degree, duration etc.) are left-aligned so justification does not stretch them; text-wrap: pretty to avoid lone words.
+- Tests: 106/107 (centre.html?id=cpp timed out in the run; renders fine on its own).

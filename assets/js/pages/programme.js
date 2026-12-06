@@ -170,7 +170,7 @@
     const subp = J.$$("#dd-programmes [data-dd-sub]").find((a) => a.getAttribute("href").endsWith("=" + p.id));
     const pages = subp ? J.$$(`#${subp.dataset.ddSub} li a`).slice(1) : [];
     const link = (t, h, x) => `<li><a href="${esc(h)}"${x ? ' class="ext"' : ""}>${esc(t)}</a></li>`;
-    $("[data-pd-pages]").innerHTML = `<div class="pdp-grp"><p class="pdp-h">Programme details</p><ul>${pages.map((a) => link(a.textContent.replace(" (official site)", "").trim(), a.getAttribute("href"), a.classList.contains("ext"))).join("")}</ul></div>
+    $("[data-pd-pages]").innerHTML = `${pages.length ? `<div class="pdp-grp"><p class="pdp-h">Programme details</p><ul>${pages.map((a) => link(a.textContent.replace(" (official site)", "").trim(), a.getAttribute("href"), a.classList.contains("ext"))).join("")}</ul></div>` : ""}
       <div class="pdp-grp pdp-adm"><p class="pdp-h">Admissions</p><ul>${link(`${p.short} admissions 2027`, J.admPage(p.id), /^https?:/.test(J.admPage(p.id)))}${link("Who can apply and how", "#admissions")}${link("Admissions calendar", "admissions.html#dates")}${link("All admissions", "admissions.html")}</ul></div>`;
     $("[data-pager-top]").innerHTML = `<a href="programmes.html#degrees" class="pgt-all">All programmes</a><span class="pgt-sep" aria-hidden="true">·</span>${(() => { const all = I.programmes, i = all.findIndex((x) => x.id === p.id), n = all[(i + 1) % all.length]; return `<a href="${u.prog(n.id)}" class="pgt-next">Next: ${esc(n.short)} ${icon("arrow")}</a>`; })()}`;
     const tabs = $$(".vx-tabs [role=tab]");

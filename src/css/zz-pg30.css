@@ -867,3 +867,20 @@ body[data-page="programmes"] main :is(.dg-card, .prog-row, .pr-more-in) :is(p, l
 body[data-page="programmes"] main .dg-card p { text-align: left; }
 /* narrow cards (about 240px) read better left-aligned: justification there leaves wide gaps */
 :is(body[data-page="programme"], body[data-page="programmes"]) main :is(.dg-card, .dg-card *, .pd-cards li, .pd-cards li *, .pd-news li, .pd-news li *, .pd-ach li, .pd-ach li *, .rel-list li, .rel-list li *, .adm-step, .adm-step *) { text-align: left; }
+/* 6 Dec (later): one size for body text under headings on the programme pages and the Programmes page (17px, the
+   size most of it already uses), justified; the admission steps are wide enough to justify too */
+body[data-page="programme"] main :is(.pd-p, .pd-p:first-child, .pdc-quote p, .pdc-bio p, .vx-q blockquote p, .pd-ach li, .adm-steps li, .pd-accr p, .po p, .po li, .po-q blockquote p, .po-cards p),
+body[data-page="programmes"] main :is(.adm-step p, .pr-line, .pr-elig, .pr-sum) { font-size: 1.0625rem !important; line-height: 1.7 !important; font-family: var(--f-sans) !important; font-weight: 400; }
+:is(body[data-page="programme"], body[data-page="programmes"]) main :is(.adm-step, .adm-step *, .adm-steps li, .pd-ach li, .rel-list li) { text-align: justify; }
+:is(body[data-page="programme"], body[data-page="programmes"]) main .pdc-quote::before { font-size: 3.6rem; }
+@media (max-width: 599px) { :is(body[data-page="programme"], body[data-page="programmes"]) main :is(.adm-step, .adm-step *, .adm-steps li, .pd-ach li) { text-align: left; } }
+
+/* Dec 6: fill the gaps on programme pages. No empty "Programme details" box (Admissions takes the row), section
+   intros and side notes run the full width, and short fact values are not stretched by justification. */
+.pd-pages:not(:has(> .pdp-grp:not(.pdp-adm))) { grid-template-columns: 1fr !important; }
+.pd-pages:not(:has(> .pdp-grp:not(.pdp-adm))) .pdp-adm { padding-left: 0; border-left: 0; }
+body[data-page="programme"] main :is(.pd-dek, .pd-blocks dd, .pd-body > p, .pd-body > dl) { max-width: none !important; }
+body[data-page="programme"] .pd-wide .pd-h { grid-template-columns: 1fr !important; }
+body[data-page="programmes"] main :is(.ps-foot, .wrap > .dek) { max-width: none !important; }
+:is(body[data-page="programme"], body[data-page="programmes"]) main :is(.pf-kv dd, .prog-degree, .prog-facts dd, .pr-facts dd) { text-align: left !important; }
+:is(body[data-page="programme"], body[data-page="programmes"]) main :is(p, li, dd, blockquote) { hyphens: manual; text-wrap: pretty; }
