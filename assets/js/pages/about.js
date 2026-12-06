@@ -63,7 +63,7 @@
       const L = e.lead != null ? e.items[e.lead] : e.items[0];
       const key = HERO[e.era] && J.photo(HERO[e.era]) ? HERO[e.era] : null;
       // every period card carries a photograph of its own; the three periods the timeline has none for take one from the IIMB Archives albums
-      const COVER = { "1985-1991": "banneratta-15.png", "1991-1997": "banneratta-18.png", "2017-2020": "banneratta-5.png" };
+      const COVER = { "1985-1991": "banneratta-15.png", "1991-1997": "banneratta-18.png" };
       const ph = e.lead != null && L.ph ? L.ph[0] : COVER[e.era] ? { src: "https://www.iimb.ac.in/archives/images/photo/" + COVER[e.era], w: 800, h: 500 } : null;
       const open = `data-tl-open="${i}" aria-label="Open the detailed timeline, ${esc(e.era)}"`;
       return `<li class="tl-item${key || ph ? " has-img" : " no-img"}" data-i="${i}">
@@ -94,8 +94,7 @@
       "1991-1997": [["The Bannerghatta Road campus under construction", ["banneratta-19.png", "banneratta-20.png", "banneratta-5.jpg"]]],
       "1997-2002": [["The Bannerghatta Road campus, 2000s", ["banneratta-6.png", "banneratta-7.png"]]],
       "2002-2007": [["The Bannerghatta Road campus, 2000s", ["banneratta-8.png", "banneratta-9.png"]]],
-      "2007-2013": [["The Bannerghatta Road campus, 2000s", ["banneratta-10.png"]]],
-      "2017-2020": [["Dr. B.V. Doshi, the campus's architect, on campus in 2019", ["banneratta-5.png"]]],
+      "2007-2013": [["The Bannerghatta Road campus, 2000s", ["banneratta-10.png"]], ["The Bannerghatta Road campus (The Making of a Campus: IIM Bangalore)", ["making-campus-photo10.jpg", "making-campus-photo11.jpg", "making-campus-photo12.jpg", "making-campus-photo13.jpg"]]],
       "2022-23": [["The Making of a Campus: IIM Bangalore, the Golden Jubilee book", ["making-campus-photo1.jpg", "making-campus-photo2.jpg", "making-campus-photo3.jpg", "making-campus-photo5.jpg"]]],
       "2026": [["Donor Reception 2026: Profs. Indira Rajaraman, Shyamal Roy, S. Venkatesh", ["Donor-Reception1.jpg", "Donor-Reception2.JPG", "Donor-Reception3.jpg", "Donor-Reception4.jpg", "Donor-Reception5.JPG", "Donor-Reception7.jpg", "Donor-Reception6.jpg", "Donor-Reception8.JPG"]],
         ["The Making of a Campus, reprinted in March 2026", ["making-campus-photo6.jpg", "making-campus-photo7.jpg", "making-campus-photo8.jpg", "making-campus-photo9.jpg"]]],
@@ -109,10 +108,10 @@
       const alb = ALB[e.era] || [];
       const short = (t) => (t.length > 150 ? t.slice(0, t.lastIndexOf(" ", 147)) + "…" : t);
       const pics = [].concat(
-        ...e.items.map((it) => (it.ph || []).map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: it.d, cap: short(it.t) }))),
+        ...e.items.map((it) => (it.ph || []).map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: it.d, cap: short(it.t), note: ph.note }))),
         e.photos.map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })),
         ...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, w: 800, h: 500, d: "", cap }))));
-      const fig = (x) => { const r = (x.w / x.h).toFixed(3); return `<figure class="tg-i" style="--r:${r}"><div class="tg-img"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async" onload="this.closest('.tg-i').style.setProperty('--r',(this.naturalWidth/this.naturalHeight).toFixed(3))"></div><figcaption>${x.d ? `<b>${esc(x.d)}</b>` : ""}<span>${esc(x.cap)}</span></figcaption></figure>`; };
+      const fig = (x) => { const r = (x.w / x.h).toFixed(3); return `<figure class="tg-i" style="--r:${r}"><div class="tg-img"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async" onload="this.closest('.tg-i').style.setProperty('--r',(this.naturalWidth/this.naturalHeight).toFixed(3))"></div><figcaption>${x.d ? `<b>${esc(x.d)}</b>` : ""}<span>${esc(x.cap)}</span>${x.note ? `<i>${esc(x.note)}</i>` : ""}</figcaption></figure>`; };
       return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3></header>
       <ol class="tlx">${e.items.map(ms).join("")}</ol>
       ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tg">${pics.map(fig).join("")}</div>
@@ -134,10 +133,24 @@
       if (stretch) L.classList.add("bal-stretch");
     };
     let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (dlg.open) { const t = $("[data-tl-body]").scrollTop; showEra(cur); $("[data-tl-body]").scrollTop = t; } }, 250); });
+    /* justified photo rows: each row's photographs share one height and fill the width exactly; a last row that
+       would be a lone or oversized photograph joins the row above, so no photograph is stretched past its own size */
+    const justify = (G) => {
+      if (!G) return;
+      const W = G.clientWidth, gap = 10, H = W < 600 ? 170 : 250, items = [...G.children];
+      if (!W || !items.length) return;
+      const rows = []; let row = [], sum = 0;
+      items.forEach((it) => { const r = parseFloat(getComputedStyle(it).getPropertyValue("--r")) || 1.5; row.push([it, r]); sum += r; if (sum * H + gap * (row.length - 1) >= W) { rows.push(row); row = []; sum = 0; } });
+      if (row.length) { const s = row.reduce((a, [, r]) => a + r, 0), h = (W - gap * (row.length - 1)) / s; if (rows.length && (row.length === 1 || h > H * 1.5)) rows[rows.length - 1].push(...row); else rows.push(row); }
+      rows.forEach((rw) => { const s = rw.reduce((a, [, r]) => a + r, 0), h = (W - gap * (rw.length - 1)) / s; let used = 0;
+        rw.forEach(([it, r], k) => { const w = k === rw.length - 1 ? W - gap * (rw.length - 1) - used - 1 : Math.floor(r * h); used += w; it.style.flex = "none"; it.style.width = w + "px"; }); });
+    };
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
-      // rows, as in the timeline document: no columns to balance
+      // rows, as in the timeline document; the photographs below laid out in justified rows
+      const G = $(".tg", dlg); justify(G);
+      if (G) $$("img", G).forEach((im) => im.addEventListener("load", () => { clearTimeout(G._j); G._j = setTimeout(() => justify(G), 120); }));
       $("[data-tl-body]").scrollTop = 0;
       $("[data-tl-prev]").setAttribute("aria-label", `Previous period: ${TL[(cur - 1 + TL.length) % TL.length].era}`);
       $("[data-tl-next]").setAttribute("aria-label", `Next period: ${TL[(cur + 1) % TL.length].era}`);

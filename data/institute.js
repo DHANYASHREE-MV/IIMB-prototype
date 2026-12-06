@@ -722,6 +722,12 @@ IIMB.timelineOfficial = [
             "src": "assets/img/about/tl/tl-p03-2.jpg",
             "w": 640,
             "h": 363
+          },
+          {
+            "src": "assets/img/hr-epgp-batch-1000.jpg",
+            "w": 1000,
+            "h": 650,
+            "note": "Photograph: an EPGP cohort today, IIMB"
           }
         ]
       },
@@ -768,7 +774,27 @@ IIMB.timelineOfficial = [
       },
       {
         "d": "2014-15",
-        "t": "IIMB appointed as mentor for IIM Visakhapatnam"
+        "t": "IIMB appointed as mentor for IIM Visakhapatnam",
+        "ph": [
+          {
+            "src": "https://www.iimb.ac.in/sites/default/files/2018-08/02.jpg",
+            "w": 650,
+            "h": 433,
+            "note": "Photograph: the launch of IIM Visakhapatnam, from the IIMB photo gallery"
+          },
+          {
+            "src": "https://www.iimb.ac.in/sites/default/files/2018-08/03_1.jpg",
+            "w": 650,
+            "h": 433,
+            "note": "Photograph: the launch of IIM Visakhapatnam, from the IIMB photo gallery"
+          },
+          {
+            "src": "https://www.iimb.ac.in/sites/default/files/2018-08/04.jpg",
+            "w": 650,
+            "h": 433,
+            "note": "Photograph: the launch of IIM Visakhapatnam, from the IIMB photo gallery"
+          }
+        ]
       },
       {
         "d": "2015",
@@ -815,7 +841,15 @@ IIMB.timelineOfficial = [
       },
       {
         "d": "2017-2018",
-        "t": "N S Ramaswamy Pre-doctoral Fellowship Programme launched"
+        "t": "N S Ramaswamy Pre-doctoral Fellowship Programme launched",
+        "ph": [
+          {
+            "src": "assets/img/hr-predoc-steps-2400.jpg",
+            "w": 2400,
+            "h": 1600,
+            "note": "Photograph: NSR Pre-doc fellows, IIMB"
+          }
+        ]
       },
       {
         "d": "January 2020",
@@ -827,25 +861,32 @@ IIMB.timelineOfficial = [
       }
     ],
     "photos": [],
-    "lead": null
+    "lead": 5
   },
   {
     "era": "2021",
     "items": [
       {
         "d": "",
-        "t": "Despite the challenges of the COVID pandemic IIMB continued with classes and activities online, and also continued to execute its social responsibility with utmost commitment.",
-        "ph": [
-          {
-            "src": "assets/img/about/tl/tl-p04-2.jpg",
-            "w": 646,
-            "h": 367
-          }
-        ]
+        "t": "Despite the challenges of the COVID pandemic IIMB continued with classes and activities online, and also continued to execute its social responsibility with utmost commitment."
       },
       {
         "d": "August 2021",
-        "t": "IIMB campus features among 'The 25 Most Significant Works of Post-War Architecture', in The New York Times Style Magazine"
+        "t": "IIMB campus features among 'The 25 Most Significant Works of Post-War Architecture', in The New York Times Style Magazine",
+        "ph": [
+          {
+            "src": "assets/img/life/gal-pergola-1600.jpg",
+            "w": 2400,
+            "h": 1473,
+            "note": "Photograph: the campus today, IIMB Photo Gallery"
+          },
+          {
+            "src": "assets/img/life/gal-courtyard-1600.jpg",
+            "w": 2400,
+            "h": 1573,
+            "note": "Photograph: the campus today, IIMB Photo Gallery"
+          }
+        ]
       },
       {
         "d": "",
@@ -853,7 +894,7 @@ IIMB.timelineOfficial = [
       }
     ],
     "photos": [],
-    "lead": 0
+    "lead": 1
   },
   {
     "era": "2022-23",
@@ -1090,9 +1131,9 @@ IIMB.timelineOfficial = [
         "t": "IIMB hosted a roundtable on Purple Economy, where leaders from diverse industries explored the intersection of accessibility and the transformative potential of disability-related products and services for the broader economy.",
         "ph": [
           {
-            "src": "assets/img/about/tl/tl-p08-3.jpg",
-            "w": 538,
-            "h": 338
+            "src": "https://www.iimb.ac.in/sites/default/files/2025-06/Group%20Photo.jpg",
+            "w": 750,
+            "h": 450
           }
         ]
       },
@@ -1140,9 +1181,9 @@ IIMB.timelineOfficial = [
         "t": "India's first PEVC Centre of Excellence – the Tony James Centre for Private Equity and Venture Capital – established through a visionary philanthropic initiative by PGP 1994 Mathew Cyriac, was unveiled at IIMB.",
         "ph": [
           {
-            "src": "assets/img/about/tl/tl-p09-2.jpg",
-            "w": 538,
-            "h": 338
+            "src": "https://www.iimb.ac.in/sites/default/files/2025-08/Lamp%203.jpg",
+            "w": 750,
+            "h": 450
           }
         ]
       },
@@ -1213,9 +1254,9 @@ IIMB.timelineOfficial = [
         "t": "NSRCEL, IIM Bangalore's innovation and entrepreneurship hub, celebrated its silver jubilee with its flagship event, SummitUp 2025, which brought together India's most prominent founders, investors and thinkers to envision the future of innovation.",
         "ph": [
           {
-            "src": "assets/img/about/tl/tl-p10-4.jpg",
-            "w": 538,
-            "h": 296
+            "src": "https://www.iimb.ac.in/sites/default/files/inline-images/Prof.%20U%20Dinesh%20Kumar_4.jpg",
+            "w": 1500,
+            "h": 1000
           }
         ]
       },
@@ -1224,9 +1265,9 @@ IIMB.timelineOfficial = [
         "t": "IIM Bangalore and Protean eGov Technologies Ltd. released the inaugural 'State of DPI in India' report, marking the beginning of an annual effort to document the evolution of DPI across key sectors in India.",
         "ph": [
           {
-            "src": "assets/img/about/tl/tl-p10-3.jpg",
-            "w": 538,
-            "h": 296
+            "src": "https://www.iimb.ac.in/sites/default/files/2025-12/DPI.png",
+            "w": 750,
+            "h": 450
           }
         ]
       }
@@ -1268,9 +1309,9 @@ IIMB.timelineOfficial = [
         "t": "Visionary leaders Mr. N. R. Narayana Murthy, Founder of Infosys and Catamaran, and Mr. Aditya Puri, Senior Advisor of Carlyle Asia and former CEO & MD of HDFC Bank, offered a roadmap on creating and shaping enduring organizations during a fireside chat at IIMB.",
         "ph": [
           {
-            "src": "assets/img/about/tl/tl-p11-1.jpg",
-            "w": 538,
-            "h": 340
+            "src": "https://www.iimb.ac.in/sites/default/files/inline-images/Fireside%20chat.jpg",
+            "w": 1500,
+            "h": 999
           }
         ]
       },
@@ -1325,9 +1366,9 @@ IIMB.timelineOfficial = [
         "t": "NSRCEL, in collaboration with the German Indian Innovation Corridor (GIIC), hosted the German Indian Mobility Summit aimed at accelerating cross-border collaboration in next-generation mobility.",
         "ph": [
           {
-            "src": "assets/img/about/tl/tl-p11-4.jpg",
-            "w": 538,
-            "h": 339
+            "src": "https://www.iimb.ac.in/sites/default/files/2026-05/DSC07762%20copy.jpg",
+            "w": 750,
+            "h": 450
           }
         ]
       },

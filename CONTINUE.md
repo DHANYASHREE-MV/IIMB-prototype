@@ -452,3 +452,12 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   whole, aspect from the file), each named underneath: milestone photos with their date + milestone text, the
   timeline's other photos, then the IIMB Archives albums. Doc re-checked: all 130 entries + 7 sub-points present.
   Pushed 6 Dec.
+- 6 Dec (photos): timeline photo rows now justified by script (about.js justify(): each row fills the width exactly;
+  a lone/oversized last photo joins the row above, so nothing is stretched; 100% fill in all 14 periods). Sharper
+  originals from iimb.ac.in news found by image matching and checked by eye (hotlinked): 2 Jun 2025 Purple Economy,
+  6 Aug 2025 Tony James Centre, 21 Nov 2025 SummitUp (1500px), 4 Dec 2025 State of DPI, 30 Jan 2026 fireside chat
+  (1500px), 26 May 2026 German Indian Mobility Summit. 2021: COVID photo replaced by two official campus photos
+  (Aug 2021 NYT milestone). 2017-2020: Doshi photo replaced by NSR Pre-doc fellows (2017-18 milestone). 2007-2013:
+  + EPGP cohort photo (Apr 2009) + 4 Making-of-a-Campus photos. 2014-2016: + 3 photos of the IIM Visakhapatnam
+  launch (2014-15 milestone). Photo notes ("Photograph: ... today") say when a photo is not from the year itself.
+  Pushed 6 Dec.
