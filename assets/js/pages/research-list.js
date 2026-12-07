@@ -71,21 +71,23 @@
     const count = (f) => { const m = {}; xs.forEach((x) => [].concat(f(x)).filter(Boolean).forEach((k) => (m[k] = (m[k] || 0) + 1))); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
     const newest = ALL.slice().sort((a, b) => (b.y || 0) - (a.y || 0) || a.i - b.i).map((o) => o.x);
     const H = {
-      /* the journals IIMB faculty publish in, ranked like a masthead index */
-      journal: () => { const j = count((x) => x.journal).slice(0, 6);
-        return `<p class="rl-ah">Published in</p><ol class="rl-a-jn">${j.map(([k, n], i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="rl-a-jt">${esc(k)}</span><span class="num">${n}</span></li>`).join("")}</ol>`; },
-      /* the latest paper as a title page */
-      "working-papers": () => { const x = newest[0];
-        return `<a class="rl-a-wp" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="rl-a-wpno"><small>Working Paper No.</small><b class="num">${esc(x.no)}</b></span><span class="rl-a-wpt">${esc(x.t)}</span><span class="rl-a-wpa">${esc(x.au)}</span><span class="rl-a-wpy">${esc(x.y || "")} · Indian Institute of Management Bangalore</span></a>`; },
+      /* the newest three articles as a fanned deck of pages: journal, title, authors; the cover at its own small size */
+      journal: () => `<p class="rl-ah">Newest publications</p><ol class="rl-a-deck">${newest.slice(0, 3).map((x, i) => `<li${i ? ' aria-hidden="true"' : ""}><a href="${esc(x.u)}" target="_blank" rel="noopener"${i ? ' tabindex="-1"' : ""}>${x.cover ? `<img src="${esc(x.cover)}" alt="">` : ""}<span class="rl-a-dk"><small>${esc(x.journal || "")}</small><b>${esc(x.t)}</b><em>${esc(x.au || "")}</em></span></a></li>`).join("")}</ol>`,
+      /* the ten newest papers rolling past, by number */
+      "working-papers": () => { const r = newest.slice(0, 10), row = r.map((x) => `<li><span class="num">No. ${esc(x.no)}</span><span>${esc(x.t)}</span></li>`).join("");
+        return `<p class="rl-ah">Newest papers</p><div class="rl-a-roll"><ol>${row}</ol><ol aria-hidden="true">${row}</ol></div>`; },
+      /* the areas the projects cover, as a ring */
+      internal: () => { const a = count(X.areasOf), top = a.slice(0, 6), rest = a.slice(6).reduce((s, [, n]) => s + n, 0), parts = rest ? [...top, ["Other areas", rest]] : top;
+        const tot = parts.reduce((s, [, n]) => s + n, 0), C = 2 * Math.PI * 42; let off = 0;
+        const arcs = parts.map(([, n], i) => { const len = (n / tot) * C, s = `<circle r="42" cx="50" cy="50" class="rl-a-arc rl-a-c${i}" stroke-dasharray="${(len - 0.8).toFixed(2)} ${(C - len + 0.8).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"></circle>`; off += len; return s; }).join("");
+        return `<p class="rl-ah">Projects by research area</p><div class="rl-a-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-90 50 50)">${arcs}</g></svg><span class="rl-a-ringc"><b class="num">${xs.length}</b><small>projects</small></span></div><ul class="rl-a-key">${parts.map(([k, n], i) => `<li><i class="rl-a-c${i}"></i><span>${esc(k)}</span><b class="num">${n}</b></li>`).join("")}</ul>`; },
+      /* every external project, numbered, under its sponsor */
+      external: () => `<p class="rl-ah">${esc(count((x) => x.sponsor).map(([k]) => k).join(" · "))}</p><ol class="rl-a-steps">${xs.map((x, i) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener"><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="rl-a-stt">${esc(x.t)}</span><span class="rl-a-sta">${esc(x.team || "")}</span></a></li>`).join("")}</ol>`,
+      /* the four newest videos, each one playable on YouTube */
+      videos: () => `<p class="rl-ah">Newest videos</p><ul class="rl-a-vids">${xs.slice(0, 4).map((v) => `<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="rl-a-vim"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt=""><span class="rl-a-play">${ico("play")}</span></span><span class="rl-a-vt">${esc(v.t)}</span></a></li>`).join("")}</ul>`,
       /* where the cases are published */
       cases: () => { const p = count((x) => "IIMB-" + (x.pub || "HBP")), tot = xs.length, nm = { "IIMB-HBP": "Harvard Business Publishing", "IIMB-IVEY": "Ivey Publishing" };
         return `<p class="rl-ah">Published through</p><div class="rl-a-cs">${p.map(([k, n]) => `<div><b class="num">${n}</b><span>${esc(k)}</span><small>${esc(nm[k] || "")}</small></div>`).join("")}</div><div class="rl-a-csbar">${p.map(([k, n]) => `<i style="flex:${n}" title="${esc(k)}: ${n}"></i>`).join("")}</div><p class="rl-a-note">${tot} cases in all</p>`; },
-      /* the areas the projects cover, sized by how many */
-      internal: () => { const a = count(X.areasOf), mx = a[0][1];
-        return `<p class="rl-ah">Research areas</p><p class="rl-a-cloud">${a.map(([k, n]) => `<span style="--w:${(0.85 + (n / mx) * 0.9).toFixed(2)}">${esc(k)} <b class="num">${n}</b></span>`).join("")}</p>`; },
-      /* who sponsors the work */
-      external: () => { const s = count((x) => x.sponsor);
-        return `<p class="rl-ah">Sponsored by</p>${s.map(([k, n]) => `<div class="rl-a-sp"><span class="rl-a-spt">${esc(k)}</span><span class="rl-a-spn"><b class="num">${n}</b> ${n === 1 ? "project" : "projects"} · ${esc(count(X.areasOf).map(([a]) => a).join(", "))}</span></div>`).join("")}`; },
       /* a shelf of the newest books, their titles on the spines */
       books: () => `<p class="rl-ah">On the shelf</p><div class="rl-a-shelf">${newest.slice(0, 14).map((x, i) => `<span class="rl-a-sp${i % 4}" style="--h:${78 + ((x.t.length * 7) % 22)}%" title="${esc(x.t)}"><span>${esc(x.t)}</span></span>`).join("")}</div>`,
       /* every year of the report, each one opening its PDF */
@@ -94,9 +96,6 @@
       /* the faculty behind the newest articles */
       stories: () => { const p = xs.filter((x) => x.img).slice(0, 12);
         return `<p class="rl-ah">The authors</p><ul class="rl-a-faces">${p.map((x) => `<li title="${esc(X.story(x).by || x.alt || "")}"><img src="${esc(x.img)}" alt="" loading="eager"></li>`).join("")}</ul>`; },
-      /* the newest video, full size */
-      videos: () => { const v = xs[0];
-        return `<a class="rl-a-vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="rl-a-vidim"><img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="rl-a-play">${ico("play")}</span></span><span class="rl-a-vidt"><small>Latest video</small>${esc(v.t)}</span></a>`; },
     };
     if (!H[c.id]) return;
     el.hidden = false; el.classList.add(`is-${c.id}`);
@@ -204,7 +203,9 @@
     g.fromTo(".rh-net", { autoAlpha: 0 }, { autoAlpha: 1, duration: 2, delay });
     const nEl = $("[data-rl-n]"); if (nEl) J.countUp(nEl, null);
     g.fromTo(".rl-art", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: J.ease, delay: delay + 0.3 });
-    g.fromTo(".rl-a-jn li, .rl-a-cs > div, .rl-a-cloud span, .rl-a-sp, .rl-a-shelf > span, .rl-a-yrs a, .rl-a-faces li", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.04, ease: J.ease, delay: delay + 0.45, clearProps: "transform,opacity,visibility" });
+    g.fromTo(".rl-a-cs > div, .rl-a-shelf > span, .rl-a-yrs a, .rl-a-faces li, .rl-a-key li, .rl-a-steps li, .rl-a-vids li", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.04, ease: J.ease, delay: delay + 0.45, clearProps: "transform,opacity,visibility" });
+    g.fromTo(".rl-a-deck li", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1.3, stagger: 0.12, ease: "expo.out", delay: delay + 0.4, clearProps: "transform,opacity,visibility" });
+    g.fromTo(".rl-a-ring svg", { autoAlpha: 0, rotate: -140, scale: 0.8 }, { autoAlpha: 1, rotate: 0, scale: 1, duration: 1.6, ease: "expo.out", delay: delay + 0.4 });
     g.fromTo(".rl-pjx-b i", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 1.1, ease: "expo.out", stagger: 0.03, scrollTrigger: { trigger: ".rl-pjx", start: "top 85%", once: true } });
     $$(".rl-pjx-figs .num").forEach((n) => J.countUp(n, null));
     g.fromTo(".rl-bar i", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "expo.out", stagger: { each: 0.012 }, delay: delay + 0.5 });

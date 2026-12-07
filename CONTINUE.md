@@ -510,3 +510,11 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Sub-page heroes (research-list.js art()), one design each: journal = ranked journals; working papers = latest paper as a title page; cases = HBP vs IVEY counts + bar; internal = area cloud; external = sponsor; books = shelf of spines; reports = year tiles linking to PDFs; stories = author portrait circles; videos = latest video (maxresdefault, falls back to hqdefault).
 - Official covers are tiny (books median 60px, journals 58-113px, reports mostly <120px; detail pages carry the same files). Covers now display at their own size or smaller: books 76px column, journal 64px, reports as row cards with a 96px cover; landing glimpse covers at natural size.
 - 125/125 tests pass. Not pushed yet.
+
+## 7 Dec 2026 (7) — new heroes for five sub-pages
+- Journal Publications: the newest three articles as a deck of cards (cover at its own size, journal, title, authors); back cards are decorative (aria-hidden).
+- Working Papers: the ten newest titles roll upward by number (pauses on hover; still under reduced motion).
+- Internal Research Projects: a ring of the top six research areas plus "Other areas", with the total in the middle and a key.
+- External Research Projects: all three projects, numbered, under the sponsor's name.
+- Research Video: the four newest videos in a 2x2 grid, each opening on YouTube.
+- Not pushed yet.
