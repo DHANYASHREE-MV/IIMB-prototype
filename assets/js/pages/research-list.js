@@ -63,13 +63,24 @@
   }
 
   /* pictures in the hero: covers or photos from the list itself, else a photo from the official R&P slider with its caption */
+  /* the hero shows the newest three entries of the list itself as a small stack of cards: what the page is about.
+     Covers and portraits stay at their own small size so they are never blown up and blurred. */
   function art() {
-    const a = X.art(c), el = $("[data-rl-art]");
-    if (!a.imgs.length) return;
-    el.hidden = false; el.classList.add(`is-${a.kind}`);
-    el.innerHTML = a.kind === "photo"
-      ? `<figure><span class="rl-art-ph"><img src="${esc(a.imgs[0])}" alt="" fetchpriority="high"></span><figcaption>${esc(a.cap)}</figcaption></figure>`
-      : `<span class="rl-art-fan">${a.imgs.map((im) => `<img src="${esc(im)}" alt="" fetchpriority="high">`).join("")}</span>`;
+    const el = $("[data-rl-art]");
+    const top = (c.id === "stories" || c.id === "videos" ? ALL.slice() : ALL.slice().sort((a, b) => (b.y || 0) - (a.y || 0) || a.i - b.i)).slice(0, 3); /* stories and videos: the official order, newest first */
+    if (!top.length) return;
+    const one = ({ x }) => {
+      const s = c.id === "stories" ? X.story(x) : null;
+      const t = s ? s.title : c.id === "reports" ? X.reportTitle(x) : x.t;
+      const by = s ? s.by : x.au || x.team || "";
+      const m = String(x.status || "").match(/Initiated in ([A-Za-z]+ \d{4})/);
+      const k = c.id === "working-papers" ? `WP No. ${x.no}` : c.id === "journal" ? x.journal : c.id === "cases" ? `IIMB-${x.pub || "HBP"}${x.y ? " · " + x.y : ""}`
+        : m ? `Initiated in ${m[1]}` : c.id === "stories" ? s.kind : c.id === "videos" ? x.grp : yearOf(x) || "";
+      const im = c.id === "videos" ? `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg` : x.cover || x.img || "";
+      return `<li class="rl-sc${im ? " has-im" : ""}${c.id === "videos" ? " is-vid" : ""}">${im ? `<img src="${esc(im)}" alt="" loading="eager">` : ""}<span class="rl-sc-tx">${k ? `<span class="rl-sc-k">${esc(k)}</span>` : ""}<span class="rl-sc-t">${esc(t)}</span>${by ? `<span class="rl-sc-a">${esc(by)}</span>` : ""}</span></li>`;
+    };
+    el.hidden = false; el.classList.add("is-stack");
+    el.innerHTML = `<p class="rl-sc-h">Latest in ${esc(c.short || c.t)}</p><ol class="rl-stack">${top.map(one).join("")}</ol>`;
   }
 
   /* research projects: where they stand and the areas they cover, counted from the official list; an area filters on click */
@@ -119,7 +130,7 @@
     $("[data-rl-n]").textContent = ALL.length;
     $("[data-rl-verb]").textContent = c.verb;
     const ys = ALL.map((o) => o.y).filter(Boolean);
-    if (ys.length > 1) $("[data-rl-range]").textContent = ` · ${Math.min(...ys)}–${Math.max(...ys)}`;
+    if (ys.length > 1 && c.id !== "stories") $("[data-rl-range]").textContent = ` · ${Math.min(...ys)}–${Math.max(...ys)}`;
     $("[data-rl-src]").innerHTML = `Source: <a href="${esc(c.src)}">${esc(c.t)}, iimb.ac.in</a>, every item and its page read ${new Date(IIMB.researchOfficial.scraped).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.`;
     /* the official page's own heading and introduction, set like the About page: heading left, introduction right */
     const intro = (IIMB.researchOfficial.intros || {})[c.id] || [];
@@ -173,7 +184,7 @@
     g.fromTo(".rh-net", { autoAlpha: 0 }, { autoAlpha: 1, duration: 2, delay });
     const nEl = $("[data-rl-n]"); if (nEl) J.countUp(nEl, null);
     g.fromTo(".rl-art", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: J.ease, delay: delay + 0.3 });
-    g.fromTo(".rl-art-fan img", { rotate: 0, xPercent: 0 }, { rotate: (i) => [-9, 0, 9][i], xPercent: (i) => [-45, 0, 45][i], duration: 1.4, ease: "expo.out", delay: delay + 0.5 });
+    g.fromTo(".rl-sc", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12, ease: J.ease, delay: delay + 0.45, clearProps: "transform,opacity,visibility" });
     g.fromTo(".rl-pjx-b i", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 1.1, ease: "expo.out", stagger: 0.03, scrollTrigger: { trigger: ".rl-pjx", start: "top 85%", once: true } });
     $$(".rl-pjx-figs .num").forEach((n) => J.countUp(n, null));
     g.fromTo(".rl-bar i", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "expo.out", stagger: { each: 0.012 }, delay: delay + 0.5 });

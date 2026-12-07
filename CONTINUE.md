@@ -499,3 +499,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Drop cap on "Research at IIMB" removed.
 - Internal/External Research Projects: overview box (ongoing/completed/areas/sponsors counts, clickable "Projects by area" bars; external shows its sponsor) and the list as register rows (year + "Initiated in <month>" + status | title + team + abstract | area chips + sponsor + links). Multi-area projects split into separate areas (X.areasOf) for filters.
 - 125/125 tests pass. Not pushed yet.
+
+## 7 Dec 2026 (5) — sharper sub-page heroes, no workshop/seminar photos on sub-pages
+- Sub-page heroes no longer blow up small covers or use the R&P slider (workshop/seminar) photos. They show "Latest in <list>": the newest three entries as a stack of cream cards (kind/number, title, authors), with the cover, portrait or video thumbnail kept small and sharp.
+- Journal Articles cards: portrait is now a 64px circle beside the article; the article leads. The hero no longer shows a year range for stories (those years came from titles).
+- The landing page's R&P Links cards still use X.art (slider photos for 4 lists). 125/125 tests pass. Not pushed yet.
