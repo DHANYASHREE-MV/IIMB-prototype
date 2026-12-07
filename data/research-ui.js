@@ -36,6 +36,20 @@ window.IIMB = window.IIMB || {};
     const m = String(x.t || "").match(/\b(19|20)\d\d\b/) || String(x.pdf || "").match(/\b(19|20)\d\d\b/);
     return m ? +m[0] : null;
   };
+  /* a project can sit in more than one area: iimb.ac.in lists them one under another */
+  const areasOf = (x) => String(x.area || "").split(/\n+/).map((a) => a.trim()).filter(Boolean);
+  /* pictures for a list, all from iimb.ac.in: covers or photos from the list itself, else a photo from the official
+     R&P photo slider (each with its official caption) */
+  const SLIDE = { "working-papers": 5, cases: 9, internal: 0, external: 12 };
+  function art(c) {
+    const xs = items(c);
+    if (c.id === "videos") return { kind: "fan", imgs: xs.slice(0, 3).map((v) => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`) };
+    if (c.id === "stories") return { kind: "fan", imgs: xs.filter((x) => x.img).slice(0, 3).map((x) => x.img) };
+    const cv = xs.filter((x) => x.cover).slice(0, 3).map((x) => x.cover);
+    if (cv.length) return { kind: "covers", imgs: cv };
+    const sl = (H().slides || [])[SLIDE[c.id]];
+    return sl ? { kind: "photo", imgs: [sl.img], cap: sl.cap } : { kind: "", imgs: [] };
+  }
   const reportTitle = (x) => x.t || (yearOf(x) ? `Research and Publications Annual Report ${yearOf(x)}` : "Research and Publications Annual Report");
   const statusOf = (p) => (/complet/i.test(p.status || p.type || "") ? "Completed" : /ongoing/i.test(p.status || p.type || "") ? "Ongoing" : (p.status || ""));
   const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return ""; } };
@@ -63,10 +77,11 @@ window.IIMB = window.IIMB || {};
       <p class="rx-acts">${btn(x.ln, "Read the article")}${btn(x.u, "On iimb.ac.in")}${citeBtn(c, x)}</p></div></article>`;
     if (c.id === "cases") return `<article class="rx-card rx-case" data-key="${k}"><p class="rx-meta"><span class="rx-yr">${esc(x.y)}</span><span>${esc(x.ln ? outName(x.ln) : x.pub === "IVEY" ? "Ivey Publishing" : "Harvard Business Publishing")}</span><span class="rx-chip">IIMB-${esc(x.pub || "HBP")}</span></p>
       <h3 class="rx-t">${x.ln ? `<a href="${esc(x.ln)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}</h3><p class="rx-au">${esc(x.au)}</p><p class="rx-acts">${citeBtn(c, x)}</p></article>`;
-    if (c.id === "internal" || c.id === "external") { const st = statusOf(x); return `<article class="rx-card rx-pj" data-key="${k}"><p class="rx-meta">${st ? `<span class="rx-st rx-st-${st.toLowerCase()}">${esc(x.status || st)}</span>` : ""}${x.area ? `<span class="rx-chip">${esc(x.area)}</span>` : ""}</p>
-      <h3 class="rx-t"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></h3>
-      <dl class="rx-dl">${x.team ? `<div><dt>Project Team</dt><dd>${esc(x.team)}</dd></div>` : ""}${x.sponsor ? `<div><dt>Sponsor</dt><dd>${esc(x.sponsor)}</dd></div>` : ""}</dl>${abs(x.ab)}
-      <p class="rx-acts">${btn(x.pdf, "PDF", "arrow-up")}${btn(x.u, "On iimb.ac.in")}</p></article>`; }
+    if (c.id === "internal" || c.id === "external") { const st = statusOf(x), y = yearOf(x), m = String(x.status || "").match(/Initiated in ([A-Za-z]+)/);
+      return `<article class="rx-card rx-pj" data-key="${k}"><div class="rx-pj-when">${y ? `<span class="rx-pj-y num">${y}</span>` : ""}${m ? `<span class="rx-pj-m">Initiated in ${esc(m[1])}</span>` : ""}${st ? `<span class="rx-st rx-st-${st.toLowerCase()}">${esc(st)}</span>` : ""}</div>
+      <div class="rx-pj-main"><h3 class="rx-t"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></h3>${x.team ? `<p class="rx-pj-k">Project Team</p><p class="rx-au">${esc(x.team)}</p>` : ""}${abs(x.ab)}</div>
+      <div class="rx-pj-side">${areasOf(x).length ? `<p class="rx-pj-k">Area</p><p class="rx-pj-areas">${areasOf(x).map((a) => `<span class="rx-chip">${esc(a)}</span>`).join("")}</p>` : ""}${x.sponsor ? `<p class="rx-pj-k">Sponsor</p><p class="rx-pj-sp">${esc(x.sponsor)}</p>` : ""}
+      <p class="rx-acts">${btn(x.pdf, "PDF", "arrow-up")}${btn(x.u, "On iimb.ac.in")}</p></div></article>`; }
     if (c.id === "books") return `<article class="rx-card rx-book" data-key="${k}"><span class="rx-bcover" data-tilt>${x.cover ? `<img src="${esc(x.cover)}" alt="Cover of ${esc(x.t)}" loading="lazy">` : `<span class="rx-bnone">${esc(x.t)}</span>`}</span><div>
       <p class="rx-meta"><span class="rx-yr">${esc(x.y)}</span>${x.recent ? `<span class="rx-chip">Recent Books Published</span>` : ""}</p><h3 class="rx-t">${esc(x.t)}</h3><p class="rx-au">${esc(x.au)}</p>${abs(x.ab, "About this book")}
       <p class="rx-acts">${btn(x.ln, "Publisher page")}${btn(x.u, "On iimb.ac.in")}</p></div></article>`;
@@ -112,5 +127,5 @@ window.IIMB = window.IIMB || {};
     return out;
   }
 
-  IIMB.rxUI = { COLS, col, items, card, wire, searchAll, yearOf, story, statusOf, esc, ico, paras, yt, reportTitle, text, outName };
+  IIMB.rxUI = { COLS, art, areasOf, col, items, card, wire, searchAll, yearOf, story, statusOf, esc, ico, paras, yt, reportTitle, text, outName };
 })();

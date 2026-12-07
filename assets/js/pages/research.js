@@ -35,14 +35,12 @@
 
     /* a glimpse of every list: its count, years, a picture from it and its newest entries; the list itself is one click on */
     const GL = ["journal", "stories", "working-papers", "cases", "books", "reports", "internal", "external", "videos"];
-    const pic = (c) => { const xs = items(c);
-      if (c.id === "videos") return xs.slice(0, 1).map((v) => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`);
-      if (c.id === "stories") return xs.filter((x) => x.img).slice(0, 1).map((x) => x.img);
-      return xs.filter((x) => x.cover).slice(0, 3).map((x) => x.cover); };
+    /* the same pictures as each list's own page: its covers, its first photo, or a photo from the official R&P slider */
     const tt = (c, x) => c.id === "stories" ? story(x).title : c.id === "reports" ? X.reportTitle(x) : x.t;
-    $("[data-rh-gl]").innerHTML = GL.map((id) => { const c = col(id), ps = pic(c), covers = c.id === "books" || c.id === "reports" || c.id === "journal";
-      return `<li class="rh-glc${ps.length ? (covers ? " is-covers" : " is-photo") : " is-type"}"><a href="${L(id)}" data-bars>
-        <span class="rh-gl-ph">${ps.length ? ps.map((im) => `<img src="${esc(im)}" alt="" loading="lazy">`).join("") : `<span class="rh-gl-big num">${n(id)}</span>`}</span>
+    $("[data-rh-gl]").innerHTML = GL.map((id) => { const c = col(id), a = X.art(c), ps = a.kind === "covers" ? a.imgs : a.imgs.slice(0, 1);
+      const cls = !ps.length ? " is-type" : a.kind === "covers" ? " is-covers" : a.kind === "photo" ? " is-photo is-slide" : " is-photo";
+      return `<li class="rh-glc${cls}"><a href="${L(id)}" data-bars>
+        <span class="rh-gl-ph">${ps.map((im) => `<img src="${esc(im)}" alt="" loading="lazy">`).join("")}${!ps.length || a.kind === "photo" ? `<span class="rh-gl-big num">${n(id)}</span>` : ""}</span>
         <span class="rh-gl-body">
           <span class="rh-gl-top"><span class="rh-gl-n num" data-count>${n(id)}</span><span class="rh-gl-t">${esc(c.t)}</span></span>
           ${spark(c)}

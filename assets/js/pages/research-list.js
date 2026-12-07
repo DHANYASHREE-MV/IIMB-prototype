@@ -37,7 +37,8 @@
     addEventListener("resize", tick); tick();
   }
 
-  const areas = uniq(ALL.map((o) => o.x.area)).sort();
+  const areas = uniq(ALL.flatMap((o) => X.areasOf(o.x))).sort();
+  const isPj = c.id === "internal" || c.id === "external";
   const stats = uniq(ALL.map((o) => (c.id === "internal" || c.id === "external") ? X.statusOf(o.x) : "")).sort();
   const groups = c.id === "videos" ? uniq(ALL.map((o) => o.x.grp)) : [];
   const pubs = c.id === "cases" ? uniq(ALL.map((o) => "IIMB-" + (o.x.pub || "HBP"))) : [];
@@ -45,7 +46,7 @@
   function filtered() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
     return ALL.filter((o) => (st.y === "all" || String(o.y) === st.y)
-      && (st.area === "all" || o.x.area === st.area || o.x.grp === st.area)
+      && (st.area === "all" || X.areasOf(o.x).includes(st.area) || o.x.grp === st.area)
       && (st.status === "all" || X.statusOf(o.x) === st.status)
       && (st.pub === "all" || "IIMB-" + (o.x.pub || "HBP") === st.pub)
       && words.every((w) => o.t.includes(w)));
@@ -59,6 +60,29 @@
     ys.forEach((y) => (cnt[y] = (cnt[y] || 0) + 1));
     const mx = Math.max(...Object.values(cnt));
     el.innerHTML = `<p class="rl-yh">${esc(c.short || c.t)} by year${c.id === "internal" || c.id === "external" ? " initiated" : ""} <span class="mute">— select a year to filter</span></p><div class="rl-bars" role="group" aria-label="Filter by year">${Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((y) => `<button type="button" class="rl-bar${String(y) === st.y ? " is-on" : ""}" data-y="${y}" aria-pressed="${String(y) === st.y}" title="${y}: ${cnt[y] || 0}"><i data-grow="y" style="height:${cnt[y] ? Math.max(6, (cnt[y] / mx) * 100) : 0}%"></i><span>${(y === lo || y === hi || (y % 5 === 0 && y - lo > 2 && hi - y > 2)) ? y : ""}</span></button>`).join("")}</div>`;
+  }
+
+  /* pictures in the hero: covers or photos from the list itself, else a photo from the official R&P slider with its caption */
+  function art() {
+    const a = X.art(c), el = $("[data-rl-art]");
+    if (!a.imgs.length) return;
+    el.hidden = false; el.classList.add(`is-${a.kind}`);
+    el.innerHTML = a.kind === "photo"
+      ? `<figure><span class="rl-art-ph"><img src="${esc(a.imgs[0])}" alt="" fetchpriority="high"></span><figcaption>${esc(a.cap)}</figcaption></figure>`
+      : `<span class="rl-art-fan">${a.imgs.map((im) => `<img src="${esc(im)}" alt="" fetchpriority="high">`).join("")}</span>`;
+  }
+
+  /* research projects: where they stand and the areas they cover, counted from the official list; an area filters on click */
+  function projects() {
+    const el = $("[data-rl-pjx]"); if (!isPj) return;
+    const by = (f) => { const m = {}; ALL.forEach((o) => f(o.x).forEach((k) => (m[k] = (m[k] || 0) + 1))); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+    const sts = by((x) => [X.statusOf(x)].filter((v) => v === "Ongoing" || v === "Completed"));
+    const ar = by(X.areasOf), sp = by((x) => [x.sponsor].filter(Boolean)), mx = ar.length ? ar[0][1] : 1;
+    const fig = (n, l) => `<li><span class="num">${n}</span><span>${esc(l)}</span></li>`;
+    el.hidden = false;
+    el.innerHTML = `<ul class="rl-pjx-figs">${sts.map(([k, n]) => fig(n, k)).join("")}${fig(ar.length, ar.length === 1 ? "Research area" : "Research areas")}${fig(sp.length, sp.length === 1 ? "Sponsor" : "Sponsors")}</ul>
+      ${ar.length > 2 ? `<div class="rl-pjx-ar"><p class="rl-yh">Projects by area <span class="mute">— select an area to filter</span></p><div class="rl-pjx-bars" role="group" aria-label="Filter by area">${ar.map(([a, n]) => `<button type="button" data-area="${esc(a)}" aria-pressed="false"><span class="rl-pjx-l">${esc(a)}</span><span class="rl-pjx-b"><i style="width:${Math.max(3, (n / mx) * 100)}%"></i></span><span class="rl-pjx-n num">${n}</span></button>`).join("")}</div></div>`
+      : `<div class="rl-pjx-ar"><p class="rl-yh">Sponsored by</p><ul class="rl-pjx-sp">${sp.map(([s, n]) => `<li><span>${esc(s)}</span><span class="num">${n}</span></li>`).join("")}</ul><p class="rl-yh">Area</p><p>${ar.map(([a]) => `<span class="rx-chip">${esc(a)}</span>`).join(" ")}</p></div>`}`;
   }
 
   function selects() {
@@ -75,6 +99,7 @@
     if (animate && J.flip) J.flip(box, draw); else draw();
     if (st.q) hilite(box, st.q);
     $("[data-rl-more]").innerHTML = F.length > st.shown ? `<button type="button" class="btn rl-morebtn" data-more>Load more <span class="mute">(${Math.min(PAGE, F.length - st.shown)} of ${F.length - st.shown} left)</span></button>` : "";
+    $$("[data-area]").forEach((b) => { const on = b.dataset.area === st.area; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
     $$(".rl-bar").forEach((b) => { const on = b.dataset.y === st.y; b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on); });
     const u = new URL(location.href); st.q ? u.searchParams.set("q", st.q) : u.searchParams.delete("q"); history.replaceState(null, "", u);
   }
@@ -102,7 +127,7 @@
     $("[data-rl-intro]").innerHTML = intro.map((p, i) => `<p class="${i ? "rl-body" : "dek"}" data-fade>${p}</p>`).join("");
     $("[data-rl-head]").hidden = !intro.length;
     $("[data-rl-q]").value = st.q;
-    years(); selects(); list(false);
+    art(); projects(); years(); selects(); list(false);
 
     const tools = $("[data-rl-tools]");
     let tm;
@@ -111,6 +136,8 @@
     tools.addEventListener("change", (e) => { const k = e.target.dataset.k; if (!k) return; st[k] = e.target.value; st.shown = PAGE; list(true); });
     $("main").addEventListener("click", (e) => {
       const b = e.target.closest("[data-y]");
+      const ab = e.target.closest("[data-area]");
+      if (ab) { st.area = st.area === ab.dataset.area ? "all" : ab.dataset.area; st.shown = PAGE; const s = $("select[data-k=area]"); if (s) s.value = st.area; list(true); return; }
       if (b) { st.y = st.y === b.dataset.y ? "all" : b.dataset.y; st.shown = PAGE; const s = $("select[data-k=y]"); if (s) s.value = st.y; list(true); return; }
       if (e.target.closest("[data-more]")) { const before = st.shown; st.shown += PAGE; list(false); reveal(before); return; }
       if (e.target.closest("[data-reset]")) { Object.assign(st, { q: "", y: "all", area: "all", status: "all", pub: "all", shown: PAGE }); $("[data-rl-q]").value = ""; selects(); list(true); }
@@ -145,6 +172,10 @@
     const tl = J.defaultIntro(delay); const g = J.gsap; if (!g) return;
     g.fromTo(".rh-net", { autoAlpha: 0 }, { autoAlpha: 1, duration: 2, delay });
     const nEl = $("[data-rl-n]"); if (nEl) J.countUp(nEl, null);
+    g.fromTo(".rl-art", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: J.ease, delay: delay + 0.3 });
+    g.fromTo(".rl-art-fan img", { rotate: 0, xPercent: 0 }, { rotate: (i) => [-9, 0, 9][i], xPercent: (i) => [-45, 0, 45][i], duration: 1.4, ease: "expo.out", delay: delay + 0.5 });
+    g.fromTo(".rl-pjx-b i", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 1.1, ease: "expo.out", stagger: 0.03, scrollTrigger: { trigger: ".rl-pjx", start: "top 85%", once: true } });
+    $$(".rl-pjx-figs .num").forEach((n) => J.countUp(n, null));
     g.fromTo(".rl-bar i", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "expo.out", stagger: { each: 0.012 }, delay: delay + 0.5 });
     g.fromTo("[data-rl-list] > *", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.045, ease: J.ease, delay: delay + 0.55, clearProps: "transform" });
     return tl;
