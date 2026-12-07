@@ -62,25 +62,45 @@
     el.innerHTML = `<p class="rl-yh">${esc(c.short || c.t)} by year${c.id === "internal" || c.id === "external" ? " initiated" : ""} <span class="mute">— select a year to filter</span></p><div class="rl-bars" role="group" aria-label="Filter by year">${Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((y) => `<button type="button" class="rl-bar${String(y) === st.y ? " is-on" : ""}" data-y="${y}" aria-pressed="${String(y) === st.y}" title="${y}: ${cnt[y] || 0}"><i data-grow="y" style="height:${cnt[y] ? Math.max(6, (cnt[y] / mx) * 100) : 0}%"></i><span>${(y === lo || y === hi || (y % 5 === 0 && y - lo > 2 && hi - y > 2)) ? y : ""}</span></button>`).join("")}</div>`;
   }
 
-  /* pictures in the hero: covers or photos from the list itself, else a photo from the official R&P slider with its caption */
-  /* the hero shows the newest three entries of the list itself as a small stack of cards: what the page is about.
-     Covers and portraits stay at their own small size so they are never blown up and blurred. */
+  /* each list gets its own hero picture, drawn from the list itself (type, numbers, spines, portraits), never an
+     enlarged low-resolution cover */
   function art() {
     const el = $("[data-rl-art]");
-    const top = (c.id === "stories" || c.id === "videos" ? ALL.slice() : ALL.slice().sort((a, b) => (b.y || 0) - (a.y || 0) || a.i - b.i)).slice(0, 3); /* stories and videos: the official order, newest first */
-    if (!top.length) return;
-    const one = ({ x }) => {
-      const s = c.id === "stories" ? X.story(x) : null;
-      const t = s ? s.title : c.id === "reports" ? X.reportTitle(x) : x.t;
-      const by = s ? s.by : x.au || x.team || "";
-      const m = String(x.status || "").match(/Initiated in ([A-Za-z]+ \d{4})/);
-      const k = c.id === "working-papers" ? `WP No. ${x.no}` : c.id === "journal" ? x.journal : c.id === "cases" ? `IIMB-${x.pub || "HBP"}${x.y ? " · " + x.y : ""}`
-        : m ? `Initiated in ${m[1]}` : c.id === "stories" ? s.kind : c.id === "videos" ? x.grp : yearOf(x) || "";
-      const im = c.id === "videos" ? `https://i.ytimg.com/vi/${x.id}/mqdefault.jpg` : x.cover || x.img || "";
-      return `<li class="rl-sc${im ? " has-im" : ""}${c.id === "videos" ? " is-vid" : ""}">${im ? `<img src="${esc(im)}" alt="" loading="eager">` : ""}<span class="rl-sc-tx">${k ? `<span class="rl-sc-k">${esc(k)}</span>` : ""}<span class="rl-sc-t">${esc(t)}</span>${by ? `<span class="rl-sc-a">${esc(by)}</span>` : ""}</span></li>`;
+    const xs = ALL.map((o) => o.x);
+    if (!xs.length) return;
+    const count = (f) => { const m = {}; xs.forEach((x) => [].concat(f(x)).filter(Boolean).forEach((k) => (m[k] = (m[k] || 0) + 1))); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+    const newest = ALL.slice().sort((a, b) => (b.y || 0) - (a.y || 0) || a.i - b.i).map((o) => o.x);
+    const H = {
+      /* the journals IIMB faculty publish in, ranked like a masthead index */
+      journal: () => { const j = count((x) => x.journal).slice(0, 6);
+        return `<p class="rl-ah">Published in</p><ol class="rl-a-jn">${j.map(([k, n], i) => `<li><span class="num">${String(i + 1).padStart(2, "0")}</span><span class="rl-a-jt">${esc(k)}</span><span class="num">${n}</span></li>`).join("")}</ol>`; },
+      /* the latest paper as a title page */
+      "working-papers": () => { const x = newest[0];
+        return `<a class="rl-a-wp" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="rl-a-wpno"><small>Working Paper No.</small><b class="num">${esc(x.no)}</b></span><span class="rl-a-wpt">${esc(x.t)}</span><span class="rl-a-wpa">${esc(x.au)}</span><span class="rl-a-wpy">${esc(x.y || "")} · Indian Institute of Management Bangalore</span></a>`; },
+      /* where the cases are published */
+      cases: () => { const p = count((x) => "IIMB-" + (x.pub || "HBP")), tot = xs.length, nm = { "IIMB-HBP": "Harvard Business Publishing", "IIMB-IVEY": "Ivey Publishing" };
+        return `<p class="rl-ah">Published through</p><div class="rl-a-cs">${p.map(([k, n]) => `<div><b class="num">${n}</b><span>${esc(k)}</span><small>${esc(nm[k] || "")}</small></div>`).join("")}</div><div class="rl-a-csbar">${p.map(([k, n]) => `<i style="flex:${n}" title="${esc(k)}: ${n}"></i>`).join("")}</div><p class="rl-a-note">${tot} cases in all</p>`; },
+      /* the areas the projects cover, sized by how many */
+      internal: () => { const a = count(X.areasOf), mx = a[0][1];
+        return `<p class="rl-ah">Research areas</p><p class="rl-a-cloud">${a.map(([k, n]) => `<span style="--w:${(0.85 + (n / mx) * 0.9).toFixed(2)}">${esc(k)} <b class="num">${n}</b></span>`).join("")}</p>`; },
+      /* who sponsors the work */
+      external: () => { const s = count((x) => x.sponsor);
+        return `<p class="rl-ah">Sponsored by</p>${s.map(([k, n]) => `<div class="rl-a-sp"><span class="rl-a-spt">${esc(k)}</span><span class="rl-a-spn"><b class="num">${n}</b> ${n === 1 ? "project" : "projects"} · ${esc(count(X.areasOf).map(([a]) => a).join(", "))}</span></div>`).join("")}`; },
+      /* a shelf of the newest books, their titles on the spines */
+      books: () => `<p class="rl-ah">On the shelf</p><div class="rl-a-shelf">${newest.slice(0, 14).map((x, i) => `<span class="rl-a-sp${i % 4}" style="--h:${78 + ((x.t.length * 7) % 22)}%" title="${esc(x.t)}"><span>${esc(x.t)}</span></span>`).join("")}</div>`,
+      /* every year of the report, each one opening its PDF */
+      reports: () => { const r = xs.slice().sort((a, b) => (yearOf(b) || 0) - (yearOf(a) || 0));
+        return `<p class="rl-ah">Every report</p><div class="rl-a-yrs">${r.map((x, i) => `<a class="${i ? "" : "is-new"}" href="${esc(x.pdf || x.u)}" target="_blank" rel="noopener"><b class="num">${esc(yearOf(x) || "")}</b>${i ? "" : "<small>Latest</small>"}</a>`).join("")}</div>`; },
+      /* the faculty behind the newest articles */
+      stories: () => { const p = xs.filter((x) => x.img).slice(0, 12);
+        return `<p class="rl-ah">The authors</p><ul class="rl-a-faces">${p.map((x) => `<li title="${esc(X.story(x).by || x.alt || "")}"><img src="${esc(x.img)}" alt="" loading="eager"></li>`).join("")}</ul>`; },
+      /* the newest video, full size */
+      videos: () => { const v = xs[0];
+        return `<a class="rl-a-vid" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="rl-a-vidim"><img src="https://i.ytimg.com/vi/${esc(v.id)}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'"><span class="rl-a-play">${ico("play")}</span></span><span class="rl-a-vidt"><small>Latest video</small>${esc(v.t)}</span></a>`; },
     };
-    el.hidden = false; el.classList.add("is-stack");
-    el.innerHTML = `<p class="rl-sc-h">Latest in ${esc(c.short || c.t)}</p><ol class="rl-stack">${top.map(one).join("")}</ol>`;
+    if (!H[c.id]) return;
+    el.hidden = false; el.classList.add(`is-${c.id}`);
+    el.innerHTML = H[c.id]();
   }
 
   /* research projects: where they stand and the areas they cover, counted from the official list; an area filters on click */
@@ -184,7 +204,7 @@
     g.fromTo(".rh-net", { autoAlpha: 0 }, { autoAlpha: 1, duration: 2, delay });
     const nEl = $("[data-rl-n]"); if (nEl) J.countUp(nEl, null);
     g.fromTo(".rl-art", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: J.ease, delay: delay + 0.3 });
-    g.fromTo(".rl-sc", { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 1.1, stagger: 0.12, ease: J.ease, delay: delay + 0.45, clearProps: "transform,opacity,visibility" });
+    g.fromTo(".rl-a-jn li, .rl-a-cs > div, .rl-a-cloud span, .rl-a-sp, .rl-a-shelf > span, .rl-a-yrs a, .rl-a-faces li", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.04, ease: J.ease, delay: delay + 0.45, clearProps: "transform,opacity,visibility" });
     g.fromTo(".rl-pjx-b i", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 1.1, ease: "expo.out", stagger: 0.03, scrollTrigger: { trigger: ".rl-pjx", start: "top 85%", once: true } });
     $$(".rl-pjx-figs .num").forEach((n) => J.countUp(n, null));
     g.fromTo(".rl-bar i", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "expo.out", stagger: { each: 0.012 }, delay: delay + 0.5 });

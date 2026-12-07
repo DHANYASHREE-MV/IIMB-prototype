@@ -203,12 +203,9 @@ RESEARCH = [
         ("Internal Research Projects", "research-list.html?id=internal"),
         ("External Research Projects", "research-list.html?id=external"),
     ]},
-    {"h": "Read, watch and attend", "links": [
+    {"h": "Read and watch", "links": [
         ("Journal Articles", "research-list.html?id=stories"),
         ("Research Video", "research-list.html?id=videos"),
-        ("IIMB Seminar Series", "research.html#seminars"),
-        ("Upcoming events", "research.html#events"),
-        ("Research Methodology Workshops", "research.html#workshops"),
     ]},
 ]
 

@@ -504,3 +504,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Sub-page heroes no longer blow up small covers or use the R&P slider (workshop/seminar) photos. They show "Latest in <list>": the newest three entries as a stack of cream cards (kind/number, title, authors), with the cover, portrait or video thumbnail kept small and sharp.
 - Journal Articles cards: portrait is now a 64px circle beside the article; the article leads. The hero no longer shows a year range for stories (those years came from titles).
 - The landing page's R&P Links cards still use X.art (slider photos for 4 lists). 125/125 tests pass. Not pushed yet.
+
+## 7 Dec 2026 (6) — a different hero per sub-page, no stretched covers
+- Research menu: removed "IIMB Seminar Series", "Upcoming events", "Research Methodology Workshops"; group renamed "Read and watch". The landing page's Upcoming events section is still there.
+- Sub-page heroes (research-list.js art()), one design each: journal = ranked journals; working papers = latest paper as a title page; cases = HBP vs IVEY counts + bar; internal = area cloud; external = sponsor; books = shelf of spines; reports = year tiles linking to PDFs; stories = author portrait circles; videos = latest video (maxresdefault, falls back to hqdefault).
+- Official covers are tiny (books median 60px, journals 58-113px, reports mostly <120px; detail pages carry the same files). Covers now display at their own size or smaller: books 76px column, journal 64px, reports as row cards with a 96px cover; landing glimpse covers at natural size.
+- 125/125 tests pass. Not pushed yet.
