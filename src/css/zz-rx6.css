@@ -343,3 +343,27 @@
 @media (prefers-reduced-motion: reduce) {
   .rh-glow, .rh-tk-run, .rx-yt-play { animation: none; }
 }
+
+/* 7 Dec 2026 — Research: no empty bands or holes. Scoped to the two Research pages. */
+body:is([data-page="research"], [data-page="research-list"]) main .section { padding-block: clamp(3.2rem, 5.5vw, 5.4rem); }
+/* odd last event spans both columns instead of leaving a hole */
+@media (min-width: 900px) { .rh-ev > .rh-evi:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* 7 collection tiles: 4 on the first row, 3 wider ones on the second, no empty cell */
+@media (min-width: 1100px) {
+  .rh-col { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .rh-col > * { grid-column: span 3; }
+  .rh-col > :nth-last-child(-n+3):nth-child(n+5) { grid-column: span 4; }
+}
+/* card and story titles run the full width of their card (no early balanced breaks) */
+body:is([data-page="research"], [data-page="research-list"]) :is(.rx-t, .rh-stc-t, .rh-vid p, .rh-pt h3, .rh-cal h3) { text-wrap: pretty; max-width: none; }
+/* the official introduction above each list, word for word, full width, same body size as the hub */
+.rl-intro { margin: 0 0 clamp(1.8rem, 3vw, 2.6rem); padding: 0 0 clamp(1.4rem, 2.5vw, 2rem); border-bottom: 1px solid var(--rule); }
+.rl-intro p { font: 400 1.0625rem/1.7 var(--f-sans); text-align: justify; hyphens: manual; margin: 0 0 1rem; max-width: none; color: var(--ink); }
+.rl-intro p:last-child { margin-bottom: 0; }
+.rl-intro a { color: var(--red); }
+@media (max-width: 640px) { .rl-intro p, .rh-about-tx p, .rh-pt-lede, .rh-ar-lede, .rx-abs-in p { text-align: left; } }
+/* books: two per row, cover beside the details */
+@media (min-width: 900px) { .rl-list.rl-books { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rl-books .rx-book { grid-template-columns: 120px minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+.rl-books .rx-book .rx-t { font-size: 1.22rem; }
+.rx-bnone { display: grid; place-items: center; aspect-ratio: 2 / 3; padding: .8rem; background: var(--burgundy); color: var(--cream-2); font: 500 .9rem/1.25 var(--f-display); text-align: center; }

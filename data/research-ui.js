@@ -61,14 +61,14 @@ window.IIMB = window.IIMB || {};
       <p class="rx-meta">${x.area ? `<span class="rx-chip">${esc(x.area)}</span>` : ""}<span>${esc(x.pub)}</span></p>
       <h3 class="rx-t"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></h3><p class="rx-au">${esc(x.au)}</p><p class="rx-jn">${esc(x.journal)}</p>${abs(x.ab)}
       <p class="rx-acts">${btn(x.ln, "Read the article")}${btn(x.u, "On iimb.ac.in")}${citeBtn(c, x)}</p></div></article>`;
-    if (c.id === "cases") return `<article class="rx-card rx-case" data-key="${k}"><p class="rx-meta"><span class="rx-yr">${esc(x.y)}</span>${x.ln ? `<span>${esc(outName(x.ln))}</span>` : ""}</p>
+    if (c.id === "cases") return `<article class="rx-card rx-case" data-key="${k}"><p class="rx-meta"><span class="rx-yr">${esc(x.y)}</span><span>${esc(x.ln ? outName(x.ln) : x.pub === "IVEY" ? "Ivey Publishing" : "Harvard Business Publishing")}</span><span class="rx-chip">IIMB-${esc(x.pub || "HBP")}</span></p>
       <h3 class="rx-t">${x.ln ? `<a href="${esc(x.ln)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}</h3><p class="rx-au">${esc(x.au)}</p><p class="rx-acts">${citeBtn(c, x)}</p></article>`;
     if (c.id === "internal" || c.id === "external") { const st = statusOf(x); return `<article class="rx-card rx-pj" data-key="${k}"><p class="rx-meta">${st ? `<span class="rx-st rx-st-${st.toLowerCase()}">${esc(x.status || st)}</span>` : ""}${x.area ? `<span class="rx-chip">${esc(x.area)}</span>` : ""}</p>
       <h3 class="rx-t"><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></h3>
       <dl class="rx-dl">${x.team ? `<div><dt>Project Team</dt><dd>${esc(x.team)}</dd></div>` : ""}${x.sponsor ? `<div><dt>Sponsor</dt><dd>${esc(x.sponsor)}</dd></div>` : ""}</dl>${abs(x.ab)}
       <p class="rx-acts">${btn(x.pdf, "PDF", "arrow-up")}${btn(x.u, "On iimb.ac.in")}</p></article>`; }
-    if (c.id === "books") return `<article class="rx-card rx-book" data-key="${k}"><span class="rx-bcover" data-tilt><img src="${esc(x.cover)}" alt="Cover of ${esc(x.t)}" loading="lazy"></span><div>
-      <p class="rx-meta"><span>${esc(x.y)}</span></p><h3 class="rx-t">${esc(x.t)}</h3><p class="rx-au">${esc(x.au)}</p><div class="rx-bd">${paras(x.ab)}</div>
+    if (c.id === "books") return `<article class="rx-card rx-book" data-key="${k}"><span class="rx-bcover" data-tilt>${x.cover ? `<img src="${esc(x.cover)}" alt="Cover of ${esc(x.t)}" loading="lazy">` : `<span class="rx-bnone">${esc(x.t)}</span>`}</span><div>
+      <p class="rx-meta"><span class="rx-yr">${esc(x.y)}</span>${x.recent ? `<span class="rx-chip">Recent Books Published</span>` : ""}</p><h3 class="rx-t">${esc(x.t)}</h3><p class="rx-au">${esc(x.au)}</p>${abs(x.ab, "About this book")}
       <p class="rx-acts">${btn(x.ln, "Publisher page")}${btn(x.u, "On iimb.ac.in")}</p></div></article>`;
     if (c.id === "reports") return `<article class="rx-card rx-ar" data-key="${k}"><a class="rx-arcover" data-tilt href="${esc(x.pdf || x.u)}" target="_blank" rel="noopener"><img src="${esc(x.cover)}" alt="" loading="lazy"><span class="rx-ar-y">${esc(yearOf(x) || "")}</span></a>
       <h3 class="rx-t">${esc(reportTitle(x))}</h3>${abs(x.ab, "About this report")}<p class="rx-acts">${btn(x.pdf, "Download PDF", "arrow-up")}${btn(x.u, "On iimb.ac.in")}</p></article>`;

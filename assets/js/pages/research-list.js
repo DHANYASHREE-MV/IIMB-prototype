@@ -7,19 +7,21 @@
   const P = new URLSearchParams(location.search);
   const c = col(P.get("id")) || col("working-papers");
   const ALL = items(c).map((x, i) => ({ x, i, y: yearOf(x), t: X.text(c, x) }));
-  const PAGE = c.id === "videos" || c.id === "books" || c.id === "reports" ? 999 : 24;
-  const st = { q: P.get("q") || "", y: "all", area: "all", status: "all", shown: PAGE };
+  const PAGE = c.id === "videos" || c.id === "reports" ? 999 : 24;
+  const st = { q: P.get("q") || "", y: "all", area: "all", status: "all", pub: "all", shown: PAGE };
   const uniq = (a) => [...new Set(a.filter(Boolean))];
 
   const areas = uniq(ALL.map((o) => o.x.area)).sort();
   const stats = uniq(ALL.map((o) => (c.id === "internal" || c.id === "external") ? X.statusOf(o.x) : "")).sort();
   const groups = c.id === "videos" ? uniq(ALL.map((o) => o.x.grp)) : [];
+  const pubs = c.id === "cases" ? uniq(ALL.map((o) => "IIMB-" + (o.x.pub || "HBP"))) : [];
 
   function filtered() {
     const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
     return ALL.filter((o) => (st.y === "all" || String(o.y) === st.y)
       && (st.area === "all" || o.x.area === st.area || o.x.grp === st.area)
       && (st.status === "all" || X.statusOf(o.x) === st.status)
+      && (st.pub === "all" || "IIMB-" + (o.x.pub || "HBP") === st.pub)
       && words.every((w) => o.t.includes(w)));
   }
 
@@ -36,7 +38,7 @@
   function selects() {
     const sel = (key, label, opts) => opts.length > 1 ? `<label class="rl-s"><span>${label}</span><select data-k="${key}"><option value="all">All</option>${opts.map((o) => `<option${st[key] === String(o) ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>` : "";
     const ys = uniq(ALL.map((o) => o.y)).sort((a, b) => b - a);
-    $("[data-rl-sel]").innerHTML = sel("y", "Year", ys) + sel("area", c.id === "videos" ? "Series" : "Area", c.id === "videos" ? groups : areas) + sel("status", "Status", stats);
+    $("[data-rl-sel]").innerHTML = sel("y", "Year", ys) + sel("area", c.id === "videos" ? "Series" : "Area", c.id === "videos" ? groups : areas) + sel("status", "Status", stats) + sel("pub", "Published through", pubs);
   }
 
   function list(animate) {
@@ -68,7 +70,10 @@
     const ys = ALL.map((o) => o.y).filter(Boolean);
     if (ys.length > 1) $("[data-rl-range]").textContent = ` · ${Math.min(...ys)}–${Math.max(...ys)}`;
     $("[data-rl-tabs]").innerHTML = `<li><a href="research.html">Overview</a></li>` + COLS.map((k) => `<li><a href="research-list.html?id=${k.id}"${k.id === c.id ? ' aria-current="page"' : ""}>${esc(k.short || k.t)}<span>${items(k).length}</span></a></li>`).join("");
-    $("[data-rl-src]").innerHTML = `Source: <a href="${esc(c.src)}">${esc(c.t)}, iimb.ac.in</a>, every item and its page read 6 December 2026.`;
+    $("[data-rl-src]").innerHTML = `Source: <a href="${esc(c.src)}">${esc(c.t)}, iimb.ac.in</a>, every item and its page read ${new Date(IIMB.researchOfficial.scraped).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.`;
+    const intro = (IIMB.researchOfficial.intros || {})[c.id] || [];
+    $("[data-rl-intro]").innerHTML = intro.map((p) => `<p>${p}</p>`).join("");
+    $("[data-rl-intro]").hidden = !intro.length;
     $("[data-rl-q]").value = st.q;
     years(); selects(); list(false);
 
@@ -81,10 +86,10 @@
       const b = e.target.closest("[data-y]");
       if (b) { st.y = st.y === b.dataset.y ? "all" : b.dataset.y; st.shown = PAGE; const s = $("select[data-k=y]"); if (s) s.value = st.y; list(true); return; }
       if (e.target.closest("[data-more]")) { const before = st.shown; st.shown += PAGE; list(false); reveal(before); return; }
-      if (e.target.closest("[data-reset]")) { Object.assign(st, { q: "", y: "all", area: "all", status: "all", shown: PAGE }); $("[data-rl-q]").value = ""; selects(); list(true); }
+      if (e.target.closest("[data-reset]")) { Object.assign(st, { q: "", y: "all", area: "all", status: "all", pub: "all", shown: PAGE }); $("[data-rl-q]").value = ""; selects(); list(true); }
     });
     /* tab strip: keep the current tab in view */
-    const cur = $(".rl-tabs [aria-current]"); if (cur) { const ul = cur.closest("ul"); ul.scrollLeft += cur.getBoundingClientRect().left - ul.getBoundingClientRect().left - 24; }
+    const cur = $(".rl-tabs [aria-current]"); if (cur) { const ul = cur.closest("ul"); const c = cur.getBoundingClientRect(), u = ul.getBoundingClientRect(); if (c.right > u.right - 8 || c.left < u.left) ul.scrollLeft += c.left - u.left - 24; }
     X.wire($("main"));
     hero();
   }

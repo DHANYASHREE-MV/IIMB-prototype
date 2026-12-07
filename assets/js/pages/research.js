@@ -61,7 +61,7 @@
       <h3 class="rh-sub">Research testimonial video</h3><div class="rh-reel" data-reel>${H.testimonials.map((v) => `<article class="rh-reel-i">${X.yt(v)}<p>${esc(v.t)}</p></article>`).join("")}</div>`;
 
     /* journal article stories: one large, five more */
-    const st = H.stories.slice(0, 6);
+    const st = H.stories.slice(0, 5);
     $("[data-rh-st]").innerHTML = st.map((x, i) => { const s = story(x);
       return `<a class="rh-stc${i === 0 ? " is-lead" : ""}" href="${esc(x.u)}"><span class="rh-stc-ph">${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy">` : ""}</span><span class="rh-stc-k">${esc(s.kind || "Journal Article")}</span><span class="rh-stc-t">${esc(s.title)}</span>${s.by ? `<span class="rh-stc-by">${esc(s.by)}</span>` : ""}</a>`; }).join("");
 

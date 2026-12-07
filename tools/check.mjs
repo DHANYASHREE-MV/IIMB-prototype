@@ -98,10 +98,14 @@ await b.goto(BASE + "research-list.html?id=working-papers", 3500);
 ok("working papers: all 694, 24 shown + load more", await ev("document.querySelector('[data-rl-found]').textContent.startsWith('694') && document.querySelectorAll('[data-rl-list] > *').length===24 && !!document.querySelector('[data-more]')"));
 await ev("document.querySelector('.rl-bar[data-y=\"2020\"]').click()"); await sleep(900);
 ok("working papers: year bar filters", await ev("/^\\d+ of 694/.test(document.querySelector('[data-rl-found]').textContent)"));
-for (const [id, n] of [["journal", 50], ["cases", 319], ["internal", 219], ["external", 3], ["books", 2], ["reports", 13], ["stories", 224], ["videos", 20]]) {
+for (const [id, n] of [["journal", 50], ["cases", 332], ["internal", 219], ["external", 3], ["books", 79], ["reports", 13], ["stories", 224], ["videos", 20]]) {
   await b.goto(BASE + "research-list.html?id=" + id, 3000);
   ok(`research list ${id}: ${n} items`, await ev(`document.querySelector('[data-rl-found]').textContent.startsWith('${n} ')`), await ev("document.querySelector('[data-rl-found]').textContent"));
 }
+await b.goto(BASE + "research-list.html?id=cases", 3500);
+ok("research list shows the official intro", await ev("!document.querySelector('[data-rl-intro]').hidden && document.querySelector('[data-rl-intro]').textContent.includes('Harvard Business Publishing')"));
+await ev("const s=document.querySelector('select[data-k=pub]'); s.value='IIMB-IVEY'; s.dispatchEvent(new Event('change',{bubbles:true}))"); await sleep(800);
+ok("cases filter by IIMB-IVEY", await ev("document.querySelector('[data-rl-found]').textContent.startsWith('13 of 332')"), await ev("document.querySelector('[data-rl-found]').textContent"));
 
 await b.goto(BASE + "theme.html?id=markets", 3000);
 await ev("document.querySelector('[data-th=digital]').click()"); await sleep(1800);

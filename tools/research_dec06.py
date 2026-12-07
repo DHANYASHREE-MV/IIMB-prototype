@@ -218,8 +218,27 @@ def par(path):
         return dict(zip(path, ex.map(lambda p: detail(p) if p else {}, path)))
 
 
+def intro_html(path):
+    """The official introduction above a list, word for word: its paragraphs, keeping links and bold."""
+    s = fetch(path)
+    i = s.find('id="main-content"')
+    j = min([k for k in (s.find("views-infinite-scroll-content-wrapper", i), s.find("<form", i)) if k > 0] or [len(s)])
+    out = []
+    for p in re.findall(r"<p[^>]*>(.*?)</p>", s[i:j], re.S):
+        p = re.sub(r"<a [^>]*href=\"([^\"]+)\"[^>]*>", lambda m: '<a href="' + absu(html.unescape(m.group(1))) + '">', p)
+        p = re.sub(r"<(?!/?(a|strong)\b)[^>]+>", "", p)
+        p = re.sub(r"<(strong|a)\b[^>]*>\s*</\1>", "", p)
+        p = " ".join(html.unescape(p).replace(chr(0xfffd), chr(0x2019)).split())
+        if re.sub(r"<[^>]+>", "", p).strip():
+            out.append(p)
+    return out
+
+
 def main():
     R = {"scraped": time.strftime("%Y-%m-%d"), "source": BASE + "/iimb-research"}
+    R["intros"] = {k: intro_html(v) for k, v in (("working-papers", "/iimb-research/working-papers"), ("journal", "/iimb-research/journal-publications"),
+                   ("cases", "/iimb-research/case-studies"), ("books", "/iimb-research/book-research"), ("reports", "/iimb-research/annual-reports"),
+                   ("internal", "/sponsored-research-projects/comp"), ("external", "/research-projects/external"))}
 
     # Working papers
     rows = walk_list("/iimb-research/working-papers")
@@ -265,17 +284,31 @@ def main():
     R["journalArticles"] = jps
     print("journal", len(jps))
 
-    # Books
-    rows = walk_list("/iimb-research/book-research")
-    bks = []
-    for r in rows:
-        href, t = node_of(r)
-        im = r.find(lambda n: n.tag == "img")
-        au = one((r.find(lambda n: "field-author-name" in n.cls()) or N("x")).text())
-        x = detail(href) if href else {}
-        bks.append({"t": t, "au": au, "cover": absu(im.a.get("src")) if im else "", "u": absu(href),
-                    "ln": (x.get("_links") or [""])[0], "ab": "\n\n".join(p for p in x.get("_free", []) if not p.startswith("http") and p != au),
-                    "y": pick(x, "Published Year")})
+    # Books: "Recent Books Published" plus the whole "Archives" (/book-research/all), one year option at a time
+    def book_rows(path):
+        out = []
+        for r in walk_list(path):
+            cols = r.all(lambda n: has(n, "views-col")) or [r]
+            out += [c for c in cols if node_of(c)[0]]
+        return out
+    arch = fetch("/book-research/all")
+    sel = re.search(r'<select[^>]*name="publish_years".*?</select>', arch, re.S).group(0)
+    years = [(v, html.unescape(l).strip()) for v, l in re.findall(r'value="(\d+)"[^>]*>\s*([^<]+)</option>', sel)]
+    srcs = [("/iimb-research/book-research", "")] + [(f"/book-research/all?publish_years={v}", l) for v, l in years]
+    bks, seen_b = [], set()
+    for path, ylab in srcs:
+        for r in book_rows(path):
+            href, t = node_of(r)
+            if href in seen_b:
+                continue
+            seen_b.add(href)
+            im = r.find(lambda n: n.tag == "img")
+            au = one((r.find(lambda n: "field-author-name" in n.cls()) or N("x")).text())
+            au = re.sub(r"\s*URL\s*:.*$", "", au)
+            x = detail(href) if href else {}
+            bks.append({"t": t, "au": au, "cover": absu(im.a.get("src")) if im else "", "u": absu(href),
+                        "ln": (x.get("_links") or [""])[0], "ab": "\n\n".join(p for p in x.get("_free", []) if not p.startswith("http") and p != au),
+                        "y": pick(x, "Published Year") or ylab, "recent": path.startswith("/iimb-research")})
     R["books"] = bks
     print("books", len(bks))
 
@@ -295,17 +328,17 @@ def main():
     print("annual reports", len(ars))
 
     # Cases (table; link out to HBP / Ivey)
-    rows = walk_list("/iimb-research/case-studies")
     cs = []
-    for r in rows:
-        td = r.els()
-        tds = [k for k in td if k.tag == "td"]
-        if len(tds) < 3:
-            continue
-        a = tds[0].find(lambda n: n.tag == "a")
-        y = one(tds[2].text())
-        cs.append({"t": one(tds[0].text()), "au": one(tds[1].text()), "y": int(y) if y.isdigit() else y,
-                   "ln": absu(a.a.get("href")) if a else ""})
+    for pub, path in (("HBP", "/iimb-research/case-studies"), ("IVEY", "/iimb-research/case-studies/IIMB-IVEY")):
+      for r in walk_list(path):
+          td = r.els()
+          tds = [k for k in td if k.tag == "td"]
+          if len(tds) < 3:
+              continue
+          a = tds[0].find(lambda n: n.tag == "a")
+          y = one(tds[2].text())
+          cs.append({"t": one(tds[0].text()), "au": one(tds[1].text()), "y": int(y) if y.isdigit() else y,
+                     "ln": absu(a.a.get("href")) if a else "", "pub": pub})
     R["cases"] = cs
     print("cases", len(cs))
 
