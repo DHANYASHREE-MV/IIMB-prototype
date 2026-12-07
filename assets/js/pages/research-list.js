@@ -10,6 +10,32 @@
   const PAGE = c.id === "videos" || c.id === "reports" ? 999 : 24;
   const st = { q: P.get("q") || "", y: "all", area: "all", status: "all", pub: "all", shown: PAGE };
   const uniq = (a) => [...new Set(a.filter(Boolean))];
+  /* the heading each list has on iimb.ac.in */
+  const OFFH = { "working-papers": "Working Papers", journal: "Journal Publications", cases: "Case Studies", books: "Book Research", reports: "Annual Reports", internal: "Research Projects", external: "External Research Projects" };
+
+  /* the R&P Links as the floating tag the hub uses (bottom corner): the current list, n/total, the others on open */
+  function tag() {
+    const L = [{ id: "", t: "Overview", u: "research.html" }].concat(COLS.map((k) => ({ id: k.id, t: k.short || k.t, n: items(k).length, u: `research-list.html?id=${k.id}` })));
+    const at = L.findIndex((k) => k.id === c.id);
+    const nav = document.createElement("nav");
+    nav.className = "hang rl-hang"; nav.setAttribute("aria-label", "R&P Links");
+    nav.innerHTML = `<div class="hang-panel" id="hang-list" hidden><p class="hang-h">Research · R&amp;P Links</p><ol>${L.map((k, i) => `<li><a href="${k.u}"${i === at ? ' class="on" aria-current="page"' : ""}><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(k.t)}${k.n != null ? ` <em>${k.n}</em>` : ""}</span></a></li>`).join("")}</ol></div>
+      <button class="hang-btn" type="button" aria-expanded="false" aria-controls="hang-list"><span class="hang-k">Research · R&amp;P Links</span><span class="hang-cur">${esc(c.short || c.t)}</span><span class="hang-n num">${at + 1}/${L.length}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
+    document.body.appendChild(nav);
+    const btn = $(".hang-btn", nav), panel = $(".hang-panel", nav), foot = $(".site-footer");
+    const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
+    btn.addEventListener("click", () => set(panel.hidden));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
+    let raf = 0;
+    const tick = () => { raf = 0;
+      const shown = !foot || foot.getBoundingClientRect().top > innerHeight * 0.85;
+      nav.classList.toggle("show", shown); if (!shown && !panel.hidden) set(false);
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      $("[data-hang-prog]", nav).style.transform = `scaleX(${Math.min(1, scrollY / max)})`; };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+    addEventListener("resize", tick); tick();
+  }
 
   const areas = uniq(ALL.map((o) => o.x.area)).sort();
   const stats = uniq(ALL.map((o) => (c.id === "internal" || c.id === "external") ? X.statusOf(o.x) : "")).sort();
@@ -32,7 +58,7 @@
     const lo = Math.min(...ys), hi = Math.max(...ys), cnt = {};
     ys.forEach((y) => (cnt[y] = (cnt[y] || 0) + 1));
     const mx = Math.max(...Object.values(cnt));
-    el.innerHTML = `<p class="rl-yh">${esc(c.short || c.t)} by year${c.id === "internal" || c.id === "external" ? " initiated" : ""} <span class="mute">— select a year to filter</span></p><div class="rl-bars" role="group" aria-label="Filter by year">${Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((y) => `<button type="button" class="rl-bar${String(y) === st.y ? " is-on" : ""}" data-y="${y}" aria-pressed="${String(y) === st.y}" title="${y}: ${cnt[y] || 0}"><i data-grow="y" style="height:${cnt[y] ? Math.max(6, (cnt[y] / mx) * 100) : 0}%"></i><span>${(y % 5 === 0 || y === lo || y === hi) ? y : ""}</span></button>`).join("")}</div>`;
+    el.innerHTML = `<p class="rl-yh">${esc(c.short || c.t)} by year${c.id === "internal" || c.id === "external" ? " initiated" : ""} <span class="mute">— select a year to filter</span></p><div class="rl-bars" role="group" aria-label="Filter by year">${Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((y) => `<button type="button" class="rl-bar${String(y) === st.y ? " is-on" : ""}" data-y="${y}" aria-pressed="${String(y) === st.y}" title="${y}: ${cnt[y] || 0}"><i data-grow="y" style="height:${cnt[y] ? Math.max(6, (cnt[y] / mx) * 100) : 0}%"></i><span>${(y === lo || y === hi || (y % 5 === 0 && y - lo > 2 && hi - y > 2)) ? y : ""}</span></button>`).join("")}</div>`;
   }
 
   function selects() {
@@ -69,11 +95,12 @@
     $("[data-rl-verb]").textContent = c.verb;
     const ys = ALL.map((o) => o.y).filter(Boolean);
     if (ys.length > 1) $("[data-rl-range]").textContent = ` · ${Math.min(...ys)}–${Math.max(...ys)}`;
-    $("[data-rl-tabs]").innerHTML = `<li><a href="research.html">Overview</a></li>` + COLS.map((k) => `<li><a href="research-list.html?id=${k.id}"${k.id === c.id ? ' aria-current="page"' : ""}>${esc(k.short || k.t)}<span>${items(k).length}</span></a></li>`).join("");
     $("[data-rl-src]").innerHTML = `Source: <a href="${esc(c.src)}">${esc(c.t)}, iimb.ac.in</a>, every item and its page read ${new Date(IIMB.researchOfficial.scraped).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.`;
+    /* the official page's own heading and introduction, set like the About page: heading left, introduction right */
     const intro = (IIMB.researchOfficial.intros || {})[c.id] || [];
-    $("[data-rl-intro]").innerHTML = intro.map((p) => `<p>${p}</p>`).join("");
-    $("[data-rl-intro]").hidden = !intro.length;
+    $("[data-rl-oh]").textContent = OFFH[c.id] || c.t;
+    $("[data-rl-intro]").innerHTML = intro.map((p, i) => `<p class="${i ? "rl-body" : "dek"}" data-fade>${p}</p>`).join("");
+    $("[data-rl-head]").hidden = !intro.length;
     $("[data-rl-q]").value = st.q;
     years(); selects(); list(false);
 
@@ -88,8 +115,7 @@
       if (e.target.closest("[data-more]")) { const before = st.shown; st.shown += PAGE; list(false); reveal(before); return; }
       if (e.target.closest("[data-reset]")) { Object.assign(st, { q: "", y: "all", area: "all", status: "all", pub: "all", shown: PAGE }); $("[data-rl-q]").value = ""; selects(); list(true); }
     });
-    /* tab strip: keep the current tab in view */
-    const cur = $(".rl-tabs [aria-current]"); if (cur) { const ul = cur.closest("ul"); const c = cur.getBoundingClientRect(), u = ul.getBoundingClientRect(); if (c.right > u.right - 8 || c.left < u.left) ul.scrollLeft += c.left - u.left - 24; }
+    tag();
     X.wire($("main"));
     hero();
   }
@@ -118,7 +144,6 @@
   function intro(delay) {
     const tl = J.defaultIntro(delay); const g = J.gsap; if (!g) return;
     g.fromTo(".rh-net", { autoAlpha: 0 }, { autoAlpha: 1, duration: 2, delay });
-    g.fromTo(".rl-tabs li", { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.04, ease: J.ease, delay: delay + 0.4 });
     const nEl = $("[data-rl-n]"); if (nEl) J.countUp(nEl, null);
     g.fromTo(".rl-bar i", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 1, ease: "expo.out", stagger: { each: 0.012 }, delay: delay + 0.5 });
     g.fromTo("[data-rl-list] > *", { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.045, ease: J.ease, delay: delay + 0.55, clearProps: "transform" });

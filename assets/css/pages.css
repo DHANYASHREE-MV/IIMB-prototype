@@ -4606,6 +4606,22 @@ body:is([data-page="research"], [data-page="research-list"]) :is(.rx-t, .rh-stc-
 .rl-books .rx-book .rx-t { font-size: 1.22rem; }
 .rx-bnone { display: grid; place-items: center; aspect-ratio: 2 / 3; padding: .8rem; background: var(--burgundy); color: var(--cream-2); font: 500 .9rem/1.25 var(--f-display); text-align: center; }
 
+/* 7 Dec (2) — sub-pages set like the About page: the official heading on the left, the official introduction on the
+   right as a dek (same size, justified), further paragraphs at About's body size; no tab strip (the R&P Links tag
+   at the bottom corner instead); every research video the same size. */
+.rl-head { display: grid; gap: 1rem clamp(2rem, 5vw, 6rem); margin: 0 0 clamp(2rem, 3.5vw, 3rem); padding: 0 0 clamp(1.6rem, 3vw, 2.4rem); border-bottom: 1px solid var(--rule); }
+@media (min-width: 1000px) { .rl-head { grid-template-columns: 5fr 7fr; align-items: start; } .rl-head-l { position: sticky; top: calc(var(--header-h) + 2rem); } }
+.rl-head .h1 { margin: .4rem 0 0; }
+.rl-head .rl-intro { margin: 0; padding: 0; border: 0; display: grid; gap: 1.1rem; }
+.rl-head .rl-intro p { margin: 0; max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; color: var(--ink); }
+.rl-head .rl-intro p.rl-body { font: 400 1.0625rem/1.6 var(--f-sans); }
+@media (max-width: 640px) { .rl-head .rl-intro p { text-align: left; hyphens: manual; } }
+body[data-page="research-list"] .rx-t { font-weight: 600; }
+.rl-hang .hang-panel em { font-style: normal; font: 600 .72rem var(--f-sans); opacity: .7; margin-left: .3rem; }
+@media (min-width: 1000px) { .rh-vid.is-lead { grid-column: auto; grid-row: auto; } }
+.rh-vid p, .rh-vid.is-lead p { font: 500 1rem/1.4 var(--f-sans); }
+.rl-head .rl-intro p.dek { font: 400 var(--t-dek)/1.45 var(--f-serif); }
+
 /* ---- zz-z-about.css ---- */
 /* 2 Dec 2026 — About page after the official About page: the full Overview, Guiding Principles, the logo section
    moved up under Vision, the official timeline of the IIMB Archives as Milestones, and "View more" on the

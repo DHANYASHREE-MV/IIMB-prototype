@@ -69,7 +69,7 @@
     $("[data-rh-col]").innerHTML = COLS.filter((c) => c.id !== "stories" && c.id !== "videos").map((c) => `<li><a class="rh-colc" href="${L(c.id)}" data-bars><span class="rh-col-n num" data-count>${n(c.id)}</span><span class="rh-col-t">${esc(c.t)}</span>${spark(c)}<span class="rh-col-go">${ico("arrow")}</span></a></li>`).join("");
 
     /* research videos */
-    $("[data-rh-vids]").innerHTML = H.videos.slice(0, 6).map((v, i) => `<article class="rh-vid${i === 0 ? " is-lead" : ""}">${X.yt(v)}<p>${esc(v.t)}</p></article>`).join("");
+    $("[data-rh-vids]").innerHTML = H.videos.slice(0, 6).map((v) => `<article class="rh-vid">${X.yt(v)}<p>${esc(v.t)}</p></article>`).join("");
 
     /* partnerships */
     $("[data-rh-pt]").innerHTML = `<p class="rh-pt-lede" data-fade>${esc(H.partnerText)}</p><div class="rh-pt-g" data-stagger>${H.partners.map((p) => `<article class="rh-ptc"><span class="rh-pt-logo"><img src="${esc(p.logo)}" alt="" loading="lazy"></span><h3>${esc(p.t)}</h3>${p.body ? `<details class="rx-abs"><summary><span>About the MoU</span>${ico("plus")}</summary><div class="rx-abs-in">${paras(p.body)}</div></details>` : ""}<a class="rx-act" href="${esc(p.u)}" target="_blank" rel="noopener">On iimb.ac.in${ico("arrow-up")}</a></article>`).join("")}</div>`;
