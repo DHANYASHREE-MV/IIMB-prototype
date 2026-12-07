@@ -193,7 +193,6 @@ CENTRES = [
 
 RESEARCH = [
     {"h": "R&P Links", "links": [
-        ("Research & Publications", "research.html"),
         ("Journal Publications", "research-list.html?id=journal"),
         ("Books", "research-list.html?id=books"),
         ("Annual Reports", "research-list.html?id=reports"),

@@ -15,7 +15,7 @@
 
   /* the R&P Links as the floating tag the hub uses (bottom corner): the current list, n/total, the others on open */
   function tag() {
-    const L = [{ id: "", t: "Overview", u: "research.html" }].concat(COLS.map((k) => ({ id: k.id, t: k.short || k.t, n: items(k).length, u: `research-list.html?id=${k.id}` })));
+    const L = (COLS.map((k) => ({ id: k.id, t: k.short || k.t, n: items(k).length, u: `research-list.html?id=${k.id}` })));
     const at = L.findIndex((k) => k.id === c.id);
     const nav = document.createElement("nav");
     nav.className = "hang rl-hang"; nav.setAttribute("aria-label", "R&P Links");

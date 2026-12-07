@@ -1,8 +1,8 @@
 """Official iimb.ac.in/iimb-research hub page, its research-video and testimonial-video pages and the journal-article
 story feed ("Load More"), into data/research-hub.js. Uses the cached fetch and tiny DOM in research_dec06.py."""
-import os, re, json, time, sys
+import os, re, json, time, sys, html, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from research_dec06 import fetch, dom, one, clean, absu, has, detail, N, ROOT
+from research_dec06 import fetch, dom, one, clean, absu, has, detail, N, ROOT, BASE, UA
 
 
 def yt(src):
@@ -32,6 +32,14 @@ def main():
     a = mq.find(lambda n: n.tag == "a") if mq else None
     H["ticker"] = {"t": one(mq.text()), "u": absu(a.a.get("href")) if a else ""} if mq else None
     H["intro"] = [one(p.text()) for p in body.els() if p.tag == "p" and one(p.text())]
+
+    # the photo slider at the top of the official page: every photo with its official caption (alt text).
+    # Some captions carry Windows-1252 bytes, so the page is read raw here and those bytes decoded one by one.
+    raw = urllib.request.urlopen(urllib.request.Request(BASE + "/iimb-research", headers={"User-Agent": UA}), timeout=60).read()
+    txt = raw.decode("utf8", errors="surrogateescape")
+    txt = re.sub("[\udc80-\udcff]+", lambda m: bytes(ord(c) - 0xdc00 for c in m.group(0)).decode("cp1252", errors="replace"), txt)
+    sl = txt[txt.find("field-slider-images-research"):txt.find('id="main-content"')]
+    H["slides"] = [{"img": absu(src), "cap": html.unescape(alt).strip()} for src, alt in re.findall(r'<img[^>]*src="([^"]+)"[^>]*alt="([^"]*)"', sl)]
 
     # photo news under the intro (two items with images) — they sit between the article and the journal feed
     news = []

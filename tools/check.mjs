@@ -91,7 +91,7 @@ await ev("document.querySelector('.fc-groups').scrollIntoView()"); await sleep(1
 ok("portraits load", await ev("[...document.querySelectorAll('.fcard img')].every(i=>i.complete&&i.naturalWidth>0)"));
 
 await b.goto(BASE + "research.html", 3500);
-ok("research hub: 6 figures, 3 paths, 3 seminars, 11 events", await ev("document.querySelectorAll('.rh-figs li').length===6 && document.querySelectorAll('.rh-path').length===3 && document.querySelectorAll('.rh-semc').length===3 && document.querySelectorAll('.rh-evi').length===11"));
+ok("research landing: 13 official photos, 6 figures, 9 glimpse cards, 11 events, no repeated lists", await ev("document.querySelectorAll('.rh-slide').length===13 && document.querySelector('[data-rh-cap-t]').textContent.length>20 && document.querySelectorAll('.rh-figs li').length===6 && document.querySelectorAll('.rh-glc').length===9 && document.querySelectorAll('.rh-evi').length===11 && !['seminars','workshops','articles','videos','reports','start','collection'].some((id)=>document.getElementById(id))"));
 await ev("const q=document.querySelector('#rh-q'); q.value='supply chain'; q.dispatchEvent(new Event('input'))"); await sleep(700);
 ok("research hub search finds items across lists", await ev("document.querySelectorAll('.rh-res-l li a').length>0 && document.querySelectorAll('.rh-res-chips a').length>1"));
 await b.goto(BASE + "research-list.html?id=working-papers", 3500);
@@ -106,9 +106,9 @@ await b.goto(BASE + "research-list.html?id=cases", 3500);
 ok("research list shows the official intro", await ev("!document.querySelector('[data-rl-intro]').hidden && document.querySelector('[data-rl-intro]').textContent.includes('Harvard Business Publishing')"));
 await ev("const s=document.querySelector('select[data-k=pub]'); s.value='IIMB-IVEY'; s.dispatchEvent(new Event('change',{bubbles:true}))"); await sleep(800);
 ok("cases filter by IIMB-IVEY", await ev("document.querySelector('[data-rl-found]').textContent.startsWith('13 of 332')"), await ev("document.querySelector('[data-rl-found]').textContent"));
-ok("research sub-page: official heading + R&P Links tag, no tab strip", await ev("document.querySelector('[data-rl-oh]').textContent==='Case Studies' && !document.querySelector('.rl-tabs') && document.querySelectorAll('.rl-hang .hang-panel a').length===10"));
+ok("research sub-page: official heading + R&P Links tag, no tab strip", await ev("document.querySelector('[data-rl-oh]').textContent==='Case Studies' && !document.querySelector('.rl-tabs') && document.querySelectorAll('.rl-hang .hang-panel a').length===9"));
 await b.goto(BASE + "research.html", 3500);
-ok("research videos all the same size", await ev("new Set([...document.querySelectorAll('.rh-vid')].map(e=>Math.round(e.getBoundingClientRect().width))).size===1"));
+ok("research menu: R&P Links starts with Journal Publications (no repeated landing link)", await ev(`(() => { const g = [...document.querySelectorAll("ul")].filter((u) => u.previousElementSibling && u.previousElementSibling.textContent.trim() === "R&P Links"); return g.length > 0 && g.every((u) => u.querySelector("li a").getAttribute("href") === "research-list.html?id=journal" && !u.querySelector("a[href='research.html']")); })()`));
 
 await b.goto(BASE + "theme.html?id=markets", 3000);
 await ev("document.querySelector('[data-th=digital]').click()"); await sleep(1800);

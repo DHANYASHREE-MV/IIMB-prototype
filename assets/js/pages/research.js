@@ -1,15 +1,15 @@
-/* Research & Publications hub — 6 Dec 2026 rebuild for research students. Every line comes from iimb.ac.in/iimb-research
-   and its sub-pages (IIMB.researchHub, IIMB.researchOfficial; see tools/research_dec06.py). Layout: a live "ideas network"
-   hero with search across the whole collection, the collection in numbers, three ways in (read / attend and train /
-   projects and people), the official introduction, seminars, upcoming events, workshops, journal article stories,
-   the R&P Links collection, videos, partnerships, annual reports and the R&P contact. */
+/* Research & Publications landing — 7 Dec 2026. Every line comes from iimb.ac.in/iimb-research and its sub-pages
+   (IIMB.researchHub, IIMB.researchOfficial; see tools/research_dec06.py and tools/research_hub_dec06.py).
+   Layout: the official photo slider as the hero (each photo with its official caption) with search across the whole
+   collection, the collection in numbers, the official introduction, a glimpse of every R&P list (count, years, a
+   picture and its newest entries; the full list is its own page), upcoming events, partnerships and the R&P contact.
+   Lists that have their own page are not repeated here. */
 (() => {
-  const { $, $$, u } = J;
+  const { $, $$ } = J;
   const X = IIMB.rxUI, H = IIMB.researchHub, R = IIMB.researchOfficial;
-  const { esc, ico, paras, COLS, col, items, yearOf, story } = X;
+  const { esc, ico, paras, col, items, yearOf, story } = X;
   const L = (id) => `research-list.html?id=${id}`;
   const n = (id) => items(col(id)).length;
-  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   /* items per year, as a tiny bar chart */
   function spark(c) {
@@ -24,58 +24,37 @@
   function render() {
     $("[data-rh-lede]").textContent = H.intro[0] || "";
     if (H.ticker) { const t = $("[data-rh-ticker]"); t.href = H.ticker.u; const s = `<span>${esc(H.ticker.t)}</span><span aria-hidden="true">•</span>`; t.innerHTML = `<span class="rh-tk-lbl">Now</span><span class="rh-tk-track"><span class="rh-tk-run">${s.repeat(4)}</span><span class="rh-tk-run" aria-hidden="true">${s.repeat(4)}</span></span>`; }
+    const d = $("[data-rh-date]"); if (d && H.scraped) d.textContent = new Date(H.scraped).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
     /* the collection in numbers (counted from the official lists) */
-    const FIG = ["working-papers", "cases", "stories", "internal", "journal", "reports"];
+    const FIG = ["working-papers", "cases", "stories", "internal", "journal", "books"];
     $("[data-rh-figs]").innerHTML = FIG.map((id) => { const c = col(id); return `<li><a href="${L(id)}"><span class="rh-fig-n num" data-count>${n(id)}</span><span class="rh-fig-l">${esc(c.short || c.t)}</span>${ico("arrow")}</a></li>`; }).join("");
 
-    /* three ways in */
-    const row = (h, t, k) => `<li><a href="${h}"><span>${esc(t)}</span>${k != null ? `<span class="rh-pn">${k}</span>` : ""}${ico("arrow")}</a></li>`;
-    const PATHS = [
-      { n: "01", t: "Read the research", d: "Journal publications, working papers, cases and books by IIMB faculty.", ph: H.stories[0] && H.stories[0].img,
-        links: row(L("journal"), "Journal Publications", n("journal")) + row(L("working-papers"), "Working Papers", n("working-papers")) + row(L("cases"), "Management Cases (HBP, IVEY)", n("cases")) + row(L("books"), "Books", n("books")) + row(L("stories"), "Journal Articles", n("stories")) },
-      { n: "02", t: "Attend and train", d: "The IIMB Seminar Series, upcoming events and the Research Methodology Workshops.", ph: H.news[0] && H.news[0].img,
-        links: row("#seminars", "IIMB Seminar Series", H.seminars.length) + row("#events", "Upcoming events", H.events.length) + row("#workshops", "Research Methodology Workshops") + row(L("videos"), "Research Video", n("videos")) },
-      { n: "03", t: "Projects and people", d: "Internal and external research projects, the annual R&P reports, and the doctoral programme.", ph: H.news[1] && H.news[1].img,
-        links: row(L("internal"), "Internal Research Projects", n("internal")) + row(L("external"), "External Research Projects", n("external")) + row(L("reports"), "Annual Reports", n("reports")) + row(u.prog ? u.prog("phd") : "programme.html?id=phd", "PhD programme") + row("faculty.html", "Faculty List A to Z") },
-    ];
-    $("[data-rh-paths]").innerHTML = PATHS.map((p) => `<article class="rh-path"><div class="rh-path-ph">${p.ph ? `<img src="${esc(p.ph)}" alt="" loading="lazy">` : ""}</div><span class="rh-path-n" aria-hidden="true">${p.n}</span><h3 class="rh-path-t">${esc(p.t)}</h3><p class="rh-path-d">${esc(p.d)}</p><ul class="rh-path-l">${p.links}</ul></article>`).join("");
-
-    /* official introduction, then the two workshop news items */
+    /* official introduction */
     $("[data-rh-about]").innerHTML = `<div class="rh-about-tx" data-fade>${H.intro.slice(1).map((p) => `<p>${esc(p)}</p>`).join("")}</div>`;
 
-    /* seminars */
-    $("[data-rh-sem]").innerHTML = H.seminars.map((s) => { const d = s.iso ? new Date(s.iso) : null;
-      return `<article class="rh-semc" data-sem>
-        <div class="rh-date">${d ? `<span class="rh-dd">${d.getUTCDate()}</span><span class="rh-mm">${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}</span>` : ""}</div>
-        <div class="rh-sem-b"><h3 class="rh-sem-t">${esc(s.t)}</h3>
-          <p class="rh-sem-sp">${s.spU ? `<a href="${esc(s.spU)}" target="_blank" rel="noopener">${esc(s.sp)}</a>` : esc(s.sp)}<span>·</span>${s.affU ? `<a href="${esc(s.affU)}" target="_blank" rel="noopener">${esc(s.aff)}</a>` : esc(s.aff)}</p>
-          <dl class="rh-sem-dl"><div><dt>Date &amp; time</dt><dd>${esc(s.when)}</dd></div><div><dt>Venue</dt><dd>${esc(s.venue)}</dd></div></dl>
-          ${s.pdf ? `<a class="rx-act" href="${esc(s.pdf)}" target="_blank" rel="noopener">${esc(s.pdfT)} <span class="mute">(${esc(s.size)})</span>${ico("arrow-up")}</a>` : ""}</div></article>`; }).join("");
+    /* a glimpse of every list: its count, years, a picture from it and its newest entries; the list itself is one click on */
+    const GL = ["journal", "stories", "working-papers", "cases", "books", "reports", "internal", "external", "videos"];
+    const pic = (c) => { const xs = items(c);
+      if (c.id === "videos") return xs.slice(0, 1).map((v) => `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`);
+      if (c.id === "stories") return xs.filter((x) => x.img).slice(0, 1).map((x) => x.img);
+      return xs.filter((x) => x.cover).slice(0, 3).map((x) => x.cover); };
+    const tt = (c, x) => c.id === "stories" ? story(x).title : c.id === "reports" ? X.reportTitle(x) : x.t;
+    $("[data-rh-gl]").innerHTML = GL.map((id) => { const c = col(id), ps = pic(c), covers = c.id === "books" || c.id === "reports" || c.id === "journal";
+      return `<li class="rh-glc${ps.length ? (covers ? " is-covers" : " is-photo") : " is-type"}"><a href="${L(id)}" data-bars>
+        <span class="rh-gl-ph">${ps.length ? ps.map((im) => `<img src="${esc(im)}" alt="" loading="lazy">`).join("") : `<span class="rh-gl-big num">${n(id)}</span>`}</span>
+        <span class="rh-gl-body">
+          <span class="rh-gl-top"><span class="rh-gl-n num" data-count>${n(id)}</span><span class="rh-gl-t">${esc(c.t)}</span></span>
+          ${spark(c)}
+          <ol class="rh-gl-l">${items(c).slice(0, 3).map((x) => `<li>${esc(tt(c, x))}</li>`).join("")}</ol>
+          <span class="rh-gl-go">Open ${esc(c.short || c.t)}${ico("arrow")}</span>
+        </span></a></li>`; }).join("");
 
     /* upcoming events */
     $("[data-rh-ev]").innerHTML = H.events.map((e) => `<li class="rh-evi"><a href="${esc(e.u)}"><span class="rh-ev-d"><b>${esc(e.d)}</b><span>${esc(e.m)}</span></span><span class="rh-ev-t">${esc(e.t)}</span>${ico("arrow")}</a></li>`).join("");
 
-    /* workshops: the two news items with photos, then the testimonial films */
-    $("[data-rh-ws]").innerHTML = `<div class="rh-ws-news">${H.news.map((x) => `<a class="rh-wsn" href="${esc(x.u)}"><span class="rh-wsn-ph" data-plate><img src="${esc(x.img)}" alt="" loading="lazy"></span><span class="rh-wsn-t">${esc(x.t)}</span></a>`).join("")}</div>
-      <h3 class="rh-sub">Research testimonial video</h3><div class="rh-reel" data-reel>${H.testimonials.map((v) => `<article class="rh-reel-i">${X.yt(v)}<p>${esc(v.t)}</p></article>`).join("")}</div>`;
-
-    /* journal article stories: one large, five more */
-    const st = H.stories.slice(0, 5);
-    $("[data-rh-st]").innerHTML = st.map((x, i) => { const s = story(x);
-      return `<a class="rh-stc${i === 0 ? " is-lead" : ""}" href="${esc(x.u)}"><span class="rh-stc-ph">${x.img ? `<img src="${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy">` : ""}</span><span class="rh-stc-k">${esc(s.kind || "Journal Article")}</span><span class="rh-stc-t">${esc(s.title)}</span>${s.by ? `<span class="rh-stc-by">${esc(s.by)}</span>` : ""}</a>`; }).join("");
-
-    /* the R&P Links collection */
-    $("[data-rh-col]").innerHTML = COLS.filter((c) => c.id !== "stories" && c.id !== "videos").map((c) => `<li><a class="rh-colc" href="${L(c.id)}" data-bars><span class="rh-col-n num" data-count>${n(c.id)}</span><span class="rh-col-t">${esc(c.t)}</span>${spark(c)}<span class="rh-col-go">${ico("arrow")}</span></a></li>`).join("");
-
-    /* research videos */
-    $("[data-rh-vids]").innerHTML = H.videos.slice(0, 6).map((v) => `<article class="rh-vid">${X.yt(v)}<p>${esc(v.t)}</p></article>`).join("");
-
     /* partnerships */
     $("[data-rh-pt]").innerHTML = `<p class="rh-pt-lede" data-fade>${esc(H.partnerText)}</p><div class="rh-pt-g" data-stagger>${H.partners.map((p) => `<article class="rh-ptc"><span class="rh-pt-logo"><img src="${esc(p.logo)}" alt="" loading="lazy"></span><h3>${esc(p.t)}</h3>${p.body ? `<details class="rx-abs"><summary><span>About the MoU</span>${ico("plus")}</summary><div class="rx-abs-in">${paras(p.body)}</div></details>` : ""}<a class="rx-act" href="${esc(p.u)}" target="_blank" rel="noopener">On iimb.ac.in${ico("arrow-up")}</a></article>`).join("")}</div>`;
-
-    /* annual reports: the text, then the shelf */
-    $("[data-rh-ar]").innerHTML = `<p class="rh-ar-lede" data-fade>${esc(H.reportsText)}</p><div class="rh-shelf" data-shelf>${R.annualReports.map((a) => `<a class="rh-book" data-tilt href="${esc(a.pdf || a.u)}" target="_blank" rel="noopener"><img src="${esc(a.cover)}" alt="" loading="lazy"><span class="rh-book-y">${esc(yearOf(a) || "")}</span><span class="sr">${esc(X.reportTitle(a))}</span></a>`).join("")}</div>`;
 
     /* contact */
     const C = H.contact;
@@ -84,11 +63,11 @@
 
     search();
     X.wire($("main"));
-    net();
-    J.hangIndex([["start", "Where to start"], ["about-research", "Research at IIMB"], ["seminars", "Seminar Series"], ["events", "Upcoming events"], ["workshops", "Workshops"], ["articles", "Journal Articles"], ["collection", "R&P Links"], ["videos", "Research Video"], ["partnership", "Partnership"], ["reports", "Annual Reports"], ["contact", "Contact"]].map(([id, t]) => ({ id, t })), { label: "Research · on this page", after: ".rh-figs-sec" });
+    slides();
+    J.hangIndex([["about-research", "Research at IIMB"], ["glimpse", "R&P Links"], ["events", "Upcoming events"], ["partnership", "Partnership"], ["contact", "Contact"]].map(([id, t]) => ({ id, t })), { label: "Research · on this page", after: ".rh-figs-sec" });
   }
 
-  /* search across all ~1,300 items */
+  /* search across all ~1,500 items */
   function search() {
     const f = $("[data-rh-search]"), q = $("#rh-q"), out = $("[data-rh-results]"), nn = $("[data-rh-search-n]");
     let tm;
@@ -107,57 +86,31 @@
     f.addEventListener("submit", (e) => { e.preventDefault(); const h = X.searchAll(q.value)[0]; if (h) location.href = `${L(h.c.id)}&q=${encodeURIComponent(q.value.trim())}`; });
   }
 
-  /* hero: a slow network of points that drift and link, drawn on canvas; pointer pulls nearby points */
-  function net() {
-    const cv = $("[data-rh-net]"); if (!cv) return;
-    const cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
-    let W, Hh, P = [], mx = -1e4, my = -1e4, on = true, raf;
-    const size = () => {
-      const r = cv.getBoundingClientRect(); W = r.width; Hh = r.height; cv.width = W * dpr; cv.height = Hh * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const k = Math.round(Math.min(110, (W * Hh) / 11000));
-      P = Array.from({ length: k }, () => ({ x: Math.random() * W, y: Math.random() * Hh, vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28, r: 1 + Math.random() * 1.8 }));
-    };
-    const draw = () => {
-      cx.clearRect(0, 0, W, Hh);
-      const D = 140;
-      for (const p of P) {
-        if (!J.rm) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > Hh) p.vy *= -1; }
-        const dx = mx - p.x, dy = my - p.y, dd = Math.hypot(dx, dy);
-        if (dd < 180 && !J.rm) { p.x += dx * 0.004; p.y += dy * 0.004; }
-      }
-      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
-        const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < D) { cx.strokeStyle = `rgba(232,227,219,${(1 - d / D) * 0.22})`; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
-      }
-      for (const p of P) { const near = Math.hypot(mx - p.x, my - p.y) < 180; cx.fillStyle = near ? "rgba(255,255,255,.95)" : "rgba(232,227,219,.6)"; cx.beginPath(); cx.arc(p.x, p.y, near ? p.r + 1 : p.r, 0, 6.283); cx.fill(); }
-      if (on && !J.rm) raf = requestAnimationFrame(draw);
-    };
-    size(); draw();
-    addEventListener("resize", () => { size(); if (J.rm) draw(); });
-    const hero = cv.parentElement;
-    hero.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
-    hero.addEventListener("pointerleave", () => { mx = my = -1e4; });
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on && !J.rm) raf = requestAnimationFrame(draw); }).observe(cv);
+  /* hero: the photographs from the top of the official page, each with its official caption, cross-fading slowly */
+  function slides() {
+    const S = H.slides || [], box = $("[data-rh-slides]"), cap = $("[data-rh-cap-t]"), num = $("[data-rh-cap-n]"), bar = $("[data-rh-cap-bar]");
+    if (!S.length) { $("[data-rh-cap]").hidden = true; return; }
+    box.innerHTML = S.map((s, i) => `<figure class="rh-slide${i === 0 ? " on" : ""}"><img src="${esc(s.img)}" alt="" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}></figure>`).join("");
+    const figs = $$(".rh-slide", box), DUR = 6500;
+    let k = 0, t0 = 0, raf = 0;
+    const show = (i) => { k = (i + S.length) % S.length; figs.forEach((f, j) => f.classList.toggle("on", j === k)); cap.textContent = S[k].cap; num.textContent = `${String(k + 1).padStart(2, "0")} / ${String(S.length).padStart(2, "0")}`; t0 = performance.now(); bar.style.transform = "scaleX(0)"; };
+    const tick = (t) => { const p = Math.min(1, (t - t0) / DUR); bar.style.transform = `scaleX(${p})`; if (p >= 1) show(k + 1); raf = requestAnimationFrame(tick); };
+    show(0);
+    $("[data-rh-prev]").addEventListener("click", () => show(k - 1));
+    $("[data-rh-next]").addEventListener("click", () => show(k + 1));
+    if (!J.rm) new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (e.isIntersecting) { t0 = performance.now(); raf = requestAnimationFrame(tick); } }).observe(box);
   }
 
   function intro(delay) {
     const tl = J.defaultIntro(delay); const g = J.gsap; if (!g) return;
-    g.fromTo(".rh-net", { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.2, ease: "power2.out", delay });
+    g.fromTo(".rh-slides", { autoAlpha: 0, scale: 1.08 }, { autoAlpha: 1, scale: 1, duration: 2.2, ease: "power2.out", delay });
     g.fromTo(".rh-ticker", { yPercent: 100 }, { yPercent: 0, duration: 1, ease: J.ease, delay: delay + 0.6 });
     g.fromTo(".rh-figs li", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.9, stagger: 0.07, ease: J.ease, delay: delay + 0.5 });
-    /* sections */
-    g.fromTo(".rh-path", { autoAlpha: 0, y: 60, rotate: 1.5 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 1.1, stagger: 0.12, ease: J.ease, scrollTrigger: { trigger: ".rh-paths", start: "top 85%", once: true } });
-    g.fromTo(".rh-semc", { autoAlpha: 0, x: -40 }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.12, ease: J.ease, scrollTrigger: { trigger: ".rh-sem", start: "top 85%", once: true } });
-    g.fromTo(".rh-date", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1, stagger: 0.12, ease: "expo.inOut", scrollTrigger: { trigger: ".rh-sem", start: "top 85%", once: true } });
     g.fromTo(".rh-ev", { "--line": 0 }, { "--line": 1, duration: 1.8, ease: "expo.inOut", scrollTrigger: { trigger: ".rh-ev", start: "top 80%", once: true } });
     J.batchIn(".rh-evi");
-    J.batchIn(".rh-stc");
-    J.batchIn(".rh-colc");
-    J.batchIn(".rh-vid");
-    J.batchIn(".rh-reel-i");
-    g.fromTo(".rh-book", { autoAlpha: 0, y: 40, rotateY: -35 }, { autoAlpha: 1, y: 0, rotateY: 0, duration: 1, stagger: 0.06, ease: J.ease, clearProps: "transform", scrollTrigger: { trigger: ".rh-shelf", start: "top 88%", once: true } });
-    /* the lead story photo drifts as it scrolls */
-    $$(".rh-stc.is-lead img, .rh-path-ph img").forEach((im) => g.fromTo(im, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: "none", scrollTrigger: { trigger: im.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+    /* the glimpse cards rise one after another; their pictures settle in as they arrive */
+    g.fromTo(".rh-glc", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08, ease: J.ease, clearProps: "transform", scrollTrigger: { trigger: ".rh-gl", start: "top 85%", once: true } });
+    g.fromTo(".rh-gl-ph img", { scale: 1.18 }, { scale: 1, duration: 1.6, stagger: 0.04, ease: "power3.out", scrollTrigger: { trigger: ".rh-gl", start: "top 85%", once: true } });
     return tl;
   }
   J.page(render, intro);
