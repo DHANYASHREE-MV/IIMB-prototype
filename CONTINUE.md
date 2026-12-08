@@ -518,3 +518,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - External Research Projects: all three projects, numbered, under the sponsor's name.
 - Research Video: the four newest videos in a 2x2 grid, each opening on YouTube.
 - Not pushed yet.
+
+## 8 Dec 2026 — nav trimmed, faculty pages, About timeline like the IIMB archive
+- Top nav: Admissions, Partnerships and Giving removed; "Centres" renamed "Centres of Excellence" (tools/build_pages.py NAV). The Admissions dropdown is still rendered, hidden, so the MENU overlay keeps its Admissions pages; the red Admissions button in the top bar stays.
+- Faculty profile pages: "Colleagues in <area>" rail and the "Back to all faculty" button under the profile text removed (the one in the hero stays).
+- About > Milestones > detailed timeline: set like iimb.ac.in/archives/timeline.php — red bar, date in bold with raised ordinals and a colon, milestone text below; the period's timeline photographs in white frames beside the list (sticky); IIMB Archives albums below as "From the IIMB Archives". check.mjs counts .tlo-i rows now.
+- 125/125 tests pass. Not pushed yet.

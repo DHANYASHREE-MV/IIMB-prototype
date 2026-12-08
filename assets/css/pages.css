@@ -5442,3 +5442,28 @@ button.tl-img img { object-fit: contain; }
 .tg { gap: 10px; }
 .tg-img { width: 100%; }
 .tg { justify-content: space-between; }
+
+/* 8 Dec: detailed timeline set like iimb.ac.in/archives/timeline.php — a red bar, the date in bold, the milestone
+   below; the period's photographs beside the list in white frames */
+.tlo { display: grid; gap: 2rem; margin-top: 1rem; }
+@media (min-width: 900px) { .tlo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: start; } .tlo.no-ph { grid-template-columns: minmax(0, 1fr); } }
+.tlo-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.7rem; }
+.tlo-i { position: relative; padding-left: 1.4rem; }
+.tlo-i::before { content: ""; position: absolute; left: 0; top: .25em; width: 6px; height: 1.35em; background: var(--red); }
+.tlo-d { margin: 0 0 .25rem; font: 700 clamp(1.1rem, 1.6vw, 1.32rem)/1.3 var(--f-sans); color: var(--ink); letter-spacing: -.01em; }
+.tlo-d sup { font-size: .6em; vertical-align: .7em; line-height: 0; margin-left: .05em; }
+.tlo-t { margin: 0; font: 500 clamp(1.02rem, 1.4vw, 1.2rem)/1.45 var(--f-sans); color: var(--ink); }
+.tlo-sub { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; font: 400 1rem/1.5 var(--f-sans); color: var(--ink); }
+.tlo-sub li::marker { color: var(--red); }
+.tlo-ph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1.2rem; align-items: start; }
+@media (min-width: 900px) { .tlo-ph { position: sticky; top: 1rem; } }
+.tlo-f { margin: 0; padding: 10px 10px 12px; background: #fbf8f2; box-shadow: 0 14px 30px -14px rgba(40, 20, 10, .45), 0 2px 6px rgba(40, 20, 10, .12); transition: transform .5s var(--ease); }
+.tlo-f:nth-child(3n + 1) { grid-column: 1 / -1; }
+.tlo-f:nth-child(even) { transform: rotate(-.6deg); }
+.tlo-f:nth-child(3n) { transform: rotate(.6deg); }
+.tlo-f:hover { transform: none; }
+.tlo-f img { display: block; width: 100%; height: auto; }
+.tlo-f figcaption { margin-top: .6rem; font: 400 .8rem/1.4 var(--f-sans); color: var(--mute); }
+.tlo-f figcaption b { color: var(--ink); font-weight: 600; }
+.tlo-f figcaption b sup { font-size: .65em; }
+.tlo + .tlx-more { margin-top: 2.6rem; }

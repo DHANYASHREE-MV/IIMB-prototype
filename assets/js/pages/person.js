@@ -81,10 +81,6 @@
       $("[data-pp-news]").innerHTML = news.slice(0, 4).map((n) => `<a class="th-story" href="${u.story(n.id)}">${n.image ? `<span class="plate">${J.newsImg(n)}</span>` : ""}<span><span class="meta mute">${esc(n.category)} · ${J.date(n.date)}</span><br><span class="h4">${esc(n.title)}</span></span></a>`).join("");
     }
 
-    const col = I.faculty.filter((x) => x.id !== f.id && x.areas.some((a) => f.areas.includes(a)));
-    $("[data-pp-col-h]").textContent = `Colleagues in ${f.areas[0]}`;
-    $("[data-pp-col]").innerHTML = col.map((x) => `<li><a href="${u.person(x.id)}">${J.face(x.id, { cls: "col-face" })}<span class="col-n">${esc(x.name)}</span><span class="col-t">${esc(x.title)}</span></a></li>`).join("");
-    J.dragRail($("[data-pp-col]"));
 
   }
 
@@ -102,7 +98,6 @@
     tl.add(J.linesIn($("[data-pp-name]"), { stagger: 0.08 }), 0.45)
       .fromTo(".pp-title, .pp-areas li, .pp-roles li, .pp-contact > *, .pp-id .crumbs", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.05 }, 0.7)
       .fromTo(".pp-portrait .caption", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 1.4);
-    g.fromTo(".pp-rail li", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.9, stagger: 0.04, ease: J.ease, scrollTrigger: { trigger: ".pp-rail", start: "top 90%", once: true } });
   }
   J.page(render, intro);
 })();

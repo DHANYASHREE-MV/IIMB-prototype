@@ -112,10 +112,17 @@
         e.photos.map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })),
         ...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, w: 800, h: 500, d: "", cap }))));
       const fig = (x) => { const r = (x.w / x.h).toFixed(3); return `<figure class="tg-i" style="--r:${r}"><div class="tg-img"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async" onload="this.closest('.tg-i').style.setProperty('--r',(this.naturalWidth/this.naturalHeight).toFixed(3))"></div><figcaption>${x.d ? `<b>${esc(x.d)}</b>` : ""}<span>${esc(x.cap)}</span>${x.note ? `<i>${esc(x.note)}</i>` : ""}</figcaption></figure>`; };
+      /* as on iimb.ac.in/archives/timeline.php: each milestone with a red bar, its date in bold (ordinals raised),
+         the text below; the timeline's own photographs of the period beside the list in white frames; the IIMB
+         Archives albums after it */
+      const own = pics.filter((x) => !x.src.startsWith(AR)), more = pics.filter((x) => x.src.startsWith(AR));
+      const dd = (d) => esc(d).replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, "$1<sup>$2</sup>");
+      const row = (it) => `<li class="tlo-i">${it.d ? `<p class="tlo-d">${dd(it.d)}:</p>` : ""}<p class="tlo-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlo-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`;
+      const frame = (x) => `<figure class="tlo-f"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><figcaption>${x.d ? `<b>${dd(x.d)}</b> ` : ""}${esc(x.cap)}</figcaption></figure>`;
       return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3></header>
-      <ol class="tlx">${e.items.map(ms).join("")}</ol>
-      ${pics.length ? `<section class="tlx-more"><p class="ab-k">Photographs from this period</p><div class="tg">${pics.map(fig).join("")}</div>
-        ${alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a> and the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a>.</p>`}</section>` : ""}`;
+      <div class="tlo${own.length ? "" : " no-ph"}"><ol class="tlo-l">${e.items.map(row).join("")}</ol>${own.length ? `<div class="tlo-ph">${own.map(frame).join("")}</div>` : ""}</div>
+      ${more.length ? `<section class="tlx-more"><p class="ab-k">From the IIMB Archives</p><div class="tg">${more.map(fig).join("")}</div></section>` : ""}
+      ${pics.length ? (alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a> and the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a>.</p>`) : ""}`;
     };
     /* even columns, no empty space: each item goes to the shortest column (measured at the column's width); with
        stretch, the last card of every column grows so all columns end level */

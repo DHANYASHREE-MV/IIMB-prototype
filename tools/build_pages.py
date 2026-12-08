@@ -10,13 +10,10 @@ SRC = os.path.join(ROOT, "src", "pages")
 NAV = [
     ("about", "About", "about.html"),
     ("programmes", "Programmes", "programmes.html"),
-    ("admissions", "Admissions", "admissions.html"),
     ("research", "Research", "research.html"),
     ("faculty", "Faculty", "faculty.html"),
-    ("centres", "Centres", "centres.html"),
+    ("centres", "Centres of Excellence", "centres.html"),
     ("campus", "Campus Life", "campus.html"),
-    ("partnerships", "Partnerships", "partnerships.html"),
-    ("giving", "Giving", "page.html?id=giving"),
 ]
 
 ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
@@ -177,6 +174,8 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     with open(os.path.join(SRC, name + ".html"), encoding="utf-8") as f:
         body = f.read()
     nav = "\n".join(page_link(k, l, h, navkey) for k, l, h in NAV)
+    # Admissions left the top bar (8 Dec) but keeps its pages in the MENU overlay, which reads them from this panel
+    nav += f'\n<li hidden aria-hidden="true">{dropdown("admissions", "Admissions")}</li>'
     data_tags = "\n".join(f'<script src="data/{d}.js" defer></script>' for d in data)
     return f"""<!doctype html>
 <html lang="en-IN">
