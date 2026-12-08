@@ -524,3 +524,10 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Faculty profile pages: "Colleagues in <area>" rail and the "Back to all faculty" button under the profile text removed (the one in the hero stays).
 - About > Milestones > detailed timeline: set like iimb.ac.in/archives/timeline.php — red bar, date in bold with raised ordinals and a colon, milestone text below; the period's timeline photographs in white frames beside the list (sticky); IIMB Archives albums below as "From the IIMB Archives". check.mjs counts .tlo-i rows now.
 - 125/125 tests pass. Not pushed yet.
+
+## 8 Dec (2)
+- Home: "The institution, in brief" paragraph centred; names removed from the Insights photos; Campus facilities on institute red with white tabs/caption, "Explore campus life" button on the left (src/css/zz-zz-dec8.css; `section#facilities` beats the script-added `.bg-white`).
+- About: colour swatches now Red (#A92D2D) and Black only.
+- About timeline period view: red band (period + counts), milestones as white cards on cream with each milestone's photo right after it, split into even columns by `tloCols()` in about.js (last card stretches so columns end level); archives gallery below.
+- Board: Chairperson uses the official photo (assets/img/about/off/chairperson.jpg). The official Board page has photos only for the Chairperson and the Director; the 10 external members have none on iimb.ac.in, so they keep initials.
+- Bottom tag (J.hangIndex): panel has data-lenis-prevent and overscroll-behavior: contain; wheel/touch on the open tag never scrolls the page.

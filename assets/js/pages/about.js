@@ -117,10 +117,13 @@
          Archives albums after it */
       const own = pics.filter((x) => !x.src.startsWith(AR)), more = pics.filter((x) => x.src.startsWith(AR));
       const dd = (d) => esc(d).replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, "$1<sup>$2</sup>");
+      const pcard = (x) => `<li class="tlo-p"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><span class="tlo-pc">${x.d ? `<b>${dd(x.d)}</b> ` : ""}${esc(x.cap)}</span></li>`;
       const row = (it) => `<li class="tlo-i">${it.d ? `<p class="tlo-d">${dd(it.d)}:</p>` : ""}<p class="tlo-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlo-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`;
-      const frame = (x) => `<figure class="tlo-f"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><figcaption>${x.d ? `<b>${dd(x.d)}</b> ` : ""}${esc(x.cap)}</figcaption></figure>`;
-      return `<header class="tl-dlg-h"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3></header>
-      <div class="tlo${own.length ? "" : " no-ph"}"><ol class="tlo-l">${e.items.map(row).join("")}</ol>${own.length ? `<div class="tlo-ph">${own.map(frame).join("")}</div>` : ""}</div>
+      /* a red band with the period and its counts; the milestones as cards in balanced columns, each milestone's
+         own photograph as a card right after it (whole, never cropped), so the columns close up with no gaps; then
+         the IIMB Archives albums */
+      return `<header class="tl-dlg-h tlo-band"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="tlo-n">${esc(count(e, true))}</p></header>
+      <div class="tlo"><ol class="tlo-l${e.items.length + own.length > 3 ? " is-cols" : ""}">${e.items.map((it) => row(it) + (it.ph || []).map((ph) => pcard({ src: ph.src, d: it.d, cap: short(it.t) })).join("")).join("")}${e.photos.map((ph) => pcard({ src: ph.src, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })).join("")}</ol></div>
       ${more.length ? `<section class="tlx-more"><p class="ab-k">From the IIMB Archives</p><div class="tg">${more.map(fig).join("")}</div></section>` : ""}
       ${pics.length ? (alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a> and the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a>.</p>`) : ""}`;
     };
@@ -152,9 +155,28 @@
       rows.forEach((rw) => { const s = rw.reduce((a, [, r]) => a + r, 0), h = (W - gap * (rw.length - 1)) / s; let used = 0;
         rw.forEach(([it, r], k) => { const w = k === rw.length - 1 ? W - gap * (rw.length - 1) - used - 1 : Math.floor(r * h); used += w; it.style.flex = "none"; it.style.width = w + "px"; }); });
     };
+    /* the period's milestone cards in even columns: in date order down each column, split where the heights even
+       out, and the last card of each column stretched so every column ends on the same line */
+    const tloCols = (L) => {
+      if (!L || !L.classList.contains("is-cols")) return;
+      const items = [...L.querySelectorAll("li.tlo-i, li.tlo-p")];
+      items.forEach((it) => L.appendChild(it));
+      L.querySelectorAll(".tlo-c").forEach((c) => c.remove());
+      L.classList.remove("is-bal");
+      const W = L.clientWidth, n = Math.min(items.length, W >= 1000 ? 3 : W >= 640 ? 2 : 1);
+      if (n < 2) return;
+      L.classList.add("is-bal"); L.style.setProperty("--n", n);
+      const cols = [...Array(n)].map(() => { const c = document.createElement("div"); c.className = "tlo-c"; L.appendChild(c); return c; });
+      items.forEach((it) => cols[0].appendChild(it));
+      const hs = items.map((it) => it.getBoundingClientRect().height + 16), tot = hs.reduce((a, b) => a + b, 0);
+      let j = 0, acc = 0;
+      items.forEach((it, k) => { if (j < n - 1 && acc + hs[k] / 2 > (tot / n) * (j + 1) && cols[j].children.length) j++; cols[j].appendChild(it); acc += hs[k]; });
+    };
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
+      const TO = $(".tlo-l", dlg); tloCols(TO);
+      if (TO) $$("img", TO).forEach((im) => im.addEventListener("load", () => { clearTimeout(TO._c); TO._c = setTimeout(() => tloCols(TO), 120); }));
       // rows, as in the timeline document; the photographs below laid out in justified rows
       const G = $(".tg", dlg); justify(G);
       if (G) $$("img", G).forEach((im) => im.addEventListener("load", () => { clearTimeout(G._j); G._j = setTimeout(() => justify(G), 120); }));
@@ -247,7 +269,7 @@
       </article>`;
     $("[data-board-note]").textContent = L.boardNote;
     $("[data-board]").innerHTML = L.board.map(([n, r]) => { const id = fid(n); const ext = !/IIMB/.test(r); return `<li class="bd-c${ext ? "" : " in"}">
-        ${id ? `<a class="bd-face" href="${u.person(id)}">${J.face(id)}</a>` : mono(n)}
+        ${id ? `<a class="bd-face" href="${u.person(id)}">${J.face(id)}</a>` : n.includes("Shetty") ? `<span class="bd-face"><img src="assets/img/about/off/chairperson.jpg" width="500" height="500" alt="" loading="lazy"></span>` : mono(n)}
         <div class="bd-c-t"><span class="bd-c-n">${id ? `<a href="${u.person(id)}">${esc(n)}</a>` : esc(n)}</span><span class="bd-c-r">${esc(r)}</span></div>
         ${n.includes("Shetty") ? `<span class="bd-tag">Chairperson</span>` : !ext ? `<span class="bd-tag">IIMB</span>` : ""}
       </li>`; }).join("");

@@ -782,12 +782,16 @@
     if (items.length < 2) return null;
     const nav = d.createElement("nav");
     nav.className = "hang"; nav.setAttribute("aria-label", label);
-    nav.innerHTML = `<div class="hang-panel" id="hang-list" hidden><p class="hang-h">${J.esc(label)}</p><ol>${items.map((it, i) => `<li><a href="#${it.id}" data-hang="${it.id}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${J.esc(it.t)}</span></a></li>`).join("")}</ol></div>
+    nav.innerHTML = `<div class="hang-panel" id="hang-list" data-lenis-prevent hidden><p class="hang-h">${J.esc(label)}</p><ol>${items.map((it, i) => `<li><a href="#${it.id}" data-hang="${it.id}"><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${J.esc(it.t)}</span></a></li>`).join("")}</ol></div>
       <button class="hang-btn" type="button" aria-expanded="false" aria-controls="hang-list"><span class="hang-k">${J.esc(label)}</span><span class="hang-cur" data-hang-cur>${J.esc(items[0].t)}</span><span class="hang-n num" data-hang-n>1/${items.length}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
     d.body.appendChild(nav);
     const btn = J.$(".hang-btn", nav), panel = J.$(".hang-panel", nav);
     const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
     btn.addEventListener("click", () => set(panel.hidden));
+    /* while the list is open, the wheel or a finger on the tag scrolls only the list, never the page behind it */
+    const hold = (e) => { if (panel.hidden) return; e.stopPropagation(); if (!panel.contains(e.target) || panel.scrollHeight <= panel.clientHeight) e.preventDefault(); };
+    nav.addEventListener("wheel", hold, { passive: false });
+    nav.addEventListener("touchmove", hold, { passive: false });
     d.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
     d.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
     J.$$("[data-hang]", nav).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); set(false); J.scrollTo("#" + a.dataset.hang); history.replaceState(null, "", "#" + a.dataset.hang); }));

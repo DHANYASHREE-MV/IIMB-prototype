@@ -32,7 +32,7 @@
 
     /* insights from our faculty (iimb.ac.in homepage) */
     $("[data-insights]").innerHTML = (I.insights || []).map((x) => { const f = J.fac(x.fac); return `<article class="in2">
-        <a class="in2-img" href="${x.u}" tabindex="-1" aria-hidden="true">${f ? J.face(f.id) : ""}${f ? `<span class="in2-who"><span class="in2-n">Prof. ${esc(f.name)}</span><span class="in2-r">${esc(f.areas.join(", "))}</span></span>` : ""}</a>
+        <a class="in2-img" href="${x.u}" tabindex="-1" aria-hidden="true">${f ? J.face(f.id) : ""}</a>
         <p class="in2-meta"><span class="in2-tag">Journal article</span><span class="in2-j">${esc(x.journal)}</span></p>
         <h3 class="in2-t"><a href="${x.u}"><span>${esc(x.t)}</span></a></h3>
         ${f ? `<p class="in2-by">By <a class="ulink" href="${u.person(f.id)}">Prof. ${esc(f.name)}</a></p>` : ""}
