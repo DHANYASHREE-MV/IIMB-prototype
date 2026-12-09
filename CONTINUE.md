@@ -548,3 +548,4 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Alumni: portrait-mosaic hero, vision/motto band, awardees by year, ticket events, prints. Repeated eyebrows, links and news items removed;
   prose justified (J.fitAlign falls back to start).
 - 9 Dec (3): Join & Grow photos use the Faculty page effect (full colour, scale 1.04 over 1.1s on hover, name turns red); black-and-white hover removed.
+- 9 Dec (4): no black on Join & Grow — sections alternate white/cream like About, red accent only. New heroes: Faculty stepped photos, Jobs count + area drawers, Recruiters framed photo + placement figures (news section merged in), Alumni portrait network with red threads. Content re-checked against the live official pages: all text present.
