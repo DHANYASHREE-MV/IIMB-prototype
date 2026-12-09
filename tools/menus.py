@@ -228,6 +228,6 @@ MENUS = {
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
     "centres": (CENTRES, "Centres of Excellence and initiatives at IIMB, with every page of their official sites.", ("Centres of Excellence", "centres.html")),
     "research": (RESEARCH, "Research & Publications at IIMB: journal publications, books, annual reports, working papers, cases and research projects.", ("Research & Publications", "research.html")),
-    "join": (JOIN, "Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.", ("Join & Grow @ IIMB", "join.html?id=faculty")),
+    "join": (JOIN, "Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.", ("Join & Grow @ IIMB", "join.html")),
     "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
 }

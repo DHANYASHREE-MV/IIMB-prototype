@@ -20,7 +20,8 @@
     { id: "alumni", t: "Alumni", k: "Hire and connect" },
   ];
   const id = new URLSearchParams(location.search).get("id");
-  const P = PAGES.find((p) => p.id === id) || PAGES[0];
+  const HOME = { id: "home", t: "Join & Grow @ IIMB", k: "" };
+  const P = PAGES.find((p) => p.id === id) || HOME;
   const AA = "https://d1h684srpghjti.cloudfront.net/assets/images/gallary_photos/";
   const aaImg = (k, w) => `${AA}${k}.jpg?w=${w}&format=webp`;
   const ext = (u, t, cls = "") => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-keep>${t}</a>`;
@@ -29,16 +30,19 @@
   const sec = (cls, inner, label, wrap = true) => `<section class="jg-sec ${cls}" data-keep-bg${label ? ` aria-label="${esc(label)}"` : ""}>${wrap ? `<div class="wrap">${inner}</div>` : inner}</section>`;
   const h2 = (t, cls = "") => `<h2 class="jg-h2 ${cls}" data-split>${esc(t)}</h2>`;
   const pad = (n) => String(n).padStart(2, "0");
-  const kicker = `<p class="jg-k" data-intro><a href="join.html?id=faculty">Join &amp; Grow @ IIMB</a><span aria-hidden="true">·</span>${esc(P.k)}</p>`;
+  const kicker = `<p class="jg-k" data-intro><a href="join.html">Join &amp; Grow @ IIMB</a><span aria-hidden="true">·</span>${esc(P.k)}</p>`;
   const srcLine = (html) => `<p class="src jg-src">${html}</p>`;
 
   /* ================================================================ Faculty Recruitments */
   function faculty() {
     const F = D.faculty;
-    const hero = `<header class="jf-hero" data-keep-bg>
+    const hero = `<header class="jf-hero" data-keep-bg><div class="wrap jf-hero-in">
         <div class="jf-hero-tx">${kicker}<h1 class="jg-title" data-split>Faculty Recruitments</h1><p class="jg-lede" data-intro>${esc(F.lede.replace(/:$/, "."))}</p></div>
-        <div class="jf-hero-steps" aria-hidden="true">${["library-commons", "phd", "columns"].map((k, i) => `<span class="jf-hs" style="--i:${i}">${J.img(k, { lazy: false, sizes: "(min-width: 900px) 22vw, 40vw", alt: "" })}</span>`).join("")}</div>
-      </header>`;
+        <figure class="jf-film" data-intro>
+          <div class="jf-vid"><button type="button" class="jf-vid-b" data-yt="${esc(F.video)}" aria-label="Play the film: Opportunities for Faculty at IIM Bangalore"><img src="https://i.ytimg.com/vi/${esc(F.video)}/maxresdefault.jpg" alt="" fetchpriority="high" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(F.video)}/hqdefault.jpg'"><span class="jf-vid-p">${icon("play")}</span></button></div>
+          <figcaption><span class="jf-film-k">Watch</span>Opportunities for Faculty at IIM Bangalore</figcaption>
+        </figure>
+      </div></header>`;
     const steps = sec("jf-pos", `${h2("Three levels of appointment")}
       <ol class="jf-climb">${F.levels.map(([t, d], i) => `<li class="jf-rung" style="--i:${i}" data-fade><span class="jf-rung-n" aria-hidden="true">${pad(i + 1)}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join("")}</ol>
       <p class="jf-all" data-fade>${esc(F.all)}</p>`);
@@ -47,11 +51,10 @@
       <ol class="jf-rail" data-ten-rail tabindex="0" aria-label="Ten reasons">${F.reasons.map((r, i) => `<li class="jf-card"><figure><img src="assets/img/join/reason-${i + 1}.jpg" alt="" loading="lazy" decoding="async"><span class="jf-card-n" aria-hidden="true">${pad(i + 1)}</span></figure><p>${esc(r)}</p></li>`).join("")}</ol>
       <p class="wrap jf-ten-src">Photographs and text from the IIMB faculty flipbook. ${ext(F.flipbook, "View Flipbook", "ulink")}</p>`, "Ten reasons", false);
     const opp = sec("jf-opp", `<div class="jf-opp-bg">${J.img("amphitheatre", { sizes: "100vw", alt: "" })}</div>
-      <div class="wrap jf-opp-in"><article class="jf-opp-card">${h2("Opportunities for Faculty at IIM Bangalore")}${F.opp.map((p) => `<p>${esc(p)}</p>`).join("")}</article>
-        <div class="jf-vid"><button type="button" class="jf-vid-b" data-yt="${esc(F.video)}" aria-label="Play the IIM Bangalore faculty film"><img src="https://i.ytimg.com/vi/${esc(F.video)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(F.video)}/hqdefault.jpg'"><span class="jf-vid-p">${icon("play")}</span></button></div></div>`, "Opportunities", false);
+      <div class="wrap jf-opp-in"><article class="jf-opp-card">${h2("Opportunities for Faculty at IIM Bangalore")}${F.opp.map((p) => `<p>${esc(p)}</p>`).join("")}</article></div>`, "Opportunities", false);
     const apply = sec("jf-apply", `<div class="jf-apply-in">
         <div class="jf-apply-l">${h2("Interested candidates may please apply online")}
-          <p class="jf-apply-b">${btn(F.apply, "Apply online", "btn-light")}</p>
+          <p class="jf-apply-b">${btn(F.apply, "Apply online")}</p>
           <p class="jf-q">${esc(F.emailNote.split(":")[0])}:</p><p class="jf-q-m">${icon("mail")} ${mail(F.email)}</p><p class="jf-q-who">Dean Faculty, IIM Bangalore</p></div>
         <div class="jf-apply-r"><p class="jf-pack-h">Application should include</p>
           <ol class="jf-dossier">${F.pack.map((x, i) => `<li data-fade><span class="jf-dn num" aria-hidden="true">${i + 1}</span><span>${esc(x[0].toUpperCase() + x.slice(1))}</span></li>`).join("")}</ol></div>
@@ -76,20 +79,20 @@
   /* ================================================================ Job Opportunities */
   function jobs() {
     const B = D.jobs, total = B.areas.reduce((n, a) => n + a.posts.length, 0);
-    const hero = `<header class="jj-hero" data-keep-bg><div class="wrap jj-hero-in">
-        <div>${kicker}<h1 class="jg-title" data-split>Job Opportunities</h1><p class="jg-lede" data-intro>${esc(B.lede.replace(/ in the below mentioned Areas:$/, "."))}</p></div>
-        <div class="jj-tally" data-intro><p class="jj-big"><b class="num">${total}</b><span>open positions on iimb.ac.in, ${esc(D.read)}</span></p>
-          <ul class="jj-drawers">${B.areas.map((a) => `<li><a href="#jj-${a.id}"><b class="num">${a.posts.length}</b><span>${esc(a.t)}</span>${icon("arrow")}</a></li>`).join("")}</ul></div>
+    const hero = `<header class="jj-hero" data-keep-bg><div class="wrap">
+        <div class="jj-hero-top">${kicker}<h1 class="jg-title" data-split>Job Opportunities</h1><p class="jg-lede" data-intro>${esc(B.lede.replace(/ in the below mentioned Areas:$/, "."))}</p></div>
+        <ol class="jj-path" data-intro>
+          <li class="jj-step"><span class="jj-step-n num">1</span><h2>Choose a position</h2><p class="jj-step-k"><b class="num">${total}</b> open positions on iimb.ac.in, ${esc(D.read)}</p>
+            <ul class="jj-drawers">${B.areas.map((a) => `<li><a href="#jj-${a.id}"><b class="num">${a.posts.length}</b><span>${esc(a.t)}</span>${icon("arrow")}</a></li>`).join("")}</ul></li>
+          <li class="jj-step"><span class="jj-step-n num">2</span><h2>Apply on the careers portal</h2><p>${esc(B.portalLine.replace(/ in the link below:$/, "."))}</p>${btn(B.portal, "Open the careers portal")}</li>
+          <li class="jj-step"><span class="jj-step-n num">3</span><h2>Need help?</h2><p>If you face any issue, please reach out to:</p><p class="jj-m">${icon("mail")} ${mail(B.help)}</p><p>If you have trouble accessing this page, please write to:</p><p class="jj-m">${icon("mail")} ${mail(B.it)}</p></li>
+        </ol>
       </div></header>`;
     const board = sec("jj-board", `<div class="jj-cols" aria-hidden="true"><span>Posted</span><span>Position</span><span></span></div>
       ${B.areas.map((a) => `<section class="jj-area" aria-labelledby="jj-${a.id}"><h2 class="jj-area-h" id="jj-${a.id}">${ext(a.src, esc(a.t), "")}</h2>
         ${a.posts.length ? `<ul class="jj-rows">${a.posts.map((p) => `<li class="jj-row"><span class="jj-when num">${esc(p.d)}</span><h3 class="jj-what">${esc(p.t)}</h3><span class="jj-act">${ext(p.jd, `<span>Job description</span>${icon("arrow-up")}`, "jj-jd")}${ext(p.apply, `<span>Apply</span>${icon("arrow-up")}`, "jj-go")}</span></li>`).join("")}</ul>`
           : `<p class="jj-row jj-none"><span class="jj-when">—</span><span>No positions listed at present.</span></p>`}</section>`).join("")}`, "Open positions");
-    const help = sec("jj-help", `<div class="jj-cards">
-        <div class="jj-card jj-card-red"><h2 class="jj-card-h">Apply on the IIMB careers portal</h2><p>${esc(B.portalLine.replace(/ in the link below:$/, "."))}</p>${btn(B.portal, "Open the careers portal", "btn-light")}</div>
-        <div class="jj-card"><h2 class="jj-card-h">Need help?</h2><p>If you face any issue, please reach out to:</p><p class="jj-m">${icon("mail")} ${mail(B.help)}</p><p>If you have trouble accessing this page, please write to:</p><p class="jj-m">${icon("mail")} ${mail(B.it)}</p></div>
-        <div class="jj-card"><h2 class="jj-card-h">Reservation policy</h2>${B.equity.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
-      </div>
+    const help = sec("jj-help", `<div class="jj-policy"><h2 class="jg-h2">Reservation policy</h2><div class="jj-policy-l">${B.equity.map((x, i) => `<p data-fade><span class="num">${pad(i + 1)}</span>${esc(x)}</p>`).join("")}</div></div>
       ${srcLine(`From ${ext(B.src, "Job Opportunities", "ulink")} and its ${B.areas.map((a) => ext(a.src, esc(a.t), "ulink")).join(", ")} pages on iimb.ac.in, read ${esc(D.read)}.`)}`, "How to apply");
     return hero + board + help;
   }
@@ -105,25 +108,44 @@
     if (days.length === 2 && ms.length === 1) return [col(ms[0]) + (days[0] - 1) / 31, col(ms[0]) + days[1] / 31];
     return [col(ms[0]), col(ms[ms.length - 1]) + 1];
   };
+  /* every calendar row as real dates: month columns 0..8 are September 2026 .. May 2027 */
+  const calEvents = (R) => R.cal.flatMap((c) => c.rows.map(([t, w]) => {
+    const sp = span(w); if (!sp) return null;
+    const dd = (w.match(/(\d{1,2})(st|nd|rd|th)/g) || []).map((x) => parseInt(x, 10)), exact = dd.length === 2;
+    const m0 = Math.floor(sp[0]), eM = Math.ceil(sp[1]) - 1, yr = (m) => (m <= 3 ? 2026 : 2027);
+    const a = exact ? new Date(yr(m0), (m0 + 8) % 12, dd[0]) : new Date(yr(m0), (m0 + 8) % 12, 1);
+    const b = exact ? new Date(yr(m0), (m0 + 8) % 12, dd[1]) : new Date(yr(eM), (eM + 8) % 12 + 1, 0);
+    return { g: c.h, t, w, a, b, m0, m1: eM, exact };
+  }).filter(Boolean));
   function recruiters() {
     const R = D.recruiters;
-    const hero = `<header class="jr-hero" data-keep-bg><div class="wrap">
-        <div class="jr-hero-top"><div class="jr-hero-tx">${kicker}<h1 class="jg-title" data-split>For Recruiters</h1><p class="jg-lede" data-intro>From the Career Development Services Chair's Desk: placements, reports and the people to contact.</p></div>
-          <div class="jr-hero-img">${J.img("hr-recruiters", { lazy: false, sizes: "(min-width: 900px) 50vw, 100vw", alt: "" })}</div></div>
-        <h2 class="jr-figs-h">Placement in the News</h2>
-        <ul class="jr-fig-l">${R.news.map((n) => { const f = (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0]; return `<li data-fade>${ext(n.u, `<span class="jr-fig-img">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : ""}</span><b class="jr-fig-v">${esc(f)}</b><span class="jr-fig-t">${esc(n.t)}</span><span class="jr-fig-go">${icon("arrow-up")}</span>`, "jr-fig")}</li>`; }).join("")}</ul>
+    const EV = calEvents(R), now = new Date(), day = 864e5;
+    const on = EV.filter((e) => e.a <= now && now <= new Date(+e.b + day));
+    const next = EV.filter((e) => e.a > now).sort((x, y) => x.a - y.a)[0];
+    const status = on.length || next ? `<div class="jr-now" data-intro>
+        <p class="jr-now-k"><span class="jr-pulse" aria-hidden="true"></span>On the Placement Calendar 2026-27 today</p>
+        ${on.length ? `<ul class="jr-now-l">${on.map((e) => `<li><span class="jr-tag">${esc(e.g)}</span><b>${esc(e.t)}</b><span>${esc(e.w)}</span></li>`).join("")}</ul>` : ""}
+        ${next ? `<a class="jr-next" href="#jr-cal"><span class="jr-next-n"><b class="num">${Math.ceil((next.a - now) / day)}</b><span>days</span></span><span class="jr-next-t"><span class="jr-tag">${esc(next.g)}</span><b>${esc(next.t)}</b><span>${esc(next.w)}</span></span></a>` : ""}
+      </div>` : "";
+    const hero = `<header class="jr-hero" data-keep-bg><div class="wrap jr-hero-in">
+        <div class="jr-hero-tx">${kicker}<h1 class="jg-title" data-split>For Recruiters</h1><p class="jg-lede" data-intro>From the Career Development Services Chair's Desk: placements, reports and the people to contact.</p>${status}</div>
+        <div class="jr-hero-img">${J.img("hr-recruiters", { lazy: false, sizes: "(min-width: 900px) 50vw, 100vw", alt: "" })}</div>
       </div></header>`;
+    const figs = sec("jr-figs", `${h2("Placement in the News")}
+        <ul class="jr-fig-l">${R.news.map((n) => { const f = (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0]; return `<li data-fade>${ext(n.u, `<span class="jr-fig-img">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : ""}</span><b class="jr-fig-v">${esc(f)}</b><span class="jr-fig-t">${esc(n.t)}</span><span class="jr-fig-go">${icon("arrow-up")}</span>`, "jr-fig")}</li>`; }).join("")}</ul>`);
     const msg = sec("jr-msg", `<div class="jr-msg-in">
         <figure class="jr-chair"><img src="${esc(R.chair.img)}" alt="${esc(R.chair.name)}" loading="lazy"></figure>
         <div class="jr-letter">${h2("Message from the Chairperson")}${R.chair.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
           <p class="jr-sign"><b>${esc(R.chair.name)}</b><span>${esc(R.chair.role)}</span></p></div>
       </div>`);
-    const MONTHS = ["Sep 2026", "Oct", "Nov", "Dec", "Jan 2027", "Feb", "Mar", "Apr", "May"];
-    const cal = sec("jr-cal", `${h2("Placement Calendar 2026-27")}
-      <div class="jr-gantt" style="--m:${MONTHS.length}">
-        <div class="jr-g-row jr-g-axis" aria-hidden="true"><span></span><span class="jr-g-track">${MONTHS.map((m) => `<i>${m}</i>`).join("")}</span></div>
-        ${R.cal.map((c) => `<p class="jr-g-grp">${esc(c.h)}</p>${c.rows.map(([t, w]) => { const s = span(w); return `<div class="jr-g-row"><span class="jr-g-lab"><b>${esc(t)}</b><span>${esc(w)}</span></span><span class="jr-g-track">${s ? `<i class="jr-g-bar${s[1] - s[0] < 0.5 ? " is-short" : ""}" style="--s:${s[0].toFixed(3)};--e:${s[1].toFixed(3)}"></i>` : ""}</span></div>`; }).join("")}`).join("")}
-      </div>
+    const MON9 = ["September", "October", "November", "December", "January", "February", "March", "April", "May"];
+    const nowM = now.getFullYear() === 2026 ? now.getMonth() - 8 : now.getFullYear() === 2027 ? now.getMonth() + 4 : -1;
+    const grp = (g) => (R.cal.findIndex((c) => c.h === g) ? "is-b" : "is-a");
+    const cal = sec("jr-cal\" id=\"jr-cal", `<div class="jr-cal-head">${h2("Placement Calendar 2026-27")}
+        <ul class="jr-key" aria-label="Programmes">${R.cal.map((c) => `<li class="${grp(c.h)}"><i aria-hidden="true"></i>${esc(c.h)}</li>`).join("")}</ul></div>
+      <ol class="jr-months">${MON9.map((m, i) => { const L = EV.filter((e) => e.m0 <= i && i <= e.m1); const st = i === nowM ? " is-now" : i < nowM ? " is-past" : "";
+        return `<li class="jr-month${st}${L.length ? "" : " is-empty"}"><p class="jr-mh"><b>${m}</b><span class="num">${i <= 3 ? 2026 : 2027}</span>${i === nowM ? `<em>Now</em>` : ""}</p>
+          ${L.length ? `<ul class="jr-ev">${L.map((e) => `<li class="${grp(e.g)}${e.exact ? " is-exact" : ""}"><span class="jr-ev-g">${esc(e.g)}</span><b>${esc(e.t)}</b><span class="jr-ev-w">${e.m0 === i ? esc(e.w) : `continues from ${MON9[e.m0]}`}</span></li>`).join("")}</ul>` : `<p class="jr-ev-none">No placement events listed</p>`}</li>`; }).join("")}</ol>
       <div class="jr-notes">${R.notes.map((n) => `<div class="jr-note"><h3>${esc(n.k)}</h3><p>${esc(n.t)}</p></div>`).join("")}</div>`);
     const shelf = sec("jr-shelf", `${h2("Placement Reports")}
       <div class="jr-sh-tabs" role="tablist" aria-label="Placement reports">${R.reports.map((g, i) => `<button type="button" role="tab" id="jr-t${i}" aria-selected="${i === 0}" aria-controls="jr-p${i}">${esc(g.h)}</button>`).join("")}</div>
@@ -141,7 +163,7 @@
       <ul class="jr-cards">${staff.map((c) => `<li class="jr-card"><span class="jr-mono" aria-hidden="true">${esc(ini(c.name))}</span><p class="jr-role">${esc(c.role)}</p><p class="jr-name">${c.name.split("\n").map(esc).join("<br>")}</p>${c.phone ? `<p class="jr-ph num">${esc(c.phone)}</p>` : ""}<p class="jr-em">${mail(c.email)}</p></li>`).join("")}</ul>
       <div class="jr-reps">${reps.map((g) => { const L = R.contacts.filter((c) => c.g === g), grp = L.find((c) => c.role === "Group email"); return `<div class="jr-rep"><h3>${esc(g)}</h3>${grp ? `<p class="jr-rep-m">${icon("mail")} ${mail(grp.email)}</p>` : ""}<table><thead><tr><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Email</th></tr></thead><tbody>${L.filter((c) => c !== grp).map((c) => `<tr><td>${esc(c.name)}</td><td class="num">${esc(c.phone)}</td><td>${mail(c.email)}</td></tr>`).join("")}</tbody></table></div>`; }).join("")}</div>
       ${srcLine(`From ${ext(R.src, "Recruiters", "ulink")} on iimb.ac.in, read ${esc(D.read)}.`)}`);
-    return hero + msg + cal + shelf + faq + ct;
+    return hero + figs + msg + cal + shelf + faq + ct;
   }
   const tabs = (sel, panels) => {
     const T = $$(sel);
@@ -198,13 +220,49 @@
     return hero + vision + about + daa + events + news + gal + con;
   }
 
+  /* ================================================================ Landing: a glimpse of each page */
+  function home() {
+    const F = D.faculty, B = D.jobs, R = D.recruiters, A = D.alumni;
+    const total = B.areas.reduce((n, a) => n + a.posts.length, 0);
+    const latest = B.areas.flatMap((a) => a.posts.map((x) => ({ ...x, area: a.t })))[0];
+    const EV = calEvents(R), now = new Date(), next = EV.filter((e) => e.a > now).sort((x, y) => x.a - y.a)[0];
+    const fig = (n) => (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0];
+    const more = (id, t) => `<a class="jh-go" href="join.html?id=${id}"><span>${esc(t)}</span>${icon("arrow")}</a>`;
+    const hero = `<header class="jh-hero" data-keep-bg><div class="wrap jh-hero-in">
+        <div><p class="jg-k" data-intro>Join &amp; Grow @ IIMB</p><h1 class="jg-title" data-split>Join &amp; Grow @ IIMB</h1><p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p></div>
+        <ol class="jh-index" data-intro>${PAGES.map((x, i) => `<li><a href="#jh-${x.id}"><span class="num">${pad(i + 1)}</span><b>${esc(x.t)}</b><em>${esc(x.k)}</em>${icon("arrow")}</a></li>`).join("")}</ol>
+      </div></header>`;
+    const g1 = sec("jh-g jh-fac\" id=\"jh-faculty", `<div class="jh-row">
+        <div class="jh-tx"><p class="jh-k"><span class="num">01</span>Work at IIMB</p><h2 class="jg-h2">Faculty Recruitments</h2><p>${esc(F.lede.replace(/:$/, "."))}</p>
+          <ul class="jh-chips">${F.levels.map(([t]) => `<li>${esc(t)}</li>`).join("")}</ul>${more("faculty", "Faculty Recruitments")}</div>
+        <ul class="jh-reasons">${F.reasons.slice(0, 3).map((r, i) => `<li data-fade style="--i:${i}"><img src="assets/img/join/reason-${i + 1}.jpg" alt="" loading="lazy"><p><span class="num">${pad(i + 1)}</span>${esc(r)}</p></li>`).join("")}</ul>
+      </div>`, "Faculty Recruitments");
+    const g2 = sec("jh-g jh-job\" id=\"jh-jobs", `<div class="jh-row jh-flip">
+        <div class="jh-tx"><p class="jh-k"><span class="num">02</span>Work at IIMB</p><h2 class="jg-h2">Job Opportunities</h2><p>${esc(B.lede.replace(/ in the below mentioned Areas:$/, "."))}</p>${more("jobs", "Job Opportunities")}</div>
+        <div class="jh-jobs"><p class="jh-big"><b class="num">${total}</b><span>open positions on iimb.ac.in, ${esc(D.read)}</span></p>
+          <ul>${B.areas.map((a) => `<li><b class="num">${a.posts.length}</b>${esc(a.t)}</li>`).join("")}</ul>
+          ${latest ? `<p class="jh-latest"><span>Latest: ${esc(latest.d)}</span>${esc(latest.t)}</p>` : ""}</div>
+      </div>`, "Job Opportunities");
+    const g3 = sec("jh-g jh-rec\" id=\"jh-recruiters", `<div class="jh-row">
+        <div class="jh-tx"><p class="jh-k"><span class="num">03</span>Hire and connect</p><h2 class="jg-h2">For Recruiters</h2><p>From the Career Development Services Chair's Desk: placements, reports and the people to contact.</p>
+          ${next ? `<p class="jh-next"><span>Next on the Placement Calendar 2026-27</span><b>${esc(next.t)}</b>${esc(next.g)}, ${esc(next.w)}</p>` : ""}${more("recruiters", "For Recruiters")}</div>
+        <ul class="jh-figs">${R.news.map((n) => `<li data-fade><b class="num">${esc(fig(n))}</b><span>${esc(n.t)}</span></li>`).join("")}</ul>
+      </div>`, "For Recruiters");
+    const g4 = sec("jh-g jh-alu\" id=\"jh-alumni", `<div class="jh-row jh-flip">
+        <div class="jh-tx"><p class="jh-k"><span class="num">04</span>Hire and connect</p><h2 class="jg-h2">Alumni</h2><p>The IIM Bangalore Alumni Association (IIMBAA).</p>
+          <dl class="jh-stats">${A.stats.map(([v, l]) => `<div><dt class="num">${esc(v)}</dt><dd>${esc(l)}</dd></div>`).join("")}</dl>${more("alumni", "Alumni")}</div>
+        <ul class="jh-faces" aria-hidden="true">${A.daa.slice(0, 9).map(([, , , k], i) => `<li style="--i:${i}"><img src="${aaImg(k, 240)}" alt="" loading="lazy" decoding="async"></li>`).join("")}</ul>
+      </div>`, "Alumni");
+    return hero + g1 + g2 + g3 + g4;
+  }
+
   /* ================================================================ the corner tag: the four pages */
   function tag() {
     const at = PAGES.indexOf(P);
     const nav = document.createElement("nav");
     nav.className = "hang jg-hang"; nav.setAttribute("aria-label", "Join & Grow @ IIMB");
     nav.innerHTML = `<div class="hang-panel" id="jg-hang-list" hidden><p class="hang-h">Join &amp; Grow @ IIMB</p><ol>${PAGES.map((p, i) => `<li><a href="join.html?id=${p.id}"${i === at ? ' class="on" aria-current="page"' : ""}><span class="num">${pad(i + 1)}</span><span>${esc(p.t)}<em>${esc(p.k)}</em></span></a></li>`).join("")}</ol></div>
-      <button class="hang-btn" type="button" aria-expanded="false" aria-controls="jg-hang-list"><span class="hang-k">Join &amp; Grow @ IIMB</span><span class="hang-cur">${esc(P.t)}</span><span class="hang-n num">${at + 1}/${PAGES.length}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
+      <button class="hang-btn" type="button" aria-expanded="false" aria-controls="jg-hang-list"><span class="hang-k">Join &amp; Grow @ IIMB</span><span class="hang-cur">${esc(at < 0 ? "All four pages" : P.t)}</span><span class="hang-n num">${at < 0 ? "" : `${at + 1}/${PAGES.length}`}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
     document.body.appendChild(nav);
     const b = $(".hang-btn", nav), panel = $(".hang-panel", nav), foot = $(".site-footer");
     const set = (open) => { panel.hidden = !open; b.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
@@ -221,10 +279,10 @@
     addEventListener("resize", tick); tick();
   }
 
-  const BUILD = { faculty: [faculty, facultyWire], jobs: [jobs], recruiters: [recruiters, recruitersWire], alumni: [alumni] };
+  const BUILD = { home: [home], faculty: [faculty, facultyWire], jobs: [jobs], recruiters: [recruiters, recruitersWire], alumni: [alumni] };
   function render() {
     document.body.classList.add("jg-page", "jg-" + P.id);
-    document.title = `${P.t} — Join & Grow @ IIMB — IIM Bangalore`;
+    document.title = P === HOME ? "Join & Grow @ IIMB — IIM Bangalore" : `${P.t} — Join & Grow @ IIMB — IIM Bangalore`;
     const [build, wire] = BUILD[P.id];
     $("[data-jg]").innerHTML = build();
     wire && wire();

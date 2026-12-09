@@ -14,7 +14,7 @@ NAV = [
     ("faculty", "Faculty", "faculty.html"),
     ("centres", "Centres of Excellence", "centres.html"),
     ("campus", "Campus Life", "campus.html"),
-    ("join", "Join & Grow @ IIMB", "join.html?id=faculty"),
+    ("join", "Join & Grow @ IIMB", "join.html"),
 ]
 
 ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
