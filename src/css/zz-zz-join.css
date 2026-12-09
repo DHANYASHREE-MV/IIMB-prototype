@@ -779,3 +779,29 @@
 @media (max-width: 599px) { .hang { width: min(250px, calc(100vw - 24px)); right: 10px; } }
 .hang-panel, .jg-dock-panel { max-height: max(200px, calc(50vh - 160px)); }
 .jg-dock .jg-dock-panel { max-height: max(200px, calc(50vh - 170px)); }
+
+/* ================= 9 Dec (13): Faculty Recruitments hero = a wall of official faculty portraits ================= */
+.jf-wall { position: relative; background: var(--cream); overflow: hidden; }
+.jf-wall-g { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+.jf-wall-g li { position: relative; aspect-ratio: 1; overflow: hidden; }
+.jf-wall-g li:nth-child(n+16) { display: none; }
+@media (min-width: 600px) { .jf-wall-g { grid-template-columns: repeat(8, 1fr); } .jf-wall-g li:nth-child(n+16) { display: block; } .jf-wall-g li:nth-child(n+25) { display: none; } }
+@media (min-width: 1000px) { .jf-wall-g { grid-template-columns: repeat(12, 1fr); } .jf-wall-g li:nth-child(n+25) { display: block; } }
+.jf-wall-g a { display: block; width: 100%; height: 100%; color: var(--white); text-decoration: none; }
+.jf-wall-f, .jf-wall-f img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jf-wall-f img { filter: grayscale(1) sepia(.35) contrast(1.02); transition: filter .5s var(--ease), transform .8s var(--ease); }
+.jf-wall-g a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(122, 30, 30, .85)); opacity: 0; transition: opacity .4s; }
+.jf-wall-n { position: absolute; left: .5rem; right: .5rem; bottom: .45rem; z-index: 1; font: 600 .72rem/1.25 var(--f-sans); opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s var(--ease); }
+.jf-wall-g a:hover img, .jf-wall-g a:focus-visible img { filter: none; transform: scale(1.06); }
+.jf-wall-g a:hover::after, .jf-wall-g a:focus-visible::after, .jf-wall-g a:hover .jf-wall-n, .jf-wall-g a:focus-visible .jf-wall-n { opacity: 1; transform: none; }
+.jf-wall-g a:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.jf-wall::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38%; background: linear-gradient(180deg, transparent, rgba(122, 30, 30, .78)); pointer-events: none; }
+.jf-wall-in { position: absolute; left: 0; right: 0; bottom: clamp(1rem, 2.4vw, 2rem); z-index: 2; pointer-events: none; }
+.jf-wall-in .crumbs { pointer-events: auto; color: var(--white); }
+.jf-wall-in .crumbs a { color: var(--white); }
+.jf-wall .caption { position: absolute; top: .6rem; right: .9rem; z-index: 2; margin: 0; font-size: .75rem; color: var(--white); text-shadow: 0 1px 3px rgba(122, 30, 30, .9); }
+.jf-wall .caption a { color: var(--white); }
+@media (prefers-reduced-motion: no-preference) {
+  .jf-wall-g li { animation: jfwall .7s var(--ease) backwards; animation-delay: calc(var(--i) * 28ms); }
+  @keyframes jfwall { from { opacity: 0; transform: scale(.85); } }
+}

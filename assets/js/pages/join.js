@@ -36,14 +36,16 @@
   /* ================================================================ Faculty Recruitments */
   function faculty() {
     const F = D.faculty;
-    const ph = I.photos && I.photos["library-hall"];
-    const hero = `<header class="fc-cover jf-cover" data-keep-bg>
-        ${J.img("library-hall", { lazy: false, sizes: "100vw", alt: ph ? ph.alt : "" })}
-        <div class="wrap fc-cover-in">
+    /* a wall of official IIMB faculty portraits, in a fixed mixed order */
+    const who = (I.faculty || []).filter((f) => (I.portraits || {})[f.id]);
+    const wall = who.map((f, i) => [f, (i * 37) % 101]).sort((a, b) => a[1] - b[1]).slice(0, 36).map(([f]) => f);
+    const hero = `<header class="jf-wall" data-keep-bg>
+        <ul class="jf-wall-g" aria-label="Faculty at IIM Bangalore">${wall.map((f, i) => `<li style="--i:${i}"><a href="${J.u.person(f.id)}">${J.face(f.id, { cls: "jf-wall-f", lazy: i > 11 })}<span class="jf-wall-n">${esc(f.name)}</span></a></li>`).join("")}</ul>
+        <div class="wrap jf-wall-in">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="join.html">Join &amp; Grow @ IIMB</a><span aria-hidden="true">/</span><span>Faculty Recruitments</span></nav>
           <h1 class="jg-vh">Faculty Recruitments</h1>
         </div>
-        ${ph && ph.source ? `<p class="caption">Photo: <a class="ulink" href="${esc(ph.source)}" target="_blank" rel="noopener">IIM Bangalore</a></p>` : ""}
+        <p class="caption">Faculty portraits: <a class="ulink" href="https://www.iimb.ac.in/faculty-list-area-wise" target="_blank" rel="noopener">IIM Bangalore</a></p>
       </header>`;
     const steps = sec("jf-pos", `<p class="jg-lede jf-intro" data-intro>${esc(F.lede.replace(/:$/, "."))}</p>${h2("Three levels of appointment")}
       <ol class="jf-climb">${F.levels.map(([t, d], i) => `<li class="jf-rung" style="--i:${i}" data-fade><span class="jf-rung-n" aria-hidden="true">${pad(i + 1)}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join("")}</ol>
