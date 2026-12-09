@@ -74,6 +74,10 @@ jobs = {
 
 with open(os.path.join(R, "rec.json"), encoding="utf-8") as f:
     recruiters = json.load(f)
+# the CDS Office cell lists two people on two lines; the parser joined them
+for c in recruiters["contacts"]:
+    if c["name"] == "Aruna Jaipal Asma Khanum":
+        c["name"] = "Aruna Jaipal" + chr(10) + "Asma Khanum"
 with open(os.path.join(R, "alumni.json"), encoding="utf-8") as f:
     alumni = json.load(f)
 

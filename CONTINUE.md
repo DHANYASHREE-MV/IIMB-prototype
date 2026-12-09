@@ -542,3 +542,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - Data: data/join.js, built by tools/join_data.py from research/scrape-dec9 (iimb.ac.in pages + iimbaa.com, read 9 Dec 2026).
 - Pages: assets/js/pages/join.js + src/css/zz-zz-join.css. Faculty: level staircase, apply panel, opportunities + video, ten reasons with the flipbook slides (assets/img/join). Jobs: filterable job board. Recruiters: chair letter, calendar timelines, news, report library, 13 FAQs, contacts. Alumni: stats, about/vision, 57 awardees by year, events, news, galleries, links.
 - Utility bar For Recruiters / Alumni now point to the new pages.
+- 9 Dec (2): redesign. Tab bar and "next" link replaced by a corner tag (.jg-hang, bottom right). Each page now has its own hero and layout:
+  Faculty split hero, climbing steps, photo rail (flipbook photos cropped free of their printed text), opportunities over a photo, red dossier.
+  Jobs: black departures board. Recruiters: news as headline figures, letter, month chart, report bookshelf, FAQ index + reader, contact cards.
+  Alumni: portrait-mosaic hero, vision/motto band, awardees by year, ticket events, prints. Repeated eyebrows, links and news items removed;
+  prose justified (J.fitAlign falls back to start).
