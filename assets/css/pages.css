@@ -6337,3 +6337,8 @@ button.tl-img img { object-fit: contain; }
   .facilities .fac-cta .btn { animation: facpulse 2.4s ease-out infinite; }
   @keyframes facpulse { 0% { box-shadow: 0 14px 30px -12px rgba(169, 45, 45, .75), 0 0 0 0 rgba(169, 45, 45, .45); } 70%, 100% { box-shadow: 0 14px 30px -12px rgba(169, 45, 45, .75), 0 0 0 14px rgba(169, 45, 45, 0); } }
 }
+
+/* ================= 9 Dec (15): home, every paragraph justified like the Overview text (both edges straight) ================= */
+[data-page="index"] main .section p:not(.src):not(.caption):not(.kicker) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; text-wrap: wrap; }
+[data-page="index"] .brief-p { max-width: none; }
+[data-page="index"] main .section p.ta-start:not(.src) { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
