@@ -5594,8 +5594,8 @@ section#facilities { background: var(--red); color: var(--white); }
 .jf-rail:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .jf-card { flex: 0 0 clamp(270px, 30vw, 420px); scroll-snap-align: start; display: grid; align-content: start; gap: 1.1rem; }
 .jf-card figure { margin: 0; position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--burgundy-ink); }
-.jf-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); pointer-events: none; }
-.jf-card:hover img { transform: scale(1.05); }
+.jf-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); pointer-events: none; }
+.jf-card:hover img { transform: scale(1.04); }
 .jf-card-n { position: absolute; left: 0; bottom: 0; padding: .4rem .8rem .3rem; background: var(--red); font: 600 2rem/1 var(--f-display); }
 .jf-card p { margin: 0; font-size: 1.04rem; line-height: 1.6; color: var(--cream-2); }
 .jf-ten-src { margin-top: 1.6rem; font-size: .8rem; color: var(--mute-on-burgundy); }
@@ -5690,8 +5690,10 @@ section#facilities { background: var(--red); color: var(--white); }
 .jr-fig { position: relative; display: grid; grid-template-rows: auto auto 1fr; height: 100%; text-decoration: none; color: var(--ink); border-top: 4px solid var(--ink); transition: border-color var(--d-fast); }
 .jr-fig:hover { border-color: var(--red); }
 .jr-fig-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--cream); }
-.jr-fig-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .6s var(--ease), transform .9s var(--ease); }
-.jr-fig:hover .jr-fig-img img { filter: none; transform: scale(1.05); }
+.jr-fig-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.jr-fig:hover .jr-fig-img img, .jr-fig:focus-visible .jr-fig-img img { transform: scale(1.04); }
+.jr-fig-t { transition: color var(--d-mid); }
+.jr-fig:hover .jr-fig-t { color: var(--red); }
 .jr-fig-v { font: 600 clamp(3rem, 5.4vw, 5.2rem)/1 var(--f-display); color: var(--red); margin: 1rem 0 .5rem; }
 .jr-fig-t { font-weight: 500; line-height: 1.45; padding-right: 1.6rem; }
 .jr-fig-go { position: absolute; right: 0; bottom: 0; color: var(--red); }
@@ -5800,7 +5802,7 @@ section#facilities { background: var(--red); color: var(--white); }
 .ja-hero { position: relative; overflow: hidden; background: var(--burgundy-ink); color: var(--white); padding: calc(var(--header-h) + 4rem) 0 clamp(2.6rem, 5vw, 4.4rem); min-height: min(92vh, 880px); display: flex; align-items: flex-end; }
 .ja-mosaic { position: absolute; inset: -2%; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; transform: rotate(-4deg) scale(1.12); }
 .ja-mosaic li { aspect-ratio: 1; overflow: hidden; background: var(--burgundy); }
-.ja-mosaic img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); opacity: .55; mix-blend-mode: luminosity; }
+.ja-mosaic img { width: 100%; height: 100%; object-fit: cover; opacity: .6; }
 .ja-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(59,9,9,.35) 0%, rgba(59,9,9,.75) 55%, rgba(59,9,9,.97) 100%); }
 .ja-hero-in { position: relative; z-index: 1; }
 .ja-hero .jg-k { color: var(--cream); }
@@ -5839,8 +5841,10 @@ section#facilities { background: var(--red); color: var(--white); }
 .ja-faces { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.4rem var(--g); }
 .ja-faces li { display: grid; align-content: start; gap: .25rem; }
 .ja-face { display: block; aspect-ratio: 1; overflow: hidden; background: var(--cream); margin-bottom: .5rem; border-radius: 50% 50% 0 50%; }
-.ja-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; filter: grayscale(1); transition: filter .5s var(--ease), transform .8s var(--ease); }
-.ja-faces li:hover .ja-face img { filter: none; transform: scale(1.05); }
+.ja-face img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.1s var(--ease); }
+.ja-faces li:hover .ja-face img { transform: scale(1.04); }
+.ja-faces b { transition: color var(--d-mid); }
+.ja-faces li:hover b { color: var(--red); }
 .ja-faces b { font: 600 1.02rem/1.25 var(--f-display); }
 .ja-faces span:last-child { font-size: .82rem; line-height: 1.45; color: var(--mute); }
 @media (max-width: 599px) { .ja-yr { grid-template-columns: 1fr; } .ja-yr-h { position: static; } .ja-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -5871,10 +5875,11 @@ section#facilities { background: var(--red); color: var(--white); }
 .ja-gal .arrow-link .ico { color: var(--cream); }
 .ja-prints { list-style: none; margin: 0; padding: 1rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.6rem, 3vw, 3rem); }
 .ja-print { display: grid; gap: .3rem; padding: .9rem .9rem 1.4rem; background: var(--white); color: var(--ink); text-decoration: none; transform: rotate(var(--r)); box-shadow: 0 24px 40px -20px rgba(0,0,0,.7); transition: transform .5s var(--ease); }
-.ja-print:hover, .ja-print:focus-visible { transform: rotate(0) translateY(-6px) scale(1.02); }
+.ja-print:hover .ja-pr-t { color: var(--red); }
 .ja-pr-img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--cream); margin-bottom: .7rem; }
-.ja-pr-img img { width: 100%; height: 100%; object-fit: cover; }
-.ja-pr-t { font: 600 1.15rem/1.25 var(--f-display); }
+.ja-pr-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.ja-print:hover .ja-pr-img img, .ja-print:focus-visible .ja-pr-img img { transform: scale(1.04); }
+.ja-pr-t { font: 600 1.15rem/1.25 var(--f-display); transition: color var(--d-mid); }
 .ja-pr-n { font-size: var(--t-small); color: var(--red); font-weight: 600; }
 @media (max-width: 799px) { .ja-prints { grid-template-columns: 1fr; max-width: 420px; } }
 
@@ -5889,3 +5894,6 @@ section#facilities { background: var(--red); color: var(--white); }
 .ja-mcol a:hover .ico { opacity: 1; }
 @media (max-width: 1099px) { .ja-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 599px) { .ja-menu { grid-template-columns: 1fr 1fr; } }
+.jf-vid-b img { transition: transform 1.1s var(--ease); }
+.jf-vid-b:hover img, .jf-vid-b:focus-visible img { transform: scale(1.04); }
+.jf-vid-b { overflow: hidden; }

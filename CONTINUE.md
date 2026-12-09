@@ -547,3 +547,4 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
   Jobs: black departures board. Recruiters: news as headline figures, letter, month chart, report bookshelf, FAQ index + reader, contact cards.
   Alumni: portrait-mosaic hero, vision/motto band, awardees by year, ticket events, prints. Repeated eyebrows, links and news items removed;
   prose justified (J.fitAlign falls back to start).
+- 9 Dec (3): Join & Grow photos use the Faculty page effect (full colour, scale 1.04 over 1.1s on hover, name turns red); black-and-white hover removed.
