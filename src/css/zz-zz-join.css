@@ -760,3 +760,22 @@
 
 .jg-dock-n:empty { display: none; }
 .jf-cover { margin-top: 0; }
+
+/* ================= 9 Dec (12): every corner tag on the site sits at the middle of the right edge like the Join tag ================= */
+.jg-vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+.hang { left: auto; right: clamp(12px, 1.8vw, 28px); top: 50%; bottom: auto; width: min(340px, calc(100vw - 24px)); transform: translate(calc(100% + 40px), -50%); }
+.has-tray .hang { bottom: auto; }
+.hang.show { transform: translate(0, -50%); transition: transform .9s cubic-bezier(.34, 1.56, .64, 1), opacity .4s, visibility 0s; }
+.hang-btn { overflow: hidden; box-shadow: -14px 18px 40px -18px rgba(20,20,20,.55); transition: background .3s; }
+.hang-btn:hover, .hang.open .hang-btn { background: var(--red); }
+.hang-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); pointer-events: none; }
+.hang-panel { max-height: calc(50vh - 70px); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--red) var(--cream); }
+@media (prefers-reduced-motion: no-preference) {
+  .hang-btn::after { animation: jgshine2 3.6s var(--ease) 1.2s infinite; }
+  .hang-n { border-radius: 4px; animation: hangpulse 2s ease-out infinite; }
+  @keyframes hangpulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 100% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+  .hang.show .hang-btn { animation: jgnudge 1.1s var(--ease) 1.2s 2; }
+}
+@media (max-width: 599px) { .hang { width: min(250px, calc(100vw - 24px)); right: 10px; } }
+.hang-panel, .jg-dock-panel { max-height: max(200px, calc(50vh - 160px)); }
+.jg-dock .jg-dock-panel { max-height: max(200px, calc(50vh - 170px)); }

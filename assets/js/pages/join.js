@@ -36,12 +36,12 @@
   /* ================================================================ Faculty Recruitments */
   function faculty() {
     const F = D.faculty;
-    const ph = I.photos && I.photos["hr-pgpba-class"];
+    const ph = I.photos && I.photos["library-hall"];
     const hero = `<header class="fc-cover jf-cover" data-keep-bg>
-        ${J.img("hr-pgpba-class", { lazy: false, sizes: "100vw", alt: ph ? ph.alt : "" })}
+        ${J.img("library-hall", { lazy: false, sizes: "100vw", alt: ph ? ph.alt : "" })}
         <div class="wrap fc-cover-in">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="join.html">Join &amp; Grow @ IIMB</a><span aria-hidden="true">/</span><span>Faculty Recruitments</span></nav>
-          <h1 class="fc-cover-t" data-intro>Faculty Recruitments</h1>
+          <h1 class="jg-vh">Faculty Recruitments</h1>
         </div>
         ${ph && ph.source ? `<p class="caption">Photo: <a class="ulink" href="${esc(ph.source)}" target="_blank" rel="noopener">IIM Bangalore</a></p>` : ""}
       </header>`;

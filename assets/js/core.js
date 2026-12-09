@@ -777,6 +777,14 @@
   };
 
   /* ---------------------------------------------------------------- "On this page": an index that hangs from the corner once you scroll past the opening */
+  /* while a tag's list is open, the wheel or a finger inside it scrolls only the list, never the page behind it */
+  J.holdScroll = (nav, panel) => {
+    const stuck = (dy) => panel.scrollHeight <= panel.clientHeight + 1 || (dy < 0 && panel.scrollTop <= 0) || (dy > 0 && panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1);
+    let ty = 0;
+    nav.addEventListener("wheel", (e) => { if (panel.hidden) return; e.stopPropagation(); if (!panel.contains(e.target) || stuck(e.deltaY)) e.preventDefault(); }, { passive: false });
+    nav.addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    nav.addEventListener("touchmove", (e) => { if (panel.hidden) return; e.stopPropagation(); const dy = ty - e.touches[0].clientY; if (!panel.contains(e.target) || stuck(dy)) e.preventDefault(); }, { passive: false });
+  };
   J.hangIndex = (items, { label = "On this page", start, after } = {}) => {
     items = items.filter((it) => J.$("#" + it.id));
     if (items.length < 2) return null;
@@ -789,9 +797,7 @@
     const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
     btn.addEventListener("click", () => set(panel.hidden));
     /* while the list is open, the wheel or a finger on the tag scrolls only the list, never the page behind it */
-    const hold = (e) => { if (panel.hidden) return; e.stopPropagation(); if (!panel.contains(e.target) || panel.scrollHeight <= panel.clientHeight) e.preventDefault(); };
-    nav.addEventListener("wheel", hold, { passive: false });
-    nav.addEventListener("touchmove", hold, { passive: false });
+    J.holdScroll(nav, panel);
     d.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
     d.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
     J.$$("[data-hang]", nav).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); set(false); J.scrollTo("#" + a.dataset.hang); history.replaceState(null, "", "#" + a.dataset.hang); }));
@@ -799,7 +805,7 @@
     let cur = -1, raf = 0;
     const tick = () => {
       raf = 0;
-      const shown = (afterEl ? afterEl.getBoundingClientRect().bottom < 0 : startEl.getBoundingClientRect().top < innerHeight * 0.6) && (!foot || foot.getBoundingClientRect().top > innerHeight * 0.85);
+      const shown = true; /* the tag stays at the middle of the right edge all the way down the page */
       nav.classList.toggle("show", shown);
       if (!shown && !panel.hidden) set(false);
       let i = 0;

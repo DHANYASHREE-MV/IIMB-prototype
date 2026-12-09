@@ -19,17 +19,18 @@
     const at = L.findIndex((k) => k.id === c.id);
     const nav = document.createElement("nav");
     nav.className = "hang rl-hang"; nav.setAttribute("aria-label", "R&P Links");
-    nav.innerHTML = `<div class="hang-panel" id="hang-list" hidden><p class="hang-h">Research · R&amp;P Links</p><ol>${L.map((k, i) => `<li><a href="${k.u}"${i === at ? ' class="on" aria-current="page"' : ""}><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(k.t)}${k.n != null ? ` <em>${k.n}</em>` : ""}</span></a></li>`).join("")}</ol></div>
+    nav.innerHTML = `<div class="hang-panel" id="hang-list" data-lenis-prevent hidden><p class="hang-h">Research · R&amp;P Links</p><ol>${L.map((k, i) => `<li><a href="${k.u}"${i === at ? ' class="on" aria-current="page"' : ""}><span class="num">${String(i + 1).padStart(2, "0")}</span><span>${esc(k.t)}${k.n != null ? ` <em>${k.n}</em>` : ""}</span></a></li>`).join("")}</ol></div>
       <button class="hang-btn" type="button" aria-expanded="false" aria-controls="hang-list"><span class="hang-k">Research · R&amp;P Links</span><span class="hang-cur">${esc(c.short || c.t)}</span><span class="hang-n num">${at + 1}/${L.length}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
     document.body.appendChild(nav);
     const btn = $(".hang-btn", nav), panel = $(".hang-panel", nav), foot = $(".site-footer");
     const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
     btn.addEventListener("click", () => set(panel.hidden));
+    J.holdScroll && J.holdScroll(nav, panel);
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
     document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
     let raf = 0;
     const tick = () => { raf = 0;
-      const shown = !foot || foot.getBoundingClientRect().top > innerHeight * 0.85;
+      const shown = true;
       nav.classList.toggle("show", shown); if (!shown && !panel.hidden) set(false);
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       $("[data-hang-prog]", nav).style.transform = `scaleX(${Math.min(1, scrollY / max)})`; };
