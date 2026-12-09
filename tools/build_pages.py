@@ -42,6 +42,7 @@ PAGES = [
     ("admissions", "Admissions 2027 — IIM Bangalore", "Admissions to every IIMB programme: eligibility, selection, the IIMB Test, dates, questions and the official application.", "admissions", "Admissions", "Admissions 2027", ALL_DATA + ["pages-index"], "admissions"),
     ("page", "IIM Bangalore", "A page of IIM Bangalore, rebuilt in this site's design from iimb.ac.in.", "about", "IIM Bangalore", "From iimb.ac.in", ALL_DATA + ["pages-index"], "page"),
     ("join", "Join & Grow @ IIMB — IIM Bangalore", "Work at IIMB, hire IIMB graduates, or stay connected as an alumnus: faculty recruitments, job opportunities, recruiters and the IIMB Alumni Association.", "join", "Join & Grow @ IIMB", "Careers, recruiting and alumni", ALL_DATA + ["join"], "join"),
+    ("imr", "IIMB Management Review — Journal — IIM Bangalore", "IIMB Management Review (IMR), the journal of IIM Bangalore: metrics, the current issue, aims and scope, milestones, editors and journal links.", "research", "Journal", "IIMB Management Review", ALL_DATA + ["imr"], "imr"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
 ]
@@ -192,7 +193,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/journal.css">
 <link rel="stylesheet" href="assets/css/pages.css">
-<script>(function(d){{var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){{h.classList.add('mp');setTimeout(function(){{h.classList.remove('mp');h.classList.remove('leaf-in')}},3500)}}try{{if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){{h.lang='hi';h.classList.add('lang-hi')}}}}catch(e){{}}}})(document)</script>
+<script>(function(d){{var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){{h.classList.add('mp');setTimeout(function(){{h.classList.remove('mp');h.classList.remove('leaf-in')}},3500)}}try{{var fz=localStorage.getItem('j-fs');if(fz)h.style.fontSize=fz+'%';if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){{h.lang='hi';h.classList.add('lang-hi')}}}}catch(e){{}}}})(document)</script>
 </head>
 <body data-page="{name}">
 {ICONS}
@@ -202,14 +203,21 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
 <div class="utility" data-intro>
   <div class="wrap util-in">
     <nav class="util-links" aria-label="Quick links">
+      <a href="join.html?id=faculty">Faculty Recruitments</a>
+      <a href="join.html?id=jobs">Job Opportunities</a>
+      <a href="programmes.html#ug">UG Programmes</a>
       <a href="join.html?id=recruiters">For Recruiters</a>
       <a href="join.html?id=alumni">Alumni</a>
+      <a class="ext" href="https://iimbx.iimb.ac.in/">IIMBx</a>
+      <a class="ext" href="https://www.iimb.ac.in/JJM/">Jal Jeevan Mission</a>
       <a class="ext" href="https://eep.iimb.ac.in/">Executive Education</a>
       <a class="ext" href="https://library.iimb.ac.in/library">Library</a>
       <a href="page.html?id=giving">Giving</a>
     </nav>
     <div class="util-tools">
       <button class="lang-btn" type="button" data-lang-toggle>हिन्दी</button>
+      <div class="fs-btns" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A<sup>-</sup></button><button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Larger text">A<sup>+</sup></button></div>
+      <a class="util-cat ext" href="https://iimcat.ac.in/">CAT 2026</a>
       <a class="util-adm" href="admissions.html">Admissions</a>
     </div>
   </div>
@@ -240,7 +248,8 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     <div class="aside"><div class="preview" data-toc-preview></div><p class="caption" data-toc-caption></p></div>
   </div>
   <div class="wrap quick">
-    <a href="admissions.html">Admissions</a><a href="programme.html?id=executive-education">Executive Education</a><a href="join.html?id=recruiters">For Recruiters</a><a href="join.html?id=alumni">Alumni</a><a href="https://www.iimb.ac.in/contactus" class="ext">Contact us</a><a href="search.html">Search</a>
+    <a href="admissions.html">Admissions</a><a href="programme.html?id=executive-education">Executive Education</a><a href="join.html?id=recruiters">For Recruiters</a><a href="join.html?id=alumni">Alumni</a><a href="join.html?id=faculty">Faculty Recruitments</a><a href="join.html?id=jobs">Job Opportunities</a><a href="programmes.html#ug">UG Programmes</a><a href="imr.html">Journal</a><a href="https://iimbx.iimb.ac.in/" class="ext">IIMBx</a><a href="https://www.iimb.ac.in/JJM/" class="ext">Jal Jeevan Mission</a><a href="https://iimcat.ac.in/" class="ext">CAT 2026</a><a href="https://www.iimb.ac.in/contactus" class="ext">Contact us</a><a href="search.html">Search</a>
+    <div class="fs-btns" role="group" aria-label="Text size"><button type="button" data-fs="-1" aria-label="Smaller text">A<sup>-</sup></button><button type="button" data-fs="0" aria-label="Normal text size">A</button><button type="button" data-fs="1" aria-label="Larger text">A<sup>+</sup></button></div>
     <button class="lang-btn" type="button" data-lang-toggle>हिन्दी</button>
   </div>
 </div>

@@ -98,6 +98,9 @@ PROGRAMMES = [
             ("Testimonials", "page.html?id=nsr-predoc-testimonials"),
             ("FAQs", "page.html?id=nsr-predoc-faqs")]),
     ]},
+    {"h": "Admission tests", "links": [
+        ("CAT 2026", "https://iimcat.ac.in/"),
+    ]},
     {"h": "UG Programmes", "links": [
         ("BBA in Digital Business and Entrepreneurship (BBA DBE)", P("bba-dbe"), [
             ("BBA DBE website", "page.html?id=bba-dbe-website")]),
@@ -114,6 +117,7 @@ PROGRAMMES = [
             ("Custom Programmes", "page.html?id=executive-education-custom-programmes"),
             ("EEP Alumni", "page.html?id=executive-education-eep-alumni"),
             ("FAQs", "page.html?id=executive-education-faqs")]),
+        ("IIMBx", "https://iimbx.iimb.ac.in/"),
         ("Compare and find a programme", "programmes.html#track"),
         ("All programmes at a glance", "programmes.html#glance"),
     ]},
@@ -206,6 +210,9 @@ RESEARCH = [
     {"h": "Read and watch", "links": [
         ("Journal Articles", "research-list.html?id=stories"),
         ("Research Video", "research-list.html?id=videos"),
+    ]},
+    {"h": "Journal", "links": [
+        ("IIMB Management Review", "imr.html"),
     ]},
 ]
 

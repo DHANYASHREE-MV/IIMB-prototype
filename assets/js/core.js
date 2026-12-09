@@ -556,7 +556,7 @@
   }
 
   /* ---------------------------------------------------------------- page leaf: route transition */
-  const LEAF = { "index": ["The Global Leadership Journal", "IIM Bangalore"], "about": ["About IIMB", "The institutional story"], "programmes": ["Programmes & Admissions", "The decision journey"], "programme": ["Programmes & Admissions", "The decision journey"], "research": ["Research", "Ideas in focus"], "theme": ["Research", "Ideas in focus"], "faculty": ["Faculty", "People and ideas"], "person": ["Faculty", "People and ideas"], "partnerships": ["Business Engagement", "Partnership studio"], "news": ["News & Events", "The living institution"], "story": ["News & Events", "The living institution"], "centres": ["Centres", "Research communities"], "centre": ["Centres", "Research communities"], "campus": ["Campus & Student Life", "The IIMB experience"], "industry": ["Recruiters & Alumni", "Beyond the classroom"], "search": ["Search", "Find anything"], "join": ["Join & Grow @ IIMB", "Careers, recruiting and alumni"], "credits": ["Sources & credits", "How this concept was made"] };
+  const LEAF = { "index": ["The Global Leadership Journal", "IIM Bangalore"], "about": ["About IIMB", "The institutional story"], "programmes": ["Programmes & Admissions", "The decision journey"], "programme": ["Programmes & Admissions", "The decision journey"], "research": ["Research", "Ideas in focus"], "theme": ["Research", "Ideas in focus"], "faculty": ["Faculty", "People and ideas"], "person": ["Faculty", "People and ideas"], "partnerships": ["Business Engagement", "Partnership studio"], "news": ["News & Events", "The living institution"], "story": ["News & Events", "The living institution"], "centres": ["Centres", "Research communities"], "centre": ["Centres", "Research communities"], "campus": ["Campus & Student Life", "The IIMB experience"], "industry": ["Recruiters & Alumni", "Beyond the classroom"], "search": ["Search", "Find anything"], "join": ["Join & Grow @ IIMB", "Careers, recruiting and alumni"], "imr": ["Journal", "IIMB Management Review"], "credits": ["Sources & credits", "How this concept was made"] };
   function setupLeaf() {
     const leaf = J.$(".leaf");
     const g = G();
@@ -827,6 +827,17 @@
     return nav;
   };
 
+  /* text size: A- A A+ in the top bar and the menu, kept between pages */
+  (() => {
+    const steps = [87.5, 100, 112.5, 125];
+    let cur = parseFloat(localStorage.getItem("j-fs")) || 100;
+    const apply = () => { d.documentElement.style.fontSize = cur === 100 ? "" : cur + "%"; try { cur === 100 ? localStorage.removeItem("j-fs") : localStorage.setItem("j-fs", String(cur)); } catch (e) {}
+      d.querySelectorAll("[data-fs]").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.fs === "0" && cur === 100) || (b.dataset.fs === "-1" && cur < 100) || (b.dataset.fs === "1" && cur > 100)))); };
+    d.addEventListener("click", (e) => { const b = e.target.closest("[data-fs]"); if (!b) return;
+      const i = steps.indexOf(cur), s = +b.dataset.fs;
+      cur = s === 0 ? 100 : steps[Math.max(0, Math.min(steps.length - 1, (i < 0 ? 1 : i) + s))]; apply(); });
+    apply();
+  })();
   J.page = (render, intro) => { pageRender = render; pageIntro = intro; };
   J.defaultIntro = (delay) => {
     const g = G(); if (!g) return;
