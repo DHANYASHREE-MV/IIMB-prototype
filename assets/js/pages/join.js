@@ -225,14 +225,18 @@
     const more = (id, t) => `<a class="jh-go" href="join.html?id=${id}"><span>${esc(t)}</span>${icon("arrow")}</a>`;
     const pic = {
       faculty: `<img src="assets/img/join/reason-2.jpg" alt="">`,
-      jobs: J.img("main-block", { sizes: "360px", alt: "" }),
+      jobs: J.img("main-block", { lazy: false, sizes: "(min-width: 1000px) 26vw, 50vw", alt: "" }),
       recruiters: R.news[0] && R.news[0].img ? `<img src="${esc(R.news[0].img)}" alt="">` : "",
       alumni: A.gallery[0] ? `<img src="${aaImg(A.gallery[0][3], 800)}" alt="">` : `<img src="${aaImg(A.daa[0][3], 800)}" alt="">`,
     };
-    const hero = `<header class="jh-hero jh-hero2" data-keep-bg><div class="wrap">
-        <div class="jh-hero-top"><h1 class="jh-h1" data-split>Join &amp; Grow <span>@ IIMB</span></h1><p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p></div>
-        <ol class="jh-big-l">${PAGES.map((x, i) => `<li style="--i:${i}"><a class="jh-line" href="join.html?id=${x.id}" data-pic="${i}"><span class="num">${pad(i + 1)}</span><b><span>${esc(x.t)}</span></b><em>${esc(x.k)}</em><span class="jh-thumb" aria-hidden="true">${pic[x.id]}</span>${icon("arrow")}</a></li>`).join("")}</ol>
-        <div class="jh-float" aria-hidden="true">${PAGES.map((x, i) => `<span data-pic="${i}">${pic[x.id]}</span>`).join("")}</div>
+    const groups = [...new Set(PAGES.map((x) => x.k))];
+    const hero = `<header class="jh-hero jh-desk" data-keep-bg><div class="wrap jh-desk-in">
+        <div class="jh-desk-tx">
+          <h1 class="jh-desk-t" data-split>Join &amp; Grow <span>@ IIMB</span></h1>
+          <p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p>
+          <div class="jh-desk-nav" data-intro>${groups.map((g) => `<div class="jh-dg"><p class="jh-dg-h">${esc(g)}</p><ul>${PAGES.filter((x) => x.k === g).map((x) => { const i = PAGES.indexOf(x); return `<li><a class="jh-dl" href="join.html?id=${x.id}" data-pic="${i}"><span class="num">${pad(i + 1)}</span><span>${esc(x.t)}</span>${icon("arrow")}</a></li>`; }).join("")}</ul></div>`).join("")}</div>
+        </div>
+        <ul class="jh-prints" aria-hidden="true">${PAGES.map((x, i) => `<li class="jh-pr jh-pr-${i}" data-pic="${i}" style="--i:${i}"><a href="join.html?id=${x.id}" tabindex="-1"><span class="jh-pr-img">${pic[x.id]}</span><span class="jh-pr-cap"><span class="num">${pad(i + 1)}</span>${esc(x.t)}</span></a></li>`).join("")}</ul>
       </div></header>`;
     const g1 = sec("jh-g jh-fac\" id=\"jh-faculty", `<div class="jh-row">
         <div class="jh-tx"><p class="jh-k"><span class="num">01</span>Work at IIMB</p><h2 class="jg-h2">Faculty Recruitments</h2><p>${esc(F.lede.replace(/:$/, "."))}</p>
@@ -301,16 +305,14 @@
   }
 
   function homeWire() {
-    const box = $(".jh-hero2"), fl = $(".jh-float"), list = $(".jh-big-l");
-    if (!box || !fl || !matchMedia("(hover: hover)").matches) return;
-    const pics = $$(".jh-float [data-pic]");
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
-    const loop = () => { x += (tx - x) * 0.16; y += (ty - y) * 0.16; fl.style.transform = `translate(${x}px, ${y}px) rotate(${(tx - x) * 0.04}deg)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0; };
-    box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); tx = e.clientX - r.left - fl.offsetWidth / 2; ty = e.clientY - r.top - fl.offsetHeight / 2; if (!raf) raf = requestAnimationFrame(loop); });
-    $$(".jh-line", list).forEach((a) => {
-      const on = () => { fl.classList.add("on"); pics.forEach((p) => p.classList.toggle("on", p.dataset.pic === a.dataset.pic)); };
-      a.addEventListener("pointerenter", on); a.addEventListener("focus", on);
-      a.addEventListener("pointerleave", () => fl.classList.remove("on")); a.addEventListener("blur", () => fl.classList.remove("on"));
+    /* pointing at a page name lifts its photograph on the desk, and the other way round */
+    const prints = $$(".jh-pr"), links = $$(".jh-dl");
+    const lift = (k) => { prints.forEach((p) => p.classList.toggle("up", p.dataset.pic === k)); links.forEach((l) => l.classList.toggle("up", l.dataset.pic === k)); $(".jh-prints").classList.toggle("has-up", k != null); };
+    [...prints, ...links].forEach((el) => {
+      el.addEventListener("pointerenter", () => lift(el.dataset.pic));
+      el.addEventListener("pointerleave", () => lift(null));
+      el.addEventListener("focusin", () => lift(el.dataset.pic));
+      el.addEventListener("focusout", () => lift(null));
     });
   }
 
