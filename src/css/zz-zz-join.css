@@ -805,3 +805,24 @@
   .jf-wall-g li { animation: jfwall .7s var(--ease) backwards; animation-delay: calc(var(--i) * 28ms); }
   @keyframes jfwall { from { opacity: 0; transform: scale(.85); } }
 }
+
+/* ================= 9 Dec (14): home cover = only the text the official IIMB home page shows over its campus film ================= */
+.cover-grid { align-content: center; }
+.cover-qs { display: grid; justify-items: center; text-align: center; gap: clamp(.8rem, 2vh, 1.4rem); max-width: 54rem; margin-inline: auto; }
+.cover-qs-t { margin: 0; font: 600 clamp(1.8rem, 1rem + 3.2vw, 3.6rem)/1.1 var(--f-display); color: var(--white); text-wrap: balance; }
+.cover-qs-row { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 2.2rem); flex-wrap: wrap; }
+.cover-qs-badge { width: clamp(96px, 11vw, 150px); height: auto; filter: drop-shadow(0 10px 24px rgba(14, 6, 6, .45)); }
+.cover-qs-d { margin: 0; max-width: 20ch; font: 500 clamp(1.1rem, .9rem + .9vw, 1.6rem)/1.35 var(--f-sans); color: var(--white); text-align: left; }
+.cover-qs-src { margin: 0; font-size: .78rem; color: rgba(255, 255, 255, .85); }
+.cover-qs-src a { color: var(--white); }
+.cover-scrim { background: linear-gradient(0deg, rgba(122, 30, 30, .55) 0%, rgba(40, 10, 10, .35) 55%, rgba(40, 10, 10, .25) 100%); }
+
+/* home: the campus life button, bright and easy to spot */
+.fac-cta { justify-content: flex-start; }
+.facilities .fac-cta .btn { --bg: var(--red); --fg: var(--white); min-height: 58px; padding: 1em 1.7em .95em; font-size: 1.05rem; letter-spacing: .03em; border-radius: 999px; box-shadow: 0 14px 30px -12px rgba(169, 45, 45, .75); }
+.facilities .fac-cta .btn .ico { transition: transform .35s var(--ease); }
+.facilities .fac-cta .btn:hover .ico, .facilities .fac-cta .btn:focus-visible .ico { transform: translateX(5px); }
+@media (prefers-reduced-motion: no-preference) {
+  .facilities .fac-cta .btn { animation: facpulse 2.4s ease-out infinite; }
+  @keyframes facpulse { 0% { box-shadow: 0 14px 30px -12px rgba(169, 45, 45, .75), 0 0 0 0 rgba(169, 45, 45, .45); } 70%, 100% { box-shadow: 0 14px 30px -12px rgba(169, 45, 45, .75), 0 0 0 14px rgba(169, 45, 45, 0); } }
+}

@@ -6,8 +6,7 @@
   function render() {
     /* finder */
     const sel = $("[data-aud]");
-    sel.innerHTML = I.audiences.map((a) => `<option value="${a.id}">${esc(a.t)}</option>`).join("");
-    sel.value = "graduate";
+    if (sel) { sel.innerHTML = I.audiences.map((a) => `<option value="${a.id}">${esc(a.t)}</option>`).join(""); sel.value = "graduate"; }
 
     /* the institution in brief: the official overview and vision, shown in full */
     $("[data-brief]").textContent = `${I.about.overview[0]} ${I.about.overview[1]}`;
@@ -91,13 +90,9 @@
       .to(".cover-rule", { autoAlpha: 0, duration: 0.3 }, short ? 0.9 : 1.4)
       .fromTo(".utility", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9 }, short ? 0.45 : 0.95)
       .fromTo(".site-header", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1 }, short ? 0.5 : 1.0)
-      .fromTo(".cover-scrim", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, short ? 0.6 : 1.1)
-      .fromTo(".cover-issue span", { yPercent: 100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.8, stagger: 0.07 }, short ? 0.8 : 1.35)
-      .fromTo(".cover-motto", { autoAlpha: 0, y: 14, letterSpacing: "0.12em" }, { autoAlpha: 1, y: 0, letterSpacing: "0em", duration: 1.3 }, short ? 0.85 : 1.4);
+      .fromTo(".cover-scrim", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, short ? 0.6 : 1.1);
     g.set(".cover-title", { visibility: "visible" });
-    tl.add(J.linesIn($(".cover-en"), { stagger: 0.11, dur: 1.15 }), short ? 0.95 : 1.55)
-      .fromTo(".cover-dek", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1 }, short ? 1.2 : 1.9)
-      .fromTo(".cover-base", { yPercent: 100 }, { yPercent: 0, duration: 1.1, ease: "expo.out" }, short ? 1.2 : 1.85);
+    tl.fromTo(".cover-qs > *", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.14 }, short ? 0.95 : 1.55);
     scenes();
   }
 

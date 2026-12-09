@@ -141,7 +141,7 @@ ok("about milestones: one card per official period, and a card opens that period
 // reduced motion: content visible without animation, no smooth-scroll
 const rm = await launch({ width: 1440, height: 900, reducedMotion: true });
 await rm.goto(BASE + "index.html", 5000);
-ok("reduced motion: no Lenis, cover title visible", await rm.evaluate("!document.documentElement.classList.contains('lenis') && getComputedStyle(document.querySelector('.cover-en')).visibility==='visible' && !document.documentElement.classList.contains('mp')"));
+ok("reduced motion: no Lenis, cover title visible", await rm.evaluate("!document.documentElement.classList.contains('lenis') && getComputedStyle(document.querySelector('.cover-qs-t')).visibility==='visible' && !document.documentElement.classList.contains('mp')"));
 ok("reduced motion: film not autoplaying", await rm.evaluate("document.querySelector('[data-cover-film] video').paused"));
 rm.close();
 
