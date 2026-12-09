@@ -223,9 +223,10 @@
     const EV = calEvents(R), now = new Date(), next = EV.filter((e) => e.a > now).sort((x, y) => x.a - y.a)[0];
     const fig = (n) => (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0];
     const more = (id, t) => `<a class="jh-go" href="join.html?id=${id}"><span>${esc(t)}</span>${icon("arrow")}</a>`;
-    const hero = `<header class="jh-hero" data-keep-bg><div class="wrap jh-hero-in">
-        <div><p class="jg-k" data-intro>Join &amp; Grow @ IIMB</p><h1 class="jg-title" data-split>Join &amp; Grow @ IIMB</h1><p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p></div>
-        <ol class="jh-index" data-intro>${PAGES.map((x, i) => `<li><a href="#jh-${x.id}"><span class="num">${pad(i + 1)}</span><b>${esc(x.t)}</b><em>${esc(x.k)}</em>${icon("arrow")}</a></li>`).join("")}</ol>
+    const doorImg = { faculty: `<img src="assets/img/join/reason-1.jpg" alt="" fetchpriority="high">`, jobs: J.img("main-block", { lazy: false, sizes: "(min-width: 900px) 40vw, 100vw", alt: "" }), recruiters: (R.news[0] && R.news[0].img ? `<img src="${esc(R.news[0].img)}" alt="">` : ""), alumni: `<img src="${aaImg(A.daa[0][3], 800)}" alt="">` };
+    const hero = `<header class="jh-hero" data-keep-bg><div class="wrap">
+        <div class="jh-hero-top"><h1 class="jg-title jh-title" data-split>Join &amp; Grow <span>@ IIMB</span></h1><p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p></div>
+        <ol class="jh-doors">${PAGES.map((x, i) => `<li style="--i:${i}"><a class="jh-door" href="join.html?id=${x.id}"><span class="jh-door-img">${doorImg[x.id]}</span><span class="jh-door-tx"><span class="num">${pad(i + 1)}</span><em>${esc(x.k)}</em><b>${esc(x.t)}</b><span class="jh-door-go">Open ${icon("arrow")}</span></span></a></li>`).join("")}</ol>
       </div></header>`;
     const g1 = sec("jh-g jh-fac\" id=\"jh-faculty", `<div class="jh-row">
         <div class="jh-tx"><p class="jh-k"><span class="num">01</span>Work at IIMB</p><h2 class="jg-h2">Faculty Recruitments</h2><p>${esc(F.lede.replace(/:$/, "."))}</p>
@@ -251,27 +252,46 @@
     return hero + g1 + g2 + g3 + g4;
   }
 
-  /* ================================================================ the corner tag: the four pages */
+  /* ================================================================ the tag: docked at the middle of the right edge on every Join page */
   function tag() {
     const at = PAGES.indexOf(P);
+    const secs = at < 0 ? [] : $$("[data-jg] > section").map((el, i) => { const h = $("h2", el); const t = (h ? h.textContent : el.getAttribute("aria-label") || "").trim(); if (!el.id) el.id = "jg-s" + i; return t ? { el, t } : null; }).filter(Boolean);
     const nav = document.createElement("nav");
-    nav.className = "hang jg-hang"; nav.setAttribute("aria-label", "Join & Grow @ IIMB");
-    nav.innerHTML = `<div class="hang-panel" id="jg-hang-list" hidden><p class="hang-h">Join &amp; Grow @ IIMB</p><ol>${PAGES.map((p, i) => `<li><a href="join.html?id=${p.id}"${i === at ? ' class="on" aria-current="page"' : ""}><span class="num">${pad(i + 1)}</span><span>${esc(p.t)}<em>${esc(p.k)}</em></span></a></li>`).join("")}</ol></div>
-      <button class="hang-btn" type="button" aria-expanded="false" aria-controls="jg-hang-list"><span class="hang-k">Join &amp; Grow @ IIMB</span><span class="hang-cur">${esc(at < 0 ? "All four pages" : P.t)}</span><span class="hang-n num">${at < 0 ? "" : `${at + 1}/${PAGES.length}`}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
+    nav.className = "jg-dock"; nav.setAttribute("aria-label", "Join & Grow @ IIMB");
+    nav.innerHTML = `<button class="jg-dock-btn" type="button" aria-expanded="false" aria-controls="jg-dock-panel">
+        <span class="jg-dock-dot" aria-hidden="true"></span>
+        <span class="jg-dock-lab"><span class="jg-dock-k">${at < 0 ? "All four pages" : "Join &amp; Grow @ IIMB"}</span><span class="jg-dock-cur">${esc(at < 0 ? "Join & Grow @ IIMB" : P.t)}</span></span>
+        <span class="jg-dock-n num">${at < 0 ? "" : `${at + 1}/${PAGES.length}`}</span>
+        <i class="jg-dock-prog" aria-hidden="true"><i data-dock-prog></i></i></button>
+      <div class="jg-dock-panel" id="jg-dock-panel" data-lenis-prevent tabindex="-1" hidden>
+        <a class="jg-dock-home${at < 0 ? " on" : ""}" href="join.html"${at < 0 ? ' aria-current="page"' : ""}>Join &amp; Grow @ IIMB</a>
+        <p class="jg-dock-h">Pages</p>
+        <ol class="jg-dock-pages">${PAGES.map((x, i) => `<li style="--i:${i}"><a href="join.html?id=${x.id}"${i === at ? ' class="on" aria-current="page"' : ""}><span class="num">${pad(i + 1)}</span><span>${esc(x.t)}<em>${esc(x.k)}</em></span></a></li>`).join("")}</ol>
+        ${secs.length ? `<p class="jg-dock-h">On this page</p><ol class="jg-dock-secs">${secs.map((x, i) => `<li style="--i:${i + PAGES.length}"><a href="#${x.el.id}">${esc(x.t)}</a></li>`).join("")}</ol>` : ""}
+      </div>`;
     document.body.appendChild(nav);
-    const b = $(".hang-btn", nav), panel = $(".hang-panel", nav), foot = $(".site-footer");
+    const b = $(".jg-dock-btn", nav), panel = $(".jg-dock-panel", nav);
     const set = (open) => { panel.hidden = !open; b.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
     b.addEventListener("click", () => set(panel.hidden));
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); b.focus(); } });
     document.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
+    $$(".jg-dock-secs a", nav).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); set(false); J.scrollTo ? J.scrollTo(a.getAttribute("href")) : $(a.getAttribute("href")).scrollIntoView(); }));
+    /* the panel scrolls on its own; the page behind does not move while the pointer or finger is inside it */
+    const stuck = (dy) => panel.scrollHeight <= panel.clientHeight + 1 || (dy < 0 && panel.scrollTop <= 0) || (dy > 0 && panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1);
+    panel.addEventListener("wheel", (e) => { e.stopPropagation(); if (stuck(e.deltaY)) e.preventDefault(); }, { passive: false });
+    let ty = 0;
+    panel.addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; }, { passive: true });
+    panel.addEventListener("touchmove", (e) => { const dy = ty - e.touches[0].clientY; e.stopPropagation(); if (stuck(dy)) e.preventDefault(); }, { passive: false });
+    const links = $$(".jg-dock-secs a", nav);
     let raf = 0;
     const tick = () => { raf = 0;
-      const shown = !foot || foot.getBoundingClientRect().top > innerHeight * 0.85;
-      nav.classList.toggle("show", shown); if (!shown && !panel.hidden) set(false);
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      $("[data-hang-prog]", nav).style.transform = `scaleX(${Math.min(1, scrollY / max)})`; };
+      $("[data-dock-prog]", nav).style.transform = `scaleY(${Math.min(1, scrollY / max)})`;
+      let k = -1; secs.forEach((x, i) => { if (x.el.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
+      links.forEach((a, i) => a.classList.toggle("on", i === k)); };
     addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
     addEventListener("resize", tick); tick();
+    requestAnimationFrame(() => nav.classList.add("in"));
   }
 
   const BUILD = { home: [home], faculty: [faculty, facultyWire], jobs: [jobs], recruiters: [recruiters, recruitersWire], alumni: [alumni] };
