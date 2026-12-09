@@ -36,8 +36,8 @@
   /* ================================================================ Faculty Recruitments */
   function faculty() {
     const F = D.faculty;
-    const hero = `<header class="jf-hero" data-keep-bg><div class="wrap jf-hero-in">
-        <div class="jf-hero-tx">${kicker}<h1 class="jg-title" data-split>Faculty Recruitments</h1><p class="jg-lede" data-intro>${esc(F.lede.replace(/:$/, "."))}</p></div>
+    const hero = `<header class="jf-hero" data-keep-bg><div class="wrap">
+        <div class="jf-hero-top"><div>${kicker}<h1 class="jg-title" data-split>Faculty Recruitments</h1></div><p class="jg-lede" data-intro>${esc(F.lede.replace(/:$/, "."))}</p></div>
         <figure class="jf-film" data-intro>
           <div class="jf-vid"><button type="button" class="jf-vid-b" data-yt="${esc(F.video)}" aria-label="Play the film: Opportunities for Faculty at IIM Bangalore"><img src="https://i.ytimg.com/vi/${esc(F.video)}/maxresdefault.jpg" alt="" fetchpriority="high" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(F.video)}/hqdefault.jpg'"><span class="jf-vid-p">${icon("play")}</span></button></div>
           <figcaption><span class="jf-film-k">Watch</span>Opportunities for Faculty at IIM Bangalore</figcaption>
@@ -120,19 +120,14 @@
   function recruiters() {
     const R = D.recruiters;
     const EV = calEvents(R), now = new Date(), day = 864e5;
-    const on = EV.filter((e) => e.a <= now && now <= new Date(+e.b + day));
     const next = EV.filter((e) => e.a > now).sort((x, y) => x.a - y.a)[0];
-    const status = on.length || next ? `<div class="jr-now" data-intro>
-        <p class="jr-now-k"><span class="jr-pulse" aria-hidden="true"></span>On the Placement Calendar 2026-27 today</p>
-        ${on.length ? `<ul class="jr-now-l">${on.map((e) => `<li><span class="jr-tag">${esc(e.g)}</span><b>${esc(e.t)}</b><span>${esc(e.w)}</span></li>`).join("")}</ul>` : ""}
-        ${next ? `<a class="jr-next" href="#jr-cal"><span class="jr-next-n"><b class="num">${Math.ceil((next.a - now) / day)}</b><span>days</span></span><span class="jr-next-t"><span class="jr-tag">${esc(next.g)}</span><b>${esc(next.t)}</b><span>${esc(next.w)}</span></span></a>` : ""}
-      </div>` : "";
+    const fig = (n) => (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0];
     const hero = `<header class="jr-hero" data-keep-bg><div class="wrap jr-hero-in">
-        <div class="jr-hero-tx">${kicker}<h1 class="jg-title" data-split>For Recruiters</h1><p class="jg-lede" data-intro>From the Career Development Services Chair's Desk: placements, reports and the people to contact.</p>${status}</div>
-        <div class="jr-hero-img">${J.img("hr-recruiters", { lazy: false, sizes: "(min-width: 900px) 50vw, 100vw", alt: "" })}</div>
+        <div class="jr-hero-tx">${kicker}<h1 class="jg-title" data-split>For Recruiters</h1><p class="jg-lede" data-intro>From the Career Development Services Chair's Desk: placements, reports and the people to contact.</p>
+          ${next ? `<a class="jr-next" href="#jr-cal" data-intro><span class="jr-next-n"><b class="num">${Math.ceil((next.a - now) / day)}</b><span>days</span></span><span class="jr-next-t"><span class="jr-tag">Next on the Placement Calendar 2026-27</span><b>${esc(next.t)}</b><span>${esc(next.g)}, ${esc(next.w)}</span></span></a>` : ""}</div>
+        <div class="jr-mosaic-w"><p class="jr-mosaic-h">Placement in the News</p>
+          <ul class="jr-mosaic">${R.news.map((n, i) => `<li style="--i:${i}">${ext(n.u, `${n.img ? `<img src="${esc(n.img)}" alt="" fetchpriority="${i < 2 ? "high" : "auto"}">` : ""}<span class="jr-mo-l"><b class="num">${esc(fig(n))}</b><span>${esc(n.t)}</span></span>`, "jr-mo")}</li>`).join("")}</ul></div>
       </div></header>`;
-    const figs = sec("jr-figs", `${h2("Placement in the News")}
-        <ul class="jr-fig-l">${R.news.map((n) => { const f = (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0]; return `<li data-fade>${ext(n.u, `<span class="jr-fig-img">${n.img ? `<img src="${esc(n.img)}" alt="" loading="lazy">` : ""}</span><b class="jr-fig-v">${esc(f)}</b><span class="jr-fig-t">${esc(n.t)}</span><span class="jr-fig-go">${icon("arrow-up")}</span>`, "jr-fig")}</li>`; }).join("")}</ul>`);
     const msg = sec("jr-msg", `<div class="jr-msg-in">
         <figure class="jr-chair"><img src="${esc(R.chair.img)}" alt="${esc(R.chair.name)}" loading="lazy"></figure>
         <div class="jr-letter">${h2("Message from the Chairperson")}${R.chair.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -163,7 +158,7 @@
       <ul class="jr-cards">${staff.map((c) => `<li class="jr-card"><span class="jr-mono" aria-hidden="true">${esc(ini(c.name))}</span><p class="jr-role">${esc(c.role)}</p><p class="jr-name">${c.name.split("\n").map(esc).join("<br>")}</p>${c.phone ? `<p class="jr-ph num">${esc(c.phone)}</p>` : ""}<p class="jr-em">${mail(c.email)}</p></li>`).join("")}</ul>
       <div class="jr-reps">${reps.map((g) => { const L = R.contacts.filter((c) => c.g === g), grp = L.find((c) => c.role === "Group email"); return `<div class="jr-rep"><h3>${esc(g)}</h3>${grp ? `<p class="jr-rep-m">${icon("mail")} ${mail(grp.email)}</p>` : ""}<table><thead><tr><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Email</th></tr></thead><tbody>${L.filter((c) => c !== grp).map((c) => `<tr><td>${esc(c.name)}</td><td class="num">${esc(c.phone)}</td><td>${mail(c.email)}</td></tr>`).join("")}</tbody></table></div>`; }).join("")}</div>
       ${srcLine(`From ${ext(R.src, "Recruiters", "ulink")} on iimb.ac.in, read ${esc(D.read)}.`)}`);
-    return hero + figs + msg + cal + shelf + faq + ct;
+    return hero + msg + cal + shelf + faq + ct;
   }
   const tabs = (sel, panels) => {
     const T = $$(sel);
