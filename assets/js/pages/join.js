@@ -223,10 +223,16 @@
     const EV = calEvents(R), now = new Date(), next = EV.filter((e) => e.a > now).sort((x, y) => x.a - y.a)[0];
     const fig = (n) => (n.t.match(/\d+%/) || n.t.match(/(\d+\+?) offers/) || n.t.match(/(\d+) students/) || [""]).slice(-1)[0];
     const more = (id, t) => `<a class="jh-go" href="join.html?id=${id}"><span>${esc(t)}</span>${icon("arrow")}</a>`;
-    const doorImg = { faculty: `<img src="assets/img/join/reason-1.jpg" alt="" fetchpriority="high">`, jobs: J.img("main-block", { lazy: false, sizes: "(min-width: 900px) 40vw, 100vw", alt: "" }), recruiters: (R.news[0] && R.news[0].img ? `<img src="${esc(R.news[0].img)}" alt="">` : ""), alumni: `<img src="${aaImg(A.daa[0][3], 800)}" alt="">` };
-    const hero = `<header class="jh-hero" data-keep-bg><div class="wrap">
-        <div class="jh-hero-top"><h1 class="jg-title jh-title" data-split>Join &amp; Grow <span>@ IIMB</span></h1><p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p></div>
-        <ol class="jh-doors">${PAGES.map((x, i) => `<li style="--i:${i}"><a class="jh-door" href="join.html?id=${x.id}"><span class="jh-door-img">${doorImg[x.id]}</span><span class="jh-door-tx"><span class="num">${pad(i + 1)}</span><em>${esc(x.k)}</em><b>${esc(x.t)}</b><span class="jh-door-go">Open ${icon("arrow")}</span></span></a></li>`).join("")}</ol>
+    const pic = {
+      faculty: `<img src="assets/img/join/reason-2.jpg" alt="">`,
+      jobs: J.img("main-block", { sizes: "360px", alt: "" }),
+      recruiters: R.news[0] && R.news[0].img ? `<img src="${esc(R.news[0].img)}" alt="">` : "",
+      alumni: A.gallery[0] ? `<img src="${aaImg(A.gallery[0][3], 800)}" alt="">` : `<img src="${aaImg(A.daa[0][3], 800)}" alt="">`,
+    };
+    const hero = `<header class="jh-hero jh-hero2" data-keep-bg><div class="wrap">
+        <div class="jh-hero-top"><h1 class="jh-h1" data-split>Join &amp; Grow <span>@ IIMB</span></h1><p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p></div>
+        <ol class="jh-big-l">${PAGES.map((x, i) => `<li style="--i:${i}"><a class="jh-line" href="join.html?id=${x.id}" data-pic="${i}"><span class="num">${pad(i + 1)}</span><b><span>${esc(x.t)}</span></b><em>${esc(x.k)}</em><span class="jh-thumb" aria-hidden="true">${pic[x.id]}</span>${icon("arrow")}</a></li>`).join("")}</ol>
+        <div class="jh-float" aria-hidden="true">${PAGES.map((x, i) => `<span data-pic="${i}">${pic[x.id]}</span>`).join("")}</div>
       </div></header>`;
     const g1 = sec("jh-g jh-fac\" id=\"jh-faculty", `<div class="jh-row">
         <div class="jh-tx"><p class="jh-k"><span class="num">01</span>Work at IIMB</p><h2 class="jg-h2">Faculty Recruitments</h2><p>${esc(F.lede.replace(/:$/, "."))}</p>
@@ -294,7 +300,21 @@
     requestAnimationFrame(() => nav.classList.add("in"));
   }
 
-  const BUILD = { home: [home], faculty: [faculty, facultyWire], jobs: [jobs], recruiters: [recruiters, recruitersWire], alumni: [alumni] };
+  function homeWire() {
+    const box = $(".jh-hero2"), fl = $(".jh-float"), list = $(".jh-big-l");
+    if (!box || !fl || !matchMedia("(hover: hover)").matches) return;
+    const pics = $$(".jh-float [data-pic]");
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const loop = () => { x += (tx - x) * 0.16; y += (ty - y) * 0.16; fl.style.transform = `translate(${x}px, ${y}px) rotate(${(tx - x) * 0.04}deg)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0; };
+    box.addEventListener("pointermove", (e) => { const r = box.getBoundingClientRect(); tx = e.clientX - r.left - fl.offsetWidth / 2; ty = e.clientY - r.top - fl.offsetHeight / 2; if (!raf) raf = requestAnimationFrame(loop); });
+    $$(".jh-line", list).forEach((a) => {
+      const on = () => { fl.classList.add("on"); pics.forEach((p) => p.classList.toggle("on", p.dataset.pic === a.dataset.pic)); };
+      a.addEventListener("pointerenter", on); a.addEventListener("focus", on);
+      a.addEventListener("pointerleave", () => fl.classList.remove("on")); a.addEventListener("blur", () => fl.classList.remove("on"));
+    });
+  }
+
+  const BUILD = { home: [home, homeWire], faculty: [faculty, facultyWire], jobs: [jobs], recruiters: [recruiters, recruitersWire], alumni: [alumni] };
   function render() {
     document.body.classList.add("jg-page", "jg-" + P.id);
     document.title = P === HOME ? "Join & Grow @ IIMB — IIM Bangalore" : `${P.t} — Join & Grow @ IIMB — IIM Bangalore`;
