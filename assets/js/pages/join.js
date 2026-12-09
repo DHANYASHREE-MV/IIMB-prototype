@@ -36,14 +36,16 @@
   /* ================================================================ Faculty Recruitments */
   function faculty() {
     const F = D.faculty;
-    const hero = `<header class="jf-hero" data-keep-bg><div class="wrap">
-        <div class="jf-hero-top"><div>${kicker}<h1 class="jg-title" data-split>Faculty Recruitments</h1></div><p class="jg-lede" data-intro>${esc(F.lede.replace(/:$/, "."))}</p></div>
-        <figure class="jf-film" data-intro>
-          <div class="jf-vid"><button type="button" class="jf-vid-b" data-yt="${esc(F.video)}" aria-label="Play the film: Opportunities for Faculty at IIM Bangalore"><img src="https://i.ytimg.com/vi/${esc(F.video)}/maxresdefault.jpg" alt="" fetchpriority="high" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(F.video)}/hqdefault.jpg'"><span class="jf-vid-p">${icon("play")}</span></button></div>
-          <figcaption><span class="jf-film-k">Watch</span>Opportunities for Faculty at IIM Bangalore</figcaption>
-        </figure>
-      </div></header>`;
-    const steps = sec("jf-pos", `${h2("Three levels of appointment")}
+    const ph = I.photos && I.photos["hr-pgpba-class"];
+    const hero = `<header class="fc-cover jf-cover" data-keep-bg>
+        ${J.img("hr-pgpba-class", { lazy: false, sizes: "100vw", alt: ph ? ph.alt : "" })}
+        <div class="wrap fc-cover-in">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="join.html">Join &amp; Grow @ IIMB</a><span aria-hidden="true">/</span><span>Faculty Recruitments</span></nav>
+          <h1 class="fc-cover-t" data-intro>Faculty Recruitments</h1>
+        </div>
+        ${ph && ph.source ? `<p class="caption">Photo: <a class="ulink" href="${esc(ph.source)}" target="_blank" rel="noopener">IIM Bangalore</a></p>` : ""}
+      </header>`;
+    const steps = sec("jf-pos", `<p class="jg-lede jf-intro" data-intro>${esc(F.lede.replace(/:$/, "."))}</p>${h2("Three levels of appointment")}
       <ol class="jf-climb">${F.levels.map(([t, d], i) => `<li class="jf-rung" style="--i:${i}" data-fade><span class="jf-rung-n" aria-hidden="true">${pad(i + 1)}</span><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join("")}</ol>
       <p class="jf-all" data-fade>${esc(F.all)}</p>`);
     const ten = sec("jf-ten", `<div class="wrap jf-ten-head">${h2("Ten Reasons to make IIM Bangalore your career destination")}
@@ -51,7 +53,9 @@
       <ol class="jf-rail" data-ten-rail tabindex="0" aria-label="Ten reasons">${F.reasons.map((r, i) => `<li class="jf-card"><figure><img src="assets/img/join/reason-${i + 1}.jpg" alt="" loading="lazy" decoding="async"><span class="jf-card-n" aria-hidden="true">${pad(i + 1)}</span></figure><p>${esc(r)}</p></li>`).join("")}</ol>
       <p class="wrap jf-ten-src">Photographs and text from the IIMB faculty flipbook. ${ext(F.flipbook, "View Flipbook", "ulink")}</p>`, "Ten reasons", false);
     const opp = sec("jf-opp", `<div class="jf-opp-bg">${J.img("amphitheatre", { sizes: "100vw", alt: "" })}</div>
-      <div class="wrap jf-opp-in"><article class="jf-opp-card">${h2("Opportunities for Faculty at IIM Bangalore")}${F.opp.map((p) => `<p>${esc(p)}</p>`).join("")}</article></div>`, "Opportunities", false);
+      <div class="wrap jf-opp-in"><article class="jf-opp-card">${h2("Opportunities for Faculty at IIM Bangalore")}${F.opp.map((p) => `<p>${esc(p)}</p>`).join("")}</article>
+        <figure class="jf-film2"><div class="jf-vid"><button type="button" class="jf-vid-b" data-yt="${esc(F.video)}" aria-label="Play the film: Opportunities for Faculty at IIM Bangalore"><img src="https://i.ytimg.com/vi/${esc(F.video)}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(F.video)}/hqdefault.jpg'"><span class="jf-vid-p">${icon("play")}</span></button></div>
+          <figcaption><span class="jf-film-k">Watch</span>Opportunities for Faculty at IIM Bangalore</figcaption></figure></div>`, "Opportunities", false);
     const apply = sec("jf-apply", `<div class="jf-apply-in">
         <div class="jf-apply-l">${h2("Interested candidates may please apply online")}
           <p class="jf-apply-b">${btn(F.apply, "Apply online")}</p>
@@ -229,12 +233,10 @@
       recruiters: R.news[0] && R.news[0].img ? `<img src="${esc(R.news[0].img)}" alt="">` : "",
       alumni: A.gallery[0] ? `<img src="${aaImg(A.gallery[0][3], 800)}" alt="">` : `<img src="${aaImg(A.daa[0][3], 800)}" alt="">`,
     };
-    const groups = [...new Set(PAGES.map((x) => x.k))];
     const hero = `<header class="jh-hero jh-desk" data-keep-bg><div class="wrap jh-desk-in">
         <div class="jh-desk-tx">
           <h1 class="jh-desk-t" data-split>Join &amp; Grow <span>@ IIMB</span></h1>
           <p class="jg-lede" data-intro>Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.</p>
-          <div class="jh-desk-nav" data-intro>${groups.map((g) => `<div class="jh-dg"><p class="jh-dg-h">${esc(g)}</p><ul>${PAGES.filter((x) => x.k === g).map((x) => { const i = PAGES.indexOf(x); return `<li><a class="jh-dl" href="join.html?id=${x.id}" data-pic="${i}"><span class="num">${pad(i + 1)}</span><span>${esc(x.t)}</span>${icon("arrow")}</a></li>`; }).join("")}</ul></div>`).join("")}</div>
         </div>
         <ul class="jh-prints" aria-hidden="true">${PAGES.map((x, i) => `<li class="jh-pr jh-pr-${i}" data-pic="${i}" style="--i:${i}"><a href="join.html?id=${x.id}" tabindex="-1"><span class="jh-pr-img">${pic[x.id]}</span><span class="jh-pr-cap"><span class="num">${pad(i + 1)}</span>${esc(x.t)}</span></a></li>`).join("")}</ul>
       </div></header>`;
@@ -296,7 +298,7 @@
     let raf = 0;
     const tick = () => { raf = 0;
       const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      $("[data-dock-prog]", nav).style.transform = `scaleY(${Math.min(1, scrollY / max)})`;
+      $("[data-dock-prog]", nav).style.transform = `scaleX(${Math.min(1, scrollY / max)})`;
       let k = -1; secs.forEach((x, i) => { if (x.el.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
       links.forEach((a, i) => a.classList.toggle("on", i === k)); };
     addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
