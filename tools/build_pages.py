@@ -14,6 +14,7 @@ NAV = [
     ("faculty", "Faculty", "faculty.html"),
     ("centres", "Centres of Excellence", "centres.html"),
     ("campus", "Campus Life", "campus.html"),
+    ("join", "Join & Grow @ IIMB", "join.html?id=faculty"),
 ]
 
 ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
@@ -40,6 +41,7 @@ PAGES = [
     ("industry", "Recruiters & Alumni — IIM Bangalore", "For recruiters and alumni: placement calendar, programmes to hire from, alumni stories and ways to give.", "industry", "Recruiters & Alumni", "Beyond the classroom", ALL_DATA, "industry"),
     ("admissions", "Admissions 2027 — IIM Bangalore", "Admissions to every IIMB programme: eligibility, selection, the IIMB Test, dates, questions and the official application.", "admissions", "Admissions", "Admissions 2027", ALL_DATA + ["pages-index"], "admissions"),
     ("page", "IIM Bangalore", "A page of IIM Bangalore, rebuilt in this site's design from iimb.ac.in.", "about", "IIM Bangalore", "From iimb.ac.in", ALL_DATA + ["pages-index"], "page"),
+    ("join", "Join & Grow @ IIMB — IIM Bangalore", "Work at IIMB, hire IIMB graduates, or stay connected as an alumnus: faculty recruitments, job opportunities, recruiters and the IIMB Alumni Association.", "join", "Join & Grow @ IIMB", "Careers, recruiting and alumni", ALL_DATA + ["join"], "join"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
 ]
@@ -91,7 +93,7 @@ def _dd_img(key):
 # 29 Nov 2026 (Dhanya): About and Programmes drawn like Faculty and Admissions — plain headed columns of links, no side
 # panel. About lists every page of each section in its column; Programmes lists the programmes (their sub-pages are on
 # each programme page).
-FLAT_MENUS = {"about": "pages", "programmes": "links", "research": "links", "centres": "links"}
+FLAT_MENUS = {"about": "pages", "programmes": "links", "research": "links", "centres": "links", "join": "links"}
 
 
 def dropdown_flat(key, label):
@@ -164,8 +166,8 @@ def dropdown(key, label):
 def page_link(key, label, href, current):
     cur = ' aria-current="page"' if key == current else ""
     if key not in MENUS:
-        return f'<li><a href="{href}"{cur}>{label}</a></li>'
-    return (f'<li class="has-dd" data-dd="{key}"><a class="nav-top" href="{href}"{cur}>{label}</a>'
+        return f'<li><a href="{href}"{cur}>{html.escape(label)}</a></li>'
+    return (f'<li class="has-dd" data-dd="{key}"><a class="nav-top" href="{href}"{cur}>{html.escape(label)}</a>'
             f'<button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-{key}"><svg class="ico" aria-hidden="true"><use href="#i-chev-d"/></svg><span class="sr">{html.escape(label)} menu</span></button>'
             f'{dropdown(key, label)}</li>')
 
@@ -200,8 +202,8 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
 <div class="utility" data-intro>
   <div class="wrap util-in">
     <nav class="util-links" aria-label="Quick links">
-      <a href="industry.html">For Recruiters</a>
-      <a href="industry.html#alumni">Alumni</a>
+      <a href="join.html?id=recruiters">For Recruiters</a>
+      <a href="join.html?id=alumni">Alumni</a>
       <a class="ext" href="https://eep.iimb.ac.in/">Executive Education</a>
       <a class="ext" href="https://library.iimb.ac.in/library">Library</a>
       <a href="page.html?id=giving">Giving</a>
@@ -238,7 +240,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     <div class="aside"><div class="preview" data-toc-preview></div><p class="caption" data-toc-caption></p></div>
   </div>
   <div class="wrap quick">
-    <a href="admissions.html">Admissions</a><a href="programme.html?id=executive-education">Executive Education</a><a href="industry.html">For Recruiters</a><a href="industry.html#alumni">Alumni</a><a href="https://www.iimb.ac.in/contactus" class="ext">Contact us</a><a href="search.html">Search</a>
+    <a href="admissions.html">Admissions</a><a href="programme.html?id=executive-education">Executive Education</a><a href="join.html?id=recruiters">For Recruiters</a><a href="join.html?id=alumni">Alumni</a><a href="https://www.iimb.ac.in/contactus" class="ext">Contact us</a><a href="search.html">Search</a>
     <button class="lang-btn" type="button" data-lang-toggle>हिन्दी</button>
   </div>
 </div>

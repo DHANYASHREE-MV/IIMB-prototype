@@ -209,11 +209,25 @@ RESEARCH = [
     ]},
 ]
 
+# Join & Grow @ IIMB (9 Dec 2026): the four links of the official top bar for people who want to work with IIMB or
+# stay part of it, each a page of join.html
+JOIN = [
+    {"h": "Work at IIMB", "links": [
+        ("Faculty Recruitments", "join.html?id=faculty"),
+        ("Job Opportunities", "join.html?id=jobs"),
+    ]},
+    {"h": "Hire and connect", "links": [
+        ("For Recruiters", "join.html?id=recruiters"),
+        ("Alumni", "join.html?id=alumni"),
+    ]},
+]
+
 MENUS = {
     "about": (ABOUT, "The institution: governance, policies, life on campus and IIMB's global links.", ("About IIMB", "about.html")),
     "programmes": (PROGRAMMES, "Programme details: degree, undergraduate, certificate and executive programmes. Admissions are a separate menu.", ("All programmes", "programmes.html")),
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
     "centres": (CENTRES, "Centres of Excellence and initiatives at IIMB, with every page of their official sites.", ("Centres of Excellence", "centres.html")),
     "research": (RESEARCH, "Research & Publications at IIMB: journal publications, books, annual reports, working papers, cases and research projects.", ("Research & Publications", "research.html")),
+    "join": (JOIN, "Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.", ("Join & Grow @ IIMB", "join.html?id=faculty")),
     "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
 }

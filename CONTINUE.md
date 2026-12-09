@@ -536,3 +536,9 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - core.js J.fitAlign(): after layout, fonts, resize and new content, each justified paragraph in <main> is measured; if justification would open gaps wider than 0.4em between words (narrow column, phone, long link on a line) it gets .ta-start (left). Body prose in wide columns stays justified (user's earlier request).
 - Faculty profile biographies were centred (11-line paragraphs); now justified, left on phones (src/css/zz-zz-dec9.css).
 - Checked in the browser pane at 1440, 820 and 390 px on programmes, programme, centre, page, about, index, research, person: no stretched lines left. (Headless Edge mis-measures offscreen text; use the pane.)
+
+## 9 Dec: Join & Grow @ IIMB
+- New nav item after Campus Life, with a dropdown: Faculty Recruitments, Job Opportunities, For Recruiters, Alumni → join.html?id=faculty|jobs|recruiters|alumni.
+- Data: data/join.js, built by tools/join_data.py from research/scrape-dec9 (iimb.ac.in pages + iimbaa.com, read 9 Dec 2026).
+- Pages: assets/js/pages/join.js + src/css/zz-zz-join.css. Faculty: level staircase, apply panel, opportunities + video, ten reasons with the flipbook slides (assets/img/join). Jobs: filterable job board. Recruiters: chair letter, calendar timelines, news, report library, 13 FAQs, contacts. Alumni: stats, about/vision, 57 awardees by year, events, news, galleries, links.
+- Utility bar For Recruiters / Alumni now point to the new pages.
