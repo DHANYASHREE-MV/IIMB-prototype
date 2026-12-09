@@ -1,0 +1,6 @@
+/* 9 December, alignment pass. Body text stays justified where it reads well; J.fitAlign() (core.js) measures each
+   justified paragraph and gives it .ta-start when its lines would open wide gaps between words. */
+.ta-start { text-align: start !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+/* faculty profiles: the biography is long running text, so it reads from the left edge (justified), not centred */
+.pp-lede p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; margin-inline: auto; }
+@media (max-width: 599px) { .pp-lede p { text-align: left; } }

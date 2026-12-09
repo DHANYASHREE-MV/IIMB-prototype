@@ -531,3 +531,8 @@ Tests: check.mjs 107/107; headless tours 1440/1280/390: no errors, no sideways s
 - About timeline period view: red band (period + counts), milestones as white cards on cream with each milestone's photo right after it, split into even columns by `tloCols()` in about.js (last card stretches so columns end level); archives gallery below.
 - Board: Chairperson uses the official photo (assets/img/about/off/chairperson.jpg). The official Board page has photos only for the Chairperson and the Director; the 10 external members have none on iimb.ac.in, so they keep initials.
 - Bottom tag (J.hangIndex): panel has data-lenis-prevent and overscroll-behavior: contain; wheel/touch on the open tag never scrolls the page.
+
+## 9 Dec: alignment pass
+- core.js J.fitAlign(): after layout, fonts, resize and new content, each justified paragraph in <main> is measured; if justification would open gaps wider than 0.4em between words (narrow column, phone, long link on a line) it gets .ta-start (left). Body prose in wide columns stays justified (user's earlier request).
+- Faculty profile biographies were centred (11-line paragraphs); now justified, left on phones (src/css/zz-zz-dec9.css).
+- Checked in the browser pane at 1440, 820 and 390 px on programmes, programme, centre, page, about, index, research, person: no stretched lines left. (Headless Edge mis-measures offscreen text; use the pane.)

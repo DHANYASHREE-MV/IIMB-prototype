@@ -882,6 +882,53 @@
     }
     if (location.hash) { const t = J.$(location.hash); if (t) setTimeout(() => J.scrollTo(t), 600); }
   }
+  /* justified text only where it reads well. After layout, each justified paragraph is measured: if any of its lines
+     would open wide gaps between words (a narrow column, a phone, a long link or address on one line), that paragraph
+     starts at the left instead. Measured again after a resize and when new content appears. */
+  const taWords = (e) => {
+    const out = [], w = d.createTreeWalker(e, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      const t = n.textContent, re = /\S+/g; let m;
+      while ((m = re.exec(t))) { const r = d.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const rc = r.getClientRects()[0]; if (rc && rc.width) out.push(rc); }
+    }
+    return out;
+  };
+  const taLines = (e) => {
+    const L = [];
+    taWords(e).forEach((r) => { const l = L.find((x) => Math.abs(x.top - r.top) < r.height / 2); if (l) { l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right); l.n++; } else L.push({ top: r.top, l: r.left, r: r.right, n: 1 }); });
+    return L.sort((a, b) => a.top - b.top);
+  };
+  /* the widest extra space justification puts between two words, in ems */
+  const taGap = (e) => {
+    const J1 = taLines(e); if (J1.length < 2) return 0;
+    const was = e.style.textAlign; e.style.textAlign = "left"; const L1 = taLines(e); e.style.textAlign = was;
+    let worst = 0;
+    L1.slice(0, -1).forEach((l, i) => { const j = J1[i]; if (!j || l.n < 2) return; worst = Math.max(worst, ((j.r - j.l) - (l.r - l.l)) / (l.n - 1)); });
+    return worst / (parseFloat(getComputedStyle(e).fontSize) || 16);
+  };
+  J.fitAlign = () => {
+    const main = J.$("main"); if (!main) return;
+    J.$$("*", main).forEach((e) => {
+      if (e.dataset.ta) return;
+      if (!e.getClientRects().length || getComputedStyle(e).textAlign !== "justify") return;
+      if (![...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 12)) return;
+      e.dataset.ta = "1";
+      if (taGap(e) > 0.4) e.classList.add("ta-start");
+    });
+  };
+  const taReset = () => { J.$$("[data-ta]").forEach((e) => { delete e.dataset.ta; e.classList.toggle("ta-start", false); }); J.fitAlign(); };
+  let taT = 0, taW = innerWidth;
+  const taLater = (fn) => { clearTimeout(taT); taT = setTimeout(fn, 250); };
+  addEventListener("resize", () => { if (innerWidth !== taW) { taW = innerWidth; taLater(taReset); } });
+  d.addEventListener("DOMContentLoaded", () => {
+    const main = J.$("main"); if (!main) return;
+    const go = () => taLater(J.fitAlign);
+    (d.fonts ? d.fonts.ready : Promise.resolve()).then(() => setTimeout(J.fitAlign, 400));
+    addEventListener("load", () => taLater(taReset));
+    if (d.fonts) d.fonts.addEventListener("loadingdone", () => taLater(taReset));
+    new MutationObserver(go).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "open", "aria-selected", "aria-expanded"] });
+  });
+
   // scripts are deferred: they run while readyState is "interactive", before DOMContentLoaded, so wait for it
   if (d.readyState !== "complete") d.addEventListener("DOMContentLoaded", boot); else setTimeout(boot, 0);
 })();
