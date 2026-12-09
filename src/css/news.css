@@ -100,7 +100,6 @@
 .art-body { display: grid; gap: var(--s3); padding-bottom: var(--s6); }
 .art-text { max-width: 68ch; }
 .art-text p { font: 400 1.14rem/1.72 var(--f-serif); margin-bottom: 1.2em; }
-.art-text .art-first::first-letter { float: left; font: 600 4.6em/.78 var(--f-display); color: var(--red); margin: .08em .12em 0 0; }
 .art-sub { margin: 2rem 0 .8rem; }
 .art-src { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .ev-card { margin: 0 0 1.2rem; display: grid; gap: 0; border-top: 2px solid var(--ink); }

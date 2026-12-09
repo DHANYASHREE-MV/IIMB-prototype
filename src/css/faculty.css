@@ -59,7 +59,6 @@
 @media (min-width: 900px) { .pp-hero-in { grid-template-columns: 5fr 7fr; column-gap: clamp(2rem, 5vw, 6rem); } }
 .pp-body { display: grid; gap: var(--s4); padding-block: var(--s5); }
 .pp-lede p { font: 400 clamp(1.15rem, 1rem + .5vw, 1.4rem)/1.55 var(--f-serif); max-width: 62ch; }
-.pp-first::first-letter { float: left; font: 600 5.2em/.78 var(--f-display); color: var(--red); margin: .06em .1em 0 0; }
 .pp-side { display: grid; gap: 1.6rem; align-content: start; }
 .pp-box { border-top: 2px solid var(--ink); padding-top: .9rem; }
 .pp-box .meta { color: var(--burgundy); margin-bottom: .7rem; }
