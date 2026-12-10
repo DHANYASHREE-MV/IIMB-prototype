@@ -969,3 +969,40 @@
 .cover-iimb .cover-qs-badge { height: 28.67%; }
 .cover-iimb .cover-base { padding-top: 5.4vw; }
 @media (max-width: 699px) { .cover-iimb .cover-qs-badge { height: auto; } }
+
+/* ================= 10 Dec: About › detailed timeline as a centre-line timeline (after the reference): a line down
+   the middle, milestone cards on alternate sides, the year in a red box on the line joined to its card; a card's own
+   photograph on top, text-only cards where there is none; cards packed so neither side leaves a gap. ================= */
+.tlv { position: relative; list-style: none; margin: 0; padding: clamp(1.5rem, 3vw, 2.5rem) 0 0; }
+.tlv-i { background: var(--white); box-shadow: 0 1px 2px rgba(60, 30, 20, .08), 0 6px 18px rgba(60, 30, 20, .06); margin: 0 0 1.25rem; }
+.tlv-ph img { display: block; width: 100%; height: auto; max-height: 340px; object-fit: contain; background: var(--cream); }
+.tlv-ph.is-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--cream); }
+.tlv-ph.is-2 img { height: 220px; max-height: none; object-fit: cover; }
+.tlv-b { padding: 1.6rem clamp(1.1rem, 2vw, 2rem) 1.8rem; text-align: center; }
+.tlv-d { margin: 0; font: 700 clamp(1.25rem, 1.05rem + .6vw, 1.6rem)/1.25 var(--f-display); color: var(--ink); }
+.tlv-d sup { font-size: .55em; }
+.tlv-r { display: block; width: 84px; height: 1px; margin: 1rem auto 1.1rem; background: rgba(140, 40, 40, .28); }
+.tlv-t { margin: 0; font: 400 1rem/1.7 var(--f-sans); color: var(--ink-2, #4a4040); text-align: center !important; hyphens: none !important; }
+.tlv-sub { margin: .8rem 0 0; padding: 0; list-style: none; font: 400 .95rem/1.6 var(--f-sans); color: var(--ink-2, #4a4040); }
+.tlv-sub li + li { margin-top: .3rem; }
+.tlv-y { display: inline-block; margin: 1.1rem 0 0 1.1rem; padding: .55rem .9rem; background: var(--red); color: var(--white); font: 700 1.05rem/1 var(--f-display); }
+.tlv-i.has-ph .tlv-y { margin: 0; position: absolute; transform: translateY(-50%); }
+.tlv-i.has-ph { position: relative; }
+/* two sides from 760px: the line, the boxes on it */
+.tlv.is-2 { padding-top: 0; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.tlv.is-2::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: rgba(140, 40, 40, .22); }
+.tlv.is-2 .tlv-i { position: absolute; margin: 0; }
+.tlv.is-2 .tlv-y { position: absolute; margin: 0; transform: none; display: grid; place-items: center; width: 92px; height: 56px; padding: 0; z-index: 1; }
+.tlv.is-2 .tlv-y.l { left: calc(100% + 75px - 46px); }
+.tlv.is-2 .tlv-y.r { right: calc(100% + 75px - 46px); }
+.tlv.is-2 .tlv-y::before { content: ""; position: absolute; top: 50%; height: 2px; width: 29px; background: rgba(140, 40, 40, .22); }
+.tlv.is-2 .tlv-y.l::before { right: 100%; }
+.tlv.is-2 .tlv-y.r::before { left: 100%; }
+/* phones: one column, a line down the left */
+@media (max-width: 759px) {
+  .tlv:not(.is-2) { border-left: 2px solid rgba(140, 40, 40, .22); padding-left: 1rem; margin-left: .3rem; }
+  .tlv:not(.is-2) .tlv-i.has-ph .tlv-y { top: 1rem; left: 1rem; transform: none; }
+  .tlv-b { padding: 1.2rem 1.1rem 1.4rem; }
+}
+.tlv-ph img { height: 300px; max-height: none; object-fit: cover; object-position: 50% 30%; background: none; }
+.tlv-y .jg-vh { position: absolute; }

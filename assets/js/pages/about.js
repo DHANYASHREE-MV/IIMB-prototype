@@ -119,12 +119,21 @@
       const dd = (d) => esc(d).replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, "$1<sup>$2</sup>");
       const pcard = (x) => `<li class="tlo-p"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><span class="tlo-pc">${x.d ? `<b>${dd(x.d)}</b> ` : ""}${esc(x.cap)}</span></li>`;
       const row = (it) => `<li class="tlo-i">${it.d ? `<p class="tlo-d">${dd(it.d)}:</p>` : ""}<p class="tlo-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlo-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`;
-      /* a red band with the period and its counts; the milestones as cards in balanced columns, each milestone's
-         own photograph as a card right after it (whole, never cropped), so the columns close up with no gaps; then
-         the IIMB Archives albums */
+      /* as the reference timeline: a line down the middle, each milestone a card on alternate sides with its year
+         in a box on the line; a milestone's own photograph(s) on top of its card, a milestone with none is text only.
+         The period's other photographs follow once, below, with the IIMB Archives albums (nothing shown twice). */
+      const y4 = (it) => { const m = (it.d || "").match(/\b(19|20)\d{2}\b/); return m ? m[0] : e.era.replace("-", "–"); };
+      // the card's heading is the day and month; the year is in the box on the line, so it is not said twice
+      const dm = (it) => (it.d || "").replace(/,?\s*\b(19|20)\d{2}\b/, "").replace(/[\s,:]+$/, "").trim();
+      const card = (it) => { const ph = it.ph || [];
+        return `<li class="tlv-i${ph.length ? " has-ph" : ""}"><span class="tlv-y num">${esc(y4(it))}</span>
+          ${ph.length ? `<div class="tlv-ph${ph.length > 1 ? " is-2" : ""}">${ph.map((p) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="${esc(short(it.t))}" loading="lazy" decoding="async">`).join("")}</div>` : ""}
+          <div class="tlv-b">${dm(it) ? `<h4 class="tlv-d">${dd(dm(it))}</h4><span class="tlv-r" aria-hidden="true"></span>` : ""}<p class="tlv-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlv-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`; };
+      const seen = new Set([].concat(...e.items.map((it) => (it.ph || []).map((p) => p.src))).flatMap((u) => [u, u.split("/").pop().toLowerCase()]));
+      const rest = [].concat(e.photos.map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })), more).filter((x) => { const k = x.src.split("/").pop().toLowerCase(); if (seen.has(x.src) || seen.has(k)) return false; seen.add(x.src); seen.add(k); return true; });
       return `<header class="tl-dlg-h tlo-band"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="tlo-n">${esc(count(e, true))}</p></header>
-      <div class="tlo"><ol class="tlo-l${e.items.length + own.length > 3 ? " is-cols" : ""}">${e.items.map((it) => row(it) + (it.ph || []).map((ph) => pcard({ src: ph.src, d: it.d, cap: short(it.t) })).join("")).join("")}${e.photos.map((ph) => pcard({ src: ph.src, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })).join("")}</ol></div>
-      ${more.length ? `<section class="tlx-more"><p class="ab-k">From the IIMB Archives</p><div class="tg">${more.map(fig).join("")}</div></section>` : ""}
+      <ol class="tlv">${e.items.map(card).join("")}</ol>
+      ${rest.length ? `<section class="tlx-more"><p class="ab-k">More photographs from ${esc(e.era.replace("-", "–"))}</p><div class="tg">${rest.map(fig).join("")}</div></section>` : ""}
       ${pics.length ? (alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a> and the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a>.</p>`) : ""}`;
     };
     /* even columns, no empty space: each item goes to the shortest column (measured at the column's width); with
@@ -172,11 +181,30 @@
       let j = 0, acc = 0;
       items.forEach((it, k) => { if (j < n - 1 && acc + hs[k] / 2 > (tot / n) * (j + 1) && cols[j].children.length) j++; cols[j].appendChild(it); acc += hs[k]; });
     };
+    const tlv = (L) => {
+      if (!L) return;
+      const items = [...L.children], W = L.clientWidth;
+      items.forEach((it) => { it.style.cssText = ""; const y = it.querySelector(".tlv-y"); y.style.cssText = ""; y.classList.remove("l", "r"); });
+      L.style.height = "";
+      if (W < 760) { L.classList.remove("is-2"); return; }
+      L.classList.add("is-2");
+      const G = 150, cw = (W - G) / 2, gap = 28, H = [0, 96]; let yb = -1e9;
+      items.forEach((it) => { it.style.width = cw + "px"; });
+      items.forEach((it) => {
+        const h = it.getBoundingClientRect().height, j = H[0] <= H[1] ? 0 : 1, top = H[j];
+        it.style.left = (j ? cw + G : 0) + "px"; it.style.top = top + "px";
+        const y = it.querySelector(".tlv-y"), bh = 56;
+        let at = Math.max(top + 40, yb + 14); at = Math.min(at, top + h - bh); yb = at + bh;
+        y.classList.add(j ? "r" : "l"); y.style.top = (at - top) + "px";
+        H[j] = top + h + gap;
+      });
+      L.style.height = Math.max(...H) - gap + "px";
+    };
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
       $("[data-tl-body]").innerHTML = era(TL[cur]);
-      const TO = $(".tlo-l", dlg); tloCols(TO);
-      if (TO) $$("img", TO).forEach((im) => im.addEventListener("load", () => { clearTimeout(TO._c); TO._c = setTimeout(() => tloCols(TO), 120); }));
+      const TV = $(".tlv", dlg); tlv(TV);
+      if (TV) $$("img", TV).forEach((im) => im.addEventListener("load", () => { clearTimeout(TV._c); TV._c = setTimeout(() => tlv(TV), 120); }));
       // rows, as in the timeline document; the photographs below laid out in justified rows
       const G = $(".tg", dlg); justify(G);
       if (G) $$("img", G).forEach((im) => im.addEventListener("load", () => { clearTimeout(G._j); G._j = setTimeout(() => justify(G), 120); }));

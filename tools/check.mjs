@@ -136,7 +136,7 @@ await ev("document.querySelectorAll('[data-cx-tabs] li')[1].querySelector('a,but
 ok("centre page: switching tabs updates the URL", await ev("/[?&]p=/.test(location.search) && document.querySelector('.cx-prose').textContent.trim().length>20"));
 
 await b.goto(BASE + "about.html", 3000);
-ok("about milestones: one card per official period, and a card opens that period's full timeline", await ev("(() => { const T = IIMB.timelineOfficial, b = document.querySelectorAll('[data-tl-open]'); if (document.querySelectorAll('.tl-item').length !== T.length || !b.length) return false; b[0].click(); const n = document.querySelectorAll('[data-tl-body] .tlo-i').length; document.querySelector('[data-tl-close]').click(); return n === T[0].items.length; })()"));
+ok("about milestones: one card per official period, and a card opens that period's full timeline", await ev("(() => { const T = IIMB.timelineOfficial, b = document.querySelectorAll('[data-tl-open]'); if (document.querySelectorAll('.tl-item').length !== T.length || !b.length) return false; b[0].click(); const n = document.querySelectorAll('[data-tl-body] .tlv-i').length; document.querySelector('[data-tl-close]').click(); return n === T[0].items.length; })()"));
 
 // reduced motion: content visible without animation, no smooth-scroll
 const rm = await launch({ width: 1440, height: 900, reducedMotion: true });
