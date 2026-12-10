@@ -92,15 +92,6 @@ PROGRAMMES = [
             ("Student Affairs Council", "page.html?id=pgp-student-affairs-council"),
             ("Testimonials", "page.html?id=pgp-testimonials")]),
     ]},
-    {"h": "Certificate Programmes", "links": [
-        ("N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc)", P("nsr-predoc"), [
-            ("Current Batch Profile", "page.html?id=nsr-predoc-current-batch-profile"),
-            ("Testimonials", "page.html?id=nsr-predoc-testimonials"),
-            ("FAQs", "page.html?id=nsr-predoc-faqs")]),
-    ]},
-    {"h": "Admission tests", "links": [
-        ("CAT 2026", "https://iimcat.ac.in/"),
-    ]},
     {"h": "UG Programmes", "links": [
         ("BBA in Digital Business and Entrepreneurship (BBA DBE)", P("bba-dbe"), [
             ("BBA DBE website", "page.html?id=bba-dbe-website")]),
@@ -120,6 +111,15 @@ PROGRAMMES = [
         ("IIMBx", "https://iimbx.iimb.ac.in/"),
         ("Compare and find a programme", "programmes.html#track"),
         ("All programmes at a glance", "programmes.html#glance"),
+    ]},
+    {"h": "Certificate Programmes", "links": [
+        ("N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc)", P("nsr-predoc"), [
+            ("Current Batch Profile", "page.html?id=nsr-predoc-current-batch-profile"),
+            ("Testimonials", "page.html?id=nsr-predoc-testimonials"),
+            ("FAQs", "page.html?id=nsr-predoc-faqs")]),
+    ]},
+    {"h": "Admission tests", "links": [
+        ("CAT 2026", "https://iimcat.ac.in/"),
     ]},
 ]
 

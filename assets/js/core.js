@@ -827,6 +827,8 @@
     return nav;
   };
 
+  /* programme sub-pages (page.html?id=phd-… and the like) are marked so the Programmes text settings reach them */
+  if (d.body && d.body.dataset.page === "page" && /^(phd|pgppm|pgpem|epgp|pgpba|pgp|bba-dbe|bsc-economics|bsc-data-sciences|executive-education|nsr-predoc)-/.test(new URLSearchParams(location.search).get("id") || "")) d.body.classList.add("prog-sub");
   /* text size: A- A A+ in the top bar and the menu, kept between pages */
   (() => {
     const steps = [87.5, 100, 112.5, 125];
