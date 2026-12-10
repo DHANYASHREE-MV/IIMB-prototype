@@ -18,7 +18,7 @@ ABOUT = [
             ("IIM Act and Rules", "about.html#act"),
             ("IIMB Regulations", "page.html?id=iimb-regulations"),
             ("IIMB Brochure", "page.html?id=iimb-brochure"),
-            ("IIMB Archives", "page.html?id=iimb-archives"),
+            ("IIMB Archives", "archives.html"),
             ("IIMB Policies", "page.html?id=iimb-policies"),
         ], {"d": "Mission, history, the B V Doshi campus, the Board and the rules IIMB is governed by.", "img": "gal-courtyard", "first": "About IIMB overview"}),
         ("Library", "page.html?id=library", [], {"d": "The library: collections, databases and reading rooms under Doshi's concrete beams.", "img": "lib-floor", "first": "The Library"}),

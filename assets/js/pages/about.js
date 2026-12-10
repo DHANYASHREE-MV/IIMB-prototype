@@ -244,7 +244,7 @@
     /* IIMB Archives */
     $("[data-archives]").innerHTML = `<p class="ab-more-lead">After 1947, the Government of independent India focused on the development of indigenous science and technology. As a technology base was being created, it became clear that the country needed to simultaneously augment management talent and resources. This led to the creation of the Indian Institutes of Management in the country. The Indian Institute of Management Bangalore was established in 1973.</p>
       <p>The initiative to set up the IIMB Archives was mooted in June 2017 setting in motion multi-pronged and multimedia projects to record IIMB’s journey as an institution and to set up a repository of documents: physical and digitized, audio-visual records, photographs, artefacts and other records.</p>
-      <ul class="ab-arc-links">${[["Explore the IIMB Archives", "page.html?id=iimb-archives"]].map(([t, h]) => `<li><a class="pg-tile ab-tile" href="${h}"><span>${esc(t)}</span><span class="ab-tile-ar" aria-hidden="true">${icon(/^https?:/.test(h) ? "arrow-up" : "arrow")}</span></a></li>`).join("")}</ul>
+      <ul class="ab-arc-links">${[["Explore the IIMB Archives", "archives.html"]].map(([t, h]) => `<li><a class="pg-tile ab-tile" href="${h}"><span>${esc(t)}</span><span class="ab-tile-ar" aria-hidden="true">${icon(/^https?:/.test(h) ? "arrow-up" : "arrow")}</span></a></li>`).join("")}</ul>
       <p class="src">From the IIMB Archives (iimb.ac.in/archives).</p>`;
     $$('[data-archives] a[href="#timeline"]').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#timeline", -90); }));
 
