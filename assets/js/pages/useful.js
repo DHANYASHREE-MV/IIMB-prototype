@@ -73,13 +73,18 @@
           out.push(`<ul class="ul-leaders">${lead.join("")}</ul>`); continue;
         }
         if (s.n === 1 && k === "p" && /^(Institute|Act|Status):/m.test(v)) { i++; continue; }   // shown at the top of the page
-        if (k === "h3" || k === "h4") out.push(`<h3 class="ul-h3">${esc(v)}</h3>`);
+        if (k === "h4") {                                                 // numbered sub-sections: one box each, side by side
+          const subs = []; while (i < b.length) { if (b[i][0] === "h4") subs.push({ h: b[i][1], b: [] }); else subs[subs.length - 1].b.push(b[i]); i++; }
+          out.push(`<div class="ul-subs${subs.length > 3 ? "" : " is-few"}">${subs.map((x) => `<div class="ul-sub"><h4 class="ul-sub-h">${esc(x.h)}</h4>${body({ n: s.n, b: x.b })}</div>`).join("")}</div>`); continue;
+        }
+        if (k === "h3") out.push(`<h3 class="ul-h3">${esc(v)}</h3>`);
         else if (k === "table") out.push(tableHtml(v, s.n));
         else if (k === "ul" || k === "ol") {
           if (v.every((x) => linkOf(x))) out.push(`<ul class="ul-links">${v.map((x) => { const [t, u] = linkOf(x); return `<li>${ext(u, `<span class="ul-links-k">${isPdf(u) ? "PDF" : "Link"}</span><span class="ul-links-t">${esc(t)}</span>${icon("arrow-up")}`, "ul-link")}</li>`; }).join("")}</ul>`);
+          else if (v.filter((x) => / - /.test(x)).length >= 3) out.push(`<dl class="ul-dl">${v.filter((x) => !/\s-\s*$/.test(x)).map((x) => { const [k, ...r] = x.split(" - "); return `<div><dt>${esc(k)}</dt><dd>${rich(r.join(" - "))}</dd></div>`; }).join("")}</dl>`);
           else out.push(`<ul class="ul-list">${v.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`);
         } else if (k === "p") {
-          const short = plain(v).length < 60 && !/[.]$/.test(v) && !linkOf(v) && !/^\d/.test(v);
+          const short = plain(v).length < 60 && !/[.,]/.test(v.replace(/\.$/, ",")) && !linkOf(v) && !/^\d/.test(v);
           if (/Applications Received/.test(v)) { const [h, ...rest] = v.split("\n"); out.push(`<h3 class="ul-h3">${esc(h)}</h3><p class="ul-p">${rich(rest.join("\n"))}</p>`); }
           else if (short || /[:\-]$/.test(v.trim())) out.push(`<p class="ul-label">${rich(v.replace(/\s*[:\-]$/, ""))}</p>`);
           else out.push(`<p class="ul-p">${rich(v)}</p>`);
@@ -88,11 +93,16 @@
       }
       return out.join("");
     };
-    const defs = S[0].b.filter(([k, v]) => k === "p" && /^(Institute|Act|Status):/m.test(v)).flatMap(([, v]) => v.split("\n"));
-    return `${top("Right to Information", esc(R.lead), "main-block", `<dl class="ul-facts">${defs.map((l) => { const [k, ...v] = l.split(":"); return `<div><dt>${esc(k)}</dt><dd>${esc(v.join(":").trim())}</dd></div>`; }).join("")}</dl>
+    const defs = {}; S[0].b.filter(([k, v]) => k === "p" && /^(Institute|Act|Status):/m.test(v)).flatMap(([, v]) => v.split("\n")).forEach((l) => { const [k, ...v] = l.split(":"); (defs[k.trim()] = defs[k.trim()] || []).push(v.join(":").trim()); });
+    /* the 19 parts in four bands, so the handbook reads in clear stages */
+    const CH = [["How the Institute works", 1, 5], ["Rules, documents and governance", 6, 9], ["Pay, budget and information", 10, 14], ["Getting information and whom to contact", 15, 19]];
+    const part = (s) => `<section class="ul-part" id="rti-${s.n}"><p class="ul-part-n num" aria-hidden="true">${n2(s.n)}</p><div class="ul-part-b"><h3 class="ul-h2"><span class="jg-vh">${s.n}. </span>${esc(s.t)}</h3>${body(s)}</div></section>`;
+    return `${top("Right to Information", esc(R.lead), "main-block", `<dl class="ul-facts">${Object.entries(defs).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.map(esc).join("<br>")}</dd></div>`).join("")}</dl>
         <p class="ax-acts">${cpio ? `<a class="btn" href="mailto:${cpio.e}">${icon("mail")}<span>Write to the CPIO</span></a>` : ""}<a class="btn ghost" href="#rti-16"><span>Officers to contact</span>${icon("arrow")}</a></p>`)}
-      ${band("white", `<div class="ul-book"><nav class="ul-toc" aria-label="Parts of the handbook"><p class="ax-k">The handbook</p><ol>${S.map((s) => `<li><a href="#rti-${s.n}" data-toc="rti-${s.n}"><span class="num">${n2(s.n)}</span><span>${esc(s.short)}</span></a></li>`).join("")}</ol></nav>
-        <div class="ul-parts">${S.map((s) => `<section class="ul-part" id="rti-${s.n}"><p class="ul-part-n num">${n2(s.n)}</p><h2 class="ul-h2">${esc(s.t)}</h2>${body(s)}</section>`).join("")}</div></div>`)}
+      ${band("white", `<div class="ax-sec-h">${kick("The RTI handbook")}<h2 class="ax-h2">19 parts in four stages</h2></div>
+        <ol class="ul-contents">${CH.map(([t, a, z]) => `<li><p class="ul-contents-k num">${n2(a)}–${n2(z)}</p><h3>${esc(t)}</h3><ol>${S.filter((s) => s.n >= a && s.n <= z).map((s) => `<li><a href="#rti-${s.n}"><span class="num">${n2(s.n)}</span><span>${esc(s.short)}</span></a></li>`).join("")}</ol></li>`).join("")}</ol>`)}
+      ${CH.map(([t, a, z], c) => band(c % 2 ? "white" : "cream", `<header class="ul-ch"><p class="ul-ch-k">Stage ${c + 1} of ${CH.length} · Parts ${n2(a)}–${n2(z)}</p><h2 class="ax-h2">${esc(t)}</h2></header>
+        <div class="ul-parts">${S.filter((s) => s.n >= a && s.n <= z).map(part).join("")}</div>`, `id="stage-${c + 1}"`)).join("")}
       ${src(R.src)}`;
   }
   /* RTI applications and appeals disposed, quarter by quarter */
@@ -187,7 +197,7 @@
   }
 
   /* RTI: the index follows the reading */
-  const toc = $$("[data-toc]");
+  const toc = [];
   if (toc.length) {
     const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) toc.forEach((x) => x.classList.toggle("on", x.dataset.toc === en.target.id)); }), { rootMargin: "-25% 0px -65% 0px" });
     $$(".ul-part").forEach((s) => io.observe(s));
