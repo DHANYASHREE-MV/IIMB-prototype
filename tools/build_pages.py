@@ -48,6 +48,12 @@ PAGES = [
     ("student-verification", "Student Verification — IIM Bangalore", "E-verify the affiliation and graduation details of an IIMB graduate, and the years each programme covers.", "useful", "Student Verification", "Useful Links", ALL_DATA + ["useful"], "useful"),
     ("tender-notices", "Tender Notices — IIM Bangalore", "Tender notices from IIM Bangalore with their documents.", "useful", "Tender Notices", "Useful Links", ALL_DATA + ["useful"], "useful"),
     ("media-room", "Media Room — IIM Bangalore", "IIMB faculty articles in the press and IIMB in the News, with media enquiries.", "useful", "Media Room", "Useful Links", ALL_DATA + ["useful"], "useful"),
+    ("terms-of-use", "Terms of Use — IIM Bangalore", "The terms that apply when you use the IIM Bangalore website: copyright, trademarks, disclaimer and links.", "policies", "Terms of Use", "Website policies", ALL_DATA + ["policies"], "policies"),
+    ("disclaimer", "Disclaimer — IIM Bangalore", "What IIM Bangalore does and does not take responsibility for on its website.", "policies", "Disclaimer", "Website policies", ALL_DATA + ["policies"], "policies"),
+    ("copyright-policy", "Copyright Policy — IIM Bangalore", "Reusing material from the IIM Bangalore website, and how to report an infringement.", "policies", "Copyright Policy", "Website policies", ALL_DATA + ["policies"], "policies"),
+    ("accessibility-statement", "Accessibility Statement — IIM Bangalore", "IIM Bangalore's commitment to a website accessible to every visitor, and whom to write to.", "policies", "Accessibility Statement", "Website policies", ALL_DATA + ["policies"], "policies"),
+    ("help", "Help — IIM Bangalore", "Help with using the IIM Bangalore website: sections, text size, language, search, file formats and contrast.", "policies", "Help", "Website policies", ALL_DATA + ["policies"], "policies"),
+    ("feedback", "Feedback — IIM Bangalore", "Send feedback to IIM Bangalore.", "policies", "Feedback", "Website policies", ALL_DATA + ["policies"], "policies"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
 ]
@@ -301,10 +307,10 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
         <li><a href="https://www.iimb.ac.in/iim-act-rules">IIM Act and Rules</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf">Anti-ragging Policy</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf">Policy for Sexual Harassment Free Campus</a></li>
-        <li><a href="https://www.iimb.ac.in/accessibility-statement">Accessibility Statement</a></li>
-        <li><a href="https://www.iimb.ac.in/copyright-policy">Copyright Policy</a></li>
+        <li><a href="accessibility-statement.html">Accessibility Statement</a></li>
+        <li><a href="copyright-policy.html">Copyright Policy</a></li>
         <li><a href="https://www.iimb.ac.in/hyperlinking-policy">Hyperlink Policy</a></li>
-        <li><a href="https://www.iimb.ac.in/feedback">Feedback</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
         <li><a href="https://www.iimb.ac.in/calendar-2026/">Holiday Calendar 2026</a></li>
       </ul></div>
       <div><h2>Publications</h2><ul>
@@ -327,7 +333,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     </div>
     <div class="legal">
       <span>Copyright © 2009-2026 Indian Institute of Management Bangalore. All Rights Reserved.</span>
-      <span class="legal-links"><a href="https://www.iimb.ac.in/disclaimer">Disclaimer</a><a href="https://www.iimb.ac.in/sitemap">Site Map</a><a href="https://www.iimb.ac.in/terms-of-use">Terms of Use</a></span>
+      <span class="legal-links"><a href="disclaimer.html">Disclaimer</a><a href="https://www.iimb.ac.in/sitemap">Site Map</a><a href="help.html">Help</a><a href="terms-of-use.html">Terms of Use</a></span>
     </div>
     <p class="concept-note">A design concept, not the official IIMB website. Content from iimb.ac.in and official IIMB channels, checked 16–24 October 2026. <a href="credits.html">Sources and credits</a></p>
   </div>
