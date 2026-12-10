@@ -203,14 +203,9 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
 <div class="utility" data-intro>
   <div class="wrap util-in">
     <nav class="util-links" aria-label="Quick links">
-      <a href="join.html?id=faculty">Faculty Recruitments</a>
-      <a href="join.html?id=jobs">Job Opportunities</a>
-      <a href="programmes.html#ug">UG Programmes</a>
-      <a href="join.html?id=recruiters">For Recruiters</a>
-      <a href="join.html?id=alumni">Alumni</a>
+      <a class="ext" href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025/">IIMB Impact Report 2025</a>
       <a class="ext" href="https://iimbx.iimb.ac.in/">IIMBx</a>
       <a class="ext" href="https://www.iimb.ac.in/JJM/">Jal Jeevan Mission</a>
-      <a class="ext" href="https://eep.iimb.ac.in/">Executive Education</a>
       <a class="ext" href="https://library.iimb.ac.in/library">Library</a>
       <a href="page.html?id=giving">Giving</a>
     </nav>

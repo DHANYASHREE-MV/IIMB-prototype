@@ -939,7 +939,6 @@
 .im-link:hover .ico { transform: translate(3px, -3px); }
 .im-social { margin: 1.8rem 0 .6rem; }
 @media (min-width: 900px) and (max-width: 1599px) { .utility { font-size: .74rem; } .util-links { gap: .7rem; } .util-tools { gap: .3rem; } .lang-btn { padding: .2rem .55rem; min-height: 28px; } .fs-btns button { min-width: 26px; min-height: 28px; padding: 0 .35rem; } .util-cat { padding: 0 .6rem; min-height: 30px; } .util-adm { padding: 0 .8rem; } }
-@media (min-width: 900px) and (max-width: 1365px) { .util-in { flex-wrap: wrap; row-gap: 0; } .util-links { flex-wrap: wrap; column-gap: .8rem; row-gap: 0; flex: 1 1 0; min-width: 0; } .util-links a { padding: .5rem 0; } .util-tools { padding-block: .35rem; } }
 
 /* ================= 10 Dec: Programmes dropdown in the order Degree · UG · Executive · Certificate · Admission tests, one row ================= */
 @media (min-width: 1100px) { #dd-programmes .dd-cols { grid-template-columns: 1.3fr 1.15fr 1.1fr 1fr .75fr; column-gap: clamp(1.2rem, 2vw, 2.2rem); } }
