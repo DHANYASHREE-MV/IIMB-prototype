@@ -84,23 +84,17 @@
     const g = J.gsap; if (!g) return;
     const film = $("[data-cover-film]"), short = delay > 0;
     const tl = g.timeline({ delay, defaults: { ease: J.ease } });
-    tl.fromTo(".cover-rule", { scaleX: 0 }, { scaleX: 1, duration: short ? 0.5 : 0.8, ease: "expo.inOut" }, 0)
-      .fromTo(film, { clipPath: "inset(49.6% 0% 49.6% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: short ? 1.1 : 1.5, ease: "expo.inOut" }, short ? 0.2 : 0.55)
-      .fromTo(film.querySelector("video"), { scale: 1.28 }, { scale: 1, duration: 2.4 }, short ? 0.2 : 0.55)
-      .to(".cover-rule", { autoAlpha: 0, duration: 0.3 }, short ? 0.9 : 1.4)
-      .fromTo(".utility", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9 }, short ? 0.45 : 0.95)
-      .fromTo(".site-header", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1 }, short ? 0.5 : 1.0)
-      .fromTo(".cover-scrim", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2 }, short ? 0.6 : 1.1);
+    /* the film starts at once, from its first frame, as on iimb.ac.in: no reveal, zoom or overlay */
+    const v = film && film.querySelector("video"); if (v) g.delayedCall(delay || 0, () => { try { v.currentTime = 0; } catch (e) {} });
+    tl.fromTo(".utility", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9 }, short ? 0.45 : 0.95)
+      .fromTo(".site-header", { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1 }, short ? 0.5 : 1.0);
     g.set(".cover-title", { visibility: "visible" });
-    tl.fromTo(".cover-qs > *", { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.14 }, short ? 0.95 : 1.55);
     scenes();
   }
 
   function scenes() {
     const g = J.gsap; if (!g) return;
     /* cover parallax: the title drifts slower than the film as you leave */
-    g.to(".cover-main", { yPercent: -18, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true } });
-    g.to("[data-cover-film] video", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".cover", start: "top top", end: "bottom top", scrub: true } });
 
     /* rankings: the headline figure lands with a red rule; rows draw their rules in sequence */
     J.rankFigIn();

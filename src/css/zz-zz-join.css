@@ -946,3 +946,26 @@
 /* ================= 10 Dec: Programmes pages, every longer paragraph justified like the home page ================= */
 :is([data-page="programmes"], [data-page="programme"], body.prog-sub) main :is(p, li, dd, blockquote):not(.src):not(.pg-src):not(.caption):not(.kicker):not(.crumbs *):not(figcaption *) { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
 :is([data-page="programmes"], [data-page="programme"], body.prog-sub) main :is(.lede, .dek, .pd-p) { text-wrap: wrap; }
+
+/* ================= 10 Dec: home cover laid out as the iimb.ac.in hero — the full film at its own shape (1900 × 800),
+   playing from its first frame, no overlay; the title centred low on the film, the QS badge hanging over its foot,
+   the line beside it. Positions measured on iimb.ac.in at 1440 px. ================= */
+.cover.cover-iimb { display: block; min-height: 0; overflow: visible; background: var(--white); color: var(--white); }
+.cover-iimb .cover-stage { position: relative; aspect-ratio: 1900 / 800; }
+.cover-iimb .cover-film { position: absolute; inset: 0; z-index: 0; background: var(--cream); overflow: hidden; }
+.cover-iimb .cover-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover-iimb .cover-main.cover-qs { position: absolute; inset: 0; z-index: 1; display: block; max-width: none; margin: 0; text-align: left; }
+.cover-iimb .cover-qs-t { position: absolute; left: 3.7%; right: 3.7%; top: 69%; margin: 0; text-align: center; font: 700 3.65vw/1.15 var(--f-display); color: var(--white); }
+.cover-iimb .cover-qs-badge { position: absolute; left: 19.5%; top: 83.2%; width: 13.7%; height: auto; z-index: 2; filter: none; }
+.cover-iimb .cover-qs-d { position: absolute; left: 35.3%; top: 92.3%; margin: 0; max-width: none; white-space: nowrap; text-align: left; font: 700 2.09vw/1.2 var(--f-display); color: var(--white); }
+.cover-iimb .cover-base { padding-top: 5vw; border-top: 0; }
+@media (max-width: 699px) {
+  .cover-iimb .cover-stage { aspect-ratio: 4 / 3; }
+  .cover-iimb .cover-qs-t { top: 56%; font-size: 6.4vw; }
+  .cover-iimb .cover-qs-badge { left: 6%; top: 72%; width: 24%; }
+  .cover-iimb .cover-qs-d { left: 33%; top: 82%; white-space: normal; right: 5%; font-size: 4.4vw; }
+  .cover-iimb .cover-base { padding-top: 9vw; }
+}
+.cover-iimb .cover-qs-badge { height: 28.67%; }
+.cover-iimb .cover-base { padding-top: 5.4vw; }
+@media (max-width: 699px) { .cover-iimb .cover-qs-badge { height: auto; } }
