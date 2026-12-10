@@ -44,6 +44,10 @@ PAGES = [
     ("join", "Join & Grow @ IIMB — IIM Bangalore", "Work at IIMB, hire IIMB graduates, or stay connected as an alumnus: faculty recruitments, job opportunities, recruiters and the IIMB Alumni Association.", "join", "Join & Grow @ IIMB", "Careers, recruiting and alumni", ALL_DATA + ["join"], "join"),
     ("imr", "IIMB Management Review — Journal — IIM Bangalore", "IIMB Management Review (IMR), the journal of IIM Bangalore: metrics, the current issue, aims and scope, milestones, editors and journal links.", "research", "Journal", "IIMB Management Review", ALL_DATA + ["imr"], "imr"),
     ("archives", "IIMB Archives — About IIMB — IIM Bangalore", "The IIMB Archives: introduction, the 50-year timeline, oral history narratives, photographs, IIMB directors, Golden Jubilee films, publications, song and interviews, the Silver Jubilee volume, annual reports and documents, snippets, In Memoriam and contacts.", "about", "IIMB Archives", "About IIMB", ALL_DATA + ["archives"], "archives"),
+    ("rti", "Right to Information — IIM Bangalore", "Statutory information under the RTI Act, 2005 and IIM Act, 2017: the IIMB handbook in 19 parts, officers to contact, the Board, budget and RTI figures.", "useful", "Right to Information", "Useful Links", ALL_DATA + ["useful"], "useful"),
+    ("student-verification", "Student Verification — IIM Bangalore", "E-verify the affiliation and graduation details of an IIMB graduate, and the years each programme covers.", "useful", "Student Verification", "Useful Links", ALL_DATA + ["useful"], "useful"),
+    ("tender-notices", "Tender Notices — IIM Bangalore", "Tender notices from IIM Bangalore with their documents.", "useful", "Tender Notices", "Useful Links", ALL_DATA + ["useful"], "useful"),
+    ("media-room", "Media Room — IIM Bangalore", "IIMB faculty articles in the press and IIMB in the News, with media enquiries.", "useful", "Media Room", "Useful Links", ALL_DATA + ["useful"], "useful"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
 ]
@@ -285,10 +289,10 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     <div class="cols">
       <div><h2>Useful Links</h2><ul>
         <li><a href="https://www.iimb.ac.in/sites/default/files/2023-09/IIMB-Regulations-Gazetted_31.08.2023.pdf">IIMB Regulations</a></li>
-        <li><a href="https://www.iimb.ac.in/rti">Right to Information</a></li>
-        <li><a href="https://www.iimb.ac.in/student_verification">Student Verification</a></li>
-        <li><a href="https://www.iimb.ac.in/tender_notices">Tender Notices</a></li>
-        <li><a href="https://www.iimb.ac.in/media-room">Media Room</a></li>
+        <li><a href="rti.html">Right to Information</a></li>
+        <li><a href="student-verification.html">Student Verification</a></li>
+        <li><a href="tender-notices.html">Tender Notices</a></li>
+        <li><a href="media-room.html">Media Room</a></li>
         <li><a href="https://www.iimb.ac.in/campus_tour">Campus Tour</a></li>
         <li><a href="https://library.iimb.ac.in/library">Library</a></li>
         <li><a href="https://webmail.iimb.ac.in">IIMB Webmail</a></li>

@@ -100,7 +100,7 @@
       ${band("white", `<div class="ax-split"><div>${paras([l1, l2])}</div><aside class="ax-note">${notes.map((p) => `<p>${mail(p)}</p>`).join("")}</aside></div>`)}
       ${band("cream", `<div class="ax-filter" data-filter><div class="ax-chips" role="group" aria-label="Joined IIMB in">${["All", ...decs].map((d, i) => `<button type="button" class="ax-chip${i ? "" : " on"}" data-dec="${d === "All" ? "" : d}" aria-pressed="${i ? "false" : "true"}">${d === "All" ? "All" : "Joined in the " + d}</button>`).join("")}</div>
         <label class="ax-search"><span class="jg-vh">Find a name</span><input type="search" placeholder="Find a name" data-q></label></div>
-        <p class="ax-count num" data-count aria-live="polite">${plural(A.oral.people.length, "interview", "interviews")}</p>
+        <p class="ax-count num" data-res-count aria-live="polite">${plural(A.oral.people.length, "interview", "interviews")}</p>
         <ul class="ax-people" data-people>${A.oral.people.map((p) => pcard(p, url("oral", "&p=" + p.id))).join("")}</ul>`)}
       ${secPn()}`;
   }
@@ -293,7 +293,7 @@
     const flt = $("[data-filter]");
     if (flt) {
       let dec = "", q = "";
-      const apply = () => { let n = 0; $$("[data-people] .ax-pc").forEach((li2) => { const on = (!dec || li2.dataset.dec === dec) && (!q || li2.dataset.name.includes(q)); li2.hidden = !on; if (on) n++; }); $("[data-count]").textContent = n ? plural(n, "interview", "interviews") : "No interview matches"; };
+      const apply = () => { let n = 0; $$("[data-people] .ax-pc").forEach((li2) => { const on = (!dec || li2.dataset.dec === dec) && (!q || li2.dataset.name.includes(q)); li2.hidden = !on; if (on) n++; }); $("[data-res-count]").textContent = n ? plural(n, "interview", "interviews") : "No interview matches"; };
       $$(".ax-chip", flt).forEach((c) => c.addEventListener("click", () => { dec = c.dataset.dec; $$(".ax-chip", flt).forEach((x) => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", String(x === c)); }); apply(); }));
       $("[data-q]", flt).addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
     }
