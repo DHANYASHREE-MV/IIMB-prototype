@@ -1542,3 +1542,66 @@
 .ul-dl dt { font: 700 .95rem/1.5 var(--f-display); color: var(--ink); }
 .ul-dl dd { margin: 0; font: 400 .95rem/1.6 var(--f-sans); color: var(--ink); }
 @media (max-width: 599px) { .ul-dl div { grid-template-columns: 1fr; gap: .2rem; } }
+
+/* 10 Dec (7): RTI in four tabbed stages (rti.html?stage=1…4) and layouts made for each kind of content */
+.ul-contents { display: none; }
+.ul-stagebar { background: var(--white); padding: clamp(1.8rem, 3vw, 2.4rem) 0 0; }
+.ul-stagebar .ax-k { margin-bottom: .2rem; }
+.ul-stages { margin-top: .8rem; gap: 0 2.2rem; }
+.ul-stages a { display: inline-flex; align-items: baseline; gap: .55rem; padding: 1.1rem 0; }
+.ul-stages a .num { font: 700 .82rem/1 var(--f-display); letter-spacing: 0; color: var(--red); }
+.ul-ch { display: grid; gap: .2rem; }
+.ul-inthis { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ul-inthis a { display: inline-flex; align-items: baseline; gap: .45rem; padding: .5rem .85rem; background: var(--white); border: 1px solid var(--rule); color: var(--ink); font: 500 .86rem/1.2 var(--f-sans); text-decoration: none; transition: border-color .2s, color .2s; }
+.ul-inthis a .num { font: 700 .78rem/1 var(--f-display); color: var(--red); }
+.ul-inthis a:hover, .ul-inthis a:focus-visible { border-color: var(--red); color: var(--red); }
+.ul-part { background: var(--white) !important; box-shadow: 0 8px 24px rgba(60, 30, 20, .06); }
+.ul-subs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; align-items: start; }
+.ul-sub.is-wide { grid-column: 1 / -1; }
+.ul-part .ul-sub, .ul-part .ul-person, .ul-part .ul-roster, .ul-part .ul-chart, .ul-part .ul-lead-c, .ul-part .ul-see a, .ul-part .ul-link { background: var(--cream-2) !important; }
+.ul-part .ul-sub .ul-link { background: none !important; }
+.ul-part .ul-table th, .ul-part .ul-table tr.is-total td, .ul-part .ul-table tr.is-group td[colspan] { background: var(--cream-2) !important; }
+.ul-sub .ul-table th, .ul-sub .ul-table tr.is-total td { background: var(--white) !important; }
+.ul-cols { columns: 2 22rem; column-gap: clamp(1.6rem, 3vw, 3rem); }
+.ul-cols > * { break-inside: avoid; max-width: none !important; }
+.ul-cols .ul-label { break-after: avoid; }
+.ul-nums { list-style: none; margin: .4rem 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.ul-nums li { display: flex; gap: .9rem; align-items: flex-start; padding: 1rem 1.1rem; background: var(--cream-2); border-top: 3px solid var(--red); }
+.ul-sub .ul-nums li { background: var(--white); }
+.ul-nums .num { flex: none; font: 700 1.5rem/1 var(--f-display); color: var(--red); }
+.ul-nums p { margin: 0; font: 400 .95rem/1.6 var(--f-sans); color: var(--ink); }
+.ul-kv { border-top: 3px solid var(--red); }
+.ul-kv th { width: 40%; text-align: left; text-transform: none !important; letter-spacing: 0 !important; font: 600 .92rem/1.4 var(--f-sans) !important; color: var(--ink) !important; background: none !important; border-bottom: 1px solid var(--rule); }
+.ul-addr { padding: 1rem 1.1rem; background: var(--white); border-left: 3px solid var(--red); font: 500 1rem/1.7 var(--f-sans); font-style: normal; color: var(--ink); }
+.ul-progtab td:first-child { font-weight: 600; } .ul-progtab td:first-child a { color: var(--ink); }
+.ul-progtab td:last-child { color: var(--mute); }
+.ul-tags { list-style: none; margin: .4rem 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.ul-tags li { padding: .55rem .95rem; background: var(--cream-2); border-left: 3px solid var(--red); font: 600 .9rem/1.3 var(--f-sans); color: var(--ink); }
+.ul-file { display: flex; align-items: center; gap: .9rem; max-width: 34rem; margin: .8rem 0 1rem; padding: .9rem 1.1rem; background: var(--cream-2); border: 1px solid var(--rule); color: var(--ink); text-decoration: none; transition: border-color .2s; }
+.ul-sub .ul-file { background: var(--white); }
+.ul-file .ul-doc-ico { flex: none; }
+.ul-file-b { display: flex; flex-direction: column; gap: .15rem; flex: 1; }
+.ul-file-t { font: 700 1rem/1.35 var(--f-display); }
+.ul-file-s { font: 400 .84rem/1.4 var(--f-sans); color: var(--mute); }
+.ul-file .ico { width: 16px; height: 16px; color: var(--red); flex: none; }
+.ul-file:hover, .ul-file:focus-visible { border-color: var(--red); }
+.ul-links.is-dense { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.ul-links.is-dense .ul-link { padding: .75rem 2.2rem .75rem .9rem; border-top-width: 2px; }
+.ul-links.is-dense .ul-links-k { display: none; }
+.ul-links.is-dense .ul-link .ico { top: .85rem; right: .8rem; }
+.ul-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin: 1rem 0; padding: 1.2rem 1.4rem; background: var(--red); color: var(--white); }
+.ul-cta p { margin: 0; font: 600 1.05rem/1.5 var(--f-display); max-width: 50ch; }
+.ul-cta .btn { background: var(--white); color: var(--red); border-color: var(--white); }
+.ul-budget { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: .4rem 0 1.2rem; }
+.ul-budget-y { padding: 1.1rem 1.2rem; background: var(--cream-2); border-top: 3px solid var(--red); }
+.ul-budget-k { margin: 0 0 .3rem; font: 600 .74rem/1.3 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.ul-budget-t { margin: 0 0 .9rem; font: 700 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1 var(--f-display); color: var(--red); }
+.ul-stack { display: flex; height: 14px; background: rgba(169, 45, 45, .1); }
+.ul-stack i { display: block; height: 100%; }
+.ul-stack .is-a, .ul-budget-s i.is-a { background: var(--red); }
+.ul-stack .is-b, .ul-budget-s i.is-b { background: rgba(169, 45, 45, .4); }
+.ul-budget-s { display: grid; gap: .3rem; margin: .8rem 0 0; font: 500 .8rem/1.4 var(--f-sans); color: var(--ink); }
+.ul-budget-s span { display: flex; align-items: center; gap: .45rem; }
+.ul-budget-s i { width: 10px; height: 10px; flex: none; }
+@media (max-width: 899px) { .ul-subs { grid-template-columns: 1fr !important; } .ul-budget { grid-template-columns: 1fr; } }
+@media (max-width: 699px) { .ul-stages { gap: 0 1.4rem; } .ul-cols { columns: 1; } .ul-kv th { width: 45%; } }

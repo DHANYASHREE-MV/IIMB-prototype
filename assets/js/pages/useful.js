@@ -36,73 +36,125 @@
   const src = (u) => `<p class="wrap src ax-src">As published on ${ext(u, "iimb.ac.in", "ulink")}, Indian Institute of Management Bangalore.</p>`;
   const card = (p) => `<li class="ul-person"><span class="ax-ini" aria-hidden="true">${esc(J.initials(p.n))}</span><span class="ul-person-b"><span class="ul-person-r">${esc(p.r)}</span><span class="ul-person-n">${esc(p.n)}</span>${p.s ? `<span class="ul-person-s">${esc(p.s)}</span>` : ""}${p.e ? mailBtn(p.e) : ""}</span></li>`;
 
-  /* ================= Right to Information ================= */
+  /* ================= Right to Information =================
+     The handbook in four stages, each its own view (rti.html?stage=1…4) reached from a tab bar; inside, every part a
+     card, laid out for what it holds: label/value rows, tables for hours and programmes, the budget as charts and a
+     table, numbered points as cards, links as a grid, officers as contact cards. */
   function rti() {
     const R = U.rti, S = R.sections, cpio = R.people.find((p) => /CPIO \(Institute/.test(p.r));
+    const ST = [["How the Institute works", 1, 5], ["Rules, documents and governance", 6, 9], ["Pay, budget and information", 10, 14], ["Getting information and whom to contact", 15, 19]];
+    const cur = Math.min(ST.length, Math.max(1, parseInt(Q.get("stage"), 10) || 1));
+    const stageOf = (n) => ST.findIndex(([, x, z]) => n >= x && n <= z) + 1;
+    const href = (n) => (stageOf(n) === cur ? `#rti-${n}` : `rti.html?stage=${stageOf(n)}#rti-${n}`);
+    const num = (x) => parseFloat(String(x).replace(/,/g, ""));
+    const fmt = (x) => num(x).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
     const tableHtml = (rows, n) => {
       if (n === 15) return chart(R.stats);
       if (rows.every((r) => r.length <= 2) && rows.some((r) => r[0].includes("{{span"))) {   // committees: one roster per group
         const groups = []; let g = { h: "", rows: [] }; groups.push(g);
         rows.forEach((r) => { if (r[0].includes("{{span")) { g = { h: r[0].split("{{")[0], rows: [] }; groups.push(g); } else g.rows.push(r); });
-        return `<div class="ul-rosters">${groups.filter((x) => x.rows.length).map((x) => `<div class="ul-roster">${x.h ? `<h4>${esc(x.h)}</h4>` : `<h4>Directorate</h4>`}<dl>${x.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v ? esc(v) : "—"}</dd></div>`).join("")}</dl></div>`).join("")}</div>`;
+        return `<div class="ul-rosters">${groups.filter((x) => x.rows.length).map((x) => `<div class="ul-roster"><h4>${esc(x.h || "Directorate")}</h4><dl>${x.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v ? esc(v) : "—"}</dd></div>`).join("")}</dl></div>`).join("")}</div>`;
       }
       const head = /^(sl|name|quarters)/i.test(rows[0][0]) || /^(sl|name)/i.test(rows[0][1] || "") ? rows[0] : null, body = head ? rows.slice(1) : rows;
-      const num = (s) => parseFloat(String(s).replace(/,/g, ""));
       const budget = n === 11, max = budget ? Math.max(...body.filter((r) => r[0] === "").map((r) => num(r[4]) || 0)) : 0;
-      return `<div class="ul-table${budget ? " is-budget" : ""}"><table>${head ? `<thead><tr>${head.map((c) => `<th scope="col">${rich(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${body.filter((r) => r.some((c) => c)).map((r) => {
+      const t = `<div class="ul-table${budget ? " is-budget" : ""}"><table>${head ? `<thead><tr>${head.map((c) => `<th scope="col">${rich(c)}</th>`).join("")}</tr></thead>` : ""}<tbody>${body.filter((r) => r.some((c) => c)).map((r) => {
         const total = /^total/i.test(r[1] || ""), group = budget && (/^[ab]\)$/.test(r[0]) || (!r[0] && !r[2] && !r[4]));
-        const span = r.find((c) => c.includes("{{span")); if (span) { const [t, n2s] = span.split("{{span"); return `<tr class="is-group"><td colspan="${parseInt(n2s)}">${rich(t)}</td></tr>`; }
+        const span = r.find((c) => c.includes("{{span")); if (span) { const [tx, n2s] = span.split("{{span"); return `<tr class="is-group"><td colspan="${parseInt(n2s, 10)}">${rich(tx)}</td></tr>`; }
         return `<tr class="${total ? "is-total" : group ? "is-group" : ""}">${r.map((c, i) => `<td${/^[\d,.]+$/.test(c) ? ' class="num"' : ""}>${rich(c)}${budget && i === 4 && !group && !total && r[0] === "" && num(c) ? `<i class="ul-bar" style="width:${(num(c) / max) * 100}%"></i>` : ""}</td>`).join("")}</tr>`;
       }).join("")}</tbody></table></div>`;
+      return budget ? budgetCharts(head, body) + t : t;
     };
+    /* the budget: total for each year, split into courses (a) and other expenses (b) */
+    const budgetCharts = (head, body) => {
+      const yrs = head.slice(2), A = body.find((r) => r[0] === "a)"), B = body.find((r) => r[0] === "b)"), T = body.find((r) => /^total/i.test(r[1]));
+      const top = Math.max(...yrs.map((_, i) => num(T[i + 2])));
+      return `<div class="ul-budget">${yrs.map((y, i) => { const a = num(A[i + 2]), b2 = num(B[i + 2]), t = num(T[i + 2]); return `<div class="ul-budget-y"><p class="ul-budget-k">${esc(y.replace("RE ", "Revised estimate "))}</p><p class="ul-budget-t num">${fmt(t)}</p>
+          <div class="ul-stack" style="width:${(t / top) * 100}%"><i class="is-a" style="width:${(a / t) * 100}%"></i><i class="is-b" style="width:${(b2 / t) * 100}%"></i></div>
+          <p class="ul-budget-s"><span><i class="is-a"></i>${esc(A[1])} ${fmt(a)}</span><span><i class="is-b"></i>${esc(B[1])} ${fmt(b2)}</span></p></div>`; }).join("")}</div>`;
+    };
+    /* "Click here" links become a document card; the rest of the sentence names it */
+    const fileCard = (line) => {
+      const [, u] = linkOf(line), t = plain(line).replace(/^Click here\s*/i, "").replace(/^(to view the|for)\s+/i, "").replace(/\.$/, "");
+      const [name, note] = t.split(/\s*\((.*)\)\s*$/);
+      return `<a class="ul-file" href="${esc(u)}" target="_blank" rel="noopener" data-keep><span class="ul-doc-ico" aria-hidden="true">${isPdf(u) ? "PDF" : "LINK"}</span><span class="ul-file-b"><span class="ul-file-t">${esc(name.charAt(0).toUpperCase() + name.slice(1))}</span>${note ? `<span class="ul-file-s">${esc(note)}</span>` : ""}</span>${icon("arrow-up")}</a>`;
+    };
+    const kv = (lines) => `<div class="ul-table ul-kv"><table><tbody>${lines.map((l) => { const m = l.match(/^(.+?)(?::\s*| - )(.+)$/); return `<tr><th scope="row">${esc(m[1])}</th><td>${esc(m[2].replace(/^\((.*)\)$/, "$1"))}</td></tr>`; }).join("")}</tbody></table></div>`;
+    const nums = (items) => `<ol class="ul-nums">${items.map((x, k) => `<li><span class="num">${n2(k + 1)}</span><p>${rich(x.replace(/^\d+\.\s*/, ""))}</p></li>`).join("")}</ol>`;
+    const isLabel = (v) => (plain(v).length < 60 && !/[.,]/.test(v.replace(/\.$/, ",")) && !linkOf(v) && !/^\d/.test(v)) || /[:\-]$/.test(v.trim());
     const persons = { 16: 1, 17: 1, 18: 1 };
+
     const body = (s) => {
       const out = []; const b = s.b; let i = 0;
       while (i < b.length) {
         const [k, v] = b[i];
+        if (s.n === 1 && k === "p" && /^(Institute|Act|Status):/m.test(v)) { i++; continue; }   // shown at the top of the page
         if (s.n === 1 && k === "p" && /^(Ms|Mr|Prof|Dr)\./.test(v)) {      // the contact persons are listed in full under 16
           while (i < b.length && b[i][0] === "p" && /^(Ms|Mr|Prof|Dr)\./.test(b[i][1])) i++;
-          out.push(`<p class="ul-see"><a href="#rti-16">${icon("arrow")}<span>See 16. Chief Public Information Officers</span></a></p>`); continue;
+          out.push(`<p class="ul-see"><a href="${href(16)}">${icon("arrow")}<span>See 16. Chief Public Information Officers</span></a></p>`); continue;
         }
         if (persons[s.n] && k === "p" && !/Applications/.test(v)) {
           const list = []; while (i < b.length && b[i][0] === "p") { list.push(R.people.find((p) => b[i][1].startsWith(p.n))); i++; }
           out.push(`<ul class="ul-people">${list.filter(Boolean).map(card).join("")}</ul>`); continue;
         }
         if (k === "img") {                                                // Board leaders: photo, role, name, e-mail
-          const lead = []; while (i < b.length && b[i][0] === "img") { const [, srcU, alt] = b[i], h = b[i + 1][1], p = b[i + 2][1]; const m = p.match(/mailto:([^\]]+)/); lead.push(`<li class="ul-lead-c"><figure><img src="${esc(srcU)}" alt="${esc(p.split("\n")[0])}" loading="lazy" decoding="async"></figure><span class="ul-person-r">${esc(h)}</span><span class="ul-person-n">${esc(p.split("\n")[0])}</span>${m ? mailBtn(m[1]) : ""}</li>`); i += 3; }
+          const lead = []; while (i < b.length && b[i][0] === "img") { const [, srcU] = b[i], h = b[i + 1][1], p = b[i + 2][1]; const m = p.match(/mailto:([^\]]+)/); lead.push(`<li class="ul-lead-c"><figure><img src="${esc(srcU)}" alt="${esc(p.split("\n")[0])}" loading="lazy" decoding="async"></figure><span class="ul-person-r">${esc(h)}</span><span class="ul-person-n">${esc(p.split("\n")[0])}</span>${m ? mailBtn(m[1]) : ""}</li>`); i += 3; }
           out.push(`<ul class="ul-leaders">${lead.join("")}</ul>`); continue;
         }
-        if (s.n === 1 && k === "p" && /^(Institute|Act|Status):/m.test(v)) { i++; continue; }   // shown at the top of the page
         if (k === "h4") {                                                 // numbered sub-sections: one box each, side by side
           const subs = []; while (i < b.length) { if (b[i][0] === "h4") subs.push({ h: b[i][1], b: [] }); else subs[subs.length - 1].b.push(b[i]); i++; }
-          out.push(`<div class="ul-subs${subs.length > 3 ? "" : " is-few"}">${subs.map((x) => `<div class="ul-sub"><h4 class="ul-sub-h">${esc(x.h)}</h4>${body({ n: s.n, b: x.b })}</div>`).join("")}</div>`); continue;
+          out.push(`<div class="ul-subs">${subs.map((x) => `<div class="ul-sub${x.b.some(([kk]) => kk === "table" || kk === "ul") ? " is-wide" : ""}"><h4 class="ul-sub-h">${esc(x.h)}</h4>${body({ n: s.n, b: x.b })}</div>`).join("")}</div>`); continue;
+        }
+        if (k === "p" && /^\d+\.\s/.test(v)) {                             // numbered points as cards
+          const items = []; while (i < b.length && b[i][0] === "p" && /^\d+\.\s/.test(b[i][1])) { items.push(b[i][1]); i++; }
+          out.push(nums(items)); continue;
+        }
+        if (k === "p" && /^Mission$/i.test(v.trim())) {                    // the mission's three statements
+          const items = []; i++; while (i < b.length && b[i][0] === "p" && !isLabel(b[i][1])) { items.push(b[i][1]); i++; }
+          out.push(`<p class="ul-label">Mission</p>${nums(items)}`); continue;
+        }
+        if ((k === "ul" || k === "ol") && v.every((x) => linkOf(x))) {   // run of link lists
+          let items = [...v]; i++; while (i < b.length && b[i][0] === "ul" && b[i][1].every((x) => linkOf(x))) { items = items.concat(b[i][1]); i++; }
+          const progs = s.n === 2 && items.every((x) => /programme|BBA|BSc/i.test(x));
+          if (progs) out.push(`<div class="ul-table ul-progtab"><table><thead><tr><th scope="col">Programme</th><th scope="col">Format</th></tr></thead><tbody>${items.map((x) => { const [t, u] = linkOf(x), m = t.match(/^(.*?),\s*((?:One|Two|Five)-year.*)$/i); return `<tr><td>${ext(u, esc(m ? m[1] : t), "ulink")}</td><td>${m ? esc(m[2].charAt(0).toUpperCase() + m[2].slice(1)) : ""}</td></tr>`; }).join("")}</tbody></table></div>`);
+          else out.push(`<ul class="ul-links${items.length > 8 ? " is-dense" : ""}">${items.map((x) => { const [t, u] = linkOf(x); return `<li>${ext(u, `<span class="ul-links-k">${isPdf(u) ? "PDF" : "Link"}</span><span class="ul-links-t">${esc(t.charAt(0) + (t === t.toUpperCase() && t.length > 4 ? t.slice(1).toLowerCase() : t.slice(1)))}</span>${icon("arrow-up")}`, "ul-link")}</li>`; }).join("")}</ul>`);
+          continue;
         }
         if (k === "h3") out.push(`<h3 class="ul-h3">${esc(v)}</h3>`);
         else if (k === "table") out.push(tableHtml(v, s.n));
         else if (k === "ul" || k === "ol") {
-          if (v.every((x) => linkOf(x))) out.push(`<ul class="ul-links">${v.map((x) => { const [t, u] = linkOf(x); return `<li>${ext(u, `<span class="ul-links-k">${isPdf(u) ? "PDF" : "Link"}</span><span class="ul-links-t">${esc(t)}</span>${icon("arrow-up")}`, "ul-link")}</li>`; }).join("")}</ul>`);
-          else if (v.filter((x) => / - /.test(x)).length >= 3) out.push(`<dl class="ul-dl">${v.filter((x) => !/\s-\s*$/.test(x)).map((x) => { const [k, ...r] = x.split(" - "); return `<div><dt>${esc(k)}</dt><dd>${rich(r.join(" - "))}</dd></div>`; }).join("")}</dl>`);
+          if (v.filter((x) => / - /.test(x)).length >= 3) out.push(`<dl class="ul-dl">${v.filter((x) => !/\s-\s*$/.test(x)).map((x) => { const [kk, ...r] = x.split(" - "); return `<div><dt>${esc(kk)}</dt><dd>${rich(r.join(" - "))}</dd></div>`; }).join("")}</dl>`);
+          else if (v.every((x) => plain(x).length < 40)) out.push(`<ul class="ul-tags">${v.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`);
           else out.push(`<ul class="ul-list">${v.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>`);
         } else if (k === "p") {
-          const short = plain(v).length < 60 && !/[.,]/.test(v.replace(/\.$/, ",")) && !linkOf(v) && !/^\d/.test(v);
-          if (/Applications Received/.test(v)) { const [h, ...rest] = v.split("\n"); out.push(`<h3 class="ul-h3">${esc(h)}</h3><p class="ul-p">${rich(rest.join("\n"))}</p>`); }
-          else if (short || /[:\-]$/.test(v.trim())) out.push(`<p class="ul-label">${rich(v.replace(/\s*[:\-]$/, ""))}</p>`);
+          const lines = v.split("\n");
+          if (/Applications Received/.test(v)) { const [h, ...rest] = lines; out.push(`<h3 class="ul-h3">${esc(h)}</h3><p class="ul-p">${rich(rest.join("\n"))}</p>`); }
+          else if (lines.length >= 3 && lines.every((l) => /^(.{2,40}?)(?::\s*| - )\S/.test(l))) out.push(kv(lines));
+          else if (lines.length >= 3 && /India$/.test(lines[lines.length - 1].trim())) out.push(`<address class="ul-addr">${lines.map((l) => esc(l.replace(/,$/, ""))).join("<br>")}</address>`);
+          else if (/\[\[Click here\|/i.test(v)) { const keep = lines.filter((l) => !/\[\[Click here\|/i.test(l)); if (keep.length) out.push(`<p class="ul-p">${rich(keep.join("\n"))}</p>`); lines.filter((l) => /\[\[Click here\|/i.test(l)).forEach((l) => out.push(fileCard(l))); }
+          else if (/pgportal/.test(v)) { const [t, u] = linkOf(v); out.push(`<div class="ul-cta"><p>${esc(plain(v).replace(/\s*-\s*\S+$/, ""))}</p>${btn(u, t)}</div>`); }
+          else if (isLabel(v)) out.push(`<p class="ul-label">${rich(v.replace(/\s*[:\-]$/, ""))}</p>`);
           else out.push(`<p class="ul-p">${rich(v)}</p>`);
         }
         i++;
       }
-      return out.join("");
+      /* a part of plain long paragraphs reads in two columns */
+      const allText = b.length >= 4 && b.every(([kk, vv]) => kk === "p" && !linkOf(vv));
+      return allText ? `<div class="ul-cols">${out.join("")}</div>` : out.join("");
     };
     const defs = {}; S[0].b.filter(([k, v]) => k === "p" && /^(Institute|Act|Status):/m.test(v)).flatMap(([, v]) => v.split("\n")).forEach((l) => { const [k, ...v] = l.split(":"); (defs[k.trim()] = defs[k.trim()] || []).push(v.join(":").trim()); });
-    /* the 19 parts in four bands, so the handbook reads in clear stages */
-    const CH = [["How the Institute works", 1, 5], ["Rules, documents and governance", 6, 9], ["Pay, budget and information", 10, 14], ["Getting information and whom to contact", 15, 19]];
     const part = (s) => `<section class="ul-part" id="rti-${s.n}"><p class="ul-part-n num" aria-hidden="true">${n2(s.n)}</p><div class="ul-part-b"><h3 class="ul-h2"><span class="jg-vh">${s.n}. </span>${esc(s.t)}</h3>${body(s)}</div></section>`;
+    const [ct, ca, cz] = ST[cur - 1], parts = S.filter((s) => s.n >= ca && s.n <= cz);
+    const tabs = `<nav class="ax-menu ul-menu ul-stages" aria-label="Parts of the RTI handbook">${ST.map(([t, x, z], k) => `<a href="rti.html?stage=${k + 1}"${k + 1 === cur ? ' aria-current="page"' : ""}><span class="num">${n2(x)}–${n2(z)}</span>${esc(t)}</a>`).join("")}</nav>`;
+    const prev = cur > 1 ? [ST[cur - 2][0], `rti.html?stage=${cur - 1}`] : null, next = cur < ST.length ? [ST[cur][0], `rti.html?stage=${cur + 1}`] : null;
+    if (cur > 1) document.title = `${ct} — Right to Information — IIM Bangalore`;
     return `${top("Right to Information", esc(R.lead), "main-block", `<dl class="ul-facts">${Object.entries(defs).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v.map(esc).join("<br>")}</dd></div>`).join("")}</dl>
-        <p class="ax-acts">${cpio ? `<a class="btn" href="mailto:${cpio.e}">${icon("mail")}<span>Write to the CPIO</span></a>` : ""}<a class="btn ghost" href="#rti-16"><span>Officers to contact</span>${icon("arrow")}</a></p>`)}
-      ${band("white", `<div class="ax-sec-h">${kick("The RTI handbook")}<h2 class="ax-h2">19 parts in four stages</h2></div>
-        <ol class="ul-contents">${CH.map(([t, a, z]) => `<li><p class="ul-contents-k num">${n2(a)}–${n2(z)}</p><h3>${esc(t)}</h3><ol>${S.filter((s) => s.n >= a && s.n <= z).map((s) => `<li><a href="#rti-${s.n}"><span class="num">${n2(s.n)}</span><span>${esc(s.short)}</span></a></li>`).join("")}</ol></li>`).join("")}</ol>`)}
-      ${CH.map(([t, a, z], c) => band(c % 2 ? "white" : "cream", `<header class="ul-ch"><p class="ul-ch-k">Stage ${c + 1} of ${CH.length} · Parts ${n2(a)}–${n2(z)}</p><h2 class="ax-h2">${esc(t)}</h2></header>
-        <div class="ul-parts">${S.filter((s) => s.n >= a && s.n <= z).map(part).join("")}</div>`, `id="stage-${c + 1}"`)).join("")}
+        <p class="ax-acts">${cpio ? `<a class="btn" href="mailto:${cpio.e}">${icon("mail")}<span>Write to the CPIO</span></a>` : ""}<a class="btn ghost" href="${href(16)}"><span>Officers to contact</span>${icon("arrow")}</a></p>`)}
+      <section class="ul-stagebar" aria-label="The RTI handbook"><div class="wrap">${kick("The RTI handbook · 19 parts in four stages")}${tabs}</div></section>
+      ${band("cream", `<header class="ul-ch"><p class="ul-ch-k">Stage ${cur} of ${ST.length} · Parts ${n2(ca)}–${n2(cz)}</p><h2 class="ax-h2">${esc(ct)}</h2>
+          <ol class="ul-inthis">${parts.map((s) => `<li><a href="#rti-${s.n}"><span class="num">${n2(s.n)}</span>${esc(s.short)}</a></li>`).join("")}</ol></header>
+        <div class="ul-parts">${parts.map(part).join("")}</div>`, `id="stage-${cur}"`)}
+      <nav class="ax-pn wrap" aria-label="Previous and next stage">${prev ? `<a class="ax-pn-a" href="${prev[1]}"><span class="ax-pn-k">Previous stage</span><span class="ax-pn-t">${esc(prev[0])}</span></a>` : "<span></span>"}${next ? `<a class="ax-pn-a is-next" href="${next[1]}"><span class="ax-pn-k">Next stage</span><span class="ax-pn-t">${esc(next[0])}</span></a>` : ""}</nav>
       ${src(R.src)}`;
   }
   /* RTI applications and appeals disposed, quarter by quarter */
@@ -204,10 +256,6 @@
   }
   $$('a[href^="#"]').forEach((x) => x.addEventListener("click", (e) => { const t = x.getAttribute("href"); if (t.length > 1 && $(t)) { e.preventDefault(); J.scrollTo(t); } }));
 
-  /* the tag: the four Useful Links, with the parts of the page you are on */
-  const subs = PAGE === "rti" ? U.rti.sections.map((s) => ({ id: "rti-" + s.n, t: s.short, sub: 1 }))
-    : PAGE === "media" ? [{ t: "IIMB Faculty Articles", href: "media-room.html", here: VIEW === "articles", sub: 1 }, { t: "IIMB in the News", href: "media-room.html?v=news", here: VIEW === "news", sub: 1 }] : [];
-  const items = [];
-  LINKS.forEach(([t, h, k]) => { items.push({ t, href: h, here: k === PAGE }); if (k === PAGE) items.push(...subs); });
-  J.hangIndex && J.hangIndex(items, { label: "Useful Links" });
+  /* arriving at a part from another stage */
+  if (location.hash && $(location.hash)) setTimeout(() => J.scrollTo(location.hash), 300);
 })();
