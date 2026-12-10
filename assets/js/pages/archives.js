@@ -1,151 +1,342 @@
-/* IIMB Archives (archives.html), 10 Dec 2026. Every section and sub-section of https://www.iimb.ac.in/archives/,
-   in its order: Introduction · Timeline · Oral Histories · Photographs · People (IIMB Directors) · Golden Jubilee
-   (Films, Publications, Song, Interviews) · Silver Jubilee · Documents (Annual Reports, Other Documents) · Snippets ·
-   In Memoriam · Contact Us. All text, photographs and videos from the official Archives (data/archives.js).
-   Each interview opens with its full record and every snippet; each album opens with all its photographs. Videos
-   load only when played. The tag at the right lists every section and sub-section. */
+/* IIMB Archives (archives.html), 10 Dec 2026, third design. Every section of https://www.iimb.ac.in/archives/ in
+   its order, each on its own page, each laid out for what it holds:
+     Home ............ archives.html — the slideshow with its photographs as a filmstrip, the introduction, a bento index
+     Timeline ........ ?s=timeline — a page viewer: the 11 official pages as thumbnails beside the open page
+     Oral Histories .. ?s=oral — interviewees filtered by the decade they joined, with a search; each on its own page
+                       (?s=oral&p=…): portrait, record, the full interview and every snippet as a playlist
+     Photographs ..... ?s=photographs — a bento of the 11 albums; each album its own page (?s=photographs&a=…),
+                       photographs in a masonry with a lightbox
+     People .......... ?s=people — the IIMB Directors on a 1973–2026 tenure scale
+     Golden Jubilee .. ?s=golden-jubilee — four doors; each part its own page (&t=films | publications | song |
+                       interviews): a screening room, a bookshelf, the song, and the interviewees (each with a page)
+     Silver Jubilee .. the volume, its covers fanned, the abstract as a quote
+     Documents ....... annual reports as spines on decade shelves; other documents as numbered cards
+     Snippets ........ a month rail beside the updates
+     In Memoriam ..... the memorial pages framed, and the flippable book
+     Contact Us ...... the address as a card, the team with their initials
+   All text, photographs and videos from the official Archives (data/archives.js). Photographs are shown whole.
+   Videos load only when played. The tag lists every section, with the parts of the page you are on under it. */
 (() => {
   const { I, $, $$, esc, icon } = J;
   const A = I.archives;
+  const Q = new URLSearchParams(location.search);
   const ext = (u, t, cls = "") => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-keep>${t}</a>`;
   const btn = (u, t, cls = "") => ext(u, `<span>${esc(t)}</span>${icon("arrow-up")}`, `btn ${cls}`);
+  const go = (h, t, cls = "btn") => `<a class="${cls}" href="${esc(h)}"><span>${esc(t)}</span>${icon("arrow")}</a>`;
   const n2 = (i) => String(i).padStart(2, "0");
-  const ytThumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+  const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+  const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
   /* a video shows its still and a play button; the player loads only when it is played */
-  const vid = (id, label, cls = "") => id ? `<div class="ar-yt ${cls}"><button type="button" class="ar-yt-b" data-yt="${esc(id)}" aria-label="Play video: ${esc(label)}"><img src="${ytThumb(id)}" alt="" loading="lazy" decoding="async"><span class="ar-yt-p" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div>` : "";
-  let secN = 0;
-  const head = (k, t, sub) => `<header class="ar-head"><p class="ar-k"><span class="num">${n2(++secN)}</span>${esc(k)}</p><h2 class="ar-h2" data-split>${esc(t)}</h2>${sub ? `<p class="ar-lede">${esc(sub)}</p>` : ""}</header>`;
-  const subHead = (k, t) => `<header class="ar-head ar-head-s"><p class="ar-k">${esc(k)}</p><h3 class="ar-h3">${esc(t)}</h3></header>`;
-  const sec = (id, tone, inner, label) => `<section class="ar-sec ar-${tone}" id="${id}" data-keep-bg aria-label="${esc(label)}"><div class="wrap">${inner}</div></section>`;
-  const paras = (a, cls = "ar-p") => a.map((p) => `<p class="${cls}">${esc(p)}</p>`).join("");
+  const vid = (id, label, cls = "") => id ? `<div class="ar-yt ${cls}"><button type="button" class="ar-yt-b" data-yt="${esc(id)}" aria-label="Play video: ${esc(label)}"><img src="${thumb(id)}" alt="" loading="lazy" decoding="async"><span class="ar-yt-p" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></button></div>` : "";
   const email = `<a class="ulink" href="mailto:${A.contact.email}">${A.contact.email}</a>`;
-  const mailText = (t) => esc(t).replace(/archives\[at\]iimb\[dot\]ac\[dot\]in/g, email);
+  const mail = (t) => esc(t).replace(/archives\[at\]iimb\[dot\]ac\[dot\]in/g, email);
+  const paras = (a, cls = "ax-p") => a.map((p) => `<p class="${cls}">${mail(p)}</p>`).join("");
+  const band = (tone, inner, attrs = "") => `<section class="ax-band ax-${tone}" ${attrs}><div class="wrap">${inner}</div></section>`;
+  const kick = (t) => `<p class="ax-k">${esc(t)}</p>`;
+  const yearOf = (s) => +((String(s).match(/\b(19|20)\d{2}\b/) || [0])[0]);
 
-  function render() {
-    document.body.classList.add("ar-page");
-    /* cover: the Archives' own photographs crossfading, the name, and every section as a chip */
-    const NAV = [["intro", "Home"], ["timeline", "Timeline"], ["oral", "Oral Histories"], ["photographs", "Photographs"], ["people", "People"], ["golden-jubilee", "Golden Jubilee"], ["silver-jubilee", "Silver Jubilee"], ["documents", "Documents"], ["snippets", "Snippets"], ["memoriam", "In Memoriam"], ["contact", "Contact Us"]];
-    const cover = `<header class="ar-hero" data-keep-bg>
-      <div class="ar-hero-film" aria-roledescription="slideshow" aria-label="Photographs from the IIMB Archives">${A.slides.map(([s, a], i) => `<figure class="ar-slide${i ? "" : " on"}"><img src="${esc(s)}" alt="${esc(a)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></figure>`).join("")}
-        <p class="ar-slide-cap" aria-live="polite">${esc(A.slides[0][1])}</p></div>
-      <div class="wrap ar-hero-in">
-        <p class="ar-hero-k">Indian Institute of Management Bangalore</p>
-        <h1 class="ar-hero-t">IIMB Archives</h1>
-        <nav class="ar-chips" aria-label="Sections of the IIMB Archives">${NAV.map(([id, t]) => `<a href="#${id}" data-ar-go="${id}">${esc(t)}</a>`).join("")}</nav>
-      </div></header>`;
+  /* the sections, in the official order */
+  const S = [
+    { id: "timeline", t: "Timeline", h: "50 Years of IIMB: Timeline", img: A.timeline.pages[0], pos: "top", n: plural(A.timeline.pages.length, "page", "pages") },
+    { id: "oral", t: "Oral Histories", h: "IIMB Oral History Narratives", img: A.oral.people[0].img, n: plural(A.oral.people.length, "interview", "interviews") },
+    { id: "photographs", t: "Photographs", h: "Photographs", img: A.albums[0].cover, n: plural(A.albums.length, "album", "albums") },
+    { id: "people", t: "People", h: "IIMB Directors", img: A.directors.list[0][2], n: plural(A.directors.list.length, "director", "directors") },
+    { id: "golden-jubilee", t: "Golden Jubilee", h: "Golden Jubilee", img: A.pubs[0].img, n: "Films · Publications · Song · Interviews" },
+    { id: "silver-jubilee", t: "Silver Jubilee", h: "Silver Jubilee Volume", img: A.silver.imgs[1], n: "Management Perspectives, 1999" },
+    { id: "documents", t: "Documents", h: "Documents", n: `${plural(A.reports.length, "annual report", "annual reports")} · ${plural(A.docs.length, "document", "documents")}` },
+    { id: "snippets", t: "Snippets", h: "Snippets from the IIMB Archives", n: plural(A.snippets.length, "update", "updates") },
+    { id: "memoriam", t: "In Memoriam", h: "IIMB Memoriam", img: A.memoriam.imgs[0], pos: "top", n: "Flippable book" },
+    { id: "contact", t: "Contact Us", h: "Contact Us", n: "Address, email and the Archives team" },
+  ];
+  const GJ = [
+    { id: "films", t: "Golden Jubilee Films", img: thumb(A.films[0].v[0][0]), n: plural(A.films.reduce((a, g) => a + g.v.length, 0), "film", "films") },
+    { id: "publications", t: "Golden Jubilee Publications", img: A.pubs[1].cover, pos: "top", n: plural(A.pubs.length, "book", "books") },
+    { id: "song", t: "Golden Jubilee Song", img: thumb(A.song.v), n: "The IIMB Song" },
+    { id: "interviews", t: "Golden Jubilee Interviews", img: A.interviews.people[0].img, n: plural(A.interviews.people.length, "interview", "interviews") },
+  ];
+  const url = (s, extra = "") => (s ? `archives.html?s=${s}${extra}` : "archives.html");
+  const si = S.findIndex((x) => x.id === Q.get("s"));
+  const here = si >= 0 ? S[si] : null;
 
-    const intro = sec("intro", "white", `${head("Home", "Introduction to IIMB Archives")}
-      <div class="ar-intro">${paras(A.intro.slice(0, -1).map((p) => p))}<p class="ar-p">${mailText(A.intro[A.intro.length - 1])}</p></div>`, "Introduction to IIMB Archives");
+  /* the band at the top of a page: crumbs, the title, a line, and the official menu (the page you are on in red) */
+  const menu = `<nav class="ax-menu" aria-label="IIMB Archives"><a href="${url()}"${here ? "" : ' aria-current="page"'}>Home</a>${S.map((x) => `<a href="${url(x.id)}"${here === x ? ' aria-current="page"' : ""}>${esc(x.t)}</a>`).join("")}</nav>`;
+  const top = (crumbs, title, line, extra = "") => `<header class="ax-top" data-keep-bg><div class="wrap">
+      <p class="ax-crumbs"><a href="${url()}">IIMB Archives</a>${crumbs.map(([t, h]) => `<span aria-hidden="true">/</span>${h ? `<a href="${h}">${esc(t)}</a>` : esc(t)}`).join("")}</p>
+      <h1 class="ax-title">${esc(title)}</h1>${line ? `<p class="ax-line">${esc(line)}</p>` : ""}${extra}${menu}</div></header>`;
+  const pn = (prev, next) => `<nav class="ax-pn wrap" aria-label="Previous and next">${prev ? `<a class="ax-pn-a" href="${prev[1]}"><span class="ax-pn-k">Previous</span><span class="ax-pn-t">${esc(prev[0])}</span></a>` : "<span></span>"}${next ? `<a class="ax-pn-a is-next" href="${next[1]}"><span class="ax-pn-k">Next</span><span class="ax-pn-t">${esc(next[0])}</span></a>` : ""}</nav>`;
+  const secPn = () => pn(si > 0 ? [S[si - 1].t, url(S[si - 1].id)] : ["Home", url()], si < S.length - 1 ? [S[si + 1].t, url(S[si + 1].id)] : null);
 
-    const timeline = sec("timeline", "cream", `${head("Timeline", "50 Years of IIMB: Timeline")}
-      <ol class="ar-tl" data-rail>${A.timeline.pages.map((s, i) => `<li><button type="button" class="ar-tl-p" data-ar-tl="${i}" aria-label="Open page ${i + 1} of the timeline"><img src="${esc(s)}" alt="50 Years of IIMB: Timeline, page ${i + 1}" loading="lazy" decoding="async"><span class="num">${n2(i + 1)}</span></button></li>`).join("")}</ol>
-      <p class="ar-acts">${btn(A.timeline.hindi, "Timeline in Hindi", "ghost")} <a class="btn ghost" href="about.html#timeline"><span>Milestones on About IIMB</span>${icon("arrow")}</a></p>`, "Timeline");
-
-    const pcard = (p, kind) => `<li><button type="button" class="ar-pc" data-ar-person="${kind}:${esc(p.id)}"><span class="ar-pc-img"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"></span><span class="ar-pc-n">${esc(p.name)}</span><span class="ar-pc-r">${esc(p.role)}</span><span class="ar-pc-s">${p.sn.length} ${p.sn.length === 1 ? "snippet" : "snippets"}${icon("arrow")}</span></button></li>`;
-    const [ohLead, ...ohRest] = A.oral.intro;
-    const oral = sec("oral", "white", `${head("Oral Histories", "IIMB Oral History Narratives")}
-      <div class="ar-2"><div>${paras([ohLead])}${paras(ohRest.slice(0, 2).map((x) => x), "ar-p")}</div><aside class="ar-note">${ohRest.slice(2).map((p) => `<p>${mailText(p)}</p>`).join("")}</aside></div>
-      <ul class="ar-people">${A.oral.people.map((p) => pcard(p, "oral")).join("")}</ul>`, "Oral Histories");
-
-    const photos = sec("photographs", "cream", `${head("Photographs", "Photographs")}
-      <ul class="ar-albums">${A.albums.map((a, i) => `<li><button type="button" class="ar-al" data-ar-album="${i}"><span class="ar-al-img"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"></span><span class="ar-al-t">${esc(a.t)}</span><span class="ar-al-n">${a.items.length} ${a.items.length === 1 ? "photograph" : "photographs"}${icon("arrow")}</span></button></li>`).join("")}</ul>`, "Photographs");
-
-    const people = sec("people", "white", `${head("People", "People")}
-      <div id="directors" class="ar-subsec">${subHead("People", "IIMB Directors")}
-        <p class="ar-p ar-span">IIMB Directors &amp; In-charge Directors (${esc(A.directors.span)})</p>
-        <ol class="ar-dirs">${A.directors.list.map(([n, t, im]) => `<li><span class="ar-dir-img"><img src="${esc(im)}" alt="${esc(n)}" loading="lazy" decoding="async"></span><span class="ar-dir-n">${esc(n)}</span><span class="ar-dir-t num">${esc(t)}</span></li>`).join("")}</ol>
-        <p class="ar-acts">${btn(A.directors.chart, "IIMB Directors list (chart)", "ghost")}</p></div>`, "People");
-
-    const films = `<div id="films" class="ar-subsec">${subHead("Golden Jubilee", "Golden Jubilee Films")}${paras(A.filmsIntro || [])}
-      <div class="ar-films">${A.films.map((g) => `<article class="ar-film${g.v.length > 1 ? " is-2" : ""}"><h4 class="ar-h4">${esc(g.h)}</h4>${paras(g.p)}<div class="ar-film-v">${g.v.map(([id, cap]) => `<figure>${vid(id, cap || g.h)}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`).join("")}</div></article>`).join("")}</div></div>`;
-    const pubs = `<div id="publications" class="ar-subsec">${subHead("Golden Jubilee", "Golden Jubilee Publications")}
-      <div class="ar-pubs">${A.pubs.map((b) => `<article class="ar-pub"><figure class="ar-pub-c"><img src="${esc(b.cover)}" alt="Cover: ${esc(b.t)}" loading="lazy" decoding="async"></figure><div class="ar-pub-b"><h4 class="ar-h4">${esc(b.t)}</h4>${paras(b.p)}<figure class="ar-pub-e"><img src="${esc(b.img)}" alt="${esc(b.t)}: book release" loading="lazy" decoding="async"></figure><p class="ar-acts">${b.read ? btn(b.read, "Read the book", "") : ""}</p></div></article>`).join("")}</div></div>`;
-    const song = `<div id="song" class="ar-subsec">${subHead("Golden Jubilee", "Golden Jubilee Song")}
-      <div class="ar-2 ar-song"><div>${paras(A.song.p)}<dl class="ar-dl">${A.song.credits.map((c) => { const [k, ...v] = c.split(":"); return `<div><dt>${esc(k.trim())}</dt><dd>${esc(v.join(":").trim())}</dd></div>`; }).join("")}</dl></div>${vid(A.song.v, "Golden Jubilee Song", "ar-yt-lg")}</div></div>`;
-    const [giLead, ...giRest] = A.interviews.intro;
-    const gi = `<div id="interviews" class="ar-subsec">${subHead("Golden Jubilee", "Golden Jubilee Interviews")}
-      <div class="ar-2"><div>${paras([giLead])}</div><aside class="ar-note">${paras(giRest, "")}</aside></div>
-      <ul class="ar-people ar-people-gi">${A.interviews.people.map((p) => pcard(p, "gi")).join("")}</ul></div>`;
-    const golden = sec("golden-jubilee", "cream", `${head("Golden Jubilee", "Golden Jubilee", "Films, publications, the IIMB Song and interviews from the Golden Jubilee year, 2023.")}${films}${pubs}${song}${gi}`, "Golden Jubilee");
-
-    const silver = sec("silver-jubilee", "white", `${head("Silver Jubilee", "Silver Jubilee Volume")}
-      <div class="ar-silver"><div class="ar-silver-c">${A.silver.imgs.map((s) => `<img src="${esc(s)}" alt="Silver Jubilee book cover" loading="lazy" decoding="async">`).join("")}</div><div>${paras(A.silver.p.slice(0, 2))}<blockquote class="ar-abs">${paras(A.silver.p.slice(2))}</blockquote></div></div>`, "Silver Jubilee");
-
-    const documents = sec("documents", "cream", `${head("Documents", "Documents")}
-      <div id="annual-reports" class="ar-subsec">${subHead("Documents", "Annual Reports 1973 – 2010")}
-        <ul class="ar-reports">${A.reports.map(([y, u]) => `<li>${ext(u, `<span class="num">${esc(y)}</span><span class="ar-rep-k">Annual Report · PDF</span>`, "ar-rep")}</li>`).join("")}</ul></div>
-      <div id="other-documents" class="ar-subsec">${subHead("Documents", "Other Documents")}
-        <ol class="ar-docs">${A.docs.map(([t, u], i) => `<li>${ext(u, `<span class="num">${n2(i + 1)}</span><span class="ar-doc-t">${esc(t)}</span>${icon("arrow-up")}`, "ar-doc")}</li>`).join("")}</ol></div>`, "Documents");
-
-    const snLink = (t, links) => { let h = esc(t); links.forEach(([lt, u]) => { if (lt && t.includes(lt)) h = h.replace(esc(lt), ext(u, esc(lt), "ulink")); }); if (!links.some(([lt]) => lt && t.includes(lt))) links.forEach(([lt, u]) => { h += " " + ext(u, esc(lt || "Open"), "ulink"); }); return h; };
-    const snippets = sec("snippets", "white", `${head("Snippets", "Snippets from the IIMB Archives", A.snipIntro)}
-      <div class="ar-snips">${A.snippets.map((m, i) => `<details class="ar-snip"${i ? "" : " open"}><summary><span class="ar-snip-m">${esc(m.m)}</span><span class="ar-snip-i" aria-hidden="true"></span></summary><div class="ar-snip-b">${m.b.map(([t, links, img, v]) => img ? `<figure class="ar-snip-f"><img src="${esc(img)}" alt="" loading="lazy" decoding="async"></figure>` : v ? vid(v, m.m) : /^\d+\.\s/.test(t) && t.length < 90 ? `<h4 class="ar-snip-h">${esc(t)}</h4>` : `<p>${snLink(t, links)}</p>`).join("")}</div></details>`).join("")}</div>`, "Snippets");
-
-    const memoriam = sec("memoriam", "cream", `${head("In Memoriam", "IIMB Memoriam")}
-      <div class="ar-mem">${A.memoriam.imgs.map((s) => `<figure><img src="${esc(s)}" alt="IIMB Memoriam" loading="lazy" decoding="async"></figure>`).join("")}</div>
-      <p class="ar-acts">${btn(A.memoriam.u, "View Flippable Version", "")}</p>`, "In Memoriam");
-
-    const plist = (a) => `<ul class="ar-plist">${a.map(([n, r]) => `<li><span class="ar-pl-n">${esc(n)}</span><span class="ar-pl-r">${esc(r)}</span></li>`).join("")}</ul>`;
-    const contact = sec("contact", "white", `${head("Contact Us", "Contact Us")}
-      <div class="ar-contact"><address class="ar-addr">${A.contact.addr.map((l, i) => i ? esc(l) : `<b>${esc(l)}</b>`).join("<br>")}<br>${email}</address>
-        <div><h3 class="ar-h4">People</h3>${plist(A.contact.people)}<h3 class="ar-h4">Previous IIMB History &amp; Archives Project Team Members</h3>${plist(A.contact.past)}</div></div>
-      <p class="src ar-src">All content from the ${ext(A.src, "IIMB Archives", "ulink")}, Indian Institute of Management Bangalore.</p>`, "Contact Us");
-
-    $("[data-archives]").innerHTML = cover + intro + timeline + oral + photos + people + golden + silver + documents + snippets + memoriam + contact
-      + `<dialog class="ar-dlg" data-ar-dlg aria-labelledby="ar-dlg-h"><div class="ar-dlg-bar"><p class="ar-dlg-k" data-ar-dlg-k></p><button type="button" class="ar-dlg-x" data-ar-close aria-label="Close">${icon("close")}</button></div><div class="ar-dlg-body" data-ar-body data-lenis-prevent tabindex="-1"></div></dialog>`;
+  /* ================= Home ================= */
+  function home() {
+    const slides = `<div class="ax-show" data-show aria-roledescription="slideshow" aria-label="Photographs from the IIMB Archives">
+        <div class="ax-show-stage">${A.slides.map(([s, a], i) => `<figure class="ax-slide${i ? "" : " on"}"><img src="${esc(s)}" alt="${esc(a)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" width="1920" height="800"></figure>`).join("")}
+          <p class="ax-show-cap" data-show-cap aria-live="polite">${esc(A.slides[0][1])}</p></div>
+        <div class="ax-strip" role="tablist" aria-label="Choose a photograph">${A.slides.map(([s, a], i) => `<button type="button" role="tab" class="ax-strip-b${i ? "" : " on"}" data-show-i="${i}" aria-selected="${i ? "false" : "true"}" aria-label="${esc(a)}"><img src="${esc(s)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div></div>`;
+    const [lead, ...rest] = A.intro;
+    /* bento: big tiles for the sections with most to see */
+    const SIZE = { timeline: "tall", oral: "wide", photographs: "big", "golden-jubilee": "wide" };
+    const tiles = S.map((x, i) => `<li class="ax-tile ax-tile-${SIZE[x.id] || "std"}${x.img ? "" : " no-img"}"><a href="${url(x.id)}">${x.img ? `<span class="ax-tile-img${x.pos ? " pos-" + x.pos : ""}"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="ax-tile-b"><span class="ax-tile-n num">${n2(i + 1)}</span><span class="ax-tile-t">${esc(x.t)}</span><span class="ax-tile-s">${esc(x.n)}</span></span>${icon("arrow")}</a></li>`).join("");
+    return `<header class="ax-home-top" data-keep-bg>${slides}<div class="wrap ax-home-in"><div><p class="ax-crumbs">Indian Institute of Management Bangalore</p><h1 class="ax-title ax-title-xl">IIMB Archives</h1></div>${menu}</div></header>
+      ${band("cream", `<div class="ax-intro">${kick("Home · Introduction to IIMB Archives")}<p class="ax-lead">${esc(lead)}</p><div class="ax-intro-cols">${paras(rest)}</div></div>`, 'id="intro"')}
+      ${band("white", `<div class="ax-sec-h">${kick("The Archives")}<h2 class="ax-h2">Explore the Archives</h2></div><ul class="ax-bento">${tiles}</ul>`, 'id="explore"')}`;
   }
 
-  /* the pop-up: an interview's full record, an album, or a timeline page */
+  /* ================= Timeline: a page viewer ================= */
+  const timeline = () => `${top([["Timeline"]], here.h, here.n)}
+    ${band("cream", `<div class="ax-viewer" data-viewer>
+      <ol class="ax-thumbs" aria-label="Pages">${A.timeline.pages.map((s, i) => `<li><button type="button" class="ax-thumb${i ? "" : " on"}" data-page="${i}" aria-label="Page ${i + 1}"${i ? "" : ' aria-current="true"'}><img src="${esc(s)}" alt="" loading="lazy" decoding="async"><span class="num">${n2(i + 1)}</span></button></li>`).join("")}</ol>
+      <figure class="ax-page"><div class="ax-page-bar"><button type="button" class="ax-round" data-page-step="-1" aria-label="Previous page">${icon("chev-l")}</button><p class="num" data-page-n>Page 01 of ${n2(A.timeline.pages.length)}</p><button type="button" class="ax-round" data-page-step="1" aria-label="Next page">${icon("chev-r")}</button></div>
+        <button type="button" class="ax-page-img" data-page-zoom aria-label="Open this page full size"><img data-page-img src="${esc(A.timeline.pages[0])}" alt="50 Years of IIMB: Timeline, page 1" width="1654" height="2339"></button></figure></div>
+      <p class="ax-acts">${btn(A.timeline.hindi, "Timeline in Hindi", "ghost")} ${go("about.html#timeline", "Milestones on About IIMB", "btn ghost")}</p>`)}
+    ${secPn()}`;
+
+  /* ================= Oral Histories ================= */
+  const decade = (p) => { const y = yearOf(p.role); return y ? `${String(y).slice(0, 3)}0s` : ""; };
+  const pcard = (p, href) => `<li class="ax-pc" data-dec="${decade(p)}" data-name="${esc(p.name.toLowerCase())}"><a href="${href}"><span class="ax-pc-img"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" width="650" height="350"><span class="ax-pc-badge num">${plural(p.sn.length, "snippet", "snippets")}</span></span><span class="ax-pc-n">${esc(p.name)}</span><span class="ax-pc-r">${esc(p.role)}</span></a></li>`;
+  function oral() {
+    const decs = [...new Set(A.oral.people.map(decade))].filter(Boolean).sort();
+    const [l1, l2, ...notes] = A.oral.intro;
+    return `${top([["Oral Histories"]], here.h, here.n)}
+      ${band("white", `<div class="ax-split"><div>${paras([l1, l2])}</div><aside class="ax-note">${notes.map((p) => `<p>${mail(p)}</p>`).join("")}</aside></div>`)}
+      ${band("cream", `<div class="ax-filter" data-filter><div class="ax-chips" role="group" aria-label="Joined IIMB in">${["All", ...decs].map((d, i) => `<button type="button" class="ax-chip${i ? "" : " on"}" data-dec="${d === "All" ? "" : d}" aria-pressed="${i ? "false" : "true"}">${d === "All" ? "All" : "Joined in the " + d}</button>`).join("")}</div>
+        <label class="ax-search"><span class="jg-vh">Find a name</span><input type="search" placeholder="Find a name" data-q></label></div>
+        <p class="ax-count num" data-count aria-live="polite">${plural(A.oral.people.length, "interview", "interviews")}</p>
+        <ul class="ax-people" data-people>${A.oral.people.map((p) => pcard(p, url("oral", "&p=" + p.id))).join("")}</ul>`)}
+      ${secPn()}`;
+  }
+  /* an interviewee's page: portrait and record at the side, the story, the interview, then the snippets as a playlist */
+  function person(p, list, crumbs, hrefOf, kindLabel) {
+    const i = list.indexOf(p), prev = list[i - 1], next = list[i + 1];
+    const playlist = p.sn.length ? band("cream", `<div class="ax-sec-h">${kick("Snippets from the interview")}<h2 class="ax-h2">${plural(p.sn.length, "snippet", "snippets")}</h2></div>
+      <div class="ax-play" data-play><div class="ax-play-stage"><div data-play-stage>${vid(p.sn[0][2], p.sn[0][0], "ar-yt-lg")}</div><p class="ax-play-now"><span class="num" data-play-n>01</span><span data-play-t>${esc(p.sn[0][0])}</span></p></div>
+        <ol class="ax-play-list">${p.sn.map(([t, d, id], k) => `<li><button type="button" class="ax-play-i${k ? "" : " on"}" data-play-i="${k}" data-id="${esc(id)}" data-t="${esc(t)}"><img src="${thumb(id)}" alt="" loading="lazy" decoding="async"><span class="ax-play-b"><span class="ax-play-t"><span class="num">${n2(k + 1)}</span>${esc(t)}</span>${d ? `<span class="ax-play-d num">${esc(d)}</span>` : ""}</span></button></li>`).join("")}</ol></div>`) : "";
+    return `${top(crumbs, p.name, p.role)}
+      ${band("white", `<div class="ax-person"><aside class="ax-person-side"><figure class="ax-person-img"><img src="${esc(p.img)}" alt="${esc(p.name)}" width="650" height="350"></figure>
+          ${p.meta.length ? `<dl class="ax-record">${p.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}</aside>
+        <div class="ax-person-main">${kick(p.h || kindLabel)}${p.main ? vid(p.main, p.h || p.name, "ar-yt-lg") : ""}<div class="ax-person-bio">${paras(p.bio)}</div>
+          <p class="src">From ${ext(p.u, kindLabel + ", IIMB Archives", "ulink")}.</p></div></div>`)}
+      ${playlist}
+      ${pn(prev ? [prev.name, hrefOf(prev)] : null, next ? [next.name, hrefOf(next)] : null)}`;
+  }
+
+  /* ================= Photographs ================= */
+  function photographs() {
+    return `${top([["Photographs"]], here.h, here.n)}
+      ${band("cream", `<ul class="ax-albums">${A.albums.map((a, i) => `<li class="ax-al${i === 0 ? " is-big" : ""}"><a href="${url("photographs", "&a=" + a.id)}"><span class="ax-al-img"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"></span><span class="ax-al-b"><span class="ax-al-n num">${plural(a.items.length, "photograph", "photographs")}</span><span class="ax-al-t">${esc(a.t)}</span></span></a></li>`).join("")}</ul>`)}
+      ${secPn()}`;
+  }
+  function album(a) {
+    const i = A.albums.indexOf(a), prev = A.albums[i - 1], next = A.albums[i + 1];
+    return `${top([["Photographs", url("photographs")], [a.t]], a.t, plural(a.items.length, "photograph", "photographs"))}
+      ${band("cream", `<ul class="ax-masonry">${a.items.map(([s, c], k) => `<li><button type="button" class="ax-ph" data-lb="${k}" aria-label="Open photograph: ${esc(c)}"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy" decoding="async"></button><p class="ax-ph-c">${esc(c)}</p></li>`).join("")}</ul>
+        <p class="src">From ${ext(a.u, "Photographs, IIMB Archives", "ulink")}.</p>`)}
+      ${pn(prev ? [prev.t, url("photographs", "&a=" + prev.id)] : ["All albums", url("photographs")], next ? [next.t, url("photographs", "&a=" + next.id)] : null)}`;
+  }
+
+  /* ================= People: directors on a tenure scale ================= */
+  function people() {
+    const Y0 = 1973, Y1 = 2026, pct = (y) => ((y - Y0) / (Y1 - Y0)) * 100;
+    const ticks = [1973, 1983, 1993, 2003, 2013, 2023];
+    return `${top([["People"]], here.h, `IIMB Directors & In-charge Directors (${A.directors.span})`)}
+      ${band("white", `<div class="ax-scale" aria-hidden="true">${ticks.map((y) => `<span class="num" style="left:${pct(y)}%">${y}</span>`).join("")}</div>
+        <ol class="ax-dirs">${A.directors.list.map(([n, t, im], i) => { const [a, b] = t.split("–").map(yearOf); return `<li class="ax-dir"><figure class="ax-dir-img"><img src="${esc(im)}" alt="${esc(n)}" loading="lazy" decoding="async" width="650" height="350"></figure>
+          <div class="ax-dir-b"><span class="ax-dir-i num">${n2(i + 1)}</span><h2 class="ax-dir-n">${esc(n)}</h2><p class="ax-dir-t num">${esc(t)}</p>
+          <div class="ax-track" aria-hidden="true"><i style="left:${pct(a)}%;width:${Math.max(1.2, pct(b) - pct(a))}%"></i></div></div></li>`; }).join("")}</ol>
+        <p class="ax-acts">${btn(A.directors.chart, "IIMB Directors list (chart)", "ghost")}</p>`)}
+      ${secPn()}`;
+  }
+
+  /* ================= Golden Jubilee ================= */
+  const gjDoors = (cur) => `<ul class="ax-doors${cur ? " is-mini" : ""}">${GJ.map((g, i) => `<li><a class="ax-door${cur === g.id ? " on" : ""}" href="${url("golden-jubilee", "&t=" + g.id)}"${cur === g.id ? ' aria-current="page"' : ""}><span class="ax-door-img${g.pos ? " pos-" + g.pos : ""}"><img src="${esc(g.img)}" alt="" loading="lazy" decoding="async"></span><span class="ax-door-b"><span class="ax-door-i num">${n2(i + 1)}</span><span class="ax-door-t">${esc(g.t.replace("Golden Jubilee ", ""))}</span><span class="ax-door-n">${esc(g.n)}</span></span></a></li>`).join("")}</ul>`;
+  function golden(t) {
+    const g = GJ.find((x) => x.id === t);
+    if (!g) return `${top([["Golden Jubilee"]], here.h, "Films, publications, the IIMB Song and interviews from the Golden Jubilee year, 2023")}${band("cream", gjDoors(""))}${secPn()}`;
+    const crumbs = [["Golden Jubilee", url("golden-jubilee")], [g.t]];
+    const k = GJ.indexOf(g), prev = GJ[k - 1], next = GJ[k + 1];
+    const nav = pn(prev ? [prev.t, url("golden-jubilee", "&t=" + prev.id)] : ["Golden Jubilee", url("golden-jubilee")], next ? [next.t, url("golden-jubilee", "&t=" + next.id)] : [S[si + 1].t, url(S[si + 1].id)]);
+    let body = "";
+    if (t === "films") {
+      const all = A.films.flatMap((f) => f.v.map(([id, cap], j) => ({ id, h: f.h, cap, p: j ? [] : f.p })));
+      body = band("white", paras(A.filmsIntro || [])) + band("cream", `<div class="ax-cinema" data-cinema><div class="ax-cinema-stage" data-cinema-stage>${vid(all[0].id, all[0].h, "ar-yt-lg")}</div>
+        <div class="ax-cinema-info"><p class="ax-k" data-cinema-k>${esc(all[0].h)}</p><h2 class="ax-h3" data-cinema-h>${esc(all[0].cap || all[0].h)}</h2><div data-cinema-p>${paras(all[0].p)}</div></div></div>
+        <ol class="ax-reel">${all.map((f, i) => `<li><button type="button" class="ax-reel-b${i ? "" : " on"}" data-film="${i}"><img src="${thumb(f.id)}" alt="" loading="lazy" decoding="async"><span class="ax-reel-t"><span class="num">${n2(i + 1)}</span>${esc(f.cap || f.h)}</span></button></li>`).join("")}</ol>
+        <script type="application/json" data-films>${JSON.stringify(all).replace(/</g, "\\u003c")}</script>`);
+    } else if (t === "publications") {
+      body = band("cream", `<div class="ax-shelf">${A.pubs.map((b, i) => `<a href="#book-${i}" class="ax-book" aria-label="${esc(b.t)}"><img src="${esc(b.cover)}" alt="" loading="lazy" decoding="async"></a>`).join("")}</div>`)
+        + A.pubs.map((b, i) => band(i % 2 ? "cream" : "white", `<article class="ax-pub${i % 2 ? " is-flip" : ""}" id="book-${i}"><figure class="ax-pub-c"><img src="${esc(b.cover)}" alt="Cover: ${esc(b.t)}" loading="lazy" decoding="async"></figure>
+          <div class="ax-pub-b">${kick("Golden Jubilee Publications · " + n2(i + 1))}<h2 class="ax-h3">${esc(b.t)}</h2>${paras(b.p)}${b.read ? `<p class="ax-acts">${btn(b.read, "Read the book")}</p>` : ""}
+          <figure class="ax-pub-e"><img src="${esc(b.img)}" alt="${esc(b.t)}: the book release" loading="lazy" decoding="async"></figure></div></article>`)).join("");
+    } else if (t === "song") {
+      body = band("white", `<div class="ax-song">${vid(A.song.v, "Golden Jubilee Song", "ar-yt-lg")}<div class="ax-song-b">${paras(A.song.p)}<dl class="ax-credits">${A.song.credits.map((c) => { const [kk, ...v] = c.split(":"); return `<div><dt>${esc(kk.trim())}</dt><dd>${esc(v.join(":").trim())}</dd></div>`; }).join("")}</dl></div></div>`);
+    } else {
+      const [l1, ...notes] = A.interviews.intro;
+      body = band("white", `<div class="ax-split"><div>${paras([l1])}</div><aside class="ax-note">${notes.map((p) => `<p>${esc(p)}</p>`).join("")}</aside></div>`)
+        + band("cream", `<ul class="ax-people">${A.interviews.people.map((p) => pcard(p, url("golden-jubilee", "&t=interviews&p=" + p.id))).join("")}</ul>`);
+    }
+    return `${top(crumbs, g.t, g.n, `<div class="ax-top-doors">${gjDoors(t)}</div>`)}${body}${nav}`;
+  }
+
+  /* ================= Silver Jubilee ================= */
+  const silver = () => `${top([["Silver Jubilee"]], here.h, here.n)}
+    ${band("white", `<div class="ax-silver"><div class="ax-fan">${A.silver.imgs.map((s, i) => `<img class="ax-fan-${i}" src="${esc(s)}" alt="Silver Jubilee volume, cover" loading="lazy" decoding="async">`).join("")}</div>
+      <div>${paras(A.silver.p.slice(0, 2))}</div></div>`)}
+    ${band("cream", `<blockquote class="ax-quote"><span class="ax-quote-m" aria-hidden="true">“</span>${paras(A.silver.p.slice(2))}</blockquote>`)}
+    ${secPn()}`;
+
+  /* ================= Documents ================= */
+  function documents() {
+    const shelves = {};
+    A.reports.forEach(([y, u]) => { const d = `${y.slice(0, 3)}0s`; (shelves[d] = shelves[d] || []).push([y, u]); });
+    const order = Object.keys(shelves).sort();
+    return `${top([["Documents"]], here.h, here.n, `<p class="ax-jump"><a href="#annual-reports">Annual Reports 1973 – 2010</a><a href="#other-documents">Other Documents</a></p>`)}
+      ${band("cream", `<div class="ax-sec-h" id="annual-reports">${kick("Documents")}<h2 class="ax-h2">Annual Reports 1973 – 2010</h2></div>
+        <div class="ax-shelves">${order.map((d) => `<div class="ax-shelf-row"><p class="ax-shelf-d">The ${d}</p><ul class="ax-spines">${shelves[d].slice().reverse().map(([y, u]) => `<li>${ext(u, `<span class="ax-spine-y num">${esc(y)}</span><span class="ax-spine-k">Annual Report</span>`, "ax-spine")}</li>`).join("")}</ul></div>`).join("")}</div>`)}
+      ${band("white", `<div class="ax-sec-h" id="other-documents">${kick("Documents")}<h2 class="ax-h2">Other Documents</h2></div>
+        <ol class="ax-docs">${A.docs.map(([t, u], i) => `<li>${ext(u, `<span class="ax-doc-i num">${n2(i + 1)}</span><span class="ax-doc-t">${esc(t)}</span><span class="ax-doc-go">Open ${icon("arrow-up")}</span>`, "ax-doc")}</li>`).join("")}</ol>`)}
+      ${secPn()}`;
+  }
+
+  /* ================= Snippets: a month rail beside the updates ================= */
+  function snippets() {
+    const slug = (m) => "m-" + m.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const link = (t, links) => { let h = esc(t); const inT = links.filter(([lt]) => lt && t.includes(lt)); inT.forEach(([lt, u]) => { h = h.replace(esc(lt), ext(u, esc(lt), "ulink")); }); if (!inT.length) links.forEach(([lt, u]) => { h += " " + ext(u, esc(lt || "Open"), "ulink"); }); return h; };
+    return `${top([["Snippets"]], here.h, A.snipIntro)}
+      ${band("white", `<div class="ax-snips"><nav class="ax-rail" aria-label="Months"><ol>${A.snippets.map((m) => `<li><a href="#${slug(m.m)}" data-rail="${slug(m.m)}">${esc(m.m)}</a></li>`).join("")}</ol></nav>
+        <div class="ax-snip-list">${A.snippets.map((m) => `<article class="ax-snip" id="${slug(m.m)}"><h2 class="ax-snip-m">${esc(m.m)}</h2>${m.b.map(([t, links, img, v]) => img ? `<figure class="ax-snip-f"><img src="${esc(img)}" alt="" loading="lazy" decoding="async"></figure>` : v ? vid(v, m.m) : /^\d+\.\s/.test(t) && t.length < 90 ? `<h3 class="ax-snip-h">${esc(t)}</h3>` : `<p>${link(t, links)}</p>`).join("")}</article>`).join("")}</div></div>`)}
+      ${secPn()}`;
+  }
+
+  /* ================= In Memoriam ================= */
+  const memoriam = () => `${top([["In Memoriam"]], here.h, here.n)}
+    ${band("cream", `<div class="ax-frames">${A.memoriam.imgs.map((s, i) => `<figure class="ax-frame ax-frame-${i}"><img src="${esc(s)}" alt="IIMB Memoriam, page ${i + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+      <p class="ax-acts ax-center">${btn(A.memoriam.u, "View Flippable Version")}</p>`)}
+    ${secPn()}`;
+
+  /* ================= Contact Us ================= */
+  function contact() {
+    const ini = (n) => n.replace(/^(Prof\.|Dr\.)\s*/, "").split(/[\s.]+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
+    const team = (a) => `<ul class="ax-team">${a.map(([n, r]) => `<li><span class="ax-ini" aria-hidden="true">${esc(ini(n))}</span><span class="ax-team-b"><span class="ax-team-n">${esc(n)}</span><span class="ax-team-r">${esc(r)}</span></span></li>`).join("")}</ul>`;
+    return `${top([["Contact Us"]], here.h, "")}
+      ${band("white", `<div class="ax-post"><address class="ax-post-a">${kick("Write to us")}${A.contact.addr.map((l, i) => (i ? `<span>${esc(l)}</span>` : `<b>${esc(l)}</b>`)).join("")}<a class="ax-post-mail" href="mailto:${A.contact.email}">${icon("mail")}<span>${A.contact.email}</span></a></address>
+        <div class="ax-post-b">${kick("People")}${team(A.contact.people)}</div></div>`)}
+      ${band("cream", `<div class="ax-sec-h">${kick("Previous IIMB History & Archives Project Team Members")}</div>${team(A.contact.past)}`)}
+      ${secPn()}`;
+  }
+
+  /* ================= render ================= */
+  let sub = [];   // the parts of this page, for the tag
+  function render() {
+    document.body.classList.add("ar-page");
+    let html = "", title = "";
+    if (!here) html = home();
+    else if (here.id === "timeline") html = timeline();
+    else if (here.id === "oral") { const p = A.oral.people.find((x) => x.id === Q.get("p")); html = p ? person(p, A.oral.people, [["Oral Histories", url("oral")], [p.name]], (x) => url("oral", "&p=" + x.id), "IIMB Oral History Narratives") : oral(); title = p ? p.name : ""; }
+    else if (here.id === "photographs") { const a = A.albums.find((x) => x.id === Q.get("a")); html = a ? album(a) : photographs(); title = a ? a.t : ""; }
+    else if (here.id === "people") html = people();
+    else if (here.id === "golden-jubilee") {
+      const t = Q.get("t"), p = t === "interviews" && A.interviews.people.find((x) => x.id === Q.get("p"));
+      html = p ? person(p, A.interviews.people, [["Golden Jubilee", url("golden-jubilee")], ["Interviews", url("golden-jubilee", "&t=interviews")], [p.name]], (x) => url("golden-jubilee", "&t=interviews&p=" + x.id), "Golden Jubilee Interviews") : golden(t);
+      title = p ? p.name : (GJ.find((x) => x.id === t) || {}).t || "";
+      sub = GJ.map((g) => ({ t: g.t.replace("Golden Jubilee ", ""), href: url("golden-jubilee", "&t=" + g.id), here: t === g.id, sub: 1 }));
+    }
+    else if (here.id === "silver-jubilee") html = silver();
+    else if (here.id === "documents") { html = documents(); sub = [{ id: "annual-reports", t: "Annual Reports 1973 – 2010", sub: 1 }, { id: "other-documents", t: "Other Documents", sub: 1 }]; }
+    else if (here.id === "snippets") html = snippets();
+    else if (here.id === "memoriam") html = memoriam();
+    else html = contact();
+    if (here) document.title = `${title ? title + " — " : ""}${here.t} — IIMB Archives — IIM Bangalore`;
+    $("[data-archives]").innerHTML = html + `<p class="wrap src ax-src">All content from the ${ext(A.src, "IIMB Archives", "ulink")}, Indian Institute of Management Bangalore.</p>
+      <dialog class="ax-lb" data-lb-dlg aria-label="Photograph"><button type="button" class="ax-lb-x ax-round" data-lb-close aria-label="Close">${icon("close")}</button><button type="button" class="ax-lb-n ax-round" data-lb-step="-1" aria-label="Previous">${icon("chev-l")}</button><figure><img data-lb-img alt=""><figcaption data-lb-cap></figcaption></figure><button type="button" class="ax-lb-n is-next ax-round" data-lb-step="1" aria-label="Next">${icon("chev-r")}</button></dialog>`;
+  }
+
+  /* ================= behaviour ================= */
   function wire() {
-    const dlg = $("[data-ar-dlg]"), body = $("[data-ar-body]");
-    const open = (k, html) => { $("[data-ar-dlg-k]").textContent = k; body.innerHTML = html; if (!dlg.open) { dlg.showModal(); J.lenis && J.lenis.stop(); } body.scrollTop = 0; body.focus({ preventScroll: true }); };
-    dlg.addEventListener("close", () => { if (!dlg.open) { body.innerHTML = ""; J.lenis && J.lenis.start(); } });
-    $("[data-ar-close]").addEventListener("click", () => dlg.close());
-    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
-
-    const person = (p, kind) => `<article class="ar-iv"><header class="ar-iv-h"><img src="${esc(p.img)}" alt="" decoding="async"><div><h2 class="ar-iv-t" id="ar-dlg-h">${esc(p.h || p.name)}</h2><p class="ar-iv-r">${esc(p.name)} · ${esc(p.role)}</p></div></header>
-      <div class="ar-iv-main">${vid(p.main, p.h || p.name, "ar-yt-lg")}<div class="ar-iv-bio">${p.bio.map((x) => `<p>${esc(x)}</p>`).join("")}</div></div>
-      ${p.meta.length ? `<dl class="ar-dl ar-iv-meta">${p.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-      ${p.sn.length ? `<h3 class="ar-iv-sh">Snippets from the interview <span class="num">${p.sn.length}</span></h3><ol class="ar-sns">${p.sn.map(([t, d, id], i) => `<li class="ar-sn">${vid(id, t)}<p class="ar-sn-t"><span class="num">${n2(i + 1)}</span>${esc(t)}</p>${d ? `<p class="ar-sn-d">${esc(d)}</p>` : ""}</li>`).join("")}</ol>` : ""}
-      <p class="src">From ${ext(p.u, kind === "gi" ? "Golden Jubilee Interviews, IIMB Archives" : "IIMB Oral History Narratives, IIMB Archives", "ulink")}.</p></article>`;
-    $$("[data-ar-person]").forEach((b) => b.addEventListener("click", () => {
-      const [kind, id] = b.dataset.arPerson.split(":"); const p = (kind === "gi" ? A.interviews : A.oral).people.find((x) => x.id === id);
-      open(kind === "gi" ? "Golden Jubilee Interviews" : "Oral History Narratives", person(p, kind));
-    }));
-    $$("[data-ar-album]").forEach((b) => b.addEventListener("click", () => {
-      const a = A.albums[+b.dataset.arAlbum];
-      open("Photographs", `<h2 class="ar-iv-t ar-al-h" id="ar-dlg-h">${esc(a.t)}</h2><ul class="ar-gal">${a.items.map(([s, c]) => `<li><figure><img src="${esc(s)}" alt="${esc(c)}" loading="lazy" decoding="async"><figcaption>${esc(c)}</figcaption></figure></li>`).join("")}</ul><p class="src">From ${ext(a.u, "Photographs, IIMB Archives", "ulink")}.</p>`);
-    }));
-    const tlPage = (i) => open(`Timeline · page ${i + 1} of ${A.timeline.pages.length}`, `<h2 class="jg-vh" id="ar-dlg-h">50 Years of IIMB: Timeline, page ${i + 1}</h2><div class="ar-tlv"><button type="button" class="ar-tlv-n" data-tl-go="${i - 1}" ${i ? "" : "disabled"} aria-label="Previous page">${icon("arrow")}</button><img src="${esc(A.timeline.pages[i])}" alt="50 Years of IIMB: Timeline, page ${i + 1}"><button type="button" class="ar-tlv-n is-next" data-tl-go="${i + 1}" ${i < A.timeline.pages.length - 1 ? "" : "disabled"} aria-label="Next page">${icon("arrow")}</button></div>`);
-    $$("[data-ar-tl]").forEach((b) => b.addEventListener("click", () => tlPage(+b.dataset.arTl)));
-    body.addEventListener("click", (e) => { const g = e.target.closest("[data-tl-go]"); if (g) tlPage(+g.dataset.tlGo); });
-
     /* videos: the player replaces the still when played; only one plays at a time */
-    document.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-yt]"); if (!b) return;
-      $$(".ar-yt iframe").forEach((f) => { const w = f.closest(".ar-yt"); if (w && w._b) { f.replaceWith(w._b); } });
-      const w = b.closest(".ar-yt"); w._b = b;
-      const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`; f.title = b.getAttribute("aria-label").replace("Play video: ", "");
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; f.loading = "lazy";
-      b.replaceWith(f);
-    });
+    const stop = () => $$(".ar-yt iframe").forEach((f) => { const w = f.closest(".ar-yt"); if (w && w._b) f.replaceWith(w._b); });
+    const play = (b) => { stop(); const w = b.closest(".ar-yt"); w._b = b; const f = document.createElement("iframe"); f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`; f.title = b.getAttribute("aria-label").replace("Play video: ", ""); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true; b.replaceWith(f); };
+    document.addEventListener("click", (e) => { const b = e.target.closest("[data-yt]"); if (b) play(b); });
 
-    /* cover slideshow, the caption following the photograph */
-    const sl = $$(".ar-slide"), cap = $(".ar-slide-cap"); let k = 0;
-    if (sl.length > 1 && !J.rm) setInterval(() => { if (document.hidden) return; sl[k].classList.remove("on"); k = (k + 1) % sl.length; sl[k].classList.add("on"); cap.textContent = A.slides[k][1]; }, 5000);
-    $$("[data-ar-go]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#" + a.dataset.arGo); history.replaceState(null, "", "#" + a.dataset.arGo); }));
-    J.dragRail && J.dragRail($(".ar-tl"));
+    /* lightbox for album photographs and timeline pages */
+    const dlg = $("[data-lb-dlg]"); let set = [], li = 0;
+    const show1 = () => { $("[data-lb-img]").src = set[li][0]; $("[data-lb-img]").alt = set[li][1]; $("[data-lb-cap]").textContent = set[li][1]; $$("[data-lb-step]").forEach((b) => (b.hidden = set.length < 2)); };
+    const lb = (items, i) => { set = items; li = i; show1(); if (!dlg.open) { dlg.showModal(); J.lenis && J.lenis.stop(); } };
+    $$("[data-lb-step]").forEach((b) => b.addEventListener("click", () => { li = (li + +b.dataset.lbStep + set.length) % set.length; show1(); }));
+    $("[data-lb-close]").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { li = (li + 1) % set.length; show1(); } if (e.key === "ArrowLeft") { li = (li - 1 + set.length) % set.length; show1(); } });
+    dlg.addEventListener("close", () => { J.lenis && J.lenis.start(); });
+    const al = A.albums.find((x) => x.id === Q.get("a"));
+    if (al) $$("[data-lb]").forEach((b) => b.addEventListener("click", () => lb(al.items, +b.dataset.lb)));
 
-    /* the tag: every section, with its sub-sections under it */
-    J.hangIndex && J.hangIndex([
-      { id: "intro", t: "Home" }, { id: "timeline", t: "Timeline" }, { id: "oral", t: "Oral Histories" }, { id: "photographs", t: "Photographs" },
-      { id: "people", t: "People" }, { id: "directors", t: "IIMB Directors", sub: 1 },
-      { id: "golden-jubilee", t: "Golden Jubilee" }, { id: "films", t: "Golden Jubilee Films", sub: 1 }, { id: "publications", t: "Golden Jubilee Publications", sub: 1 }, { id: "song", t: "Golden Jubilee Song", sub: 1 }, { id: "interviews", t: "Golden Jubilee Interviews", sub: 1 },
-      { id: "silver-jubilee", t: "Silver Jubilee" },
-      { id: "documents", t: "Documents" }, { id: "annual-reports", t: "Annual Reports 1973–2010", sub: 1 }, { id: "other-documents", t: "Other Documents", sub: 1 },
-      { id: "snippets", t: "Snippets" }, { id: "memoriam", t: "In Memoriam" }, { id: "contact", t: "Contact Us" },
-    ], { label: "IIMB Archives" });
+    /* Home slideshow with its filmstrip */
+    const show = $("[data-show]");
+    if (show) {
+      const sl = $$(".ax-slide", show), sb = $$("[data-show-i]", show), cap = $("[data-show-cap]", show); let k = 0, timer;
+      const to = (i) => { sl[k].classList.remove("on"); sb[k].classList.remove("on"); sb[k].setAttribute("aria-selected", "false"); k = (i + sl.length) % sl.length; sl[k].classList.add("on"); sb[k].classList.add("on"); sb[k].setAttribute("aria-selected", "true"); cap.textContent = A.slides[k][1]; };
+      const run = () => { clearInterval(timer); if (!J.rm) timer = setInterval(() => { if (!document.hidden) to(k + 1); }, 5000); };
+      sb.forEach((b) => b.addEventListener("click", () => { to(+b.dataset.showI); run(); }));
+      run();
+    }
+
+    /* timeline page viewer */
+    const vw = $("[data-viewer]");
+    if (vw) {
+      let cur = 0; const P = A.timeline.pages, img = $("[data-page-img]", vw), th = $$("[data-page]", vw);
+      const set1 = (i) => { cur = Math.max(0, Math.min(P.length - 1, i)); img.src = P[cur]; img.alt = `50 Years of IIMB: Timeline, page ${cur + 1}`; $("[data-page-n]", vw).textContent = `Page ${n2(cur + 1)} of ${n2(P.length)}`; th.forEach((b, j) => { b.classList.toggle("on", j === cur); if (j === cur) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); const list = th[cur].closest("ol"); list.scrollTo({ top: th[cur].offsetTop - list.clientHeight / 2 + th[cur].offsetHeight / 2, left: th[cur].offsetLeft - list.clientWidth / 2 + th[cur].offsetWidth / 2, behavior: "smooth" }); };
+      th.forEach((b) => b.addEventListener("click", () => set1(+b.dataset.page)));
+      $$("[data-page-step]", vw).forEach((b) => b.addEventListener("click", () => set1(cur + +b.dataset.pageStep)));
+      $("[data-page-zoom]", vw).addEventListener("click", () => lb(P.map((s, i) => [s, `50 Years of IIMB: Timeline, page ${i + 1}`]), cur));
+      vw.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") set1(cur + 1); if (e.key === "ArrowLeft") set1(cur - 1); });
+    }
+
+    /* oral histories: decade chips and the name search */
+    const flt = $("[data-filter]");
+    if (flt) {
+      let dec = "", q = "";
+      const apply = () => { let n = 0; $$("[data-people] .ax-pc").forEach((li2) => { const on = (!dec || li2.dataset.dec === dec) && (!q || li2.dataset.name.includes(q)); li2.hidden = !on; if (on) n++; }); $("[data-count]").textContent = n ? plural(n, "interview", "interviews") : "No interview matches"; };
+      $$(".ax-chip", flt).forEach((c) => c.addEventListener("click", () => { dec = c.dataset.dec; $$(".ax-chip", flt).forEach((x) => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", String(x === c)); }); apply(); }));
+      $("[data-q]", flt).addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); apply(); });
+    }
+
+    /* an interview's playlist */
+    const pl = $("[data-play]");
+    if (pl) $$("[data-play-i]", pl).forEach((b) => b.addEventListener("click", () => {
+      stop(); $("[data-play-stage]", pl).innerHTML = vid(b.dataset.id, b.dataset.t, "ar-yt-lg");
+      $("[data-play-t]", pl).textContent = b.dataset.t; $("[data-play-n]", pl).textContent = n2(+b.dataset.playI + 1);
+      $$("[data-play-i]", pl).forEach((x) => x.classList.toggle("on", x === b));
+      play($("[data-play-stage] [data-yt]", pl));
+      pl.scrollIntoView({ behavior: J.rm ? "auto" : "smooth", block: "start" });
+    }));
+
+    /* screening room */
+    const cin = $("[data-cinema]");
+    if (cin) {
+      const all = JSON.parse($("[data-films]").textContent);
+      $$("[data-film]").forEach((b) => b.addEventListener("click", () => {
+        const f = all[+b.dataset.film]; stop();
+        $("[data-cinema-stage]").innerHTML = vid(f.id, f.h, "ar-yt-lg"); $("[data-cinema-k]").textContent = f.h; $("[data-cinema-h]").textContent = f.cap || f.h; $("[data-cinema-p]").innerHTML = paras(f.p);
+        $$("[data-film]").forEach((x) => x.classList.toggle("on", x === b));
+        play($("[data-cinema-stage] [data-yt]")); cin.scrollIntoView({ behavior: J.rm ? "auto" : "smooth", block: "start" });
+      }));
+    }
+
+    /* snippets month rail follows the reading */
+    const rail = $$("[data-rail]");
+    if (rail.length) {
+      const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) rail.forEach((a) => a.classList.toggle("on", a.dataset.rail === en.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+      $$(".ax-snip").forEach((s) => io.observe(s));
+      rail.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#" + a.dataset.rail); }));
+    }
+    $$(".ax-jump a, .ax-shelf a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo(a.getAttribute("href")); }));
+
+    /* the one-row menu scrolls sideways on narrow screens: start it at the page you are on */
+    const mn = $(".ax-menu"), cur = mn && $('[aria-current="page"]', mn);
+    if (cur && mn.scrollWidth > mn.clientWidth) mn.scrollLeft = cur.offsetLeft - mn.clientWidth / 2 + cur.offsetWidth / 2;
+
+    /* the tag: every section (a page each), and under the page you are on, its parts */
+    const items = [{ t: "Home", href: url(), here: !here }];
+    S.forEach((x) => { items.push({ t: x.t, href: url(x.id), here: here === x }); if (here === x) items.push(...sub); });
+    J.hangIndex && J.hangIndex(items, { label: "IIMB Archives" });
   }
 
   render();

@@ -786,12 +786,14 @@
     nav.addEventListener("touchmove", (e) => { if (panel.hidden) return; e.stopPropagation(); const dy = ty - e.touches[0].clientY; if (!panel.contains(e.target) || stuck(dy)) e.preventDefault(); }, { passive: false });
   };
   J.hangIndex = (items, { label = "On this page", start, after } = {}) => {
-    items = items.filter((it) => J.$("#" + it.id));
+    /* an item with href goes to another page (a section of a multi-page part such as the Archives); here marks the page you are on */
+    items = items.filter((it) => it.href || J.$("#" + it.id));
     if (items.length < 2) return null;
+    const here = Math.max(0, items.findIndex((it) => it.here));
     const nav = d.createElement("nav");
     nav.className = "hang"; nav.setAttribute("aria-label", label);
-    nav.innerHTML = `<div class="hang-panel" id="hang-list" data-lenis-prevent hidden><p class="hang-h">${J.esc(label)}</p><ol>${(() => { let m = 0; return items.map((it) => `<li${it.sub ? ' class="hang-sub"' : ""}><a href="#${it.id}" data-hang="${it.id}"><span class="num">${it.sub ? "" : String(++m).padStart(2, "0")}</span><span>${J.esc(it.t)}</span></a></li>`).join(""); })()}</ol></div>
-      <button class="hang-btn" type="button" aria-expanded="false" aria-controls="hang-list"><span class="hang-k">${J.esc(label)}</span><span class="hang-cur" data-hang-cur>${J.esc(items[0].t)}</span><span class="hang-n num" data-hang-n>1/${items.length}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
+    nav.innerHTML = `<div class="hang-panel" id="hang-list" data-lenis-prevent hidden><p class="hang-h">${J.esc(label)}</p><ol>${(() => { let m = 0; return items.map((it) => `<li${it.sub ? ' class="hang-sub"' : ""}><a href="${it.href ? J.esc(it.href) : "#" + it.id}"${it.href ? (it.here ? ' aria-current="page"' : "") : ` data-hang="${it.id}"`}><span class="num">${it.sub ? "" : String(++m).padStart(2, "0")}</span><span>${J.esc(it.t)}</span></a></li>`).join(""); })()}</ol></div>
+      <button class="hang-btn" type="button" aria-expanded="false" aria-controls="hang-list"><span class="hang-k">${J.esc(label)}</span><span class="hang-cur" data-hang-cur>${J.esc(items[here].t)}</span><span class="hang-n num" data-hang-n>${here + 1}/${items.length}</span><svg class="ico hang-ch" aria-hidden="true"><use href="#i-chev-r"/></svg><i class="hang-prog" data-hang-prog></i></button>`;
     d.body.appendChild(nav);
     const btn = J.$(".hang-btn", nav), panel = J.$(".hang-panel", nav);
     const set = (open) => { panel.hidden = !open; btn.setAttribute("aria-expanded", String(open)); nav.classList.toggle("open", open); };
@@ -801,22 +803,23 @@
     d.addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) { set(false); btn.focus(); } });
     d.addEventListener("click", (e) => { if (!nav.contains(e.target)) set(false); });
     J.$$("[data-hang]", nav).forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); set(false); J.scrollTo("#" + a.dataset.hang); history.replaceState(null, "", "#" + a.dataset.hang); }));
-    const startEl = (start && J.$(start)) || J.$("#" + items[0].id), afterEl = after && J.$(after), foot = J.$(".site-footer");
+    const firstId = items.find((it) => !it.href) || null;
+    const startEl = (start && J.$(start)) || (firstId && J.$("#" + firstId.id)), afterEl = after && J.$(after), foot = J.$(".site-footer");
     let cur = -1, raf = 0;
     const tick = () => {
       raf = 0;
       const shown = true; /* the tag stays at the middle of the right edge all the way down the page */
       nav.classList.toggle("show", shown);
       if (!shown && !panel.hidden) set(false);
-      let i = 0;
-      items.forEach((it, k) => { const el = J.$("#" + it.id); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
+      let i = here;
+      items.forEach((it, k) => { if (it.href) return; const el = J.$("#" + it.id); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) i = k; });
       if (i !== cur) {
         cur = i;
         J.$("[data-hang-cur]", nav).textContent = J.t(items[i].t);
         J.$("[data-hang-n]", nav).textContent = `${i + 1}/${items.length}`;
-        J.$$("[data-hang]", nav).forEach((a, k) => a.classList.toggle("on", k === i));
+        J.$$(".hang-panel a", nav).forEach((a, k) => a.classList.toggle("on", k === i));
       }
-      const first = J.$("#" + items[0].id).getBoundingClientRect().top + scrollY;
+      const first = firstId ? J.$("#" + firstId.id).getBoundingClientRect().top + scrollY : 0;
       const last = (foot ? foot.getBoundingClientRect().top + scrollY : d.documentElement.scrollHeight) - innerHeight;
       J.$("[data-hang-prog]", nav).style.transform = `scaleX(${Math.min(1, Math.max(0, (scrollY - first + innerHeight * 0.35) / Math.max(1, last - first)))})`;
     };
