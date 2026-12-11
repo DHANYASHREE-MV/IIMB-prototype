@@ -18,7 +18,7 @@ const facIds = ids(read("faculty.js"), /"id": "([a-z0-9-]+)"/g);
 const newsIds = ids(read("news.js"), /^"id": "([^"]+)"/gm);
 const eventIds = ids(read("events.js"), /^"id": "([^"]+)"/gm);
 
-const pages = ["index.html", "about.html", "programmes.html", "research.html", "research-list.html?id=cases", "faculty.html", "partnerships.html", "news.html", "centres.html", "campus.html", "industry.html", "search.html?q=pgp", "credits.html", "rti.html", "student-verification.html", "tender-notices.html", "media-room.html", "terms-of-use.html", "disclaimer.html", "copyright-policy.html", "accessibility-statement.html", "help.html", "feedback.html",
+const pages = ["index.html", "about.html", "programmes.html", "research.html", "research-list.html?id=cases", "faculty.html", "partnerships.html", "news.html", "centres.html", "campus.html", "industry.html", "search.html?q=pgp", "credits.html", "rti.html", "student-verification.html", "tender-notices.html", "media-room.html", "terms-of-use.html", "disclaimer.html", "copyright-policy.html", "accessibility-statement.html", "help.html", "feedback.html", "annual-reports.html", "nirf.html",
   ...progIds.map((i) => `programme.html?id=${i}`), ...centreIds.map((i) => `centre.html?id=${i}`), ...themeIds.map((i) => `theme.html?id=${i}`),
   ...facIds.filter((_, i) => i % 9 === 0).map((i) => `person.html?id=${i}`), ...newsIds.filter((_, i) => i % 4 === 0).map((i) => `story.html?id=${i}`), ...eventIds.map((i) => `story.html?id=${i}`)];
 

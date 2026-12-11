@@ -54,6 +54,8 @@ PAGES = [
     ("accessibility-statement", "Accessibility Statement — IIM Bangalore", "IIM Bangalore's commitment to a website accessible to every visitor, and whom to write to.", "policies", "Accessibility Statement", "Website policies", ALL_DATA + ["policies"], "policies"),
     ("help", "Help — IIM Bangalore", "Help with using the IIM Bangalore website: sections, text size, language, search, file formats and contrast.", "policies", "Help", "Website policies", ALL_DATA + ["policies"], "policies"),
     ("feedback", "Feedback — IIM Bangalore", "Send feedback to IIM Bangalore.", "policies", "Feedback", "Website policies", ALL_DATA + ["policies"], "policies"),
+    ("annual-reports", "Annual Reports — IIM Bangalore", "Every IIM Bangalore annual report from 2009-10 to 2025-26, with the other IIMB reports.", "reports", "Annual Reports", "Publications", ALL_DATA + ["reports"], "reports"),
+    ("nirf", "NIRF — IIM Bangalore", "IIM Bangalore in the National Institutional Ranking Framework: rankings, the data submitted to India Rankings, and the 2026 figures as charts.", "reports", "NIRF", "Publications", ALL_DATA + ["reports"], "reports"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
 ]
@@ -314,10 +316,10 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
         <li><a href="https://www.iimb.ac.in/calendar-2026/">Holiday Calendar 2026</a></li>
       </ul></div>
       <div><h2>Publications</h2><ul>
-        <li><a href="https://www.iimb.ac.in/annual-reports">Annual Reports</a></li>
+        <li><a href="annual-reports.html">Annual Reports</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025/">IIMB Impact Report 2025</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Golden-Jubilee-Week_Report.pdf">Golden Jubilee Week Report</a></li>
-        <li><a href="https://www.iimb.ac.in/nirf-india-rankings">NIRF</a></li>
+        <li><a href="nirf.html">NIRF</a></li>
         <li><a href="https://www.iimb.ac.in/publications/history-project">History Project</a></li>
         <li><a href="https://www.iimb.ac.in/publications/alumni-relations-development-report">Alumni Relations and Development Report</a></li>
         <li><a href="https://www.iimb.ac.in/node/13522">Carbon Footprint Report</a></li>
