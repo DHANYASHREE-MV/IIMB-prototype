@@ -201,8 +201,10 @@
             <p class="ax-acts"><a class="btn ax-gj-btn ax-gj-jump" href="#gj-parts"><span>Explore the Golden Jubilee</span>${icon("arrow")}</a></p></div></div>
           <div class="ax-gj-film" aria-hidden="true"><div class="ax-gj-film-in">${shots.concat(shots).map((s) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async">`).join("")}</div></div></section>
         ${band("cream", `<div class="ax-sec-h" id="gj-parts">${kick("The Golden Jubilee")}<h2 class="ax-h2">Films, books, a song and fifty years of memories</h2></div>${gjDoors("")}`)}
-        ${gjItems.length ? band("white", `<div class="ax-sec-h">${kick("From the IIMB timeline")}<h2 class="ax-h2">The Golden Jubilee year</h2></div>
-          <ol class="ax-gj-moments">${gjItems.map((it) => `<li><span class="ax-gj-d num">${esc(((it.d || "").match(/\b(19|20)\d{2}\b/) || ["2023"])[0])}</span><p>${esc(cut(it.t))}</p></li>`).join("")}</ol>`) : ""}
+        ${band("white", `<div class="ax-sec-h">${kick("From the IIMB timeline")}<h2 class="ax-h2">Fifty years on one line</h2><p class="ax-p ax-chart-note">Each band is a period of the IIMB timeline, as long as its years. Choose one to read its headline.</p></div>
+          ${eraLine(1973, 2027, [[1998, "25", "Silver Jubilee"], [2023, "50", "Golden Jubilee"]], [1973, 1983, 1993, 2003, 2013, 2023])}
+          <div class="ax-gj-stats">${donut([["Films", A.films.reduce((a, f) => a + f.v.length, 0)], ["Interviews", A.interviews.people.length], ["Books", A.pubs.length], ["Song", 1]], String(A.films.reduce((a, f) => a + f.v.length, 0) + A.interviews.people.length + A.pubs.length + 1), "works in the Golden Jubilee collection")}
+            ${gjItems.length ? `<div>${kick("The Golden Jubilee year")}<ol class="ax-gj-moments">${gjItems.map((it) => `<li><span class="ax-gj-d num">${esc(((it.d || "").match(/\b(19|20)\d{2}\b/) || ["2023"])[0])}</span><p>${esc(cut(it.t))}</p></li>`).join("")}</ol></div>` : ""}</div>`)}
         ${band("cream", `<div class="ax-gj-books"><div>${kick("Golden Jubilee Publications")}<h2 class="ax-h2">Three books for fifty years</h2>
             <ul class="ax-gj-titles">${A.pubs.map((b, i) => `<li><a href="${url("golden-jubilee", "&t=publications")}#book-${i}"><span class="num">${n2(i + 1)}</span>${esc(b.t)}</a></li>`).join("")}</ul></div>
           <div class="ax-gj-shelf">${A.pubs.map((b) => `<a href="${url("golden-jubilee", "&t=publications")}" class="ax-gj-book"><img src="${esc(b.cover)}" alt="Cover: ${esc(b.t)}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`)}
@@ -234,6 +236,26 @@
     return `${top(crumbs, g.t, g.n, `<div class="ax-top-doors">${gjDoors(t)}</div>`)}${body}${nav}`;
   }
 
+  /* ================= charts, drawn only from the Archives and timeline data ================= */
+  // "1973-76" → [1973, 1976]; "1999-00" → [1999, 2000]; "2021" → [2021, 2022]
+  const span = (y) => { const [a, b] = String(y).split(/[-–]/).map((x) => x.trim()); const s = +a.slice(0, 4); let e = b ? +(a.slice(0, 4 - b.length) + b) : s + 1; if (e <= s) e += 100; return [s, e]; };
+  const pc = (y, y0, y1) => (((y - y0) / (y1 - y0)) * 100).toFixed(3);
+  const TONES = ["var(--red)", "#b65a50", "#d3968b", "#e9c6bc", "#f4e2db"];
+  /* a ring chart: parts [[label, n]], with the total in the middle and a key beside it */
+  /* a unit chart: one square for every item, a row for each part, the total above */
+  const donut = (parts, big, small) => `<div class="ax-units" role="img" aria-label="${esc(big + " " + small + ": " + parts.map(([l, n]) => `${l} ${n}`).join(", "))}">
+      <p class="ax-units-h"><b class="num">${esc(big)}</b><span>${esc(small)}</span></p>
+      <ul class="ax-units-l">${parts.map(([l, n], i) => `<li><span class="ax-units-n">${esc(l)}</span><span class="ax-units-q">${Array.from({ length: n }, (_, j) => `<i style="--d:${(j * 0.04).toFixed(2)}s"></i>`).join("")}</span><b class="num">${n}</b></li>`).join("")}</ul></div>`;
+  /* the timeline's periods on one line, each a segment as long as its years; a period opens its headline entry below */
+  const ERAS = (I.timelineOfficial || []).map((e) => { const [s, en] = span(e.era); const L = e.items[e.lead != null ? e.lead : 0]; return { era: e.era.replace("-", "–"), s, e: en, t: L ? L.t : "" }; });
+  ERAS.forEach((x, i) => { const nx = ERAS[i + 1]; if (nx) x.e = nx.s; });  // a period runs until the next one starts
+  const eraLine = (y0, y1, marks, ticks) => { const list = ERAS.map((x, i) => ({ ...x, i })).filter((x) => x.s < y1);
+    return `<div class="ax-era" data-era>
+      <div class="ax-era-track">${list.map((x) => { const w = pc(y0 + Math.min(x.e, y1) - x.s, y0, y1); return `<button type="button" class="ax-era-s${x.i % 2 ? " alt" : ""}${x.s >= 2024 ? " is-after" : ""}${w > 7 ? " has-l" : ""}${x.i === list[0].i ? " on" : ""}" style="left:${pc(x.s, y0, y1)}%;width:${w}%" data-era-i="${x.i}" aria-label="${esc(x.era)}"><span class="num">${esc(x.era)}</span></button>`; }).join("")}
+        ${marks.map(([y, big, lab]) => `<span class="ax-era-m" style="left:${pc(y, y0, y1)}%"><b class="num">${esc(big)}</b><i>${esc(lab)}</i></span>`).join("")}</div>
+      <div class="ax-era-axis" aria-hidden="true">${ticks.map((y) => `<span class="num" style="left:${pc(y, y0, y1)}%">${y}</span>`).join("")}</div>
+      <div class="ax-era-out" data-era-out aria-live="polite"><p class="ax-era-y num">${esc(list[0].era)}</p><p class="ax-era-t">${esc(cut(list[0].t))}</p><a class="ulink" href="about.html#timeline">Open the Milestones</a></div></div>`; };
+
   /* ================= Silver Jubilee ================= */
   /* a grand volume: the 25 in silver-grey outline behind the fanned covers, the abstract's question as a red band, and
      the two halves of the book's promise as facing pages */
@@ -244,6 +266,16 @@
       <div class="ax-sj-t"><p class="ax-gj-k">Silver Jubilee · Published 1999</p><h2 class="ax-sj-h">Management Perspectives</h2><p class="ax-sj-s">Essays on Managerial Priorities and Management Education</p>
         <dl class="ax-sj-facts"><div><dt>Edited by</dt><dd>Professor N. Balasubramanian</dd></div><div><dt>Published</dt><dd class="num">1999</dd></div><div><dt>Marks</dt><dd>25 years of IIMB</dd></div></dl>
         <p class="ax-p">${esc(a0)}</p></div></div></section>
+    ${band("cream", `<div class="ax-sec-h">${kick("Twenty-five years at a glance")}<h2 class="ax-h2">Halfway to fifty</h2></div>
+      <div class="ax-sj-charts"><div class="ax-sj-ring"><div class="ax-yrs" role="img" aria-label="50 years from 1973 to 2023: the first 25 up to the Silver Jubilee in 1998 are filled">
+            <p class="ax-yrs-h"><b class="num">25</b><span>of 50 years</span></p>
+            <ol class="ax-yrs-c">${Array.from({ length: 50 }, (_, i) => `<li class="${i < 25 ? "on" : ""}${i === 24 ? " is-25" : ""}" style="--d:${(i * 0.02).toFixed(2)}s" title="${1973 + i}"></li>`).join("")}</ol>
+            <div class="ax-yrs-a" aria-hidden="true"><span class="num">1973</span><span class="num is-mid">1998</span><span class="num">2023</span></div></div>
+          <ol class="ax-ring-l"><li><b class="num">1973</b>IIMB inaugurated</li><li><b class="num">1998</b>Silver Jubilee, 25 years</li><li><b class="num">1999</b>Management Perspectives published</li><li><b class="num">2023</b>Golden Jubilee, 50 years</li></ol></div>
+        <div class="ax-gantt">${kick("Directors in the first twenty-five years")}${(() => { const Y0 = 1973, Y1 = 1999, d = A.directors.list.map(([n, t, img]) => { const [a, b] = t.split("–").map(yearOf); return { n, img, a, b }; }).filter((x) => x.a < Y1);
+          return `<ol>${d.map((x) => `<li><span class="ax-gantt-n"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">${esc(x.n)}</span><span class="ax-gantt-t"><i style="left:${pc(x.a, Y0, Y1)}%;width:${pc(Y0 + Math.min(x.b, Y1) - x.a, Y0, Y1)}%"><span class="num">${x.a}–${x.b}</span></i></span></li>`).join("")}</ol>
+            <div class="ax-gantt-axis" aria-hidden="true">${[1973, 1978, 1983, 1988, 1993, 1998].map((y) => `<span class="num" style="left:${pc(y, Y0, Y1)}%">${y}</span>`).join("")}<b style="left:${pc(1998, Y0, Y1)}%">25</b></div>`; })()}</div></div>
+      <div class="ax-sec-h ax-sj-era-h">${kick("The first twenty-five years in the IIMB timeline")}</div>${eraLine(1973, 2002, [[1998, "25", "Silver Jubilee"]], [1973, 1980, 1985, 1991, 1997, 2002])}`)}
     <section class="ax-sj-q" data-keep-bg><div class="wrap"><p class="ax-gj-k">The abstract of the book</p><blockquote><p>${esc(ab)}</p></blockquote></div></section>
     ${band("cream", `<div class="ax-sj-pages">${[p3, p4].filter(Boolean).map((p, i) => `<article class="ax-sj-page"><span class="ax-sj-no num">${n2(i + 1)}</span><p>${esc(p)}</p></article>`).join("")}</div>`)}
     ${secPn()}`; };
@@ -254,10 +286,25 @@
     A.reports.forEach(([y, u]) => { const d = `${y.slice(0, 3)}0s`; (shelves[d] = shelves[d] || []).push([y, u]); });
     const order = Object.keys(shelves).sort();
     return `${top([["Documents"]], here.h, here.n, `<p class="ax-jump"><a href="#annual-reports">Annual Reports 1973 – 2010</a><a href="#other-documents">Other Documents</a></p>`)}
+      ${band("white", (() => {
+        /* every report on one line of years: a block as long as the years it covers; the dated documents pinned above */
+        const Y0 = 1973, Y1 = 2010, R = A.reports.map(([y, u]) => { const [s, e] = span(y); return { y, u, s, e }; }).sort((a, b) => a.s - b.s);
+        const yearly = R.slice(1).every((r, i) => r.s === R[i].e);
+        const pins = A.docs.map(([t, u]) => { const m = t.match(/\b(19|20)\d{2}\b/); return m ? { t: t.replace(/\s*[-–]\s*\d{1,2} \w+ \d{4}$/, ""), u, y: +m[0] } : null; }).filter(Boolean);
+        const dec = order.map((d) => [`The ${d}`, shelves[d].length]);
+        return `<div class="ax-sec-h">${kick("Documents at a glance")}<h2 class="ax-h2">Thirty-seven years of annual reports</h2><p class="ax-p ax-chart-note">Each block is one annual report, as long as the years it covers. Choose a block to open the report.</p></div>
+          <div class="ax-cov"><div class="ax-cov-pins">${pins.map((p, i) => `<a class="ax-cov-pin${i % 2 ? " up" : ""}" style="left:${pc(p.y + .5, Y0, Y1)}%" href="${esc(p.u)}" target="_blank" rel="noopener" data-keep><b class="num">${p.y}</b><span>${esc(p.t)}</span></a>`).join("")}</div>
+            <ol class="ax-cov-bars">${R.map((r) => `<li class="d${String(r.s).slice(2, 3)}" style="left:${pc(r.s, Y0, Y1)}%;width:${pc(Y0 + r.e - r.s, Y0, Y1)}%">${ext(r.u, `<span class="jg-vh">Annual Report ${esc(r.y)}</span><span class="ax-cov-y num" aria-hidden="true">${r.e - r.s > 1 ? esc(r.y.replace("-", "–")) : "’" + String(r.e).slice(2)}</span>`, "ax-cov-b")}<span class="ax-cov-tip num" aria-hidden="true">${esc(r.y.replace("-", "–"))}</span></li>`).join("")}</ol>
+            <div class="ax-cov-axis" aria-hidden="true">${[1973, 1980, 1990, 2000, 2010].map((y) => `<span class="num" style="left:${pc(y, Y0, Y1)}%">${y}</span>`).join("")}</div></div>
+          <div class="ax-cov-row">${donut(dec, String(R.length), "annual reports, 1973 – 2010")}
+            <ul class="ax-cov-facts"><li><b class="num">${esc(R[0].y.replace("-", "–"))}</b><span>The first report covers the first ${R[0].e - R[0].s} years, from the inauguration in 1973.</span></li>
+              ${yearly ? `<li><b class="num">${esc(R[1].y.replace("-", "–"))} to ${esc(R[R.length - 1].y.replace("-", "–"))}</b><span>From then on, one report for every year, without a gap.</span></li>` : ""}
+              <li><b class="num">${A.docs.length}</b><span>Other documents, among them the Prime Minister’s inaugural address of 1973 and the IIMB Long Term Vision.</span></li></ul></div>`; })())}
       ${band("cream", `<div class="ax-sec-h" id="annual-reports">${kick("Documents")}<h2 class="ax-h2">Annual Reports 1973 – 2010</h2></div>
         <div class="ax-ledger">${order.map((d, k) => `<section class="ax-ledger-row"><h3 class="ax-ledger-d"><span class="num">${esc(d.slice(0, 4))}</span><span>s</span></h3><ul class="ax-reports">${shelves[d].slice().reverse().map(([y, u]) => { const [a, b] = y.split("-"); return `<li>${ext(u, `<span class="ax-rep-k">Annual Report</span><span class="ax-rep-y num">${esc(a)}<em>–${esc(b || "")}</em></span><span class="ax-rep-f">PDF ${icon("arrow-up")}</span>`, "ax-rep" + (k % 2 ? " is-alt" : ""))}</li>`; }).join("")}</ul></section>`).join("")}</div>`)}
       ${band("white", `<div class="ax-sec-h" id="other-documents">${kick("Documents")}<h2 class="ax-h2">Other Documents</h2></div>
-        <ol class="ax-docs">${A.docs.map(([t, u], i) => `<li>${ext(u, `<span class="ax-doc-i num">${n2(i + 1)}</span><span class="ax-doc-t">${esc(t)}</span><span class="ax-doc-go">Open ${icon("arrow-up")}</span>`, "ax-doc")}</li>`).join("")}</ol>`)}
+        <ol class="ax-files">${A.docs.map(([t, u], i) => { const yr = (t.match(/\b(19|20)\d{2}(\s*[–-]\s*\d{2})?\b/) || [""])[0]; const tt = t.replace(/\s*[-–]\s*\d{1,2} \w+ \d{4}$/, "");
+          return `<li class="ax-file f${i % 3}">${ext(u, `<span class="ax-file-tab num">Document ${n2(i + 1)}</span><span class="ax-file-p"><span class="ax-file-k">IIMB Archives</span><span class="ax-file-t">${esc(tt)}</span>${yr ? `<span class="ax-file-y num">${esc(yr.replace("-", "–"))}</span>` : ""}<span class="ax-file-go">Open the document ${icon("arrow-up")}</span></span>`, "ax-file-a")}</li>`; }).join("")}</ol>`)}
       ${secPn()}`;
   }
 
@@ -423,6 +470,12 @@
         play($("[data-cinema-stage] [data-yt]")); cin.scrollIntoView({ behavior: J.rm ? "auto" : "smooth", block: "start" });
       }));
     }
+
+    /* the period line: a period shows its headline entry below the line */
+    $$("[data-era]").forEach((box) => $$("[data-era-i]", box).forEach((b) => b.addEventListener("click", () => {
+      const x = ERAS[+b.dataset.eraI]; $$("[data-era-i]", box).forEach((o) => o.classList.toggle("on", o === b));
+      $("[data-era-out]", box).innerHTML = `<p class="ax-era-y num">${esc(x.era)}</p><p class="ax-era-t">${esc(cut(x.t))}</p><a class="ulink" href="about.html#timeline">Open the Milestones</a>`;
+    })));
 
     /* snippets month rail follows the reading */
     const rail = $$("[data-rail]");
