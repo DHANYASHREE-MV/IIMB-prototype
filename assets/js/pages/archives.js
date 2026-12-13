@@ -122,12 +122,12 @@
   /* ================= Photographs ================= */
   function photographs() {
     return `${top([["Photographs"]], here.h, here.n)}
-      ${band("cream", `<ul class="ax-albums">${A.albums.map((a, i) => `<li class="ax-al${i === 0 ? " is-big" : ""}"><a href="${url("photographs", "&a=" + a.id)}"><span class="ax-al-img"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"></span><span class="ax-al-b"><span class="ax-al-n num">${plural(a.items.length, "photograph", "photographs")}</span><span class="ax-al-t">${esc(a.t)}</span></span></a></li>`).join("")}</ul>`)}
+      ${band("cream", `<ul class="ax-albums">${A.albums.map((a, i) => `<li class="ax-al${i === 0 ? " is-big" : ""}"><a href="${url("photographs", "&a=" + a.id)}"><span class="ax-al-img"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"></span><span class="ax-al-b"><span class="ax-al-t">${esc(a.t)}</span></span></a></li>`).join("")}</ul>`)}
       ${secPn()}`;
   }
   function album(a) {
     const i = A.albums.indexOf(a), prev = A.albums[i - 1], next = A.albums[i + 1];
-    return `${top([["Photographs", url("photographs")], [a.t]], a.t, plural(a.items.length, "photograph", "photographs"))}
+    return `${top([["Photographs", url("photographs")], [a.t]], a.t, "")}
       ${band("cream", `<ul class="ax-masonry">${a.items.map(([s, c], k) => `<li><button type="button" class="ax-ph" data-lb="${k}" aria-label="Open photograph: ${esc(c)}"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy" decoding="async"></button><p class="ax-ph-c">${esc(c)}</p></li>`).join("")}</ul>
         <p class="src">From ${ext(a.u, "Photographs, IIMB Archives", "ulink")}.</p>`)}
       ${pn(prev ? [prev.t, url("photographs", "&a=" + prev.id)] : ["All albums", url("photographs")], next ? [next.t, url("photographs", "&a=" + next.id)] : null)}`;

@@ -1871,3 +1871,7 @@
 @media (max-width: 1099px) { .rp-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 600px) and (max-width: 1099px) { .rp-cards.is-3 > :last-child, .rp-grid3 > :last-child { grid-column: 1 / -1; } }
 @media (max-width: 599px) { .rp-shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 13 Dec: timeline cards fill their side */
+.tlv.is-2 .tlv-i { display: flex; flex-direction: column; }
+.tlv.is-2 .tlv-b { flex: 1; display: flex; flex-direction: column; justify-content: center; }

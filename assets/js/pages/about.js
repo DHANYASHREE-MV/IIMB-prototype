@@ -57,8 +57,6 @@
     const TL = I.timelineOfficial || [];
     const HERO = { "1973-1985": "archive-inauguration" };   // the sharper print of the 1973 inauguration in IIMB.photos
     const yr = (t) => esc(t.replace("-", "–")).replace("–", "<span class='en'>–</span>");
-    const nPh = (e) => e.items.reduce((n, it) => n + (it.ph || []).length, 0) + e.photos.length;
-    const count = (e, long) => `${e.items.length} ${e.items.length === 1 ? "milestone" : "milestones"}${nPh(e) ? ` · ${nPh(e)} ${nPh(e) === 1 ? (long ? "photograph" : "photo") : (long ? "photographs" : "photos")}` : ""}`;
     $("[data-tl-track]").innerHTML = TL.map((e, i) => {
       const L = e.lead != null ? e.items[e.lead] : e.items[0];
       const key = HERO[e.era] && J.photo(HERO[e.era]) ? HERO[e.era] : null;
@@ -71,8 +69,8 @@
       <p class="tl-year num">${yr(e.era)}</p>
       ${key ? `<button type="button" class="tl-img plate tl-open" ${open}>${J.img(key, { want: 1600, sizes: "(min-width: 1000px) 34vw, 90vw", alt: "" })}</button>`
         : ph ? `<button type="button" class="tl-img plate tl-open" ${open}><img src="${esc(ph.src)}" width="${ph.w}" height="${ph.h}" alt="" loading="lazy" decoding="async"></button>`
-        : `<button type="button" class="tl-quote tl-open" ${open}>${L.d ? `<span class="tl-quote-k">${esc(L.d)}</span>` : ""}<span class="tl-quote-t">${esc(L.t)}</span></button>`}
-      ${key || ph ? `<button type="button" class="tl-text tl-open tl-head-b" data-tl-open="${i}">${L.d ? `<span class="tl-d">${esc(L.d)}</span>` : ""}${esc(L.t)}</button>` : ""}
+        : `<button type="button" class="tl-quote tl-open" ${open}><span class="tl-quote-t">${esc(L.t)}</span></button>`}
+      ${key || ph ? `<button type="button" class="tl-text tl-open tl-head-b" data-tl-open="${i}">${esc(L.t)}</button>` : ""}
       <button type="button" class="tl-more tl-open" data-tl-open="${i}"><span>Open the timeline</span>${icon("arrow")}</button>
     </li>`; }).join("");
     $("[data-tl-src]").innerHTML = `Milestones as in the IIMB timeline document (December 2026), after ${J.srcLink("timelineOfficial", "50 Years of IIMB: Timeline, IIMB Archives")}; photographs from the official timeline.`;
@@ -103,7 +101,7 @@
        period's photographs, each named below: a milestone's own photograph by its date and text, the timeline's other
        photographs, then the IIMB Archives albums. The photographs sit in justified rows: each row fills the width,
        every photograph whole, none cropped. */
-    const ms = (it) => `<li class="tlx-c"><div class="tlx-tx">${it.d ? `<span class="ab-ms-d">${esc(it.d)}</span>` : ""}<span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`;
+    const ms = (it) => `<li class="tlx-c"><div class="tlx-tx"><span class="ab-ms-t">${esc(it.t)}</span>${it.sub ? `<ul class="ab-ms-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`;
     const era = (e) => {
       const alb = ALB[e.era] || [];
       const short = (t) => (t.length > 150 ? t.slice(0, t.lastIndexOf(" ", 147)) + "…" : t);
@@ -111,27 +109,27 @@
         ...e.items.map((it) => (it.ph || []).map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: it.d, cap: short(it.t), note: ph.note }))),
         e.photos.map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })),
         ...alb.map(([cap, fs]) => fs.map((f) => ({ src: AR + f, w: 800, h: 500, d: "", cap }))));
-      const fig = (x) => { const r = (x.w / x.h).toFixed(3); return `<figure class="tg-i" style="--r:${r}"><div class="tg-img"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async" onload="this.closest('.tg-i').style.setProperty('--r',(this.naturalWidth/this.naturalHeight).toFixed(3))"></div><figcaption>${x.d ? `<b>${esc(x.d)}</b>` : ""}<span>${esc(x.cap)}</span>${x.note ? `<i>${esc(x.note)}</i>` : ""}</figcaption></figure>`; };
+      const fig = (x) => { const r = (x.w / x.h).toFixed(3); return `<figure class="tg-i" style="--r:${r}"><div class="tg-img"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async" onload="this.closest('.tg-i').style.setProperty('--r',(this.naturalWidth/this.naturalHeight).toFixed(3))"></div><figcaption><span>${esc(x.cap)}</span>${x.note ? `<i>${esc(x.note)}</i>` : ""}</figcaption></figure>`; };
       /* as on iimb.ac.in/archives/timeline.php: each milestone with a red bar, its date in bold (ordinals raised),
          the text below; the timeline's own photographs of the period beside the list in white frames; the IIMB
          Archives albums after it */
       const own = pics.filter((x) => !x.src.startsWith(AR)), more = pics.filter((x) => x.src.startsWith(AR));
       const dd = (d) => esc(d).replace(/\b(\d{1,2})(st|nd|rd|th)\b/g, "$1<sup>$2</sup>");
-      const pcard = (x) => `<li class="tlo-p"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><span class="tlo-pc">${x.d ? `<b>${dd(x.d)}</b> ` : ""}${esc(x.cap)}</span></li>`;
-      const row = (it) => `<li class="tlo-i">${it.d ? `<p class="tlo-d">${dd(it.d)}:</p>` : ""}<p class="tlo-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlo-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`;
+      const pcard = (x) => `<li class="tlo-p"><img src="${esc(x.src)}" alt="${esc(x.cap)}" loading="lazy" decoding="async"><span class="tlo-pc">${esc(x.cap)}</span></li>`;
+      const row = (it) => `<li class="tlo-i"><p class="tlo-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlo-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</li>`;
       /* as the reference timeline: a line down the middle, each milestone a card on alternate sides with its year
          in a box on the line; a milestone's own photograph(s) on top of its card, a milestone with none is text only.
          The period's other photographs follow once, below, with the IIMB Archives albums (nothing shown twice). */
-      const y4 = (it) => { const m = (it.d || "").match(/\b(19|20)\d{2}\b/); return m ? m[0] : e.era.replace("-", "–"); };
+      const y4 = (it) => { const m = (it.d || "").match(/\b((?:19|20)\d{2})(?:\s*[-–]\s*(?:(?:19|20)(\d{2})|(\d{2}))\b)?/); return m ? m[1] + (m[2] || m[3] ? "–" + (m[2] || m[3]) : "") : e.era.replace("-", "–"); };
       // the card's heading is the day and month; the year is in the box on the line, so it is not said twice
       const dm = (it) => (it.d || "").replace(/,?\s*\b(19|20)\d{2}\b/, "").replace(/[\s,:]+$/, "").trim();
       const card = (it) => { const ph = it.ph || [];
         return `<li class="tlv-i${ph.length ? " has-ph" : ""}"><span class="tlv-y num">${esc(y4(it))}</span>
           ${ph.length ? `<div class="tlv-ph${ph.length > 1 ? " is-2" : ""}">${ph.map((p) => `<img src="${esc(p.src)}" width="${p.w}" height="${p.h}" alt="${esc(short(it.t))}" loading="lazy" decoding="async">`).join("")}</div>` : ""}
-          <div class="tlv-b">${dm(it) ? `<h4 class="tlv-d">${dd(dm(it))}</h4><span class="tlv-r" aria-hidden="true"></span>` : ""}<p class="tlv-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlv-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`; };
+          <div class="tlv-b"><p class="tlv-t">${esc(it.t)}</p>${it.sub ? `<ul class="tlv-sub">${it.sub.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}</div></li>`; };
       const seen = new Set([].concat(...e.items.map((it) => (it.ph || []).map((p) => p.src))).flatMap((u) => [u, u.split("/").pop().toLowerCase()]));
       const rest = [].concat(e.photos.map((ph) => ({ src: ph.src, w: ph.w, h: ph.h, d: "", cap: `From the IIMB timeline, ${e.era.replace("-", "–")}` })), more).filter((x) => { const k = x.src.split("/").pop().toLowerCase(); if (seen.has(x.src) || seen.has(k)) return false; seen.add(x.src); seen.add(k); return true; });
-      return `<header class="tl-dlg-h tlo-band"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3><p class="tlo-n">${esc(count(e, true))}</p></header>
+      return `<header class="tl-dlg-h tlo-band"><h3 class="ab-era-y" id="tl-dlg-h">${esc(e.era.replace("-", "–"))}</h3></header>
       <ol class="tlv">${e.items.map(card).join("")}</ol>
       ${rest.length ? `<section class="tlx-more"><p class="ab-k">More photographs from ${esc(e.era.replace("-", "–"))}</p><div class="tg">${rest.map(fig).join("")}</div></section>` : ""}
       ${pics.length ? (alb.length ? `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a> and the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/photographs.php">IIMB Archives</a>.</p>` : `<p class="tlx-src">Photographs from the <a class="ulink" data-keep href="https://www.iimb.ac.in/archives/timeline.php">IIMB timeline</a>.</p>`) : ""}`;
@@ -181,6 +179,9 @@
       let j = 0, acc = 0;
       items.forEach((it, k) => { if (j < n - 1 && acc + hs[k] / 2 > (tot / n) * (j + 1) && cols[j].children.length) j++; cols[j].appendChild(it); acc += hs[k]; });
     };
+    /* two sides from 760px: each card goes to the shorter side, both sides start level, and the last card of the
+       shorter side grows so both sides end on the same line (no empty space). The year boxes sit on the line beside
+       their cards, in order, never overlapping. */
     const tlv = (L) => {
       if (!L) return;
       const items = [...L.children], W = L.clientWidth;
@@ -188,17 +189,34 @@
       L.style.height = "";
       if (W < 760) { L.classList.remove("is-2"); return; }
       L.classList.add("is-2");
-      const G = 150, cw = (W - G) / 2, gap = 28, H = [0, 96]; let yb = -1e9;
+      const G = 150, cw = (W - G) / 2, gap = 24, H = [0, 0], pos = [];
       items.forEach((it) => { it.style.width = cw + "px"; });
       items.forEach((it) => {
         const h = it.getBoundingClientRect().height, j = H[0] <= H[1] ? 0 : 1, top = H[j];
         it.style.left = (j ? cw + G : 0) + "px"; it.style.top = top + "px";
-        const y = it.querySelector(".tlv-y"), bh = 56;
-        let at = Math.max(top + 40, yb + 14); at = Math.min(at, top + h - bh); yb = at + bh;
-        y.classList.add(j ? "r" : "l"); y.style.top = (at - top) + "px";
-        H[j] = top + h + gap;
+        pos.push([it, j, top, h]); H[j] = top + h + gap;
       });
-      L.style.height = Math.max(...H) - gap + "px";
+      /* each side's spare height is shared by its cards, so no single card is left mostly empty; where many short
+         cards stack their year boxes lower than the cards reach, the cards grow until they reach the last box */
+      const nat = pos.map((x) => x[3]);
+      let end = Math.max(...H) - gap, yb = 0;
+      for (let pass = 0; pass < 6; pass++) {
+        [0, 1].forEach((j) => {
+          const col = pos.filter((x) => x[1] === j); if (!col.length) return;
+          const sum = col.reduce((a, x) => a + nat[pos.indexOf(x)], 0) + gap * (col.length - 1);
+          const add = (end - sum) / col.length; let t = 0;
+          col.forEach((x) => { x[3] = nat[pos.indexOf(x)] + add; x[2] = t; t += x[3] + gap; });
+        });
+        yb = -1e9;
+        [...pos].sort((x, y) => x[2] - y[2]).forEach((x) => { x[4] = Math.max(x[2] + 28, yb + 12); yb = x[4] + 56; });
+        if (yb <= end + 1) break;
+        end = yb + 16;
+      }
+      pos.forEach(([it, j, top, h, at]) => {
+        it.style.top = top + "px"; it.style.height = h + "px";
+        const y = it.querySelector(".tlv-y"); y.classList.add(j ? "r" : "l"); y.style.top = (at - top) + "px";
+      });
+      L.style.height = Math.max(end, yb) + "px";
     };
     const showEra = (i) => {
       cur = (i + TL.length) % TL.length;
