@@ -1875,3 +1875,124 @@
 /* 13 Dec: timeline cards fill their side */
 .tlv.is-2 .tlv-i { display: flex; flex-direction: column; }
 .tlv.is-2 .tlv-b { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* 13 Dec: IIMB Archives — Oral Histories, more photographs, Golden and Silver Jubilee, Documents, Snippets photos, In Memoriam */
+/* Oral Histories: the introduction beside a wall of portraits, the notes as four cards */
+.ax-oh { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(1.6rem, 4vw, 3.5rem); align-items: center; }
+.ax-oh-t .ax-lead { margin-top: .6rem; }
+.ax-oh-wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-self: stretch; grid-auto-rows: 1fr; }
+.ax-oh-wall li { min-height: 92px; overflow: hidden; background: var(--cream); }
+.ax-oh { align-items: stretch; }
+.ax-oh-t .ax-lead { font-size: clamp(1.15rem, 1rem + .55vw, 1.45rem); line-height: 1.55; }
+.ax-oh-wall li.w0 { grid-column: span 2; grid-row: span 2; }
+.ax-oh-wall a, .ax-oh-wall img { display: block; width: 100%; height: 100%; }
+.ax-oh-wall img { object-fit: cover; transition: transform .6s var(--ease); }
+.ax-oh-wall a:hover img, .ax-oh-wall a:focus-visible img { transform: scale(1.06); }
+.ax-oh-notes { list-style: none; margin: clamp(2rem, 4vw, 3rem) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.ax-oh-notes li { padding: 1.3rem 1.2rem 1.4rem; background: var(--cream-2, #f6f1e7); border-top: 3px solid var(--red); }
+.ax-oh-i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: var(--white); font: 700 1.1rem/1 var(--f-display); }
+.ax-oh-k { margin: .9rem 0 .4rem; font: 700 1.08rem/1.3 var(--f-display); color: var(--ink); }
+.ax-oh-notes li p:last-child { margin: 0; font: 400 .9rem/1.6 var(--f-sans); color: var(--ink-2, #4a4040); }
+.ax-filter { scroll-margin-top: 110px; }
+.ax-people { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1099px) { .ax-oh { grid-template-columns: 1fr; } .ax-oh-notes, .ax-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .ax-oh-notes, .ax-people { grid-template-columns: 1fr; } }
+
+/* Photographs: every row full */
+@media (min-width: 900px) { .ax-al.is-wide { grid-column: span 2; } }
+@media (min-width: 560px) and (max-width: 899px) { .ax-albums.is-odd > :last-child { grid-column: span 2; } }
+.ax-ribbon { overflow: hidden; background: var(--red); padding: 10px 0; }
+.ax-ribbon-in, .ax-gj-film-in { display: flex; gap: 10px; width: max-content; animation: ax-slide 70s linear infinite; }
+.ax-ribbon img { height: clamp(120px, 14vw, 190px); width: auto; display: block; }
+@keyframes ax-slide { to { transform: translateX(-50%); } }
+
+/* Golden Jubilee: the grand opening in red */
+.ax-gj { position: relative; overflow: hidden; background: var(--red); color: var(--white); padding: clamp(3rem, 7vw, 6rem) 0 0; }
+.ax-gj-in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.ax-gj-50 { margin: 0; font: 700 clamp(9rem, 24vw, 22rem)/.8 var(--f-display); letter-spacing: -.04em; color: var(--cream); text-align: center; }
+.ax-gj-50 span { display: inline-block; border-bottom: 6px solid var(--cream); padding-bottom: .08em; }
+.ax-gj-k { margin: 0; font: 600 .78rem/1.3 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--cream); }
+.ax-gj-h { margin: .6rem 0 1rem; font: 700 clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem)/1.08 var(--f-display); color: var(--white); }
+.ax-gj-p { margin: 0 0 1rem; font: 400 1.02rem/1.75 var(--f-sans); color: rgba(255, 255, 255, .92); text-align: justify; hyphens: auto; }
+.ax-gj .btn.ax-gj-btn { background: var(--white); color: var(--red); border-color: var(--white); }
+.ax-gj .btn.ax-gj-btn:hover { background: var(--cream); }
+.ax-gj-film { margin-top: clamp(2.5rem, 5vw, 4rem); padding: 12px 0; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.ax-gj-film img { height: clamp(130px, 15vw, 210px); width: auto; display: block; border: 4px solid var(--white); }
+.ax-gj-moments { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.ax-gj-moments li { padding: 1.4rem 1.3rem; background: var(--cream-2, #f6f1e7); border-top: 3px solid var(--red); }
+.ax-gj-d { display: block; font: 700 2.2rem/1 var(--f-display); color: var(--red); }
+.ax-gj-moments p { margin: .7rem 0 0; font: 400 .95rem/1.6 var(--f-sans); color: var(--ink); }
+.ax-gj-books { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.ax-gj-titles { list-style: none; margin: 1.2rem 0 0; padding: 0; }
+.ax-gj-titles a { display: flex; gap: 1rem; align-items: baseline; padding: .9rem 0; border-top: 1px solid var(--rule); color: var(--ink); text-decoration: none; font: 600 1.15rem/1.35 var(--f-display); }
+.ax-gj-titles a:hover { color: var(--red); }
+.ax-gj-titles .num { color: var(--red); font-size: .9rem; }
+.ax-gj-shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); align-items: end; }
+.ax-gj-book { display: block; box-shadow: 0 18px 34px rgba(60, 30, 20, .22); transition: transform .4s var(--ease); }
+.ax-gj-book:nth-child(2) { transform: translateY(-18px); }
+.ax-gj-book:hover { transform: translateY(-26px); }
+.ax-gj-book img { display: block; width: 100%; height: auto; }
+@media (max-width: 899px) { .ax-gj-in, .ax-gj-books { grid-template-columns: 1fr; } .ax-gj-50 { font-size: clamp(7rem, 34vw, 12rem); } }
+
+/* Silver Jubilee: the volume, grand */
+.ax-sj { background: var(--white); padding: clamp(3rem, 6vw, 5rem) 0; }
+.ax-sj-in { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(1.6rem, 5vw, 4.5rem); align-items: center; }
+.ax-sj-stage { position: relative; display: grid; place-items: center; min-height: 380px; }
+.ax-sj-25 { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font: 700 clamp(12rem, 30vw, 26rem)/1 var(--f-display); color: transparent; -webkit-text-stroke: 2px rgba(140, 40, 40, .28); letter-spacing: -.04em; pointer-events: none; }
+.ax-sj-stage .ax-fan { position: relative; z-index: 1; width: min(100%, 380px); }
+.ax-sj .ax-gj-k { color: var(--red); }
+.ax-sj-h { margin: .6rem 0 .3rem; font: 700 clamp(2.2rem, 1.4rem + 2.6vw, 3.6rem)/1.05 var(--f-display); color: var(--ink); }
+.ax-sj-s { margin: 0 0 1.4rem; font: italic 400 1.2rem/1.45 var(--f-display); color: var(--ink-2, #4a4040); }
+.ax-sj-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 1.4rem; border-top: 3px solid var(--red); }
+.ax-sj-facts div { padding: .9rem .8rem .9rem 0; }
+.ax-sj-facts dt { font: 600 .72rem/1.2 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.ax-sj-facts dd { margin: .35rem 0 0; font: 600 1rem/1.35 var(--f-display); color: var(--ink); }
+.ax-sj-q { background: var(--red); color: var(--white); padding: clamp(3rem, 6vw, 5rem) 0; }
+.ax-sj-q .ax-gj-k { color: var(--cream); }
+.ax-sj-q blockquote { margin: 1rem 0 0; position: relative; padding-left: clamp(2.4rem, 5vw, 4.5rem); }
+.ax-sj-q blockquote::before { content: "“"; position: absolute; left: 0; top: -.15em; font: 700 clamp(4rem, 8vw, 7rem)/1 var(--f-display); color: var(--cream); }
+.ax-sj-q blockquote p { margin: 0; font: 400 clamp(1.2rem, 1rem + .8vw, 1.7rem)/1.55 var(--f-display); color: var(--white); }
+.ax-sj-pages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ax-sj-page { position: relative; padding: clamp(1.6rem, 3vw, 2.4rem); background: var(--white); border-top: 3px solid var(--red); }
+.ax-sj-no { display: block; font: 700 2.4rem/1 var(--f-display); color: var(--red); margin-bottom: .8rem; }
+.ax-sj-page p { margin: 0; font: 400 1rem/1.75 var(--f-sans); color: var(--ink); text-align: justify; hyphens: auto; }
+@media (max-width: 899px) { .ax-sj-in, .ax-sj-pages { grid-template-columns: 1fr; } .ax-sj-stage { min-height: 300px; } }
+
+/* Documents: the annual reports as a ledger, one row per decade, each report a card */
+.ax-ledger { display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); }
+.ax-ledger-row { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; padding-top: clamp(1.2rem, 2.5vw, 1.8rem); border-top: 1px solid var(--rule); }
+.ax-ledger-d { margin: 0; font: 700 clamp(2.4rem, 1.6rem + 2.4vw, 3.6rem)/1 var(--f-display); color: var(--red); position: sticky; top: 100px; }
+.ax-ledger-d span + span { font-size: .55em; }
+.ax-reports { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.ax-rep { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 168px; height: 100%; padding: 1rem 1rem .9rem; background: var(--white); border-top: 4px solid var(--red); color: var(--ink); text-decoration: none; box-shadow: 0 1px 2px rgba(60, 30, 20, .06); transition: transform .3s var(--ease), box-shadow .3s; }
+.ax-rep::after { content: ""; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; background: linear-gradient(135deg, var(--cream) 50%, rgba(140, 40, 40, .18) 50%); }
+.ax-rep.is-alt { background: var(--cream-2, #f6f1e7); }
+.ax-rep:hover, .ax-rep:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(60, 30, 20, .14); }
+.ax-rep-k { font: 600 .68rem/1.2 var(--f-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.ax-rep-y { font: 700 clamp(1.7rem, 1.2rem + 1.2vw, 2.3rem)/1 var(--f-display); color: var(--ink); }
+.ax-rep-y em { font-style: normal; font-size: .55em; color: var(--mute); }
+.ax-rep-f { display: inline-flex; align-items: center; gap: .35rem; font: 600 .75rem/1 var(--f-sans); letter-spacing: .08em; color: var(--ink-2, #4a4040); }
+.ax-rep-f svg { width: 13px; height: 13px; }
+@media (max-width: 899px) { .ax-ledger-row { grid-template-columns: 1fr; } .ax-ledger-d { position: static; } }
+@media (max-width: 699px) { .ax-reports { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ax-reports > li:last-child:nth-child(odd) { grid-column: span 2; } .ax-rep { min-height: 130px; } }
+
+/* Snippets: each month opens with its photographs */
+.ax-snip-faces { list-style: none; margin: 1.1rem 0 .4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.ax-snip-faces.is-1 { grid-template-columns: minmax(0, 420px); }
+.ax-snip-faces a { display: block; background: var(--white); color: var(--ink); text-decoration: none; height: 100%; }
+.ax-snip-faces img { display: block; width: 100%; aspect-ratio: 650 / 350; object-fit: cover; }
+.ax-snip-faces span { display: block; padding: .5rem .65rem .6rem; font: 600 .82rem/1.35 var(--f-sans); }
+.ax-snip-faces a:hover span { color: var(--red); }
+
+/* In Memoriam: the tribute */
+.ax-mem { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3.5rem); align-items: start; }
+.ax-mem-ph { margin: 0; position: sticky; top: 100px; display: grid; gap: 10px; padding: 12px; background: var(--cream); border-top: 4px solid var(--red); }
+.ax-mem-ph img { display: block; width: 100%; height: auto; }
+.ax-mem-life { margin: .3rem 0 0; font: 700 1.15rem/1.3 var(--f-display); color: var(--red); }
+.ax-mem-role { margin: .3rem 0 1.2rem; font: 600 .82rem/1.4 var(--f-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2, #4a4040); }
+.ax-mem-q { margin: 1.4rem 0; padding: 1.2rem 1.4rem; background: var(--cream-2, #f6f1e7); border-left: 4px solid var(--red); }
+.ax-mem-q p { margin: 0; font: 400 1.12rem/1.6 var(--f-display); color: var(--ink); }
+.ax-mem-q footer { margin-top: .6rem; font: 600 .78rem/1.3 var(--f-sans); color: var(--red); }
+@media (max-width: 799px) { .ax-mem { grid-template-columns: 1fr; } .ax-mem-ph { position: static; max-width: 380px; } }
+@media (prefers-reduced-motion: reduce) { .ax-ribbon-in, .ax-gj-film-in { animation: none; } }
+.ax-ledger-d .num { font: inherit; }

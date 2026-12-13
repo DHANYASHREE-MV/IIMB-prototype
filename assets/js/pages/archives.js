@@ -37,7 +37,7 @@
 
   /* the sections, in the official order */
   const S = [
-    { id: "timeline", t: "Timeline", h: "50 Years of IIMB: Timeline", img: A.timeline.pages[0], pos: "top", n: plural(A.timeline.pages.length, "page", "pages") },
+    { id: "timeline", t: "Timeline", h: "50 Years of IIMB: Timeline", img: A.timeline.pages[0], pos: "top", n: "The Milestones, 1973 – 2026" },
     { id: "oral", t: "Oral Histories", h: "IIMB Oral History Narratives", img: A.oral.people[0].img, n: plural(A.oral.people.length, "interview", "interviews") },
     { id: "photographs", t: "Photographs", h: "Photographs", img: A.albums[0].cover, n: plural(A.albums.length, "album", "albums") },
     { id: "people", t: "People", h: "IIMB Directors", img: A.directors.list[0][2], n: plural(A.directors.list.length, "director", "directors") },
@@ -54,7 +54,31 @@
     { id: "song", t: "Golden Jubilee Song", img: thumb(A.song.v), n: "The IIMB Song" },
     { id: "interviews", t: "Golden Jubilee Interviews", img: A.interviews.people[0].img, n: plural(A.interviews.people.length, "interview", "interviews") },
   ];
-  const url = (s, extra = "") => (s ? `archives.html?s=${s}${extra}` : "archives.html");
+  // the Timeline now lives as the Milestones on About IIMB: the menu goes there, and the old address forwards there
+  const url = (s, extra = "") => (s === "timeline" && !extra ? "about.html#timeline" : s ? `archives.html?s=${s}${extra}` : "archives.html");
+  if (Q.get("s") === "timeline") { location.replace("about.html#timeline"); return; }
+
+  /* more photographs, beside the 11 official albums: every photograph already on this site that comes from
+     iimb.ac.in, grouped as albums (the timeline's own photographs, the Archives slideshow, and the official campus,
+     campus-life and programme photographs) */
+  const biggest = (p) => p.src[Object.keys(p.src).sort((a, b) => b - a)[0]];
+  const fromKeys = (keys) => keys.map((k) => J.photo(k)).filter(Boolean).map((p) => [biggest(p), p.caption || p.alt]);
+  const cut = (t) => (t.length > 140 ? t.slice(0, t.lastIndexOf(" ", 137)) + "…" : t);
+  const TLP = [];
+  (I.timelineOfficial || []).forEach((e) => {
+    const era = e.era.replace("-", "–");
+    e.items.forEach((it) => (it.ph || []).forEach((ph) => TLP.push([ph.src, `${era}: ${cut(it.t)}`])));
+    e.photos.forEach((ph) => TLP.push([ph.src, `From the IIMB timeline, ${era}`]));
+  });
+  const MORE = [
+    { id: "timeline-photos", t: "From the 50 Years timeline", items: TLP, u: "https://www.iimb.ac.in/archives/timeline.php" },
+    { id: "slideshow", t: "The IIMB Archives slideshow", items: A.slides, u: A.src },
+    { id: "early-years", t: "The early years", items: fromKeys(["archive-inauguration", "archive-groundbreaking", "archive-class", "archive-site", "archive-construction", "archive-plaque", "doshi"]), u: A.src },
+    { id: "campus-today", t: "The campus today", items: fromKeys(["aerial", "pergola", "stone-bougainvillea", "main-block", "main-gate", "lawn", "library-hall", "library-commons", "amphitheatre", "corridor", "columns", "pergola-light", "hr-ee-avenue", "hr-ee-corridor", "hr-about-avenue", "auditorium"]), u: "https://www.iimb.ac.in/" },
+    { id: "campus-life", t: "Campus life", items: fromKeys(["sport", "hockey", "music", "unmaad", "cafeteria", "art", "pgp-cohort", "ug", "hr-recruiters", "hr-exchange", "diversity", "sustainability"]), u: "https://www.iimb.ac.in/" },
+    { id: "programmes", t: "Programmes and cohorts", items: fromKeys(["hr-pgp-batch", "hr-pgp-group", "hr-pgpba-class", "hr-epgp-batch", "hr-epgp-group", "hr-epgp-paris", "hr-epgp-essec", "hr-pgpem-batch", "hr-pgpem-steps", "hr-pgppm-class", "hr-pgppm-batch", "hr-predoc-steps", "hr-predoc-walk", "phd", "exec-ed", "pgppm", "predoc", "women-leadership"]), u: "https://www.iimb.ac.in/" },
+  ].filter((a) => a.items.length).map((a) => ({ ...a, cover: a.items[0][0], more: 1 }));
+  const ALBUMS = A.albums.concat(MORE);
   const si = S.findIndex((x) => x.id === Q.get("s"));
   const here = si >= 0 ? S[si] : null;
 
@@ -95,10 +119,19 @@
   const pcard = (p, href) => `<li class="ax-pc" data-dec="${decade(p)}" data-name="${esc(p.name.toLowerCase())}"><a href="${href}"><span class="ax-pc-img"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async" width="650" height="350"><span class="ax-pc-badge num">${plural(p.sn.length, "snippet", "snippets")}</span></span><span class="ax-pc-n">${esc(p.name)}</span><span class="ax-pc-r">${esc(p.role)}</span></a></li>`;
   function oral() {
     const decs = [...new Set(A.oral.people.map(decade))].filter(Boolean).sort();
-    const [l1, l2, ...notes] = A.oral.intro;
-    return `${top([["Oral Histories"]], here.h, here.n)}
-      ${band("white", `<div class="ax-split"><div>${paras([l1, l2])}</div><aside class="ax-note">${notes.map((p) => `<p>${mail(p)}</p>`).join("")}</aside></div>`)}
-      ${band("cream", `<div class="ax-filter" data-filter><div class="ax-chips" role="group" aria-label="Joined IIMB in">${["All", ...decs].map((d, i) => `<button type="button" class="ax-chip${i ? "" : " on"}" data-dec="${d === "All" ? "" : d}" aria-pressed="${i ? "false" : "true"}">${d === "All" ? "All" : "Joined in the " + d}</button>`).join("")}</div>
+    /* the introduction beside a wall of the interviewees' portraits; the four notes as a row of cards (the list of
+       names on iimb.ac.in is the grid of interviews below, so it is not repeated) */
+    const [l1, l2, ...rest] = A.oral.intro;
+    const notes = rest.filter((p) => !/^(Prof\.|B\. K\.)/.test(p));
+    const NI = ["+", "●", "“", "♪"];
+    const NK = ["An ongoing project", "About the recordings", "Memory, not record", "Listening"];
+    const wall = A.oral.people.slice(0, 9);
+    return `${top([["Oral Histories"]], here.h, "Former faculty, directors and colleagues remember the Institute, in their own words")}
+      ${band("white", `<div class="ax-oh"><div class="ax-oh-t">${kick("The project")}<p class="ax-lead">${mail(l1)}</p><p class="ax-p">${mail(l2)}</p>
+          <p class="ax-acts"><a class="btn" href="#interviews"><span>Browse the interviews</span>${icon("arrow")}</a></p></div>
+        <ul class="ax-oh-wall" aria-label="Some of the interviewees">${wall.map((p, i) => `<li class="w${i}"><a href="${url("oral", "&p=" + p.id)}" title="${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></a></li>`).join("")}</ul></div>
+        <ul class="ax-oh-notes">${notes.map((p, i) => `<li><span class="ax-oh-i" aria-hidden="true">${NI[i] || "•"}</span><p class="ax-oh-k">${esc(NK[i] || "")}</p><p>${mail(p)}</p></li>`).join("")}</ul>`)}
+      ${band("cream", `<div class="ax-filter" id="interviews" data-filter><div class="ax-chips" role="group" aria-label="Joined IIMB in">${["All", ...decs].map((d, i) => `<button type="button" class="ax-chip${i ? "" : " on"}" data-dec="${d === "All" ? "" : d}" aria-pressed="${i ? "false" : "true"}">${d === "All" ? "All" : "Joined in the " + d}</button>`).join("")}</div>
         <label class="ax-search"><span class="jg-vh">Find a name</span><input type="search" placeholder="Find a name" data-q></label></div>
         <p class="ax-count num" data-res-count aria-live="polite">${plural(A.oral.people.length, "interview", "interviews")}</p>
         <ul class="ax-people" data-people>${A.oral.people.map((p) => pcard(p, url("oral", "&p=" + p.id))).join("")}</ul>`)}
@@ -120,16 +153,21 @@
   }
 
   /* ================= Photographs ================= */
+  /* albums as a bento: the first large; in the official set one more album spans two columns, so every row is full */
+  const albumGrid = (list, wide) => `<ul class="ax-albums${list.length % 2 ? "" : " is-odd"}">${list.map((a, i) => `<li class="ax-al${i === 0 ? " is-big" : ""}${i === wide ? " is-wide" : ""}"><a href="${url("photographs", "&a=" + a.id)}"><span class="ax-al-img"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"></span><span class="ax-al-b"><span class="ax-al-t">${esc(a.t)}</span></span></a></li>`).join("")}</ul>`;
   function photographs() {
-    return `${top([["Photographs"]], here.h, here.n)}
-      ${band("cream", `<ul class="ax-albums">${A.albums.map((a, i) => `<li class="ax-al${i === 0 ? " is-big" : ""}"><a href="${url("photographs", "&a=" + a.id)}"><span class="ax-al-img"><img src="${esc(a.cover)}" alt="" loading="lazy" decoding="async"></span><span class="ax-al-b"><span class="ax-al-t">${esc(a.t)}</span></span></a></li>`).join("")}</ul>`)}
+    const film = [].concat(...MORE.map((a) => a.items.slice(0, 3))).slice(0, 14);
+    return `${top([["Photographs"]], here.h, "The albums of the IIMB Archives, and more photographs of IIMB from iimb.ac.in")}
+      ${band("cream", `<div class="ax-sec-h">${kick("From the IIMB Archives")}<h2 class="ax-h2">The Archives albums</h2></div>${albumGrid(A.albums, 7)}`)}
+      <section class="ax-ribbon" aria-hidden="true" data-keep-bg><div class="ax-ribbon-in">${film.concat(film).map(([s]) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async">`).join("")}</div></section>
+      ${band("white", `<div class="ax-sec-h">${kick("More photographs")}<h2 class="ax-h2">IIMB through the years</h2></div>${albumGrid(MORE, -1)}`)}
       ${secPn()}`;
   }
   function album(a) {
-    const i = A.albums.indexOf(a), prev = A.albums[i - 1], next = A.albums[i + 1];
+    const i = ALBUMS.indexOf(a), prev = ALBUMS[i - 1], next = ALBUMS[i + 1];
     return `${top([["Photographs", url("photographs")], [a.t]], a.t, "")}
       ${band("cream", `<ul class="ax-masonry">${a.items.map(([s, c], k) => `<li><button type="button" class="ax-ph" data-lb="${k}" aria-label="Open photograph: ${esc(c)}"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy" decoding="async"></button><p class="ax-ph-c">${esc(c)}</p></li>`).join("")}</ul>
-        <p class="src">From ${ext(a.u, "Photographs, IIMB Archives", "ulink")}.</p>`)}
+        <p class="src">From ${ext(a.u, a.more ? (a.u === A.src ? "the IIMB Archives" : /timeline/.test(a.u) ? "50 Years of IIMB: Timeline, IIMB Archives" : "iimb.ac.in") : "Photographs, IIMB Archives", "ulink")}.</p>`)}
       ${pn(prev ? [prev.t, url("photographs", "&a=" + prev.id)] : ["All albums", url("photographs")], next ? [next.t, url("photographs", "&a=" + next.id)] : null)}`;
   }
 
@@ -150,7 +188,27 @@
   const gjDoors = (cur) => `<ul class="ax-doors${cur ? " is-mini" : ""}">${GJ.map((g, i) => `<li><a class="ax-door${cur === g.id ? " on" : ""}" href="${url("golden-jubilee", "&t=" + g.id)}"${cur === g.id ? ' aria-current="page"' : ""}><span class="ax-door-img${g.pos ? " pos-" + g.pos : ""}"><img src="${esc(g.img)}" alt="" loading="lazy" decoding="async"></span><span class="ax-door-b"><span class="ax-door-i num">${n2(i + 1)}</span><span class="ax-door-t">${esc(g.t.replace("Golden Jubilee ", ""))}</span><span class="ax-door-n">${esc(g.n)}</span></span></a></li>`).join("")}</ul>`;
   function golden(t) {
     const g = GJ.find((x) => x.id === t);
-    if (!g) return `${top([["Golden Jubilee"]], here.h, "Films, publications, the IIMB Song and interviews from the Golden Jubilee year, 2023")}${band("cream", gjDoors(""))}${secPn()}`;
+    if (!g) {
+      /* a grand opening: the 50 in red, the year's photographs as a ribbon, the four parts as large doors, the
+         books on a shelf and the song */
+      const T = (I.timelineOfficial || []).filter((e) => /^202[23]/.test(e.era));
+      const shots = [].concat(...T.map((e) => [].concat(...e.items.map((it) => (it.ph || []).map((p) => p.src)), e.photos.map((p) => p.src))), A.pubs.map((b) => b.img));
+      const gjItems = [].concat(...T.map((e) => e.items)).filter((it) => /Golden Jubilee|50th Foundation|Foundation Week/i.test(it.t)).slice(0, 4);
+      return `${top([["Golden Jubilee"]], here.h, "Films, publications, the IIMB Song and interviews from the Golden Jubilee year, 2023")}
+        <section class="ax-gj" data-keep-bg><div class="wrap ax-gj-in">
+          <p class="ax-gj-50" aria-hidden="true"><span>50</span></p>
+          <div class="ax-gj-t"><p class="ax-gj-k">Golden Jubilee · 1973 – 2023</p><h2 class="ax-gj-h">Fifty years of IIM Bangalore</h2>${paras(A.filmsIntro || [], "ax-gj-p")}
+            <p class="ax-acts"><a class="btn ax-gj-btn ax-gj-jump" href="#gj-parts"><span>Explore the Golden Jubilee</span>${icon("arrow")}</a></p></div></div>
+          <div class="ax-gj-film" aria-hidden="true"><div class="ax-gj-film-in">${shots.concat(shots).map((s) => `<img src="${esc(s)}" alt="" loading="lazy" decoding="async">`).join("")}</div></div></section>
+        ${band("cream", `<div class="ax-sec-h" id="gj-parts">${kick("The Golden Jubilee")}<h2 class="ax-h2">Films, books, a song and fifty years of memories</h2></div>${gjDoors("")}`)}
+        ${gjItems.length ? band("white", `<div class="ax-sec-h">${kick("From the IIMB timeline")}<h2 class="ax-h2">The Golden Jubilee year</h2></div>
+          <ol class="ax-gj-moments">${gjItems.map((it) => `<li><span class="ax-gj-d num">${esc(((it.d || "").match(/\b(19|20)\d{2}\b/) || ["2023"])[0])}</span><p>${esc(cut(it.t))}</p></li>`).join("")}</ol>`) : ""}
+        ${band("cream", `<div class="ax-gj-books"><div>${kick("Golden Jubilee Publications")}<h2 class="ax-h2">Three books for fifty years</h2>
+            <ul class="ax-gj-titles">${A.pubs.map((b, i) => `<li><a href="${url("golden-jubilee", "&t=publications")}#book-${i}"><span class="num">${n2(i + 1)}</span>${esc(b.t)}</a></li>`).join("")}</ul></div>
+          <div class="ax-gj-shelf">${A.pubs.map((b) => `<a href="${url("golden-jubilee", "&t=publications")}" class="ax-gj-book"><img src="${esc(b.cover)}" alt="Cover: ${esc(b.t)}" loading="lazy" decoding="async"></a>`).join("")}</div></div>`)}
+        ${band("white", `<div class="ax-song">${vid(A.song.v, "Golden Jubilee Song", "ar-yt-lg")}<div class="ax-song-b">${kick("The IIMB Song")}${paras(A.song.p)}<p class="ax-acts">${go(url("golden-jubilee", "&t=song"), "Song and credits")}</p></div></div>`)}
+        ${secPn()}`;
+    }
     const crumbs = [["Golden Jubilee", url("golden-jubilee")], [g.t]];
     const k = GJ.indexOf(g), prev = GJ[k - 1], next = GJ[k + 1];
     const nav = pn(prev ? [prev.t, url("golden-jubilee", "&t=" + prev.id)] : ["Golden Jubilee", url("golden-jubilee")], next ? [next.t, url("golden-jubilee", "&t=" + next.id)] : [S[si + 1].t, url(S[si + 1].id)]);
@@ -177,11 +235,18 @@
   }
 
   /* ================= Silver Jubilee ================= */
-  const silver = () => `${top([["Silver Jubilee"]], here.h, here.n)}
-    ${band("white", `<div class="ax-silver"><div class="ax-fan">${A.silver.imgs.map((s, i) => `<img class="ax-fan-${i}" src="${esc(s)}" alt="Silver Jubilee volume, cover" loading="lazy" decoding="async">`).join("")}</div>
-      <div>${paras(A.silver.p.slice(0, 2))}</div></div>`)}
-    ${band("cream", `<blockquote class="ax-quote"><span class="ax-quote-m" aria-hidden="true">“</span>${paras(A.silver.p.slice(2))}</blockquote>`)}
-    ${secPn()}`;
+  /* a grand volume: the 25 in silver-grey outline behind the fanned covers, the abstract's question as a red band, and
+     the two halves of the book's promise as facing pages */
+  const silver = () => { const [a0, , ab, p3, p4] = A.silver.p;
+    return `${top([["Silver Jubilee"]], here.h, here.n)}
+    <section class="ax-sj" data-keep-bg><div class="wrap ax-sj-in">
+      <div class="ax-sj-stage"><p class="ax-sj-25" aria-hidden="true">25</p><div class="ax-fan">${A.silver.imgs.map((s, i) => `<img class="ax-fan-${i}" src="${esc(s)}" alt="Silver Jubilee volume, cover" loading="lazy" decoding="async">`).join("")}</div></div>
+      <div class="ax-sj-t"><p class="ax-gj-k">Silver Jubilee · Published 1999</p><h2 class="ax-sj-h">Management Perspectives</h2><p class="ax-sj-s">Essays on Managerial Priorities and Management Education</p>
+        <dl class="ax-sj-facts"><div><dt>Edited by</dt><dd>Professor N. Balasubramanian</dd></div><div><dt>Published</dt><dd class="num">1999</dd></div><div><dt>Marks</dt><dd>25 years of IIMB</dd></div></dl>
+        <p class="ax-p">${esc(a0)}</p></div></div></section>
+    <section class="ax-sj-q" data-keep-bg><div class="wrap"><p class="ax-gj-k">The abstract of the book</p><blockquote><p>${esc(ab)}</p></blockquote></div></section>
+    ${band("cream", `<div class="ax-sj-pages">${[p3, p4].filter(Boolean).map((p, i) => `<article class="ax-sj-page"><span class="ax-sj-no num">${n2(i + 1)}</span><p>${esc(p)}</p></article>`).join("")}</div>`)}
+    ${secPn()}`; };
 
   /* ================= Documents ================= */
   function documents() {
@@ -190,7 +255,7 @@
     const order = Object.keys(shelves).sort();
     return `${top([["Documents"]], here.h, here.n, `<p class="ax-jump"><a href="#annual-reports">Annual Reports 1973 – 2010</a><a href="#other-documents">Other Documents</a></p>`)}
       ${band("cream", `<div class="ax-sec-h" id="annual-reports">${kick("Documents")}<h2 class="ax-h2">Annual Reports 1973 – 2010</h2></div>
-        <div class="ax-shelves">${order.map((d) => `<div class="ax-shelf-row"><p class="ax-shelf-d">The ${d}</p><ul class="ax-spines">${shelves[d].slice().reverse().map(([y, u]) => `<li>${ext(u, `<span class="ax-spine-y num">${esc(y)}</span><span class="ax-spine-k">Annual Report</span>`, "ax-spine")}</li>`).join("")}</ul></div>`).join("")}</div>`)}
+        <div class="ax-ledger">${order.map((d, k) => `<section class="ax-ledger-row"><h3 class="ax-ledger-d"><span class="num">${esc(d.slice(0, 4))}</span><span>s</span></h3><ul class="ax-reports">${shelves[d].slice().reverse().map(([y, u]) => { const [a, b] = y.split("-"); return `<li>${ext(u, `<span class="ax-rep-k">Annual Report</span><span class="ax-rep-y num">${esc(a)}<em>–${esc(b || "")}</em></span><span class="ax-rep-f">PDF ${icon("arrow-up")}</span>`, "ax-rep" + (k % 2 ? " is-alt" : ""))}</li>`; }).join("")}</ul></section>`).join("")}</div>`)}
       ${band("white", `<div class="ax-sec-h" id="other-documents">${kick("Documents")}<h2 class="ax-h2">Other Documents</h2></div>
         <ol class="ax-docs">${A.docs.map(([t, u], i) => `<li>${ext(u, `<span class="ax-doc-i num">${n2(i + 1)}</span><span class="ax-doc-t">${esc(t)}</span><span class="ax-doc-go">Open ${icon("arrow-up")}</span>`, "ax-doc")}</li>`).join("")}</ol>`)}
       ${secPn()}`;
@@ -200,17 +265,56 @@
   function snippets() {
     const slug = (m) => "m-" + m.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const link = (t, links) => { let h = esc(t); const inT = links.filter(([lt]) => lt && t.includes(lt)); inT.forEach(([lt, u]) => { h = h.replace(esc(lt), ext(u, esc(lt), "ulink")); }); if (!inT.length) links.forEach(([lt, u]) => { h += " " + ext(u, esc(lt || "Open"), "ulink"); }); return h; };
+    /* each month's photographs: the people it speaks of (their portraits from the oral histories, the Golden Jubilee
+       interviews and the directors), and an Archives photograph where it names the inauguration, the Archives launch,
+       the People page or the campus book */
+    const norm = (s) => s.toLowerCase().replace(/^(prof\.|professor|dr\.)\s*/, "").replace(/[^a-z]/g, "");
+    const pool = [].concat(
+      A.oral.people.map((p) => ({ n: p.name, img: p.img, h: url("oral", "&p=" + p.id) })),
+      A.interviews.people.map((p) => ({ n: p.name, img: p.img, h: url("golden-jubilee", "&t=interviews&p=" + p.id) })),
+      A.directors.list.map(([n, , img]) => ({ n, img, h: url("people") })));
+    // full names only (a surname alone would match an interviewer such as "Professor K. Kumar"); one alias where the
+    // snippets drop a middle initial
+    const ALIAS = { vinodktewari: ["vinodtewari"] };
+    const facesOf = (m) => {
+      const raw = m.m + " " + m.b.map((b) => b[0]).join(" "), flat = norm(raw), seen = new Set(), out = [];
+      pool.forEach((p) => { const k = norm(p.n); const hit = [k].concat(ALIAS[k] || []).some((x) => flat.includes(x));
+        if (hit && !seen.has(k)) { seen.add(k); out.push(p); } });
+      const ex = [];
+      if (/Indira Gandhi/.test(raw)) ex.push({ n: "Inauguration of IIMB, 28 October 1973", img: A.albums[0].cover, h: url("photographs", "&a=" + A.albums[0].id) });
+      if (/Launch of IIMB Archives/.test(raw)) ex.push({ n: "The IIMB Archives", img: A.slides[0][0], h: url() });
+      if (/‘People’/.test(raw)) A.directors.list.slice(0, 3).forEach(([n, , img]) => ex.push({ n, img, h: url("people") }));
+      return ex.concat(out).slice(0, 6);
+    };
+    const faces = (m) => { const f = facesOf(m); return f.length ? `<ul class="ax-snip-faces${f.length === 1 ? " is-1" : ""}">${f.map((p) => `<li><a href="${p.h}"><img src="${esc(p.img)}" alt="" loading="lazy" decoding="async"><span>${esc(p.n)}</span></a></li>`).join("")}</ul>` : ""; };
     return `${top([["Snippets"]], here.h, A.snipIntro)}
       ${band("white", `<div class="ax-snips"><nav class="ax-rail" aria-label="Months"><ol>${A.snippets.map((m) => `<li><a href="#${slug(m.m)}" data-rail="${slug(m.m)}">${esc(m.m)}</a></li>`).join("")}</ol></nav>
-        <div class="ax-snip-list">${A.snippets.map((m) => `<article class="ax-snip" id="${slug(m.m)}"><h2 class="ax-snip-m">${esc(m.m)}</h2>${m.b.map(([t, links, img, v]) => img ? `<figure class="ax-snip-f"><img src="${esc(img)}" alt="" loading="lazy" decoding="async"></figure>` : v ? vid(v, m.m) : /^\d+\.\s/.test(t) && t.length < 90 ? `<h3 class="ax-snip-h">${esc(t)}</h3>` : `<p>${link(t, links)}</p>`).join("")}</article>`).join("")}</div></div>`)}
+        <div class="ax-snip-list">${A.snippets.map((m) => `<article class="ax-snip" id="${slug(m.m)}"><h2 class="ax-snip-m">${esc(m.m)}</h2>${m.b.some((b) => b[2]) ? "" : faces(m)}${m.b.map(([t, links, img, v]) => img ? `<figure class="ax-snip-f"><img src="${esc(img)}" alt="" loading="lazy" decoding="async"></figure>` : v ? vid(v, m.m) : /^\d+\.\s/.test(t) && t.length < 90 ? `<h3 class="ax-snip-h">${esc(t)}</h3>` : `<p>${link(t, links)}</p>`).join("")}</article>`).join("")}</div></div>`)}
       ${secPn()}`;
   }
 
   /* ================= In Memoriam ================= */
-  const memoriam = () => `${top([["In Memoriam"]], here.h, here.n)}
-    ${band("cream", `<div class="ax-frames">${A.memoriam.imgs.map((s, i) => `<figure class="ax-frame ax-frame-${i}"><img src="${esc(s)}" alt="IIMB Memoriam, page ${i + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+  /* the Archives' own tribute (Snippets, March 2026) to Professor J. Philip, Director 1985–1991: his photograph, the
+     dates, the record of his years and the words of his colleagues; then the memorial book */
+  const memoriam = () => {
+    const M = A.snippets.find((m) => /In Memoriam/.test(m.m)), B = M ? M.b.map((b) => b[0]) : [];
+    const find = (re) => B.find((t) => re.test(t)) || "";
+    const photo = M && (M.b.find((b) => b[2]) || [])[2];
+    const dir = A.directors.list.find(([n]) => /Philip/.test(n));
+    const gj = A.interviews.people.find((p) => /Philip/.test(p.name));
+    const life = find(/^\(\d/), role = find(/^Director, IIM Bangalore/);
+    const record = [find(/^Professor Philip was Director of IIM Bangalore/), find(/^Educated at XLRI/), find(/^He was the recipient/)].filter(Boolean);
+    const q = find(/^“NSR/);
+    const tribute = M ? band("white", `<div class="ax-mem"><figure class="ax-mem-ph">${photo ? `<img src="${esc(photo)}" alt="Professor J. Philip" loading="lazy" decoding="async">` : ""}${dir ? `<img class="ax-mem-dir" src="${esc(dir[2])}" alt="" loading="lazy" decoding="async">` : ""}</figure>
+        <div class="ax-mem-t">${kick("In memoriam")}<h2 class="ax-h2">Professor J. Philip</h2><p class="ax-mem-life num">${esc(life.replace(/[()]/g, "").replace(/\s*--\s*/, " – "))}</p><p class="ax-mem-role">${esc(role)}</p>
+          ${record.map((t) => `<p class="ax-p">${esc(t)}</p>`).join("")}
+          ${q ? `<blockquote class="ax-mem-q"><p>${esc(q)}</p><footer>Professor V. Nagadevara, IIMB Oral History Narratives</footer></blockquote>` : ""}
+          <p class="ax-acts">${go(url("snippets") + "#m-in-memoriam-professor-j-philip-march-2026", "Read the full tribute")}${gj ? " " + go(url("golden-jubilee", "&t=interviews&p=" + gj.id), "His Golden Jubilee interview", "btn ghost") : ""}</p></div></div>`) : "";
+    return `${top([["In Memoriam"]], here.h, "The IIMB Memoriam book, and the Archives' tribute to Professor J. Philip")}
+    ${tribute}
+    ${band("cream", `<div class="ax-sec-h">${kick("IIMB Memoriam")}<h2 class="ax-h2">The memorial book</h2></div><div class="ax-frames">${A.memoriam.imgs.map((s, i) => `<figure class="ax-frame ax-frame-${i}"><img src="${esc(s)}" alt="IIMB Memoriam, page ${i + 1}" loading="lazy" decoding="async"></figure>`).join("")}</div>
       <p class="ax-acts ax-center">${btn(A.memoriam.u, "View Flippable Version")}</p>`)}
-    ${secPn()}`;
+    ${secPn()}`; };
 
   /* ================= Contact Us ================= */
   function contact() {
@@ -231,7 +335,7 @@
     if (!here) html = home();
     else if (here.id === "timeline") html = timeline();
     else if (here.id === "oral") { const p = A.oral.people.find((x) => x.id === Q.get("p")); html = p ? person(p, A.oral.people, [["Oral Histories", url("oral")], [p.name]], (x) => url("oral", "&p=" + x.id), "IIMB Oral History Narratives") : oral(); title = p ? p.name : ""; }
-    else if (here.id === "photographs") { const a = A.albums.find((x) => x.id === Q.get("a")); html = a ? album(a) : photographs(); title = a ? a.t : ""; }
+    else if (here.id === "photographs") { const a = ALBUMS.find((x) => x.id === Q.get("a")); html = a ? album(a) : photographs(); title = a ? a.t : ""; }
     else if (here.id === "people") html = people();
     else if (here.id === "golden-jubilee") {
       const t = Q.get("t"), p = t === "interviews" && A.interviews.people.find((x) => x.id === Q.get("p"));
@@ -265,7 +369,7 @@
     dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
     dlg.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { li = (li + 1) % set.length; show1(); } if (e.key === "ArrowLeft") { li = (li - 1 + set.length) % set.length; show1(); } });
     dlg.addEventListener("close", () => { J.lenis && J.lenis.start(); });
-    const al = A.albums.find((x) => x.id === Q.get("a"));
+    const al = ALBUMS.find((x) => x.id === Q.get("a"));
     if (al) $$("[data-lb]").forEach((b) => b.addEventListener("click", () => lb(al.items, +b.dataset.lb)));
 
     /* Home slideshow with its filmstrip */
@@ -327,7 +431,7 @@
       $$(".ax-snip").forEach((s) => io.observe(s));
       rail.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo("#" + a.dataset.rail); }));
     }
-    $$(".ax-jump a, .ax-shelf a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo(a.getAttribute("href")); }));
+    $$('.ax-jump a, .ax-shelf a, .ax-oh a[href^="#"], a.ax-gj-jump').forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); J.scrollTo(a.getAttribute("href")); }));
 
     /* the one-row menu scrolls sideways on narrow screens: start it at the page you are on */
     const mn = $(".ax-menu"), cur = mn && $('[aria-current="page"]', mn);
