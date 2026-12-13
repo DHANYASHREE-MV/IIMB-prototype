@@ -7718,7 +7718,7 @@ button.tl-img img { object-fit: contain; }
 .ax-intro.ax-intro2 { max-width: none; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .ax-intro2 .ax-lead { max-width: none; margin: .4rem 0 0; }
 .ax-intro2 .ax-intro-cols { columns: auto; padding-top: 2.2rem; border-top: 2px solid var(--red); margin-top: 1.9rem; }
-.ax-intro2 .ax-intro-cols .ax-p, .ax-intro-cols p { text-align: left; hyphens: manual; margin: 0 0 1.1rem; }
+.ax-intro2 .ax-intro-cols .ax-p, .ax-intro-cols p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; margin: 0 0 1.1rem; }
 .ax-intro2 .ax-intro-cols .ax-p:last-child { margin-bottom: 0; }
 @media (max-width: 899px) { .ax-intro.ax-intro2 { grid-template-columns: 1fr; gap: 1.2rem; } .ax-intro2 .ax-intro-cols { margin-top: 0; } }
 
@@ -7738,5 +7738,18 @@ button.tl-img img { object-fit: contain; }
 .bd-inv-a:hover, .bd-inv-a:focus-visible { transform: translateY(-6px); box-shadow: 0 26px 40px -26px rgba(158, 42, 34, .6); }
 .bd-inv-a:hover .bd-inv-go svg { transform: translateX(4px); }
 .bd-inv-a:hover .bd-c-n { text-decoration: none; color: var(--red); }
-.pp30-body p, .pp30-body li { text-align: left !important; hyphens: manual; }
 @media (min-width: 900px) { .ax-intro2 .ax-intro-l { position: sticky; top: 110px; } }
+
+/* 13 Dec (7): the whole About section (About IIMB, IIMB Archives and every About sub-page) — text under headings
+   justified edge to edge with hyphenation, as on the programme pages; headings, labels, captions and buttons unchanged */
+:is(body[data-page="about"], body[data-page="archives"], body.sec-about) main :is(p, li, dd, blockquote) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:is(body[data-page="about"], body[data-page="archives"], body.sec-about) main :is(.src, figcaption, figcaption *, .eyebrow, .meta, .kicker, button, button *, nav *, .num, h1, h2, h3, h4, h5, [class$="-k"], [class*="-k "], .ax-k, .ax-gj-k, .ax-crumbs, .ax-acts, .pp30-k, .pp30-r, .pp30-o, .pp30-links, .ax-jump, .ax-jump *, .ax-era-y, .ax-units-l li, .ax-ring-l li, .ax-gantt li, .ax-cov-facts b, .ax-tile *, .ax-rep *, .ax-file *, .ax-doc *, .ax-docs *) { text-align: left; hyphens: manual; }
+/* the site-wide check (core.js fitAlign) left-aligns paragraphs whose justified lines would open wide gaps; in the
+   About section justification is kept, with hyphenation closing the gaps (as on the home page) */
+:is(body[data-page="about"], body[data-page="archives"], body[data-page="campus"], body.sec-about) main :is(p, li, dd, blockquote).ta-start:not(:is(.src, .eyebrow, .meta, .kicker, .num, [class$="-k"], .ax-k, .ax-gj-k, .ax-crumbs, .ax-acts, .pp30-k, .pp30-r, .pp30-o, .pp30-links, .ax-jump, .ax-era-y, .ax-units-l li, .ax-ring-l li, .ax-gantt li)) { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
+body[data-page="campus"] main :is(p, li, dd, blockquote) { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+body[data-page="campus"] main :is(.src, figcaption, figcaption *, .eyebrow, .meta, .kicker, button, button *, nav *, .num, [class$="-k"]) { text-align: left; hyphens: manual; }
+body.sec-about .pg30 .pp30-body.bio > ul > li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+body.sec-about .pg30 .odi-lead { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; }
+:is(body[data-page="about"], body[data-page="archives"], body[data-page="campus"], body.sec-about) main :is(p, li, dd, blockquote) { text-wrap: pretty; }
+@media (max-width: 599px) { body[data-page="archives"] main :is(.ax-lead, .ax-gj-p) { font-size: 1.08rem; line-height: 1.6; } body[data-page="about"] main :is(.lede, .ab-ov-lead) { font-size: 1.05rem; } }
