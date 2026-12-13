@@ -101,7 +101,7 @@
     const SIZE = { timeline: "tall", oral: "wide", photographs: "big", "golden-jubilee": "wide" };
     const tiles = S.map((x, i) => `<li class="ax-tile ax-tile-${SIZE[x.id] || "std"}${x.img ? "" : " no-img"}"><a href="${url(x.id)}">${x.img ? `<span class="ax-tile-img${x.pos ? " pos-" + x.pos : ""}"><img src="${esc(x.img)}" alt="" loading="lazy" decoding="async"></span>` : ""}<span class="ax-tile-b"><span class="ax-tile-n num">${n2(i + 1)}</span><span class="ax-tile-t">${esc(x.t)}</span><span class="ax-tile-s">${esc(x.n)}</span></span>${icon("arrow")}</a></li>`).join("");
     return `<header class="ax-home-top" data-keep-bg>${slides}<div class="wrap ax-home-in"><div><p class="ax-crumbs">Indian Institute of Management Bangalore</p><h1 class="ax-title ax-title-xl">IIMB Archives</h1></div>${menu}</div></header>
-      ${band("cream", `<div class="ax-intro">${kick("Home · Introduction to IIMB Archives")}<p class="ax-lead">${esc(lead)}</p><div class="ax-intro-cols">${paras(rest)}</div></div>`, 'id="intro"')}
+      ${band("cream", `<div class="ax-intro ax-intro2"><div class="ax-intro-l">${kick("Home · Introduction to IIMB Archives")}<p class="ax-lead">${esc(lead)}</p></div><div class="ax-intro-cols">${paras(rest)}</div></div>`, 'id="intro"')}
       ${band("white", `<div class="ax-sec-h">${kick("The Archives")}<h2 class="ax-h2">Explore the Archives</h2></div><ul class="ax-bento">${tiles}</ul>`, 'id="explore"')}`;
   }
 

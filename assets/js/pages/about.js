@@ -319,7 +319,7 @@
         <div class="bd-c-t"><span class="bd-c-n">${id ? `<a href="${u.person(id)}">${esc(n)}</a>` : esc(n)}</span><span class="bd-c-r">${esc(r)}</span></div>
         ${n.includes("Shetty") ? `<span class="bd-tag">Chairperson</span>` : !ext ? `<span class="bd-tag">IIMB</span>` : ""}
       </li>`; }).join("");
-    $("[data-invitees]").innerHTML = L.deans.map((d) => `<li><a class="bd-inv-a" href="${u.person(d.facultyId)}"><span class="bd-face">${J.face(d.facultyId)}</span><span class="bd-c-t"><span class="bd-c-n">${esc(d.name)}</span><span class="bd-c-r">${esc(d.role)}, IIMB</span></span></a></li>`).join("");
+    $("[data-invitees]").innerHTML = L.deans.map((d) => { return `<li><a class="bd-inv-a" href="${u.person(d.facultyId)}"><span class="bd-face">${J.face(d.facultyId)}</span><span class="bd-inv-k">Special Invitee</span><span class="bd-c-t"><span class="bd-c-n">${esc(d.name)}</span><span class="bd-c-r">${esc(d.role)}, IIMB</span></span><span class="bd-inv-go">View profile ${icon("arrow")}</span></a></li>`; }).join("");
     $("[data-iac]").innerHTML = IAC.map(([n, t, org]) => `<li class="iac-card"><span class="iac-ph"><img src="assets/img/about/iac/${J.slug(n)}.jpg" width="500" height="500" alt="Professor ${esc(n)}" loading="lazy" decoding="async"></span><p class="iac-org">${esc(org)}</p><h3 class="iac-n">Professor ${esc(n)}</h3><p class="iac-t">${esc(t)}</p></li>`).join("");
 
     $("[data-accred]").textContent = A.accreditation;

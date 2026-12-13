@@ -2202,3 +2202,30 @@
 .ax-file-a:hover .ax-file-t { color: var(--red); }
 @media (max-width: 899px) { .ax-files { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 559px) { .ax-files { grid-template-columns: 1fr; } .ax-file-p { min-height: 0; } }
+
+/* 13 Dec (6): Archives home intro in two aligned columns; Board special invitees as tall portrait cards */
+.ax-intro.ax-intro2 { max-width: none; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.ax-intro2 .ax-lead { max-width: none; margin: .4rem 0 0; }
+.ax-intro2 .ax-intro-cols { columns: auto; padding-top: 2.2rem; border-top: 2px solid var(--red); margin-top: 1.9rem; }
+.ax-intro2 .ax-intro-cols .ax-p, .ax-intro-cols p { text-align: left; hyphens: manual; margin: 0 0 1.1rem; }
+.ax-intro2 .ax-intro-cols .ax-p:last-child { margin-bottom: 0; }
+@media (max-width: 899px) { .ax-intro.ax-intro2 { grid-template-columns: 1fr; gap: 1.2rem; } .ax-intro2 .ax-intro-cols { margin-top: 0; } }
+
+.bd-inv { gap: clamp(12px, 1.6vw, 20px); }
+.bd-inv li { display: flex; }
+.bd-inv-a { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .9rem; padding: 2rem 1.4rem 1.5rem; background: var(--white); border-top: 4px solid var(--red); box-shadow: 0 18px 34px -26px rgba(158, 42, 34, .45); transition: transform .35s var(--ease), box-shadow .35s; }
+.bg-cream .bd-inv-a { background: var(--white); }
+.bd-inv-a::before { content: ""; position: absolute; inset: 0 0 auto; height: 86px; background: var(--cream); z-index: 0; }
+.bd-inv-a > * { position: relative; z-index: 1; }
+.bd-inv-a .bd-face { width: 128px; height: 128px; box-shadow: 0 0 0 5px var(--white), 0 0 0 7px var(--red); }
+.bd-inv-k { font: 600 .68rem/1 var(--f-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--red); margin-top: .5rem; }
+.bd-inv-a .bd-c-t { justify-items: center; gap: .45rem; }
+.bd-inv-a .bd-c-n { font: 600 clamp(1.1rem, 1rem + .35vw, 1.3rem)/1.25 var(--f-display); }
+.bd-inv-a .bd-c-r { font-size: .92rem; line-height: 1.45; color: var(--ink-2, #4a4040); }
+.bd-inv-go { margin-top: auto; padding-top: 1rem; width: 100%; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; gap: .4rem; font: 600 .76rem/1 var(--f-sans); letter-spacing: .1em; text-transform: uppercase; color: var(--red); }
+.bd-inv-go svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.bd-inv-a:hover, .bd-inv-a:focus-visible { transform: translateY(-6px); box-shadow: 0 26px 40px -26px rgba(158, 42, 34, .6); }
+.bd-inv-a:hover .bd-inv-go svg { transform: translateX(4px); }
+.bd-inv-a:hover .bd-c-n { text-decoration: none; color: var(--red); }
+.pp30-body p, .pp30-body li { text-align: left !important; hyphens: manual; }
+@media (min-width: 900px) { .ax-intro2 .ax-intro-l { position: sticky; top: 110px; } }

@@ -41,14 +41,14 @@
   /* 2 Dec 2026: every page under About gets its own official photograph in the opening (HERO) and a band of three
      official photographs (BAND). Keys are IIMB.photos entries credited to iimb.ac.in or the IIMB Archives. */
   const HERO = {
-    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "gal-lawn", "director-in-charge": "gal-block", "library": "library-hall", "photo-gallery": "aerial", "giving": "https://www.iimb.ac.in/giving/images/DJI_0043.jpg",
+    "iimb-archives": "archive-plaque", "iimb-policies": "gal-block", "chairperson-s-message": "aerial", "director-in-charge": "pergola", "library": "library-hall", "photo-gallery": "aerial", "giving": "https://www.iimb.ac.in/giving/images/DJI_0043.jpg",
     "student-welfare-office": "gal-lawn", "office-of-diversity-and-inclusion": "diversity", "internationalization": "gal-courtyard",
     "global-network-for-advanced-management-gnam": "hr-epgp-paris", "diversity-inclusion-grievance-redressal-committee": "gal-walk",
   };
   const G_POLICY = ["gal-block", "main-block", "gal-courtyard"], G_LIFE = ["ug-steps", "gal-walk", "gal-lawn"], G_WORLD = ["hr-exchange", "hr-epgp-paris", "hr-epgp-essec"], G_PAST = ["archive-inauguration", "archive-construction", "archive-class"];
   const BAND = {
-    "chairperson-s-message": ["aerial-top", "main-block", "gal-courtyard"], "iimb-regulations": G_POLICY, "iimb-policies": ["main-block", "gal-courtyard", "stone-bougainvillea"],
-    "iimb-brochure": ["aerial-top", "lib-floor", "ug-steps"], "iimb-archives": [], "library": [], "director-in-charge": ["lib-floor", "gal-walk", "ug-steps"],
+    "chairperson-s-message": [], "iimb-regulations": G_POLICY, "iimb-policies": ["main-block", "gal-courtyard", "stone-bougainvillea"],
+    "iimb-brochure": ["aerial-top", "lib-floor", "ug-steps"], "iimb-archives": [], "library": [], "director-in-charge": [],
     "photo-gallery": [], "student-welfare-office": ["gal-green", "gal-tree", "aerial-top"], "anti-ragging-policy": ["ug-walk", "gal-walk", "gal-lawn"],
     "office-of-diversity-and-inclusion": ["ug-steps", "gal-walk", "gal-lawn"], "policy-for-sexual-harassment-free-campus": G_POLICY,
     "the-green-playbook": ["sustainability", "gal-green", "gal-tree"], "internationalization": ["aerial-top", "ug-walk", "gal-lawn"], "internationalization-brochure": G_WORLD,
