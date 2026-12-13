@@ -693,7 +693,8 @@
     document.title = `${P.t} — IIM Bangalore`;
     $$(".site-header .nav a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
     const top = RX ? $('.site-header .nav a[href="research.html"]') : id === "giving" ? $('.site-header .nav a[href="page.html?id=giving"]') : $(`.site-header .nav [data-dd="${P.sec}"] > a`); if (top) top.setAttribute("aria-current", "page");
-    ["about", "programmes", "admissions"].forEach((s) => document.body.classList.toggle("sec-" + s, !RX && P.sec === s));  // justified text (CSS 13 Dec (7))
+    ["about", "programmes", "admissions"].forEach((s) => document.body.classList.toggle("sec-" + s, !RX && P.sec === s));
+    document.body.classList.toggle("sec-research", !!RX || P.sec === "research");  // justified text (CSS 13 Dec (7))
     const desc = $('meta[name="description"]'); if (desc) desc.setAttribute("content", (P.lede || (IX[id] || {}).d || P.t).slice(0, 160));
     $("[data-pg-crumbs]").innerHTML = crumbs();
     $("[data-pg-title]").textContent = P.t;
