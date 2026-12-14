@@ -208,5 +208,20 @@
 
   const R = { home, eep, people, media, contact };
   window.CX_DESIGN = window.CX_DESIGN || {};
-  window.CX_DESIGN["israel-centre"] = { render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
+  /* the hero picture for each section: the section's own official photos; a drawing where the page has none */
+  const HERO_ART = { eep: "case", media: "quote", contact: "pin" };
+  const hTile = (u, cls = "") => `<span class="cx-slide cpq-t${cls}"><img src="${J.esc(u)}" alt=""></span>`;
+  const hImgs = (p) => { const t = document.createElement("template"); t.innerHTML = p.h; return [...new Set([...t.content.querySelectorAll("img")].map((i) => i.getAttribute("src") || "").filter((u) => u && !/\.svg(\?|$)/i.test(u)))]; };
+  function hero(p, ctx) {
+    X = ctx;
+    const s = p.slug;
+    if (s === "home") {
+      const L = hImgs(p), wide = L.filter((u) => /Daniel%20Carmon|Daniel Carmon/i.test(u)), ph = L.filter((u) => /\/israel1?\.png/i.test(u));
+      if (wide.length) return hTile(wide[0], " cpq-wide") + ph.slice(0, 2).map((u) => hTile(u, " cpq-half")).join("");
+    }
+    if (s === "people") { const L = hImgs(p).slice(0, 6); if (L.length) return L.map((u) => hTile(u, " cpq-face")).join(""); }
+    const k = HERO_ART[s] || "people";
+    return `<span class="cx-slide cpq-t cpq-art" aria-hidden="true"><i class="cpq-ring"></i><i class="cpq-ring cpq-ring2"></i>${art(k, "cpq-art-ic")}</span>`;
+  }
+  window.CX_DESIGN["israel-centre"] = { hero, render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
 })();
