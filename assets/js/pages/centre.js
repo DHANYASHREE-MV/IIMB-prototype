@@ -129,7 +129,7 @@
       if (J.reveals) J.reveals(box);
       const g = J.gsap;
       if (g && !J.rm) {
-        if (designed) J.batchIn("[data-cx-page] .cpp-s .wrap > *, [data-cx-page] .cpp-card, [data-cx-page] .cpp-tl > li, [data-cx-page] .cpp-ev > li, [data-cx-page] .cpp-film, [data-cx-page] .isr-adv, [data-cx-page] .isr-num > li, [data-cx-page] .isr-obj-g > li, [data-cx-page] .isr-press");
+        if (designed) J.batchIn("[data-cx-page] .cpp-s .wrap > *, [data-cx-page] .cpp-card, [data-cx-page] .cpp-tl > li, [data-cx-page] .cpp-ev > li, [data-cx-page] .cpp-film, [data-cx-page] .isr-adv, [data-cx-page] .isr-num > li, [data-cx-page] .isr-obj-g > li, [data-cx-page] .isr-press, [data-cx-page] .ctl-area, [data-cx-page] .ctl-nc, [data-cx-page] .ctl-ev");
         else g.fromTo($$(".cx-prose > *", box).slice(0, 14), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: J.ease, clearProps: "transform" });
         if (!designed) J.batchIn(".cx-prose > *:nth-child(n+15)");
         g.fromTo($$(".cx-gal .cx-ph, .cx-figs .cx-ph", box), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.1, ease: "expo.inOut", stagger: 0.05, scrollTrigger: { trigger: box.querySelector(".cx-gal, .cx-figs") || box, start: "top 85%", once: true } });
