@@ -2245,3 +2245,17 @@ body.sec-about .pg30 .odi-lead { text-align: justify !important; hyphens: auto; 
 @media (max-width: 599px) { :is(body.sec-about, body.sec-programmes, body.sec-admissions, body.sec-research, body.sec-faculty) .pg30 :is(p, li):not(:is(.src, .pg-src, .pg-adm-src, .pg-contact p, .eyebrow, .meta, .kicker, .num, [class$="-k"], .pp30-k, .pp30-r, .pp30-o, .pp30-links, nav *, button *)) { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; } }
 @media (max-width: 640px) { body[data-page="research-list"] .rl-head .rl-intro p, body[data-page="research-list"] .rl-intro p, body[data-page="research"] :is(.rh-about-tx p, .rh-pt-lede, .rh-ar-lede), :is(body[data-page="research"], body[data-page="research-list"]) .rx-abs-in p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
 @media (max-width: 599px) { body[data-page="person"] .pp-lede p, body[data-page="person"] .pp-wide .pp-lede p, body[data-page="faculty"] .fc-ov-text p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; } }
+/* 14 Dec (3): Centres of Excellence dropdown laid out like the iimb.ac.in one: red panel, three columns
+   (With Fulltime Faculty · Centres of Excellence · IIMB Initiatives), bold white headings, chevron links, no intro column */
+.nav #dd-centres { background: var(--red); border-top: 0; }
+.nav #dd-centres .dd-in { grid-template-columns: 1fr; padding-block: clamp(1.6rem, 2.6vw, 2.4rem) clamp(1.8rem, 3vw, 2.8rem); }
+.nav #dd-centres .dd-intro { display: none; }
+.nav #dd-centres .dd-cols { grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem clamp(2rem, 4vw, 4.5rem); grid-auto-rows: auto; }
+.nav #dd-centres .dd-col { display: block; grid-row: auto; }
+.nav #dd-centres .dd-h { margin: 0 0 .9rem; padding: 0; border: 0; font: 700 clamp(1.1rem, .9rem + .6vw, 1.45rem)/1.2 var(--f-sans); letter-spacing: 0; text-transform: uppercase; color: var(--white); text-wrap: pretty; }
+.nav #dd-centres ul { gap: .15rem; }
+.nav #dd-centres a { position: relative; display: block; padding: .42rem 0 .42rem 1.6rem; font: 700 clamp(.98rem, .9rem + .3vw, 1.15rem)/1.45 var(--f-sans); color: var(--white); }
+.nav #dd-centres a::before { content: ""; position: absolute; left: .15rem; top: calc(.42rem + .5em); width: .42em; height: .42em; border-right: 2.5px solid currentColor; border-top: 2.5px solid currentColor; transform: translateY(-15%) rotate(45deg); transition: transform var(--d-mid) var(--ease); }
+.nav #dd-centres a:hover, .nav #dd-centres a:focus-visible { color: var(--cream); text-decoration: underline; text-underline-offset: .2em; }
+.nav #dd-centres a:hover::before { transform: translate(3px, -15%) rotate(45deg); }
+.nav #dd-centres a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }

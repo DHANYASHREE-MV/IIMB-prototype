@@ -169,16 +169,17 @@ FACULTY = [
 
 # nav key -> (menu, intro line shown in the panel, where the panel's "view all" goes)
 CENTRES = [
-    {"h": "Centres of Excellence", "links": [
+    # 14 Dec: grouped and ordered exactly as the iimb.ac.in Centres of Excellence menu
+    {"h": "Centres of Excellence (With Fulltime Faculty)", "links": [
         ("Management Communication", "centre.html?id=cencomm"),
         ("Public Policy", "centre.html?id=cpp"),
+    ]},
+    {"h": "Centres of Excellence", "links": [
         ("Capital Markets & Risk Management", "centre.html?id=ccmrm"),
         ("Corporate Governance & Sustainability", "centre.html?id=ccgs"),
         ("Digital Public Goods", "centre.html?id=cdpg"),
         ("Health Economics and Policy", "centre.html?id=chep"),
         ("Israel", "centre.html?id=israel-centre"),
-    ]},
-    {"h": " ", "links": [
         ("Mizuho India Japan Study Centre", "centre.html?id=mijsc"),
         ("NSRCEL", "centre.html?id=nsrcel"),
         ("Software & IT Management", "centre.html?id=csitm"),
@@ -186,7 +187,7 @@ CENTRES = [
         ("Teaching & Learning", "centre.html?id=ctl"),
         ("Tony James Centre for Private Equity and Venture Capital", "centre.html?id=tony-james"),
     ]},
-    {"h": "Initiatives", "links": [
+    {"h": "IIMB Initiatives", "links": [
         ("Behavioural Sciences Lab", "centre.html?id=behavioural-lab"),
         ("Consumer Insights", "centre.html?id=consumer-insights"),
         ("Data Centre & Analytics Lab", "centre.html?id=dcal"),
