@@ -100,17 +100,25 @@
     const p = D.pages.find((x) => x.slug === slug) || D.pages[0];
     cur = p;
     const box = $("[data-cx-page]");
-    const html = `<header class="cx-ph-head"><p class="cx-ph-k">${esc(C.name)}</p><h2 class="cx-ph-t" data-split>${esc(p.slug === "home" ? (p.t || C.name) : p.t || label(p))}</h2></header><div class="cx-prose">${enhance(p)}</div>
+    /* a centre with its own design (centre-<id>.js) draws its pages itself; any failure falls back to the generic view */
+    let designed = null;
+    const DZ = window.CX_DESIGN && window.CX_DESIGN[C.id];
+    if (DZ) { try { designed = DZ.render(p, { href, pageByUrl, C, D }); } catch (err) { console.warn("centre design:", err); designed = null; } }
+    $("[data-centre]").classList.toggle("cx-designed", !!designed);
+    const srcLine = `<p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
+    const html = designed ? `${designed}<div class="wrap cpp-src">${srcLine}</div>` : `<header class="cx-ph-head"><p class="cx-ph-k">${esc(C.name)}</p><h2 class="cx-ph-t" data-split>${esc(p.slug === "home" ? (p.t || C.name) : p.t || label(p))}</h2></header><div class="cx-prose">${enhance(p)}</div>
       <p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
     const swap = () => {
       box.innerHTML = html;
+      if (designed) links(box);
       side(p);
       $$("[data-cx-tabs] a").forEach((a) => { const on = a.dataset.go === p.slug; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); if (on) { const ul = a.closest("ul"); const r = a.getBoundingClientRect(), ur = ul.getBoundingClientRect(); if (r.left < ur.left || r.right > ur.right) ul.scrollLeft += r.left - ur.left - 40; } });
       if (J.reveals) J.reveals(box);
       const g = J.gsap;
       if (g && !J.rm) {
-        g.fromTo($$(".cx-prose > *", box).slice(0, 14), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: J.ease, clearProps: "transform" });
-        J.batchIn(".cx-prose > *:nth-child(n+15)");
+        if (designed) J.batchIn("[data-cx-page] .cpp-s .wrap > *, [data-cx-page] .cpp-card, [data-cx-page] .cpp-tl > li, [data-cx-page] .cpp-ev > li, [data-cx-page] .cpp-film");
+        else g.fromTo($$(".cx-prose > *", box).slice(0, 14), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: J.ease, clearProps: "transform" });
+        if (!designed) J.batchIn(".cx-prose > *:nth-child(n+15)");
         g.fromTo($$(".cx-gal .cx-ph, .cx-figs .cx-ph", box), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.1, ease: "expo.inOut", stagger: 0.05, scrollTrigger: { trigger: box.querySelector(".cx-gal, .cx-figs") || box, start: "top 85%", once: true } });
       }
       if (window.ScrollTrigger) ScrollTrigger.refresh();
@@ -122,6 +130,15 @@
       if (g && !J.rm) g.to(box, { autoAlpha: 0, y: 14, duration: 0.25, ease: "power2.in", onComplete: () => { swap(); g.fromTo(box, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: J.ease }); J.scrollTo(top, 0); } });
       else { swap(); scrollTo(0, top); }
     } else swap();
+  }
+
+  /* links inside a designed page: official pages of this centre open here, other sites in a new tab */
+  function links(root) {
+    root.querySelectorAll("a[href]:not([data-go])").forEach((a) => {
+      const pg = pageByUrl(a.getAttribute("href"));
+      if (pg) { a.setAttribute("href", href(pg.slug)); a.dataset.go = pg.slug; a.target = ""; }
+      else if (/^https?:/.test(a.getAttribute("href"))) { a.target = "_blank"; a.rel = "noopener"; if (/\.(pdf|docx?|pptx?|xlsx?)(\?|$)/i.test(a.getAttribute("href"))) a.classList.add("cx-file"); }
+    });
   }
 
   function side(p) {
@@ -140,7 +157,7 @@
     const open = (i) => { lbI = (i + lbList.length) % lbList.length; const im = lbList[lbI]; img.src = im.currentSrc || im.src; img.alt = im.alt; cap.textContent = `${im.alt && !/^bg-|slider|image\d*$/i.test(im.alt) ? im.alt + " · " : ""}${lbI + 1} / ${lbList.length}`; };
     document.addEventListener("click", (e) => {
       const b = e.target.closest("[data-lb]");
-      if (b) { lbList = $$(".cx-prose [data-lb] img"); open(lbList.indexOf(b.querySelector("img"))); lb.hidden = false; J.lenis && J.lenis.stop(); document.body.style.overflow = "hidden"; $("[data-lb-close]").focus(); if (J.gsap && !J.rm) J.gsap.fromTo(lb.querySelector("figure"), { scale: 0.94, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: J.ease }); return; }
+      if (b) { lbList = $$("[data-cx-page] [data-lb] img"); open(lbList.indexOf(b.querySelector("img"))); lb.hidden = false; J.lenis && J.lenis.stop(); document.body.style.overflow = "hidden"; $("[data-lb-close]").focus(); if (J.gsap && !J.rm) J.gsap.fromTo(lb.querySelector("figure"), { scale: 0.94, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: J.ease }); return; }
       if (e.target.closest("[data-lb-close]") || e.target === lb) close();
       if (e.target.closest("[data-lb-prev]")) open(lbI - 1);
       if (e.target.closest("[data-lb-next]")) open(lbI + 1);
