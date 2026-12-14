@@ -1,0 +1,257 @@
+/* 14 Dec 2026: Israel Centre's own design (assets/js/pages/centre-israel.js). Builds on the Public Policy pieces
+   in zz-zz-zcpp.css (sections, headings, buttons, cards, tabs) and adds the Israel-only parts below. */
+
+/* Overview: notice, film, years */
+.isr-note { margin: 0; padding: 1rem 1.1rem; background: var(--cream-2); border-left: 3px solid var(--red); font: 400 .95rem/1.6 var(--f-sans); color: var(--ink); }
+.cpp-cream .isr-note { background: var(--white); }
+.isr-film { margin-top: .4rem; }
+.isr-years { display: grid; gap: 1.6rem 3rem; margin-top: clamp(2.6rem, 5vw, 4.4rem); padding-top: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--rule); }
+@media (min-width: 820px) { .isr-years { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-yr { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: center; }
+.isr-yr-n { margin: 0; font: 600 clamp(3.6rem, 2.4rem + 5vw, 6.6rem)/.85 var(--f-display); color: var(--red); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.isr-yr-t { margin: 0; padding-left: 1.2rem; border-left: 3px solid var(--red); font: 500 1.08rem/1.45 var(--f-display); color: var(--ink); }
+
+/* Overview: photos and the India–Israel complementarity */
+.isr-photos { display: grid; gap: clamp(.8rem, 1.6vw, 1.2rem); margin-bottom: clamp(2.6rem, 5vw, 4.4rem); }
+@media (min-width: 760px) { .isr-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-photos figure { margin: 0; aspect-ratio: 12 / 5; overflow: hidden; background: var(--cream); }
+.isr-photos img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.isr-photos figure:hover img { transform: scale(1.04); }
+.isr-comp-q { max-width: 34ch; margin: 0 0 clamp(1.6rem, 3vw, 2.4rem); font: 600 clamp(1.6rem, 1.1rem + 1.8vw, 2.6rem)/1.15 var(--f-display); color: var(--ink); text-wrap: balance; }
+.isr-pair { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+@media (min-width: 820px) { .isr-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-side { display: grid; align-content: start; gap: 1rem; padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--white); border-top: 4px solid var(--red); }
+.isr-side-k { margin: 0; font: 600 clamp(2.2rem, 1.6rem + 2vw, 3.2rem)/1 var(--f-display); color: var(--red); }
+.isr-side-t { margin: 0; font: 400 1.12rem/1.6 var(--f-display); color: var(--ink); }
+.isr-side-g { display: flex; gap: .7rem; align-items: start; margin: 0; padding-top: 1rem; border-top: 1px solid var(--rule); font: 500 .98rem/1.55 var(--f-sans); color: var(--burgundy); }
+.isr-side-g .ico { flex: none; width: 1.1em; height: 1.1em; margin-top: .2em; color: var(--red); }
+.isr-sect { margin-top: clamp(2rem, 4vw, 3rem); display: grid; gap: 1.2rem; }
+@media (min-width: 960px) { .isr-sect { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: start; } }
+.isr-sect > p { margin: 0; font: 400 1.02rem/1.72 var(--f-sans); color: var(--ink); }
+.cpp-cream .isr-sect .cpp-chips li { background: var(--white); }
+
+/* Message from the Chairperson */
+.isr-msg-g { display: grid; gap: clamp(1.8rem, 4vw, 4rem); }
+@media (min-width: 900px) { .isr-msg-g { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; } .isr-msg-who { position: sticky; top: calc(var(--header-h, 76px) + 5rem); } }
+.isr-msg-who { display: grid; gap: .3rem; max-width: 22rem; }
+.isr-msg-ph { display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 1rem; background: var(--cream); }
+.isr-msg-ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.isr-msg-n { margin: 0; font: 600 1.35rem/1.2 var(--f-display); color: var(--ink); }
+.isr-msg-r { margin: 0; font: 600 .78rem/1.4 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.isr-quote { position: relative; margin: 0; padding: 0 0 0 clamp(1.2rem, 3vw, 2.4rem); border-left: 3px solid var(--red); }
+.isr-quote p { margin: 0 0 1.1rem; font: 400 1.05rem/1.75 var(--f-sans); color: var(--ink); }
+.isr-quote p.is-first { font: 400 clamp(1.2rem, 1rem + .7vw, 1.55rem)/1.5 var(--f-display); }
+.isr-sig { margin: 1.6rem 0 0; padding-left: clamp(1.2rem, 3vw, 2.4rem); font: 500 .95rem/1.55 var(--f-sans); color: var(--burgundy); }
+
+/* Advisory Board */
+.isr-adv-g { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2.4vw, 2rem); align-items: start; }
+@media (min-width: 700px) { .isr-adv-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.isr-adv { display: grid; gap: .5rem; padding-bottom: 1rem; background: var(--white); }
+.isr-adv > :not(.isr-adv-ph) { margin-inline: clamp(1.1rem, 2vw, 1.6rem); }
+.isr-adv-ph { display: block; aspect-ratio: 5 / 4; overflow: hidden; margin-bottom: .6rem; background: var(--cream); }
+.isr-adv-ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease); }
+.isr-adv:hover .isr-adv-ph img { transform: scale(1.04); }
+.isr-adv .cpp-h3 { margin-block: 0; }
+.isr-adv:has(.isr-more[open]) .isr-adv-s { display: none; }
+.isr-adv-s { margin: 0; font: 400 .95rem/1.55 var(--f-sans); color: var(--mute); }
+.isr-more { border-top: 1px solid var(--rule); margin-top: .4rem; }
+.isr-more summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0 .2rem; list-style: none; cursor: pointer; font: 600 .86rem/1 var(--f-sans); color: var(--red); }
+.isr-more summary::-webkit-details-marker { display: none; }
+.isr-more summary .ico { width: 1em; height: 1em; transition: transform .3s var(--ease); }
+.isr-more[open] summary .ico { transform: rotate(45deg); }
+.isr-more summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+.isr-more-b { padding-top: .8rem; }
+.isr-more-b p { margin: 0 0 .8rem; font: 400 .93rem/1.65 var(--f-sans); color: var(--ink); }
+
+/* Israel-centric Work at IIMB: numbered list beside the photos */
+.isr-work-g { display: grid; gap: clamp(1.8rem, 4vw, 4rem); }
+@media (min-width: 960px) { .isr-work-g { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } .isr-work-m { position: sticky; top: calc(var(--header-h, 76px) + 5rem); } }
+.isr-work-m { display: grid; gap: 1rem; }
+.isr-work-m figure { margin: 0; overflow: hidden; background: var(--cream); }
+.isr-work-m img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.isr-num, .isr-acts { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+.isr-num li, .isr-acts > li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 1rem; padding: 1.15rem 0; border-top: 1px solid var(--rule); }
+.isr-num li:last-child, .isr-acts > li:last-child { border-bottom: 1px solid var(--rule); }
+.isr-num-n { font: 600 1.5rem/1 var(--f-display); color: var(--red); font-variant-numeric: lining-nums; }
+.isr-num p, .isr-acts p { margin: 0; font: 400 1.02rem/1.65 var(--f-sans); color: var(--ink); }
+.isr-sub { list-style: none; margin: .8rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.isr-sub li { padding: .55rem .95rem; background: var(--cream-2); border-left: 3px solid var(--red); font: 500 .95rem/1.3 var(--f-sans); color: var(--ink); }
+
+/* Mission and Objectives */
+.isr-mis-g { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+@media (min-width: 820px) { .isr-mis-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-mis { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: start; padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--cream-2); border-bottom: 3px solid var(--red); }
+.cpp-cream .isr-mis { background: var(--white); }
+.isr-mis-ic { display: grid; place-items: center; width: 4.4rem; height: 4.4rem; background: var(--white); }
+.cpp-cream .isr-mis-ic { background: var(--cream-2); }
+/* the official line icons are dark; shown in the site red */
+.isr-mis-ic img { width: 2.8rem; height: 2.8rem; object-fit: contain; filter: brightness(0) saturate(100%) invert(22%) sepia(41%) saturate(2700%) hue-rotate(340deg) brightness(88%) contrast(92%); }
+.isr-mis p { margin: 0; font: 400 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.5 var(--f-display); color: var(--ink); }
+.isr-obj-g { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+@media (min-width: 820px) { .isr-obj-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.isr-obj-g li { display: grid; align-content: start; gap: 1rem; padding: clamp(1.4rem, 3vw, 2rem); background: var(--white); border-top: 4px solid var(--red); }
+.isr-obj-n { font: 600 clamp(2.4rem, 1.8rem + 2vw, 3.4rem)/1 var(--f-display); color: var(--red); font-variant-numeric: lining-nums; }
+.isr-obj-g p { margin: 0; font: 400 1.02rem/1.65 var(--f-sans); color: var(--ink); }
+
+/* Past Events */
+.isr-ev { display: grid; gap: clamp(1.4rem, 3vw, 3rem); padding: clamp(1.4rem, 3vw, 2.6rem); background: var(--white); border-left: 4px solid var(--red); }
+@media (min-width: 820px) { .isr-ev { grid-template-columns: 15rem 1fr; } }
+.isr-ev-d { display: grid; align-content: start; gap: .3rem; }
+.isr-ev-day { margin: 0; font: 600 clamp(4rem, 3rem + 4vw, 6rem)/.85 var(--f-display); color: var(--red); font-variant-numeric: lining-nums; }
+.isr-ev-my { margin: 0; font: 600 .82rem/1.3 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.isr-ev-at { margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid var(--rule); font: 500 .92rem/1.55 var(--f-sans); color: var(--mute); }
+.isr-ev-b p { margin: 0 0 1rem; font: 400 1.02rem/1.72 var(--f-sans); color: var(--ink); max-width: 72ch; }
+.isr-ev-b .isr-ev-talk { margin: .2rem 0 1.2rem; font: 400 clamp(1.25rem, 1rem + .9vw, 1.7rem)/1.35 var(--f-display); font-style: italic; color: var(--burgundy); }
+.isr-ev-b .isr-ev-when { padding-top: 1rem; border-top: 1px solid var(--rule); font-weight: 500; color: var(--burgundy); }
+
+/* Executive Education Programmes */
+.isr-eep-g { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+@media (min-width: 960px) { .isr-eep-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-eep { display: grid; align-content: start; gap: .4rem; padding: clamp(1.6rem, 3vw, 2.6rem); background: var(--cream-2); border-top: 4px solid var(--red); }
+.isr-eep-n { margin: 0 0 .6rem; font: 600 clamp(2.6rem, 2rem + 2vw, 3.6rem)/1 var(--f-display); color: var(--red); font-variant-numeric: lining-nums; }
+.isr-eep p:not(.isr-eep-n) { margin: 0 0 .9rem; font: 400 1rem/1.72 var(--f-sans); color: var(--ink); text-align: justify; hyphens: auto; }
+.isr-eep .cpp-acts { margin-top: .6rem; }
+
+/* People: five faculty */
+.isr-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); }
+.cpp-white .isr-cards .cpp-card > a { background: var(--cream-2); }
+
+/* Media: press coverage by date */
+.isr-cnt { display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; margin-left: .35rem; padding-inline: .3em; border-radius: 999px; background: var(--cream); font-size: .78em; color: var(--burgundy); font-variant-numeric: lining-nums; }
+[aria-selected=true] > .isr-cnt { background: var(--red); color: var(--white); }
+.isr-press-g { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.4rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.isr-press { display: grid; align-content: start; gap: .6rem; padding: 1.4rem 1.4rem 1.2rem; background: var(--cream-2); border-top: 3px solid var(--red); transition: transform .5s var(--ease); }
+.isr-press:hover { transform: translateY(-3px); }
+.isr-press-o { margin: 0; font: 600 .74rem/1.3 var(--f-sans); letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.isr-press-t { margin: 0; font: 500 1.12rem/1.4 var(--f-display); color: var(--ink); }
+.isr-press-a { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; margin: .4rem 0 0; }
+.isr-press-a .cpp-btn { padding-block: .5rem; }
+
+@media (max-width: 600px) {
+  .isr-yr { grid-template-columns: 1fr; gap: .8rem; }
+  .isr-mis { grid-template-columns: 1fr; }
+  .isr-num li, .isr-acts > li { grid-template-columns: 2.4rem 1fr; }
+}
+
+/* 14 Dec 2026 (2): graphics, cards and layouts for the Israel Centre pages (no new words; drawings only) */
+.isr-s { position: relative; overflow: hidden; isolation: isolate; }
+/* a faint red dot grid on cream sections, and a soft red ring in a corner */
+.isr-s.cpp-cream::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(169, 45, 45, .13) 1.2px, transparent 1.3px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 100%); mask-image: linear-gradient(115deg, transparent 35%, #000 100%); }
+.isr-s.cpp-white::after { content: ""; position: absolute; z-index: -1; width: clamp(18rem, 34vw, 34rem); aspect-ratio: 1; right: clamp(-12rem, -12vw, -6rem); top: clamp(-12rem, -12vw, -6rem); border-radius: 50%; border: 1px solid rgba(169, 45, 45, .16); box-shadow: 0 0 0 2.6rem rgba(169, 45, 45, .035), 0 0 0 5.2rem rgba(169, 45, 45, .025); pointer-events: none; }
+.isr-ic { display: inline-grid; place-items: center; flex: none; color: var(--red); }
+.isr-ic svg { width: 100%; height: 100%; }
+
+/* Overview: the two years become red feature cards */
+.isr-years { border-top: 0; padding-top: 0; gap: clamp(1rem, 2vw, 1.6rem); }
+.isr-yr { position: relative; overflow: hidden; padding: clamp(1.6rem, 3vw, 2.4rem); background: var(--red); grid-template-columns: auto 1fr; }
+.isr-yr::after { content: ""; position: absolute; right: -3rem; bottom: -3rem; width: 11rem; height: 11rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); box-shadow: 0 0 0 1.4rem rgba(255, 255, 255, .06); }
+.isr-yr + .isr-yr { background: var(--burgundy); }
+.isr-yr-n { color: var(--white); }
+.isr-yr-t { position: relative; z-index: 1; border-left-color: rgba(255, 255, 255, .5); color: var(--cream-2); }
+
+/* the photos: one large, one framed */
+.isr-photos figure { position: relative; box-shadow: 0 24px 50px -30px rgba(99, 17, 17, .45); }
+.isr-photos figure::after { content: ""; position: absolute; inset: .8rem; border: 1px solid rgba(255, 255, 255, .55); pointer-events: none; }
+
+/* India–Israel: two cards joined by a link */
+@media (min-width: 820px) { .isr-pair { grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr); align-items: stretch; gap: 0; } }
+.isr-side { position: relative; box-shadow: 0 30px 60px -40px rgba(99, 17, 17, .35); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.isr-side:hover { transform: translateY(-5px); box-shadow: 0 36px 70px -36px rgba(99, 17, 17, .45); }
+.isr-side-k { position: relative; }
+.isr-side-k::after { content: ""; display: block; width: 3rem; height: 3px; margin-top: .9rem; background: var(--red); }
+.isr-link { display: none; }
+@media (min-width: 820px) {
+  .isr-link { display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center; align-items: center; }
+  .isr-link-l { width: 1px; height: 100%; background: repeating-linear-gradient(to bottom, var(--red) 0 6px, transparent 6px 12px); }
+  .isr-link-c { width: 3.6rem; height: 3.6rem; padding: .85rem; border-radius: 50%; background: var(--red); color: var(--white); box-shadow: 0 0 0 .5rem var(--cream-2), 0 0 0 calc(.5rem + 1px) rgba(169, 45, 45, .3); animation: isr-spin 14s linear infinite; }
+}
+@keyframes isr-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .isr-link-c { animation: none; } }
+
+/* fields of partnership: icon tiles */
+.isr-fields { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+.isr-fields li { display: grid; justify-items: start; gap: .9rem; padding: 1.1rem 1.1rem 1.2rem; background: var(--white); border-bottom: 3px solid var(--red); font: 600 .95rem/1.3 var(--f-sans); color: var(--ink); transition: background .35s var(--ease), color .35s var(--ease), transform .45s var(--ease); }
+.isr-fields .isr-ic { width: 2.6rem; height: 2.6rem; padding: .5rem; border-radius: 50%; background: var(--cream-2); transition: background .35s var(--ease), color .35s var(--ease); }
+.isr-fields li:hover { background: var(--red); color: var(--white); transform: translateY(-4px); }
+.isr-fields li:hover .isr-ic { background: rgba(255, 255, 255, .16); color: var(--white); }
+
+/* Chairperson: framed portrait and a large quote mark */
+.isr-msg-ph { position: relative; overflow: visible; }
+.isr-msg-ph img { position: relative; z-index: 1; }
+.isr-msg-ph::before { content: ""; position: absolute; inset: 1rem -1rem -1rem 1rem; border: 2px solid var(--red); }
+.isr-msg-who { padding-right: 1rem; }
+.isr-quote { padding-top: 3.4rem; }
+.isr-qm { position: absolute; left: clamp(1.2rem, 3vw, 2.4rem); top: 0; width: 2.8rem; height: 2.8rem; color: var(--red); }
+
+/* Advisory Board: photo darkens to burgundy tint on hover, name bar */
+.isr-adv { position: relative; box-shadow: 0 26px 50px -38px rgba(99, 17, 17, .4); border-bottom: 3px solid transparent; transition: border-color .35s var(--ease), transform .5s var(--ease); }
+.isr-adv:hover { border-bottom-color: var(--red); transform: translateY(-4px); }
+.isr-adv-ph { position: relative; }
+.isr-adv-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(99, 17, 17, .55), transparent 55%); opacity: 0; transition: opacity .5s var(--ease); }
+.isr-adv:hover .isr-adv-ph::after { opacity: 1; }
+
+/* Israel-centric Work: numbered cards, two across */
+.isr-num { display: grid; gap: .9rem; }
+@media (min-width: 700px) { .isr-num { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-num li { grid-template-columns: 1fr; gap: .7rem; padding: 1.3rem 1.3rem 1.4rem; border: 0; background: var(--cream-2); border-top: 3px solid var(--red); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.isr-num li:last-child { border-bottom: 0; }
+.isr-num li:hover { transform: translateY(-4px); box-shadow: 0 24px 44px -32px rgba(99, 17, 17, .45); }
+.isr-num .isr-num-n { font-size: 2rem; }
+.isr-work-m figure { position: relative; }
+.isr-work-m figure:first-child { margin-right: 2.4rem; }
+.isr-work-m figure:last-child { margin-left: 2.4rem; margin-top: -3.2rem; border: .5rem solid var(--white); box-shadow: 0 24px 50px -30px rgba(99, 17, 17, .5); }
+
+/* Mission: big icon cards */
+.isr-mis { grid-template-columns: 1fr; gap: 1.3rem; padding: clamp(1.8rem, 3.4vw, 2.8rem); position: relative; overflow: hidden; }
+.isr-mis::after { content: ""; position: absolute; right: -2.5rem; top: -2.5rem; width: 9rem; height: 9rem; border-radius: 50%; background: rgba(169, 45, 45, .06); }
+.isr-mis-ic { width: 5.2rem; height: 5.2rem; border-radius: 50%; box-shadow: 0 0 0 .45rem rgba(169, 45, 45, .08); }
+
+/* Objectives: red cards */
+.isr-obj-g li { position: relative; overflow: hidden; background: var(--red); border-top: 0; transition: transform .45s var(--ease); }
+.isr-obj-g li:nth-child(2) { background: var(--burgundy); }
+.isr-obj-g li:hover { transform: translateY(-5px); }
+.isr-obj-g li::after { content: ""; position: absolute; right: -2.4rem; bottom: -2.4rem; width: 8rem; height: 8rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); }
+.isr-obj-n { color: transparent; -webkit-text-stroke: 1px var(--cream-2); }
+.isr-obj-g p { position: relative; z-index: 1; color: var(--white); }
+
+/* Proposed Activities: icon cards */
+.isr-acts { display: grid; gap: .9rem; }
+@media (min-width: 700px) { .isr-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.isr-acts > li { position: relative; grid-template-columns: auto 1fr; grid-template-areas: "ic n" "b b"; align-items: center; gap: .9rem 1rem; padding: 1.3rem; border: 0; background: var(--cream-2); border-left: 3px solid var(--red); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.isr-acts > li:last-child { border-bottom: 0; }
+.isr-acts > li:hover { transform: translateY(-3px); box-shadow: 0 24px 44px -32px rgba(99, 17, 17, .45); }
+.isr-acts > li > .isr-ic { grid-area: ic; width: 3rem; height: 3rem; padding: .6rem; border-radius: 50%; background: var(--white); }
+.isr-acts > li > .isr-num-n { grid-area: n; justify-self: end; color: rgba(169, 45, 45, .45); }
+.isr-acts > li > div { grid-area: b; }
+.isr-sub li { background: var(--white); }
+
+/* Past Events: a ticket */
+.isr-ev { position: relative; padding: 0; gap: 0; border-left: 0; box-shadow: 0 30px 60px -42px rgba(99, 17, 17, .45); }
+.isr-ev-d { position: relative; padding: clamp(1.6rem, 3vw, 2.6rem); background: var(--red); color: var(--white); }
+.isr-ev-day, .isr-ev-my { color: var(--white); }
+.isr-ev-at { display: flex; align-items: center; gap: .5rem; margin: 0; padding-top: .7rem; border-top-color: rgba(255, 255, 255, .3); color: var(--cream-2); }
+.isr-ev-at + .isr-ev-at { border-top: 0; padding-top: .3rem; }
+.isr-ev-d > .isr-ev-at:first-of-type { margin-top: 1rem; }
+.isr-ev-ic { width: 1.1rem; height: 1.1rem; color: var(--cream-2); }
+.isr-ev-b { padding: clamp(1.6rem, 3vw, 2.6rem); }
+@media (min-width: 820px) {
+  .isr-ev-d::after { content: ""; position: absolute; top: 0; bottom: 0; right: -6px; width: 12px; background: radial-gradient(circle at 6px 9px, var(--cream-2) 5px, transparent 5.5px) 0 0 / 12px 18px repeat-y; }
+}
+
+/* Executive Education: red number band */
+.isr-eep { position: relative; padding-top: 0; overflow: hidden; border-top: 0; background: var(--white); box-shadow: 0 30px 60px -44px rgba(99, 17, 17, .45); }
+.cpp-white .isr-eep { background: var(--cream-2); }
+.isr-eep-n { margin: 0 calc(-1 * clamp(1.6rem, 3vw, 2.6rem)) 1.4rem; padding: 1.4rem clamp(1.6rem, 3vw, 2.6rem); background: var(--red); color: var(--white); background-image: radial-gradient(rgba(255, 255, 255, .16) 1.2px, transparent 1.3px); background-size: 16px 16px; }
+.isr-eep:nth-child(2) .isr-eep-n { background-color: var(--burgundy); }
+
+/* People: photo frames */
+.isr-cards .cpp-card > a { box-shadow: 0 24px 48px -36px rgba(99, 17, 17, .45); }
+
+/* Media: press cards with outlet initials and a quote mark */
+.isr-press { position: relative; overflow: hidden; background: var(--white); box-shadow: 0 22px 44px -34px rgba(99, 17, 17, .4); }
+.cpp-white .isr-press { background: var(--cream-2); }
+.isr-press:hover { box-shadow: 0 30px 56px -34px rgba(99, 17, 17, .5); }
+.isr-press-h { display: flex; align-items: center; gap: .7rem; }
+.isr-mono { display: grid; place-items: center; flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--red); font: 600 .8rem/1 var(--f-display); letter-spacing: .04em; color: var(--white); }
+.isr-press-q { position: absolute; right: .9rem; top: .9rem; width: 2.6rem; height: 2.6rem; color: rgba(169, 45, 45, .12); }
+.isr-acts > li { align-content: start; }

@@ -1,7 +1,7 @@
 /* Centre page — 6 Dec 2026 rebuild. Every page of the centre's official site (microsite or iimb.ac.in pages), verbatim,
    from data/centres/<id>.js (tools/centres_dec06.py), loaded on demand. A photo hero that cross-fades the centre's own
    slider images, a sticky bar with every official page, pages switched in place (with history), galleries with a
-   lightbox, embedded films, tables, documents, and the other centres. */
+   lightbox, embedded films, tables, and documents. */
 (() => {
   const { $, $$, esc, icon } = J;
   const IDX = IIMB.centresIndex;
@@ -24,7 +24,6 @@
     $("[data-cx-meta]").innerHTML = `${C.kind === "incubator" ? "On its own website, " : ""}<a href="${esc(C.url)}">${esc(C.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>${C.n > 1 ? ` · ${C.n} pages` : ""}`;
     $("[data-cx-tabs]").innerHTML = C.pages.map((p) => `<li><a href="${href(p.slug)}" data-go="${esc(p.slug)}">${esc(label(p))}</a></li>`).join("");
     slides(C.imgs || []);
-    $("[data-cx-others]").innerHTML = IDX.centres.filter((x) => x.id !== C.id).map((x) => `<li><a class="cx-oc" href="centre.html?id=${x.id}"><span class="cx-oc-ph">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy">` : ""}</span><span class="cx-oc-k">${esc(KIND[x.kind] || "")}</span><span class="cx-oc-t">${esc(x.name)}</span></a></li>`).join("");
   }
 
   /* tab labels: the page's own title, shortened where it only repeats the centre's name */
@@ -116,7 +115,7 @@
       if (J.reveals) J.reveals(box);
       const g = J.gsap;
       if (g && !J.rm) {
-        if (designed) J.batchIn("[data-cx-page] .cpp-s .wrap > *, [data-cx-page] .cpp-card, [data-cx-page] .cpp-tl > li, [data-cx-page] .cpp-ev > li, [data-cx-page] .cpp-film");
+        if (designed) J.batchIn("[data-cx-page] .cpp-s .wrap > *, [data-cx-page] .cpp-card, [data-cx-page] .cpp-tl > li, [data-cx-page] .cpp-ev > li, [data-cx-page] .cpp-film, [data-cx-page] .isr-adv, [data-cx-page] .isr-num > li, [data-cx-page] .isr-obj-g > li, [data-cx-page] .isr-press");
         else g.fromTo($$(".cx-prose > *", box).slice(0, 14), { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.05, ease: J.ease, clearProps: "transform" });
         if (!designed) J.batchIn(".cx-prose > *:nth-child(n+15)");
         g.fromTo($$(".cx-gal .cx-ph, .cx-figs .cx-ph", box), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.1, ease: "expo.inOut", stagger: 0.05, scrollTrigger: { trigger: box.querySelector(".cx-gal, .cx-figs") || box, start: "top 85%", once: true } });
@@ -186,7 +185,6 @@
     const tl = J.defaultIntro(delay); const g = J.gsap; if (!g) return;
     g.fromTo(".cx-slide.is-on img", { scale: 1.25 }, { scale: 1.08, duration: 2.6, ease: "expo.out", delay });
     g.fromTo(".cx-tabs li", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.03, ease: J.ease, delay: delay + 0.5 });
-    J.batchIn(".cx-oc");
     return tl;
   }
   J.page(render, intro);
