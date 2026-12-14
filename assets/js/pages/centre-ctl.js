@@ -276,5 +276,7 @@
   });
 
   window.CX_DESIGN = window.CX_DESIGN || {};
-  window.CX_DESIGN.ctl = { hero, render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
+  /* one hero for every section: the centre's photo set, as on the Overview (per-section pictures not used here) */
+  void hero;
+  window.CX_DESIGN.ctl = { render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
 })();
