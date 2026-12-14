@@ -7770,3 +7770,8 @@ body.sec-about .pg30 .odi-lead { text-align: justify !important; hyphens: auto; 
 .nav #dd-centres a:hover, .nav #dd-centres a:focus-visible { color: var(--cream); text-decoration: underline; text-underline-offset: .2em; }
 .nav #dd-centres a:hover::before { transform: translate(3px, -15%) rotate(45deg); }
 .nav #dd-centres a:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+/* 14 Dec (4): Centres dropdown keeps the red panel and chevron points, with the same type sizes as the other dropdowns */
+.nav #dd-centres .dd-h { margin: 0 0 .7rem; padding-bottom: .55rem; border-bottom: 1px solid rgba(255, 255, 255, .4); font: 600 .72rem/1.25 var(--f-sans); letter-spacing: .06em; }
+.nav #dd-centres ul { gap: .1rem; }
+.nav #dd-centres a { padding: .38rem 0 .38rem 1.15rem; font: 500 .92rem/1.35 var(--f-sans); }
+.nav #dd-centres a::before { left: 0; top: calc(.38rem + .62em); width: .36em; height: .36em; border-right-width: 2px; border-top-width: 2px; }
