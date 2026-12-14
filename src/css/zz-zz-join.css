@@ -2264,3 +2264,10 @@ body.sec-about .pg30 .odi-lead { text-align: justify !important; hyphens: auto; 
 .nav #dd-centres ul { gap: .1rem; }
 .nav #dd-centres a { padding: .38rem 0 .38rem 1.15rem; font: 500 .92rem/1.35 var(--f-sans); }
 .nav #dd-centres a::before { left: 0; top: calc(.38rem + .62em); width: .36em; height: .36em; border-right-width: 2px; border-top-width: 2px; }
+/* 14 Dec (5): Centres dropdown in the same colours as the other dropdowns (white panel, red headings, dark links); content and chevron points unchanged */
+.nav #dd-centres { background: var(--white); border-top: 1px solid var(--rule); }
+.nav #dd-centres .dd-h { color: var(--burgundy); border-bottom-color: var(--rule-strong); }
+.nav #dd-centres a { color: var(--ink); }
+.nav #dd-centres a::before { color: var(--red); }
+.nav #dd-centres a:hover, .nav #dd-centres a:focus-visible { color: var(--red); }
+.nav #dd-centres a:focus-visible { outline-color: var(--red); }
