@@ -22,7 +22,10 @@
     $("[data-cx-kind]").textContent = KIND[C.kind] || "Centre";
     const h = $("[data-cx-name]"); h.textContent = C.name; h.setAttribute("data-intro", ""); h.setAttribute("data-split", "");
     $("[data-cx-meta]").innerHTML = `${C.kind === "incubator" ? "On its own website, " : ""}<a href="${esc(C.url)}">${esc(C.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</a>${C.n > 1 ? ` · ${C.n} pages` : ""}`;
-    $("[data-cx-tabs]").innerHTML = C.pages.map((p) => `<li><a href="${href(p.slug)}" data-go="${esc(p.slug)}">${esc(label(p))}</a></li>`).join("");
+    /* a centre with its own design may set its own tab wording (e.g. an all-capitals official title in title case) */
+    const DZt = window.CX_DESIGN && window.CX_DESIGN[C.id];
+    $("[data-centre]").dataset.cxId = C.id;
+    $("[data-cx-tabs]").innerHTML = C.pages.map((p) => `<li><a href="${href(p.slug)}" data-go="${esc(p.slug)}">${esc(DZt && DZt.tab ? DZt.tab(label(p)) : label(p))}</a></li>`).join("");
     slides(C.imgs || []);
   }
 
@@ -36,16 +39,21 @@
     return t.length > 42 ? t.slice(0, 40).replace(/\s+\S*$/, "") + "…" : t;
   }
 
+  /* logos, posters and report covers (very wide or tall) are marked so a design can show them whole */
+  function markFit(box) { $$(".cx-slide img", box).forEach((im) => { const fit = () => { const r = im.naturalWidth / (im.naturalHeight || 1); if (r > 2.2 || r < 0.9) im.parentNode.classList.add("is-fit"); }; if (im.complete) fit(); else im.addEventListener("load", fit, { once: true }); }); }
+
   function slides(imgs) {
     const box = $("[data-cx-slides]"), dots = $("[data-cx-dots]");
+    clearInterval(slideT); dots.innerHTML = "";
     const list = [...new Set(imgs)].slice(0, 8);
     if (!list.length) { box.classList.add("is-empty"); return; }
     box.innerHTML = list.map((s, i) => `<span class="cx-slide${i === 0 ? " is-on" : ""}"><img src="${esc(s)}" alt="" ${i ? 'loading="lazy"' : ""}></span>`).join("");
+    markFit(box);
     if (list.length < 2) return;
     dots.innerHTML = list.map((_, i) => `<button type="button" aria-label="Photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ""} data-slide="${i}"></button>`).join("");
     let k = 0;
     const go = (n) => { const ss = $$(".cx-slide", box), dd = $$("[data-slide]", dots); ss[k].classList.remove("is-on"); dd[k].removeAttribute("aria-current"); k = (n + ss.length) % ss.length; ss[k].classList.add("is-on"); dd[k].setAttribute("aria-current", "true"); };
-    dots.addEventListener("click", (e) => { const b = e.target.closest("[data-slide]"); if (b) { go(+b.dataset.slide); clearInterval(slideT); } });
+    dots.onclick = (e) => { const b = e.target.closest("[data-slide]"); if (b) { go(+b.dataset.slide); clearInterval(slideT); } };
     if (!J.rm) slideT = setInterval(() => go(k + 1), 5200);
   }
 
@@ -104,6 +112,12 @@
     const DZ = window.CX_DESIGN && window.CX_DESIGN[C.id];
     if (DZ) { try { designed = DZ.render(p, { href, pageByUrl, C, D }); } catch (err) { console.warn("centre design:", err); designed = null; } }
     $("[data-centre]").classList.toggle("cx-designed", !!designed);
+    /* a designed centre may give each section its own hero picture; otherwise the centre's photo set is shown */
+    let hx = null;
+    if (designed && DZ.hero) { try { hx = DZ.hero(p, { href, pageByUrl, C, D }); } catch (err) { hx = null; } }
+    const hb = $("[data-cx-slides]");
+    if (hx) { clearInterval(slideT); $("[data-cx-dots]").innerHTML = ""; hb.classList.remove("is-empty"); hb.innerHTML = hx; hb.dataset.own = p.slug; hb.dataset.n = hb.children.length; markFit(hb); }
+    else if (hb.dataset.own) { hb.removeAttribute("data-own"); hb.removeAttribute("data-n"); slides(C.imgs || []); }
     const srcLine = `<p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
     const html = designed ? `${designed}<div class="wrap cpp-src">${srcLine}</div>` : `<header class="cx-ph-head"><p class="cx-ph-k">${esc(C.name)}</p><h2 class="cx-ph-t" data-split>${esc(p.slug === "home" ? (p.t || C.name) : p.t || label(p))}</h2></header><div class="cx-prose">${enhance(p)}</div>
       <p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
