@@ -8029,3 +8029,5 @@ body[data-page="centre"] .cx-prose img { max-width: 100%; height: auto; }
 body[data-page="centre"] .cx-side a { overflow-wrap: anywhere; }
 .cxf .ctf-out li { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; }
 body[data-page="centre"] .cx-prose :is(a, strong) { overflow-wrap: anywhere; }
+/* 14 Dec (3): Centres of Excellence — justified text like About/Programmes/Research/Faculty */
+:is(body[data-page="centre"], body[data-page="centres"]) main :is(.cx-prose :is(p, li, dd, blockquote), .cl-ov-tx p, .cl-ov p, .cl-intro p, .cl-lead):not(.src, .cx-file, :has(> a.cx-file:only-child)) { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; text-wrap: pretty; }
