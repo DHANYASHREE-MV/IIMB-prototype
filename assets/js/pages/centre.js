@@ -5,7 +5,7 @@
 (() => {
   const { $, $$, esc, icon } = J;
   const IDX = IIMB.centresIndex;
-  const ALIAS = { "tony-james-centre": "tony-james", "centre-for-public-policy": "cpp", "israel": "israel-centre" };
+  const ALIAS = { "tony-james-centre": "tony-james", "centre-for-public-policy": "cpp", "israel": "israel-centre", "health-economics-policy": "chep" };
   const KIND = { centre: "Centre of Excellence", initiative: "Initiative", incubator: "Incubator" };
   let C = null, D = null, cur = null, slideT = null, lbList = [], lbI = 0;
 
@@ -101,7 +101,7 @@
     cur = p;
     const box = $("[data-cx-page]");
     const html = `<header class="cx-ph-head"><p class="cx-ph-k">${esc(C.name)}</p><h2 class="cx-ph-t" data-split>${esc(p.slug === "home" ? (p.t || C.name) : p.t || label(p))}</h2></header><div class="cx-prose">${enhance(p)}</div>
-      <p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read 6 December 2026.</p>`;
+      <p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
     const swap = () => {
       box.innerHTML = html;
       side(p);

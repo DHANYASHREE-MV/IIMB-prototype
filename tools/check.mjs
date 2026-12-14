@@ -127,7 +127,7 @@ await ev("document.querySelector('[data-enq] button[type=submit]').click()"); aw
 ok("enquiry form shows validation errors", await ev("!document.getElementById('err-name').hidden && document.activeElement.id==='enq-name'"));
 
 await b.goto(BASE + "centres.html", 3500);
-ok("centres landing: 18 cards, 12 centres + 6 initiatives, official summaries", await ev("document.querySelectorAll('.cl-card').length===18 && document.querySelectorAll('.cl-grid:not(.cl-grid-i) .cl-card').length===12 && document.querySelectorAll('.cl-s').length===12 && document.querySelectorAll('[data-cl-ov] p').length>0"));
+ok("centres landing: the official 13 centres with their summaries, as on iimb.ac.in", await ev("document.querySelectorAll('.cl-card').length===13 && document.querySelectorAll('.cl-s').length===13 && document.querySelectorAll('[data-cl-ov] p').length===2 && [...document.querySelectorAll('.cl-card a')].some((a) => a.getAttribute('href') === 'centre.html?id=chep')"));
 await ev("const i=document.querySelector('[data-cl-q]'); i.value='mizuho'; i.dispatchEvent(new Event('input'))"); await sleep(600);
 ok("centres search narrows the list", await ev("document.querySelectorAll('.cl-card').length===1"));
 await b.goto(BASE + "centre.html?id=csitm", 4000);

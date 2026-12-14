@@ -175,6 +175,7 @@ CENTRES = [
         ("Capital Markets & Risk Management", "centre.html?id=ccmrm"),
         ("Corporate Governance & Sustainability", "centre.html?id=ccgs"),
         ("Digital Public Goods", "centre.html?id=cdpg"),
+        ("Health Economics and Policy", "centre.html?id=chep"),
         ("Israel", "centre.html?id=israel-centre"),
     ]},
     {"h": " ", "links": [
@@ -189,7 +190,6 @@ CENTRES = [
         ("Behavioural Sciences Lab", "centre.html?id=behavioural-lab"),
         ("Consumer Insights", "centre.html?id=consumer-insights"),
         ("Data Centre & Analytics Lab", "centre.html?id=dcal"),
-        ("Health Economics & Policy", "centre.html?id=health-economics-policy"),
         ("PHC4UHC", "centre.html?id=phc4uhc"),
         ("Real Estate Research", "centre.html?id=reri"),
     ]},
