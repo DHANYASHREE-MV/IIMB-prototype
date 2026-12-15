@@ -3,21 +3,21 @@
 
 /* ---------- photo mosaic: no empty cells whatever the number of photos ---------- */
 @media (min-width: 600px) {
-  :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(7) { grid-column: span 2; }
-  :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(6):last-child) > :is(:nth-child(4), :nth-child(5)) { grid-row: span 2; }
+  :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(7) { grid-column: span 2; }
+  :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(6):last-child) > :is(:nth-child(4), :nth-child(5)) { grid-row: span 2; }
 }
 
 /* ---------- tabs start from the left on every centre ---------- */
-:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-tabs ul { justify-content: flex-start; }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-tabs ul { justify-content: flex-start; }
 
 /* ---------- one body text size, justified ---------- */
-:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) [data-cx-page] :is(
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) [data-cx-page] :is(
   .cpp-lead, .cpp-cols p, .cpp-items p, .cpp-prose p, .cpp-pillar p:not(.cpp-pillar-t), .cpp-notes p, .cpp-proj p, .cpp-it-t, .cpp-feat-b p, .cx-prose p,
   .isr-note, .isr-sect p, .isr-sect, .isr-msg .is-first, .isr-more-b p, .isr-ev-b p, .isr-adv-s, .isr-mis, .isr-eep p, .isr-obj li p, .isr-act p,
   .ctl-p, .ctl-intro-r p, .ctl-area p, .ctl-ev p, .ctl-tip-d p, .ctl-tip-i, .ctl-obj-g p) { font-family: var(--f-sans); font-size: 1rem; font-weight: 400; line-height: 1.75; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 /* the site-wide narrow-column check sets some paragraphs ragged; these centres stay justified */
-:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) [data-cx-page] p.ta-start { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
-:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) [data-cx-page] :is(.isr-quote p, .isr-quote p.is-first, .isr-mis p, .isr-sect > p, .isr-role-c p, .isr-acts p, .isr-num p, .cpp-bio p:not(.cpp-bio-m, .cpp-bio-act), .ctl-tip-d p, .ctl-ev p, .ctl-area p, .ctl-intro-r p) { font: 400 1rem/1.75 var(--f-sans); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) [data-cx-page] p.ta-start { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) [data-cx-page] :is(.isr-quote p, .isr-quote p.is-first, .isr-mis p, .isr-sect > p, .isr-role-c p, .isr-acts p, .isr-num p, .cpp-bio p:not(.cpp-bio-m, .cpp-bio-act), .ctl-tip-d p, .ctl-ev p, .ctl-area p, .ctl-intro-r p) { font: 400 1rem/1.75 var(--f-sans); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 [data-cx-id="ctl"] .ctl-area p + p { color: var(--ink); }
 [data-cx-id="ctl"] .ctl-lead-s { max-width: none; }
 /* names and short lines keep their natural spacing */
@@ -28,8 +28,8 @@
 [data-cx-id="israel-centre"] .cx-slide.is-fit img { object-fit: cover; padding: 0; object-position: 50% 18%; }
 /* seven photos: the fourth is a tall portrait, so every cell is used */
 @media (min-width: 600px) {
-  :is([data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(4) { grid-row: span 2; }
-  :is([data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(7) { grid-column: auto; }
+  :is([data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(4) { grid-row: span 2; }
+  :is([data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(7) { grid-column: auto; }
 }
 
 /* ---------- running text as a designed panel: red rule, drop cap, even columns ---------- */
@@ -121,9 +121,9 @@ a.ctl-case-t .ico { display: inline-block; white-space: nowrap; }
 [data-cx-id="ctl"] .ctl-tip-f .play > span { display: none; }
 /* five cards: two on the last row, full width */
 @media (min-width: 960px) {
-  :is([data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .ctl-obj-g:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  :is([data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .ctl-obj-g:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
-  :is([data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .ctl-obj-g:has(> li:nth-child(5):last-child) > li:nth-child(n+4) { grid-column: span 3; }
+  :is([data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .ctl-obj-g:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is([data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .ctl-obj-g:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  :is([data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .ctl-obj-g:has(> li:nth-child(5):last-child) > li:nth-child(n+4) { grid-column: span 3; }
 }
 
 /* ---------- finishing touches ---------- */
@@ -143,7 +143,7 @@ a.ctl-case-t .ico { display: inline-block; white-space: nowrap; }
 [data-cx-id="scmc"] [data-cx-page] .scm-tl-b p { font-size: 1rem; line-height: 1.7; }
 
 /* ---------- photo set on tablets and phones ---------- */
-@media (max-width: 959px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides { width: 100%; max-width: none; margin: 0; align-self: stretch; box-sizing: border-box; } }
-@media (min-width: 600px) and (max-width: 959px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides { grid-auto-rows: clamp(7.5rem, 16vw, 9.5rem); } }
-@media (max-width: 599px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides { grid-auto-rows: 5.6rem; } :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"]) .cx-slides > .cx-slide:nth-child(6) { grid-column: 1 / -1; grid-row: span 2; } }
+@media (max-width: 959px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides { width: 100%; max-width: none; margin: 0; align-self: stretch; box-sizing: border-box; } }
+@media (min-width: 600px) and (max-width: 959px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides { grid-auto-rows: clamp(7.5rem, 16vw, 9.5rem); } }
+@media (max-width: 599px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides { grid-auto-rows: 5.6rem; } :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"], [data-cx-id="behavioural-lab"], [data-cx-id="consumer-insights"]) .cx-slides > .cx-slide:nth-child(6) { grid-column: 1 / -1; grid-row: span 2; } }
 @media (max-width: 959px) { [data-cx-id="cpp"] .cpp-sak-m { max-width: 24rem; } [data-cx-id="cpp"] .cpp-figs2 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

@@ -1,0 +1,66 @@
+/* 15 Dec 2026 (4): Consumer Insights, its own design (assets/js/pages/centre-ici.js), in the family look.
+   ici-* classes only. Drawings, numbering and layout; no new words. */
+[data-cx-id="consumer-insights"] .cx-name { max-width: 10ch; }
+.ici-kit { margin: 1.2rem 0 0; }
+.cpp-white .ici-kit li { background: var(--cream-2); }
+@media (min-width: 1100px) { .ici-kit { grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); } }
+@media (max-width: 1099px) { .ici-kit > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 700px) and (max-width: 1099px) { .ici-kit { grid-template-columns: repeat(12, minmax(0, 1fr)); } .ici-kit > li, .ici-kit > :last-child:nth-child(odd) { grid-column: span 4; } .ici-kit:has(> :nth-child(4):last-child) > li { grid-column: span 3; } .ici-kit:has(> :nth-child(5):last-child) > li:nth-child(n+4) { grid-column: span 6; } .ici-kit:has(> :nth-child(7):last-child) > li { grid-column: span 3; } .ici-kit:has(> :nth-child(7):last-child) > li:nth-child(n+5) { grid-column: span 4; } }
+
+/* objectives */
+.ici-ob-g { display: grid; gap: clamp(1.2rem, 2.4vw, 2rem); }
+@media (min-width: 960px) { .ici-ob-g { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); } .ici-ob-g > div { display: grid; align-content: space-between; } }
+.ici-ob-g .cpp-lead { margin: 0; padding-left: 1.2rem; border-left: 4px solid var(--red); }
+.ici-val { position: relative; overflow: hidden; display: grid; align-content: center; gap: .9rem; padding: clamp(1.4rem, 2.6vw, 2rem); background: var(--red); color: var(--white); }
+.ici-val::after { content: ""; position: absolute; right: -3rem; top: -3rem; width: 10rem; height: 10rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); box-shadow: 0 0 0 1.4rem rgba(255, 255, 255, .06); }
+.ici-val p { margin: 0; font: 600 1.5rem/1.2 var(--f-display); }
+.ici-val ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.ici-val li { padding: .7rem .8rem; background: rgba(255, 255, 255, .12); font: 500 1rem/1.3 var(--f-sans); }
+@media (min-width: 600px) { .ici-jump { grid-template-columns: repeat(6, minmax(0, 1fr)); } .ici-jump a { grid-column: span 2; } .ici-jump a:nth-child(n+4) { grid-column: span 3; } }
+
+/* text cards */
+.ici-g { display: grid; gap: clamp(.8rem, 1.6vw, 1.2rem); }
+@media (min-width: 900px) { .ici-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ici-g2 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.ici-c { display: grid; align-content: start; gap: 1rem; padding: clamp(1.3rem, 2.4vw, 2rem); background: var(--white); border-top: 3px solid var(--red); }
+.cpp-white .ici-c { background: var(--cream-2); }
+.ici-c .ctl-ic, .cpp-cream .ici-kit .ctl-ic { background: var(--red); color: var(--white); }
+.ici-c p { margin: 0; }
+[data-cx-id="consumer-insights"] [data-cx-page] .ici-c p { font: 400 1rem/1.75 var(--f-sans); color: var(--ink); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+
+/* the five short activity lines */
+.ici-sh { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .8rem; }
+.ici-sh li { display: grid; align-content: start; gap: .8rem; padding: 1.3rem; background: var(--red); color: var(--white); }
+.ici-sh li:nth-child(even) { background: var(--burgundy); }
+.ici-sh .ctl-obj-n { font: 600 1.8rem/1 var(--f-display); font-variant-numeric: lining-nums; }
+.ici-sh p { margin: 0; font: 400 1rem/1.6 var(--f-sans); overflow-wrap: anywhere; }
+@media (min-width: 700px) { .ici-sh { grid-template-columns: repeat(6, minmax(0, 1fr)); } .ici-sh li { grid-column: span 2; } .ici-sh li:nth-child(-n+2) { grid-column: span 3; } }
+
+/* the initiatives */
+.ici-refs { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.8rem, 1.6vw, 1.2rem); }
+@media (min-width: 700px) { .ici-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1040px) { .ici-refs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 700px) and (max-width: 1039px) { .ici-refs > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.ici-refs > li { display: grid; align-content: start; gap: .9rem; padding: 1.3rem 1.4rem 1.4rem; background: var(--cream-2); border-top: 3px solid var(--red); transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.cpp-cream .ici-refs > li { background: var(--white); }
+.ici-refs > li:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -36px rgba(99, 17, 17, .5); }
+.ici-refs .ctl-n { font-size: 1.6rem; }
+.ici-ref { font: 400 .98rem/1.6 var(--f-sans); color: var(--ink); overflow-wrap: anywhere; }
+.ici-ref a { color: var(--red); text-underline-offset: .2em; }
+.ici-t { display: block; margin: .45rem 0; font: 600 1.14rem/1.4 var(--f-display); color: var(--ink); overflow-wrap: normal; }
+.ici-t:first-child { margin-top: 0; }
+.ici-t a { color: var(--ink); text-decoration-color: var(--red); }
+.ici-t a:hover { color: var(--red); }
+
+/* the team */
+.ici-ppl { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(.8rem, 1.6vw, 1.2rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .ici-ppl { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.ici-ppl a { display: grid; height: 100%; background: var(--cream-2); color: var(--ink); text-decoration: none; transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.cpp-cream .ici-ppl a { background: var(--white); }
+.ici-ppl a:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -34px rgba(99, 17, 17, .55); }
+.ici-ph { display: block; aspect-ratio: 5 / 4; overflow: hidden; background: var(--cream); border-bottom: 3px solid var(--red); }
+.ici-ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform 1s var(--ease); }
+.ici-ppl a:hover img { transform: scale(1.04); }
+.ici-pb { display: grid; gap: .25rem; align-content: start; padding: 1.1rem 1.2rem 1.2rem; font: 400 .95rem/1.4 var(--f-sans); color: var(--mute); }
+.ici-pb b { font: 600 1.25rem/1.25 var(--f-display); color: var(--ink); }
+.ici-go { display: inline-flex; align-items: center; gap: .4rem; margin-top: .5rem; font-weight: 600; color: var(--red); }
+.ici-go .ico { width: .85rem; height: .85rem; }
