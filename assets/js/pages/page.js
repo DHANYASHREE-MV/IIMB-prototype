@@ -10,6 +10,8 @@
 (() => {
   const { I, $, $$, esc, icon } = J;
   const id = J.param("id") || "";
+  // this page has its own design under Publications (15 Dec 2026)
+  if (id === "thought-leadership-articles") { location.replace("thought-leadership-articles.html"); return; }
   const IX = I.pageIndex || {};
   const SEC = { giving: ["Giving", "page.html?id=giving"], about: ["About", "about.html"], programmes: ["Programmes", "programmes.html"], admissions: ["Admissions", "admissions.html"], faculty: ["Faculty", "faculty.html"] };
   const u = (slug) => `page.html?id=${encodeURIComponent(slug)}`;

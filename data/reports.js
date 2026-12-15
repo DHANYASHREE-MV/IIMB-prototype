@@ -31,10 +31,10 @@ IIMB.reports = {
     ["IIMB Impact Report 2025", "https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025/"],
     ["IIMB Sustainability Report 2025", "https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf"],
     ["Golden Jubilee Week Report", "https://www.iimb.ac.in/sites/default/files/inline-files/Golden-Jubilee-Week_Report.pdf"],
-    ["Alumni Relations and Development Report", "https://www.iimb.ac.in/publications/alumni-relations-development-report"],
-    ["Carbon Footprint Report", "https://www.iimb.ac.in/node/13522"],
+    ["Alumni Relations and Development Report", "alumni-relations-development-report.html"],
+    ["Carbon Footprint Report", "carbon-footprint-report.html"],
     ["IIMB Review Committee Report", "https://www.iimb.ac.in/sites/default/files/2022-09/IIMB-Review-Committee-Report-2022.pdf"],
-    ["History Project", "https://www.iimb.ac.in/publications/history-project"]
+    ["History Project", "history-project.html"]
   ],
   nirf: {
     src: "https://www.iimb.ac.in/nirf-india-rankings",

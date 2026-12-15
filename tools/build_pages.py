@@ -54,7 +54,11 @@ PAGES = [
     ("accessibility-statement", "Accessibility Statement — IIM Bangalore", "IIM Bangalore's commitment to a website accessible to every visitor, and whom to write to.", "policies", "Accessibility Statement", "Website policies", ALL_DATA + ["policies"], "policies"),
     ("help", "Help — IIM Bangalore", "Help with using the IIM Bangalore website: sections, text size, language, search, file formats and contrast.", "policies", "Help", "Website policies", ALL_DATA + ["policies"], "policies"),
     ("feedback", "Feedback — IIM Bangalore", "Send feedback to IIM Bangalore.", "policies", "Feedback", "Website policies", ALL_DATA + ["policies"], "policies"),
-    ("annual-reports", "Annual Reports — IIM Bangalore", "Every IIM Bangalore annual report from 2009-10 to 2025-26, with the other IIMB reports.", "reports", "Annual Reports", "Publications", ALL_DATA + ["reports"], "reports"),
+    ("annual-reports", "Annual Reports — IIM Bangalore", "Every IIM Bangalore annual report from 1973-76 to 2025-26.", "pubs", "Annual Reports", "Publications", ALL_DATA + ["reports", "pubs"], "pubs"),
+    ("history-project", "IIMB History Project — IIM Bangalore", "The IIMB History Project: Directors’ Perspectives, The Making of a Campus and the flora and fauna of IIM Bangalore.", "pubs", "History Project", "Publications", ALL_DATA + ["pubs"], "pubs"),
+    ("alumni-relations-development-report", "Alumni Relations and Development Report — IIM Bangalore", "The Alumni Relations and Development Reports of IIM Bangalore: 2021, 2020 and 2019.", "pubs", "Alumni Relations and Development Report", "Publications", ALL_DATA + ["pubs"], "pubs"),
+    ("carbon-footprint-report", "Carbon Footprint Report — IIM Bangalore", "The carbon footprint reports of IIM Bangalore, with their figures as charts.", "pubs", "Carbon Footprint Report", "Publications", ALL_DATA + ["pubs"], "pubs"),
+    ("thought-leadership-articles", "Thought Leadership Articles — IIM Bangalore", "Articles by IIMB faculty in the media, from 2020 to 2026.", "pubs", "Thought Leadership Articles", "Publications", ALL_DATA + ["pages/thought-leadership-articles"], "pubs"),
     ("nirf", "NIRF — IIM Bangalore", "IIM Bangalore in the National Institutional Ranking Framework: rankings, the data submitted to India Rankings, and the 2026 figures as charts.", "reports", "NIRF", "Publications", ALL_DATA + ["reports"], "reports"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
@@ -320,13 +324,13 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
         <li><a href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025/">IIMB Impact Report 2025</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Golden-Jubilee-Week_Report.pdf">Golden Jubilee Week Report</a></li>
         <li><a href="nirf.html">NIRF</a></li>
-        <li><a href="https://www.iimb.ac.in/publications/history-project">History Project</a></li>
-        <li><a href="https://www.iimb.ac.in/publications/alumni-relations-development-report">Alumni Relations and Development Report</a></li>
-        <li><a href="https://www.iimb.ac.in/node/13522">Carbon Footprint Report</a></li>
+        <li><a href="history-project.html">History Project</a></li>
+        <li><a href="alumni-relations-development-report.html">Alumni Relations and Development Report</a></li>
+        <li><a href="carbon-footprint-report.html">Carbon Footprint Report</a></li>
         <li><a href="https://www.iimb.ac.in/iimb_digest">IIMB Digest</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/2022-09/IIMB-Review-Committee-Report-2022.pdf">IIMB Review Committee Report</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf">IIMB Sustainability Report 2025</a></li>
-        <li><a href="https://www.iimb.ac.in/iimb-faculty-write-thought-leadership-articles">Thought Leadership Articles</a></li>
+        <li><a href="thought-leadership-articles.html">Thought Leadership Articles</a></li>
       </ul></div>
       <div><h2>Contact us</h2>
         <address>Indian Institute of Management Bangalore<br>Bannerghatta Road, Bengaluru, India - 560076<br>Phone: <a href="tel:+918026993000">+91-80-26993000</a> / <a href="tel:+918026582450">26582450</a></address>

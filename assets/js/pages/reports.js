@@ -1,7 +1,5 @@
-/* Publications (footer › Publications), 11 Dec 2026: Annual Reports (annual-reports.html) and NIRF (nirf.html).
+/* Publications (footer › Publications): NIRF (nirf.html), 11 Dec 2026. The other Publications pages are in pubs.js.
    Everything from iimb.ac.in (data/reports.js):
-     Annual Reports .. the latest report as a large cover, every report since 2009-10 as a cover on a shelf with decade
-                       filters, and the other IIMB reports
      NIRF ............ IIMB's rankings, the data submitted to India Rankings, and the 2026 submissions drawn as charts:
                        students, placements, research and outreach, spending, accessible campus, sustainable campus */
 (() => {
@@ -16,36 +14,13 @@
   const lakh = (r) => `₹${IN(r / 1e5, 2)} lakh`;
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0] || "th");
   const yr = (y) => y.replace("-", "–");
-  const MENU = [["Annual Reports", "annual-reports.html", "ar"], ["NIRF", "nirf.html", "nirf"]];
+  const MENU = [["Annual Reports", "annual-reports.html", "ar"], ["NIRF", "nirf.html", "nirf"], ["History Project", "history-project.html", "history"], ["Alumni Relations and Development Report", "alumni-relations-development-report.html", "alumni"], ["Carbon Footprint Report", "carbon-footprint-report.html", "carbon"], ["Thought Leadership Articles", "thought-leadership-articles.html", "tl"]];
   const top = (title, line, photo, extra = "") => `<header class="ul-top" data-keep-bg><div class="wrap ul-top-in">
       <div class="ul-top-t"><p class="ax-crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span>Publications</p>
         <h1 class="ax-title">${esc(title)}</h1>${line ? `<p class="ul-lead">${line}</p>` : ""}${extra}</div>
       <figure class="ul-top-img">${J.img(photo, { want: 1600, lazy: false, sizes: "(min-width: 900px) 45vw, 100vw" })}</figure></div>
       <div class="wrap"><nav class="ax-menu ul-menu" aria-label="Publications">${MENU.map(([t, h, k]) => `<a href="${h}"${k === PAGE ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div></header>`;
   const src = (html) => `<p class="wrap src ax-src">${html}</p>`;
-
-  /* ---------------- Annual Reports ---------------- */
-  function ar() {
-    const A = R.ar, L = A[0], P = A[1], bi = A.filter((x) => x.bi).length;
-    const tags = (x) => [x.bi ? "Bilingual" : "", x.hi ? "Hindi" : ""].filter(Boolean);
-    const decade = (x) => `${x.y.slice(0, 3)}0s`;
-    const cover = (x, i, big = false) => ext(x.u, `<span class="rp-cv-k">IIM Bangalore</span><span class="rp-cv-y num">${yr(x.y)}</span><span class="rp-cv-t">${x.ed ? `${ord(x.ed)} Annual Report` : "Annual Report"}</span>${tags(x).length ? `<span class="rp-cv-tags">${tags(x).map((t) => `<i>${t}</i>`).join("")}</span>` : ""}<span class="rp-cv-f"><span>PDF</span>${icon("arrow-up")}</span>`, `rp-cv rp-cv-${big ? "big" : ["red", "white", "cream"][i % 3]}`);
-    const decs = [...new Set(A.map(decade))];
-    return `${top("Annual Reports", "Every IIMB annual report published on iimb.ac.in, from 2009–10 to 2025–26.", "pergola", `<dl class="ul-facts rp-facts"><div><dt>Reports</dt><dd><span class="num">${A.length}</span> years</dd></div><div><dt>Latest</dt><dd>${ord(L.ed)} report, ${yr(L.y)}</dd></div><div><dt>Bilingual editions</dt><dd><span class="num">${bi}</span> since ${yr(A.filter((x) => x.bi).at(-1).y)}</dd></div></dl>`)}
-      ${band("white", `<div class="rp-latest">${cover(L, 0, true)}
-        <div class="rp-latest-b">${kick("The latest report")}<h2 class="ax-h2">${ord(L.ed)} Annual Report, ${yr(L.y)}</h2>
-          <p class="rp-latest-l">The Institute's account of the year ${yr(L.y)}, published as a bilingual report.</p>
-          <p class="ax-acts">${ext(L.u, `<span>Read the ${yr(L.y)} report</span>${icon("arrow-up")}`, "btn")}</p>
-          <div class="rp-prev"><p class="rp-prev-k">Previous year</p>${ext(P.u, `<span class="rp-prev-y num">${yr(P.y)}</span><span class="rp-prev-t">${ord(P.ed)} Annual Report · Bilingual</span>${icon("arrow-up")}`, "rp-prev-a")}</div>
-          <ol class="rp-run" aria-label="Recent editions">${A.slice(0, 6).map((x) => `<li>${ext(x.u, `<span class="num">${x.ed}</span><span>${yr(x.y)}</span>`, "")}</li>`).join("")}</ol></div></div>`)}
-      ${band("cream", `${head("The shelf", "Every report since 2009–10", "Choose a decade, then open any year as a PDF.")}
-        <div class="rp-filter" role="group" aria-label="Filter by decade"><button type="button" aria-pressed="true" data-dec="">All <span class="num">${A.length}</span></button>${decs.map((d) => `<button type="button" aria-pressed="false" data-dec="${d}">${d} <span class="num">${A.filter((x) => decade(x) === d).length}</span></button>`).join("")}</div>
-        <ol class="rp-shelf is-all">${A.map((x, i) => `<li data-dec="${decade(x)}"${i ? "" : ' class="is-lead"'}>${cover(x, i)}</li>`).join("")}</ol>`)}
-      ${band("white", `${head("More from IIMB", "Other reports and publications")}
-        <ul class="rp-more">${R.more.map(([t, u]) => `<li>${ext(u, `<span class="rp-more-k">${/\.pdf/i.test(u) ? "PDF" : "Page"}</span><span class="rp-more-t">${esc(t)}</span>${icon("arrow-up")}`, "rp-more-a")}</li>`).join("")}
-          <li><a class="rp-more-a is-in" href="nirf.html"><span class="rp-more-k">On this site</span><span class="rp-more-t">NIRF: data submitted to India Rankings</span>${icon("arrow")}</a></li></ul>`)}
-      ${src(`As published on ${ext(R.arSrc, "iimb.ac.in", "ulink")}, Indian Institute of Management Bangalore.`)}`;
-  }
 
   /* ---------------- NIRF ---------------- */
   function nirf() {
@@ -99,13 +74,7 @@
       ${src(`Figures as submitted by IIMB for NIRF India Rankings 2026 (Management and SDG), published on ${ext(N.src, "iimb.ac.in", "ulink")}. Rankings from the IIMB timeline on iimb.ac.in.`)}`;
   }
 
-  $("[data-reports]").innerHTML = PAGE === "nirf" ? nirf() : ar();
+  $("[data-reports]").innerHTML = nirf();
 
-  /* decade filter on the shelf */
-  $$(".rp-filter button").forEach((b) => b.addEventListener("click", () => {
-    $$(".rp-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    $$(".rp-shelf li").forEach((li) => { li.hidden = !!b.dataset.dec && li.dataset.dec !== b.dataset.dec; });
-    $(".rp-shelf").classList.toggle("is-all", !b.dataset.dec);
-  }));
   $$('a[href^="#"]').forEach((x) => x.addEventListener("click", (e) => { const t = x.getAttribute("href"); if (t.length > 1 && $(t)) { e.preventDefault(); J.scrollTo(t); } }));
 })();
