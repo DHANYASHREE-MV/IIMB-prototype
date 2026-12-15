@@ -307,3 +307,25 @@
 [data-reports="nirf"] :is(.ul-lead, .rp-h-l) { max-width: none; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 [data-reports="nirf"] .ul-top { padding-bottom: clamp(1.6rem, 3vw, 2.6rem); }
 [data-reports="nirf"] .rp-docs > div { display: flex; flex-direction: column; } [data-reports="nirf"] .rp-docs > div > :is(.rp-doc, .rp-q) { flex: 1 0 auto; align-content: center; }
+
+/* white borders inside a photograph are cut off: its picture area (--w by --h, starting at --l, --t) covers the frame */
+.pb-dg .pb-por, .pb-is-p, [data-pubs="digest"] .pb-mo figure { position: relative; container-type: size; }
+[data-pubs="digest"] img.is-crop.is-crop { --s: max(100cqw / var(--w), 100cqh / var(--h)); position: absolute; inset: auto; left: calc(50cqw - var(--s) * (var(--l) + var(--w) / 2)); top: calc(50cqh - var(--s) * (var(--t) + var(--h) / 2)); flex: none; width: var(--s); height: var(--s); min-height: 0; max-width: none; object-fit: fill; }
+[data-pubs="digest"] img[data-fit]:not(.is-crop) { object-fit: contain; }
+[data-pubs="digest"] img.is-crop.is-crop[data-fit] { --s: min(100cqw / var(--w), 100cqh / var(--h)); clip-path: inset(calc(var(--t) * 100%) calc((1 - var(--l) - var(--w)) * 100%) calc((1 - var(--t) - var(--h)) * 100%) calc(var(--l) * 100%)); } .pb-is-p:has([data-fit]), .pb-por:has([data-fit]) { background: var(--white); }
+.pb-is-p:has([src$="Alumni.png"]) { background: #b22222; } .pb-is-p:has([src$="Debolina-Dutta1.jpg"]) { background: var(--burgundy); } .pb-por:has([src$="Picture1-1.png"]) { background: #c00000; }
+/* IIMB Digest: the latest issue's stories, then every issue as a photo card */
+.pb-dg .is-note .pb-por { align-items: center; justify-content: center; } .pb-dg .is-note .pb-ic { width: 6.5rem; height: 6.5rem; background: var(--white); color: var(--red); } .pb-dg .is-note .pb-ic svg { width: 3.2rem; height: 3.2rem; }
+@media (min-width: 720px) { .pb-dg .is-lead .pb-por { flex-basis: 42%; } .pb-dg .is-lead .pb-por img { object-position: 50% 35%; } }
+@media (min-width: 1100px) { .pb-dg { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pb-dg > li { grid-column: span 2; } .pb-dg > .is-lead { grid-column: 1 / -1; } .pb-dg > :is(:nth-child(5), :nth-child(6)) { grid-column: span 3; } .pb-dg > :is(:nth-child(5), :nth-child(6)) .pb-por { min-height: 20rem; } }
+.pb-issues { display: grid; gap: var(--pb-gap); }
+.pb-is { display: grid; grid-template-columns: 40% minmax(0, 1fr); height: 100%; box-sizing: border-box; background: var(--white); border-bottom: 3px solid var(--red); color: var(--ink); text-decoration: none; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.pb-is:hover { transform: translateY(-5px); box-shadow: 0 26px 44px -26px rgba(99, 17, 17, .6); }
+.pb-is-p { position: relative; display: block; min-height: 9rem; overflow: hidden; background: var(--cream); }
+.pb-is-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transition: transform 1s var(--ease); } .pb-is:hover .pb-is-p img { transform: scale(1.05); }
+.pb-is-b { position: relative; display: grid; align-content: start; gap: .5rem; padding: 1rem 2.2rem 1.1rem 1.1rem; }
+.pb-is-m { font: 600 1.5rem/1.1 var(--f-display); color: var(--red); font-variant-numeric: lining-nums; } .pb-is-m small { font: inherit; opacity: .6; }
+.pb-is-t { font: 500 1rem/1.5 var(--f-sans); overflow-wrap: break-word; }
+.pb-is .ico { position: absolute; right: 1rem; top: 1.3rem; width: .9rem; height: .9rem; color: var(--red); }
+@media (min-width: 600px) { .pb-issues { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pb-is { display: flex; flex-direction: column; } .pb-is-p { flex: 1 1 auto; aspect-ratio: 4 / 3; } .pb-is-b { padding: 1.1rem 2.4rem 1.3rem 1.2rem; } }
+@media (min-width: 1000px) { .pb-issues { grid-template-columns: repeat(4, minmax(0, 1fr)); } .pb-is-p { aspect-ratio: 5 / 4; } .pb-issues > :nth-child(4n+1):nth-last-child(2), .pb-issues > :nth-child(4n+2):last-child { grid-column: span 2; } :is(.pb-issues > :nth-child(4n+1):nth-last-child(2), .pb-issues > :nth-child(4n+2):last-child) .pb-is-p { aspect-ratio: 16 / 9; } }

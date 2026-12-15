@@ -59,6 +59,7 @@ PAGES = [
     ("alumni-relations-development-report", "Alumni Relations and Development Report — IIM Bangalore", "The Alumni Relations and Development Reports of IIM Bangalore: 2021, 2020 and 2019.", "pubs", "Alumni Relations and Development Report", "Publications", ALL_DATA + ["pubs"], "pubs"),
     ("carbon-footprint-report", "Carbon Footprint Report — IIM Bangalore", "The carbon footprint reports of IIM Bangalore, with their figures as charts.", "pubs", "Carbon Footprint Report", "Publications", ALL_DATA + ["pubs"], "pubs"),
     ("thought-leadership-articles", "Thought Leadership Articles — IIM Bangalore", "Articles by IIMB faculty in the media, from 2020 to 2026.", "pubs", "Thought Leadership Articles", "Publications", ALL_DATA + ["pages/thought-leadership-articles"], "pubs"),
+    ("iimb-digest", "IIMB Digest — IIM Bangalore", "The IIMB Digest, month by month: the stories of the latest issue and every issue since March 2021.", "pubs", "IIMB Digest", "Publications", ALL_DATA + ["digest"], "pubs"),
     ("nirf", "NIRF — IIM Bangalore", "IIM Bangalore in the National Institutional Ranking Framework: rankings, the data submitted to India Rankings, and the 2026 figures as charts.", "reports", "NIRF", "Publications", ALL_DATA + ["reports"], "reports"),
     ("search", "Search — IIM Bangalore", "Search programmes, faculty, centres, research and stories.", "search", "Search", "Find anything", ALL_DATA, "search"),
     ("credits", "Sources & credits — IIM Bangalore (concept)", "Where every fact, photograph, portrait and film on this concept site comes from.", "credits", "Sources & credits", "How this concept was made", ALL_DATA, "credits"),
@@ -327,7 +328,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
         <li><a href="history-project.html">History Project</a></li>
         <li><a href="alumni-relations-development-report.html">Alumni Relations and Development Report</a></li>
         <li><a href="carbon-footprint-report.html">Carbon Footprint Report</a></li>
-        <li><a href="https://www.iimb.ac.in/iimb_digest">IIMB Digest</a></li>
+        <li><a href="iimb-digest.html">IIMB Digest</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/2022-09/IIMB-Review-Committee-Report-2022.pdf">IIMB Review Committee Report</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf">IIMB Sustainability Report 2025</a></li>
         <li><a href="thought-leadership-articles.html">Thought Leadership Articles</a></li>

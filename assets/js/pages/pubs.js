@@ -1,7 +1,7 @@
 /* Publications (footer › Publications), 15 Dec 2026: Annual Reports, History Project, Alumni Relations and Development
    Report, Carbon Footprint Report and Thought Leadership Articles, in the same family look as the centres.
    Every word, figure, photo and link comes from iimb.ac.in (data/reports.js, data/pubs.js and, for the articles,
-   data/pages/thought-leadership-articles.js). Drawings, covers, numbering, counts and charts are the only things added.
+   data/pages/thought-leadership-articles.js; for IIMB Digest, data/digest.js, from digest.iimb.ac.in). Drawings, covers, numbering, counts and charts are the only things added.
    Styles: src/css/zz-zz-zzpubs.css. NIRF keeps its own design (reports.js). */
 (() => {
   const { I, $, $$, esc, icon } = J;
@@ -43,28 +43,20 @@
   const page = (title, photos, secs, o = {}) => `${hero(title, photos, o)}${secs.filter(Boolean).map((s, i) => `<section class="pb-s ${i % 2 ? "is-cream" : "is-white"} ${s.cls || ""}"${s.id ? ` id="${s.id}"` : ""}><div class="wrap">${s.in}</div></section>`).join("")}`;
 
   /* a photo is a key of IIMB.photos, or [url, alt] */
-  const pic = (x, i) => (Array.isArray(x) ? `<img src="${esc(x[0])}" alt="${esc(x[1] || "")}" decoding="async">` : J.img(x, { want: i === 0 || i === 5 ? 1600 : 800, lazy: false, sizes: "(min-width: 960px) 25vw, 50vw" }));
+  const pic = (x, i) => (x.html ? x.html : Array.isArray(x) ? `<img src="${esc(x[0])}" alt="${esc(x[1] || "")}" decoding="async">` : J.img(x, { want: i === 0 || i === 5 ? 1600 : 800, lazy: false, sizes: "(min-width: 960px) 25vw, 50vw" }));
   const hero = (title, photos, o) => `<header class="pb-hero" data-keep-bg><div class="wrap pb-hero-in">
       <div class="pb-hero-t"><nav class="pb-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Publications</span></nav><h1 class="pb-title">${esc(title)}</h1>${o.lead ? `<p class="pb-lead">${o.lead}</p>` : ""}${o.src ? ext(o.src, esc(o.src.replace(/^https?:\/\/(www\.)?/, "")), "pb-src") : ""}</div>
       <div class="pb-mo" data-n="${photos.length}">${photos.map((x, i) => `<figure class="${i ? "" : "is-on"}">${pic(x, i)}</figure>`).join("")}</div></div></header>`;
 
   /* ---------------- Annual Reports ---------------- */
-  /* one IIMB photo per cover, newest first: campus photos, then IIMB Archives photos (those on the 1970s reports and
-     on 1980-81 are of those years) */
-  const AP = "https://www.iimb.ac.in/archives/images/photo/";
-  const COVERS = ["pergola-light",
-    "main-block", "hr-exchange", "library-commons", "hr-epgp-essec", "columns",
-    "aerial", "hr-pgpem-steps", "stone-bougainvillea", "hr-predoc-walk", "corridor", "hr-pgpba-class", "amphitheatre", "hr-epgp-group", "hr-ee-corridor", "unmaad",
-    "library-hall", "hr-pgppm-class", "lawn", "hr-epgp-batch", "hr-ee-avenue", "hr-pgp-group", "auditorium", "pergola", "sport", "cafeteria",
-    "hr-about-avenue", "art", "hr-recruiters", "main-gate", "music", "banneratta-6.png", "banneratta-7.png", "banneratta-5.jpg", "banneratta-2.png", "banneratta-4.jpg",
-    "banneratta-12.jpg", "banneratta-15.png", "banneratta-20.png", "banneratta-11.jpg", "banneratta-18.png", "banneratta-13.jpg", "banneratta-16.png", "banneratta-17.png", "banneratta-19.png", "annual-6.png",
-    "annual-1.png", "guddali-pooja-5.png", "early-3.png", "early-2.png", "Bannerghatta-Inauguration1.jpg"];
-  const coverPic = (k, big) => (/\.(png|jpg)$/.test(k) ? `<img src="${AP}${k}" alt="" loading="lazy" decoding="async">` : J.img(k, { want: big ? 1600 : 800, alt: "", sizes: big ? "(min-width: 760px) 35vw, 100vw" : "(min-width: 760px) 20vw, 50vw" }));
+  /* every report carries the same campus photo, as chosen by the user on 15 Dec 2026 */
+  const COVER = "pergola";
+  const coverPic = (big) => J.img(COVER, { want: big ? 1600 : 800, alt: "", sizes: big ? "(min-width: 760px) 35vw, 100vw" : "(min-width: 760px) 20vw, 50vw" });
   function ar() {
-    const R = I.reports, A = [...R.ar, ...D.older.map(([y, u]) => ({ y, u }))].map((x, i) => ({ ...x, k: COVERS[i] })), L = A[0], B = A.slice(1);
+    const R = I.reports, A = [...R.ar, ...D.older.map(([y, u]) => ({ y, u }))], L = A[0], B = A.slice(1);
     const dec = (x) => `${x.y.slice(0, 3)}0s`, decs = [...new Set(B.map(dec))];
     const tags = (x) => [x.bi ? "Bilingual" : "", x.hi ? "Hindi" : ""].filter(Boolean).map((t) => `<i>${t}</i>`).join("");
-    const cover = (x, i, big) => ext(x.u, `<span class="pb-cv-p">${coverPic(x.k, big)}</span><span class="pb-cv-b"><span class="pb-cv-y">${yr(x.y)}</span><span class="pb-cv-t">${x.ed ? `${ord(x.ed)} ` : ""}Annual Report</span><span class="pb-cv-f"><span>PDF</span>${tags(x)}${icon("arrow-up")}</span></span>`, `pb-cv ${big ? "is-big is-red" : ["is-red", "is-white", "is-burg", "is-cream"][i % 4]}`);
+    const cover = (x, i, big) => ext(x.u, `<span class="pb-cv-p">${coverPic(big)}</span><span class="pb-cv-b"><span class="pb-cv-y">${yr(x.y)}</span><span class="pb-cv-t">${x.ed ? `${ord(x.ed)} ` : ""}Annual Report</span><span class="pb-cv-f"><span>PDF</span>${tags(x)}${icon("arrow-up")}</span></span>`, `pb-cv ${big ? "is-big is-red" : ["is-red", "is-white", "is-burg", "is-cream"][i % 4]}`);
     return page("Annual Reports", ["aerial", "main-block", "library-hall", "columns", "pergola", "amphitheatre", "stone-bougainvillea"], [
       { in: `<div class="pb-latest">${cover(L, 0, true)}<div class="pb-latest-b">${head(`${ord(L.ed)} Annual Report`, { k: yr(L.y), a: btn(L.u, yr(L.y)) })}
           <figure class="pb-wide">${J.img("hr-pgp-batch", { want: 1600, sizes: "(min-width: 960px) 60vw, 100vw" })}</figure>
@@ -196,7 +188,25 @@
     ], { src: "https://www.iimb.ac.in/iimb-faculty-write-thought-leadership-articles" });
   }
 
-  root.innerHTML = { ar, history, alumni, carbon, tl }[PAGE]();
+  /* ---------------- IIMB Digest ---------------- */
+  function digest() {
+    const G = I.digest, A = G.issues, years = [...new Set(A.map((x) => x[1]))], up = (u) => (/^http/.test(u) ? u : G.up + u);
+    const link = (x) => `https://digest.iimb.ac.in/${x[0].toLowerCase()}-${x[1]}/`;
+    /* a photograph with white borders in the file is shown without them */
+    const FIT = { "2025/05/Alumni.png": "#b01e23", "2026/11/Picture1-1.png": "#c00000", "2022/04/Debolina-Dutta1.jpg": "#fff", "2024/05/DAA-2024-announcement-Slider1.jpg": "#fff", "2023/04/iimb-daa-2023.jpg": "#fff" }; // portraits side by side: shown whole, on their own background
+    const ph = (f, alt = "", lazy = true) => { const c = G.crop[f]; return `<img src="${esc(up(f))}" alt="${esc(alt)}" decoding="async"${lazy ? ' loading="lazy"' : ""}${FIT[f] ? ` data-fit style="background:${FIT[f]}${c ? `;--t:${c[0]};--l:${c[3]};--w:${(1 - c[1] - c[3]).toFixed(3)};--h:${(1 - c[0] - c[2]).toFixed(3)}` : ""}"${c ? ' class="is-crop"' : ""}` : c ? ` class="is-crop" style="--t:${c[0]};--l:${c[3]};--w:${(1 - c[1] - c[3]).toFixed(3)};--h:${(1 - c[0] - c[2]).toFixed(3)}"` : ""}>`; };
+    const story = (x, i) => `<li class="pb-art${i ? "" : " is-lead"}${x.i ? "" : " is-note"}">${x.i ? `<span class="pb-por">${ph(x.i, "", i > 0)}</span>` : `<span class="pb-por">${art("cap")}</span>`}<div class="pb-art-b"><p class="pb-art-h"><b>${esc(x.c)}</b></p><h3>${esc(x.t)}</h3><div class="pb-art-p">${x.p.slice(0, i ? 1 : 2).map((p) => `<p>${esc(p)}</p>`).join("")}</div>${ext(x.u, `<span>Read More</span>${icon("arrow-up")}`, "pb-art-a")}</div></li>`;
+    const issue = (x) => `<li>${ext(link(x), `<span class="pb-is-p">${ph(x[3])}</span><span class="pb-is-b"><span class="pb-is-m">${x[0]} <small>${x[1]}</small></span><span class="pb-is-t">${esc(x[2])}</span>${icon("arrow-up")}</span>`, "pb-is")}</li>`;
+    const N = A[0], hero = ["April 2026", "August 2026", "September 2026", "December 2026", "April 2023", "April 2025", "November 2025"].map((k) => A.find((x) => `${x[0]} ${x[1]}` === k)).map((x) => ({ html: ph(x[3], x[2], false) }));
+    return page("IIMB Digest", hero, [
+      { in: `${head(`${N[0]} ${N[1]}`, { a: btn(link(N), `${N[0]} ${N[1]}`) })}<ol class="pb-arts pb-dg">${G.stories.map(story).join("")}</ol>` },
+      { id: "issues", in: `${head("IIMB Digest", { k: `${A.at(-1)[0]} ${A.at(-1)[1]} – ${N[0]} ${N[1]}`, n: A.length })}
+        <div class="pb-chips" role="group" aria-label="IIMB Digest"><button type="button" aria-pressed="false" data-dec="">All <b>${A.length}</b></button>${years.map((y, i) => `<button type="button" aria-pressed="${!i}" data-dec="${y}">${y} <b>${A.filter((x) => x[1] === y).length}</b></button>`).join("")}</div>
+        ${years.map((y, i) => `<div class="pb-dec" data-dec="${y}"${i ? " hidden" : ""}><p class="pb-dec-k">${y}</p><ol class="pb-issues">${A.filter((x) => x[1] === y).map(issue).join("")}</ol></div>`).join("")}` }
+    ], { src: G.src });
+  }
+
+  root.innerHTML = { ar, digest, history, alumni, carbon, tl }[PAGE]();
 
   /* the hero photos take turns, as on the centres */
   const F = $$(".pb-mo figure"); let at = 0;
@@ -204,7 +214,7 @@
   /* same-page links */
   $$('a[href^="#"]', root).forEach((x) => x.addEventListener("click", (e) => { const t = x.getAttribute("href"); if (t.length > 1 && $(t)) { e.preventDefault(); J.scrollTo(t); } }));
 
-  if (PAGE === "ar") $$(".pb-chips button").forEach((b) => b.addEventListener("click", () => {
+  if (PAGE === "ar" || PAGE === "digest") $$(".pb-chips button").forEach((b) => b.addEventListener("click", () => {
     $$(".pb-chips button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     $$(".pb-dec").forEach((d) => { d.hidden = !!b.dataset.dec && d.dataset.dec !== b.dataset.dec; });
   }));
