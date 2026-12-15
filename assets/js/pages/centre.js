@@ -7,6 +7,9 @@
   const IDX = IIMB.centresIndex;
   const ALIAS = { "tony-james-centre": "tony-james", "centre-for-public-policy": "cpp", "israel": "israel-centre", "health-economics-policy": "chep" };
   const KIND = { centre: "Centre of Excellence", initiative: "Initiative", incubator: "Incubator" };
+  /* a centre with its own IIMB website opens there */
+  const asked = ALIAS[J.param("id")] || J.param("id");
+  if (J.centreOut[asked]) { location.replace(J.centreOut[asked]); return; }
   let C = null, D = null, cur = null, slideT = null, lbList = [], lbI = 0;
 
   const norm = (u) => String(u || "").replace(/^http:/, "https:").replace("//iimb.ac.in", "//www.iimb.ac.in").replace("/index.php/", "/").replace(/#.*$/, "").replace(/\/$/, "");

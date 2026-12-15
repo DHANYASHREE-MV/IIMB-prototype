@@ -38,9 +38,9 @@
     $("[data-cl-kinds]").hidden = true;
 
     const card = (c, i) => { const ph = (c.off && c.off.img) || c.img; const sum = c.off ? c.off.sum.join(" ") : "";
-      return `<li class="cl-card" data-key="${c.id}"><a href="centre.html?id=${c.id}"><span class="cl-ph">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : ""}<span class="cl-n">${String(i + 1).padStart(2, "0")}</span></span>
+      return `<li class="cl-card" data-key="${c.id}"><a href="${J.u.centre(c.id)}"${J.centreOut[c.id] ? ' class="ext"' : ""}><span class="cl-ph">${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : ""}<span class="cl-n">${String(i + 1).padStart(2, "0")}</span></span>
 <span class="cl-t">${esc(c.off ? c.off.name : c.name)}</span>${sum ? `<span class="cl-s">${esc(sum)}</span>` : ""}
-        <span class="cl-hit" data-hit></span><span class="cl-go">Read More${icon("arrow")}</span></a></li>`; };
+        <span class="cl-hit" data-hit></span><span class="cl-go">Read More${icon(J.centreOut[c.id] ? "arrow-up" : "arrow")}</span></a></li>`; };
     const draw = () => {
       const q = st.q.toLowerCase().split(/\s+/).filter(Boolean);
       const ok = (c) => (st.kind === "all" || (st.kind === "centre" ? !!c.off : !c.off)) && q.every((w) => c.hay.includes(w));

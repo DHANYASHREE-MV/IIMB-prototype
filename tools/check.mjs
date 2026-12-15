@@ -13,13 +13,14 @@ const ids = (src, re) => [...src.matchAll(re)].map((m) => m[1]);
 const progIds = ids(read("institute.js"), /\{ id: "([a-z0-9-]+)", short:/g);
 const oldCentreIds = ids(read("institute.js"), /\{ id: "([a-z0-9-]+)", name: "[^"]+", abbr:/g);
 const centreIds = ids(read("centres-index.js"), /"id":"([a-z0-9-]+)","name"/g);
+const OUT = ["ccmrm", "ccgs", "cencomm", "cdpg", "chep", "mijsc", "nsrcel", "tony-james", "dcal", "phc4uhc", "reri"]; // these open their own IIMB website
 const themeIds = ids(read("institute.js"), /\{ id: "([a-z]+)", t: "[^"]+", d:/g);
 const facIds = ids(read("faculty.js"), /"id": "([a-z0-9-]+)"/g);
 const newsIds = ids(read("news.js"), /^"id": "([^"]+)"/gm);
 const eventIds = ids(read("events.js"), /^"id": "([^"]+)"/gm);
 
 const pages = ["index.html", "about.html", "programmes.html", "research.html", "research-list.html?id=cases", "faculty.html", "partnerships.html", "news.html", "centres.html", "campus.html", "industry.html", "search.html?q=pgp", "credits.html", "rti.html", "student-verification.html", "tender-notices.html", "media-room.html", "terms-of-use.html", "disclaimer.html", "copyright-policy.html", "accessibility-statement.html", "help.html", "feedback.html", "annual-reports.html", "history-project.html", "alumni-relations-development-report.html", "carbon-footprint-report.html", "thought-leadership-articles.html", "nirf.html", "iimb-digest.html",
-  ...progIds.map((i) => `programme.html?id=${i}`), ...centreIds.map((i) => `centre.html?id=${i}`), ...themeIds.map((i) => `theme.html?id=${i}`),
+  ...progIds.map((i) => `programme.html?id=${i}`), ...centreIds.filter((i) => !OUT.includes(i)).map((i) => `centre.html?id=${i}`), ...themeIds.map((i) => `theme.html?id=${i}`),
   ...facIds.filter((_, i) => i % 9 === 0).map((i) => `person.html?id=${i}`), ...newsIds.filter((_, i) => i % 4 === 0).map((i) => `story.html?id=${i}`), ...eventIds.map((i) => `story.html?id=${i}`)];
 
 const b = await launch({ width: 1440, height: 900 });
@@ -127,13 +128,13 @@ await ev("document.querySelector('[data-enq] button[type=submit]').click()"); aw
 ok("enquiry form shows validation errors", await ev("!document.getElementById('err-name').hidden && document.activeElement.id==='enq-name'"));
 
 await b.goto(BASE + "centres.html", 3500);
-ok("centres landing: the official 13 centres with their summaries, as on iimb.ac.in", await ev("document.querySelectorAll('.cl-card').length===13 && document.querySelectorAll('.cl-s').length===13 && document.querySelectorAll('[data-cl-ov] p').length===2 && [...document.querySelectorAll('.cl-card a')].some((a) => a.getAttribute('href') === 'centre.html?id=chep')"));
+ok("centres landing: the official 13 centres with their summaries, as on iimb.ac.in", await ev("document.querySelectorAll('.cl-card').length===13 && document.querySelectorAll('.cl-s').length===13 && document.querySelectorAll('[data-cl-ov] p').length===2 && [...document.querySelectorAll('.cl-card a')].some((a) => a.getAttribute('href') === 'https://www.iimb.ac.in/chep/')"));
 await ev("const i=document.querySelector('[data-cl-q]'); i.value='mizuho'; i.dispatchEvent(new Event('input'))"); await sleep(600);
 ok("centres search narrows the list", await ev("document.querySelectorAll('.cl-card').length===1"));
 await b.goto(BASE + "centre.html?id=csitm", 4000);
-ok("centre page: a tab per official page, content shown", await ev("document.querySelectorAll('[data-cx-tabs] li').length===IIMB.centresIndex.centres.find(c=>c.id==='csitm').n && document.querySelector('.cx-prose').textContent.trim().length>200"));
+ok("centre page: a tab per official page, content shown", await ev("document.querySelectorAll('[data-cx-tabs] li').length===IIMB.centresIndex.centres.find(c=>c.id==='csitm').n && document.querySelector('[data-cx-page]').textContent.trim().length>200"));
 await ev("document.querySelectorAll('[data-cx-tabs] li')[1].querySelector('a,button').click()"); await sleep(1500);
-ok("centre page: switching tabs updates the URL", await ev("/[?&]p=/.test(location.search) && document.querySelector('.cx-prose').textContent.trim().length>20"));
+ok("centre page: switching tabs updates the URL", await ev("/[?&]p=/.test(location.search) && document.querySelector('[data-cx-page]').textContent.trim().length>20"));
 
 await b.goto(BASE + "about.html", 3000);
 ok("about milestones: one card per official period, and a card opens that period's full timeline", await ev("(() => { const T = IIMB.timelineOfficial, b = document.querySelectorAll('[data-tl-open]'); if (document.querySelectorAll('.tl-item').length !== T.length || !b.length) return false; b[0].click(); const n = document.querySelectorAll('[data-tl-body] .tlv-i').length; document.querySelector('[data-tl-close]').click(); return n === T[0].items.length; })()"));

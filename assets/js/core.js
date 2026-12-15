@@ -120,11 +120,27 @@
   };
   J.facultyInTheme = (th) => (I.faculty || []).filter((f) => f.areas.some((a) => th.areas.includes(a)));
 
+  /* Centres that keep their own IIMB website: every link to them opens it, as on iimb.ac.in (user's choice, 15 Dec 2026).
+     The other seven (Public Policy, Israel, Supply Chain, Software & IT, Teaching & Learning, Behavioural Sciences Lab,
+     Consumer Insights) are pages of this site. */
+  J.centreOut = {
+    "ccmrm": "https://www.iimb.ac.in/ccmrm/",
+    "ccgs": "https://www.iimb.ac.in/ccgs/",
+    "cencomm": "https://www.iimb.ac.in/cencomm/",
+    "cdpg": "https://www.iimb.ac.in/cdpg/",
+    "chep": "https://www.iimb.ac.in/chep/",
+    "mijsc": "https://www.iimb.ac.in/mijsc/",
+    "nsrcel": "https://www.nsrcel.org/",
+    "tony-james": "https://www.iimb.ac.in/tony-james-centre/",
+    "dcal": "https://www.iimb.ac.in/centres-of-excellence/initiatives/dcal",
+    "phc4uhc": "https://www.iimb.ac.in/phc4uhc/",
+    "reri": "https://www.iimb.ac.in/reri/"
+  };
   /* URLs */
   J.u = {
     prog: (id) => `programme.html?id=${encodeURIComponent(id)}`,
     person: (id) => `person.html?id=${encodeURIComponent(id)}`,
-    centre: (id) => `centre.html?id=${encodeURIComponent(id)}`,
+    centre: (id) => J.centreOut[id] || `centre.html?id=${encodeURIComponent(id)}`,
     theme: (id) => `theme.html?id=${encodeURIComponent(id)}`,
     story: (id) => `story.html?id=${encodeURIComponent(id)}`,
   };

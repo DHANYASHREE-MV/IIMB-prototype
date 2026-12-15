@@ -35,7 +35,7 @@ PAGES = [
     ("partnerships", "Partnership Studio — IIM Bangalore", "How organisations work with IIMB: recruitment, executive education, research with centres, ventures, cases and giving.", "partnerships", "Business Engagement", "Partnership studio", ALL_DATA, "partnerships"),
     ("news", "News & Events — IIM Bangalore", "The living institution: stories, announcements and upcoming events at IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "news"),
     ("story", "Story — IIM Bangalore", "A story from IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "story"),
-    ("centres", "Centres of Excellence — IIM Bangalore", "IIMB's Centres of Excellence and initiatives, with every page of their official sites.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centres"),
+    ("centres", "Centres of Excellence — IIM Bangalore", "IIMB's Centres of Excellence and initiatives.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centres"),
     ("centre", "Centre — IIM Bangalore", "A centre of excellence at IIM Bangalore.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centre"),
     ("campus", "Campus & Student Life — The IIMB Experience", "Student life at IIM Bangalore: clubs, festivals, facilities, films and stories from the Bannerghatta Road campus.", "campus", "Campus & Student Life", "The IIMB experience", ALL_DATA, "campus"),
     ("industry", "Recruiters & Alumni — IIM Bangalore", "For recruiters and alumni: placement calendar, programmes to hire from, alumni stories and ways to give.", "industry", "Recruiters & Alumni", "Beyond the classroom", ALL_DATA, "industry"),

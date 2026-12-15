@@ -417,7 +417,7 @@ IIMB.insights = [
 IIMB.priorities = [
   { k: "Nation Building", d: "Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.", img: "assets/img/home/priority-nation.jpg", u: "about.html" },
   { k: "Sustainability", d: "Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.", img: "assets/img/sustainability-800.jpg", u: "about.html#sustainability" },
-  { k: "Innovation & Entrepreneurship", d: "Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs.", img: "assets/img/home/priority-innovation.jpg", u: "centre.html?id=nsrcel", credit: "Still from IIMB’s official film" },
+  { k: "Innovation & Entrepreneurship", d: "Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs.", img: "assets/img/home/priority-innovation.jpg", u: "https://www.nsrcel.org/", credit: "Still from IIMB’s official film" },
   { k: "Women Leadership", d: "With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.", img: "assets/img/women-leadership-800.jpg" },
   { k: "Inclusion & Diversity", d: "Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.", img: "assets/img/diversity-800.jpg", u: "page.html?id=office-of-diversity-and-inclusion" }
 ];

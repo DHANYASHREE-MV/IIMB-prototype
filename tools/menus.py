@@ -171,28 +171,28 @@ FACULTY = [
 CENTRES = [
     # 14 Dec: grouped and ordered exactly as the iimb.ac.in Centres of Excellence menu
     {"h": "Centres of Excellence (With Fulltime Faculty)", "links": [
-        ("Management Communication", "centre.html?id=cencomm"),
+        ("Management Communication", "https://www.iimb.ac.in/cencomm/"),
         ("Public Policy", "centre.html?id=cpp"),
     ]},
     {"h": "Centres of Excellence", "links": [
-        ("Capital Markets & Risk Management", "centre.html?id=ccmrm"),
-        ("Corporate Governance & Sustainability", "centre.html?id=ccgs"),
-        ("Digital Public Goods", "centre.html?id=cdpg"),
-        ("Health Economics and Policy", "centre.html?id=chep"),
+        ("Capital Markets & Risk Management", "https://www.iimb.ac.in/ccmrm/"),
+        ("Corporate Governance & Sustainability", "https://www.iimb.ac.in/ccgs/"),
+        ("Digital Public Goods", "https://www.iimb.ac.in/cdpg/"),
+        ("Health Economics and Policy", "https://www.iimb.ac.in/chep/"),
         ("Israel", "centre.html?id=israel-centre"),
-        ("Mizuho India Japan Study Centre", "centre.html?id=mijsc"),
-        ("NSRCEL", "centre.html?id=nsrcel"),
+        ("Mizuho India Japan Study Centre", "https://www.iimb.ac.in/mijsc/"),
+        ("NSRCEL", "https://www.nsrcel.org/"),
         ("Software & IT Management", "centre.html?id=csitm"),
         ("Supply Chain Management", "centre.html?id=scmc"),
         ("Teaching & Learning", "centre.html?id=ctl"),
-        ("Tony James Centre for Private Equity and Venture Capital", "centre.html?id=tony-james"),
+        ("Tony James Centre for Private Equity and Venture Capital", "https://www.iimb.ac.in/tony-james-centre/"),
     ]},
     {"h": "IIMB Initiatives", "links": [
         ("Behavioural Sciences Lab", "centre.html?id=behavioural-lab"),
         ("Consumer Insights", "centre.html?id=consumer-insights"),
-        ("Data Centre & Analytics Lab", "centre.html?id=dcal"),
-        ("PHC4UHC", "centre.html?id=phc4uhc"),
-        ("Real Estate Research", "centre.html?id=reri"),
+        ("Data Centre & Analytics Lab", "https://www.iimb.ac.in/centres-of-excellence/initiatives/dcal"),
+        ("PHC4UHC", "https://www.iimb.ac.in/phc4uhc/"),
+        ("Real Estate Research", "https://www.iimb.ac.in/reri/"),
     ]},
 ]
 
@@ -234,7 +234,7 @@ MENUS = {
     "about": (ABOUT, "The institution: governance, policies, life on campus and IIMB's global links.", ("About IIMB", "about.html")),
     "programmes": (PROGRAMMES, "Programme details: degree, undergraduate, certificate and executive programmes. Admissions are a separate menu.", ("All programmes", "programmes.html")),
     "admissions": (ADMISSIONS, "Admissions 2027: every programme's admissions, the IIMB Test, dates and help planning your application.", ("Admissions 2027", "admissions.html")),
-    "centres": (CENTRES, "Centres of Excellence and initiatives at IIMB, with every page of their official sites.", ("Centres of Excellence", "centres.html")),
+    "centres": (CENTRES, "Centres of Excellence and initiatives at IIMB.", ("Centres of Excellence", "centres.html")),
     "research": (RESEARCH, "Research & Publications at IIMB: journal publications, books, annual reports, working papers, cases and research projects.", ("Research & Publications", "research.html")),
     "join": (JOIN, "Careers at IIMB, hiring IIMB graduates, and the IIMB Alumni Association.", ("Join & Grow @ IIMB", "join.html")),
     "faculty": (FACULTY, "109 faculty across 11 academic areas, the institute heads, and faculty resources.", ("Faculty List A to Z", "faculty.html")),
