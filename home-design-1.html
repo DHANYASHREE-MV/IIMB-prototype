@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIM Bangalore, home page design 1</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/favicon-official.png">
+<style>
+@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-latin.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}@font-face{font-family:"Playfair Display";src:url(assets/fonts/playfair-latin-ext.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}@font-face{font-family:"Inter";src:url(assets/fonts/inter-latin-ext.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}@font-face{font-family:"Noto Serif Devanagari";src:url(assets/fonts/noto-serif-deva.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+200C-200D,U+25CC}
+:root{--red:#A92D2D;--bur:#631111;--cream:#E8E3DB;--paper:#F2EEE8;--white:#fff;--ink:#3a1212;--disp:"Playfair Display","Noto Serif Devanagari",Georgia,serif;--sans:Inter,system-ui,sans-serif;--pad:clamp(1.1rem,4vw,4rem);--out:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;font:400 1rem/1.7 var(--sans);color:var(--ink);background:var(--white);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+img,video,canvas,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:99;padding:.8rem 1.2rem;background:var(--red);color:#fff}.skip:focus{top:1rem}
+.ico{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.w{width:min(100% - 2*var(--pad),88rem);margin-inline:auto}
+.site-footer{background:var(--bur);color:var(--cream);padding:clamp(3rem,6vw,5rem) 0 2rem;font-size:.92rem;position:relative;z-index:2}
+.site-footer .wrap{width:min(100% - 2*var(--pad),88rem);margin-inline:auto}
+.ft-top{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center;padding-bottom:2rem;border-bottom:1px solid rgba(232,227,219,.25)}
+.white-logo img{width:min(19rem,70vw);height:auto}.social{display:flex;gap:.6rem}.social a{display:grid;place-items:center;width:2.75rem;height:2.75rem;border:1px solid rgba(232,227,219,.4);border-radius:50%;transition:background .3s,color .3s}.social a:hover{background:var(--cream);color:var(--bur)}.social .ico{fill:currentColor;stroke:none}
+.cols{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));padding:2.4rem 0}.cols h2{font:600 1.05rem/1.3 var(--disp);letter-spacing:0;margin-bottom:.9rem;color:#fff}.cols li{margin:.15rem 0}.cols a,.legal a{display:inline-block;padding:.2rem 0}.cols a:hover,.legal a:hover,.concept-note a{text-decoration:underline;text-underline-offset:.25em}address{font-style:normal}.ft-quick{display:flex;gap:1.2rem;margin-top:.8rem}
+.legal{display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;padding-top:1.4rem;border-top:1px solid rgba(232,227,219,.25);font-size:.84rem}.legal-links{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem}.concept-note{margin-top:1rem;font-size:.8rem;opacity:.85}
+
+/* ===== Design 1: a walk through the stone pergola, towards the sun ===== */
+.mt{font:500 .86rem/1.4 var(--sans);color:var(--red)}
+.h{font-size:clamp(2.3rem,1.2rem + 4.2vw,5rem)}
+.go{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:600;border-bottom:2px solid currentColor}
+.go .ico{transition:transform .4s var(--out)}.go:hover .ico{transform:translateX(6px)}
+.nav{position:fixed;inset:0 0 auto;z-index:50;background:var(--paper);transition:transform .6s var(--out)}
+.nav.up{transform:translateY(-102%)}
+.nav-in{display:flex;align-items:center;gap:1.6rem;height:4.4rem}
+.nav .logo img{width:clamp(11rem,17vw,15.5rem);height:auto}
+.nav nav{margin-left:auto}.nav-l{display:none;gap:1.5rem;font:500 .92rem/1 var(--sans)}
+.nav-l a{position:relative;padding:.9rem 0}.nav-l a::after{content:"";position:absolute;left:0;right:0;bottom:.45rem;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--out)}.nav-l a:hover::after{transform:scaleX(1);transform-origin:left}
+.nav-r{display:flex;align-items:center;gap:.5rem;margin-left:auto}
+.nav-r .sq{display:grid;place-items:center;width:2.75rem;height:2.75rem}
+.nav-r .adm{display:none;padding:.75rem 1.2rem;background:var(--red);color:#fff;font:600 .9rem/1 var(--sans)}.adm:hover{background:var(--bur)}
+.brg span{display:block;width:1.5rem;height:2px;background:var(--red);transition:transform .4s var(--out)}.brg span+span{margin-top:.45rem}.brg[aria-expanded=true] span:first-child{transform:translateY(.29rem) rotate(45deg)}.brg[aria-expanded=true] span+span{transform:translateY(-.29rem) rotate(-45deg)}
+@media(min-width:34rem){.nav-r .adm{display:block}}
+@media(min-width:76rem){.nav-l{display:flex}.nav-r{margin-left:0}.brg{display:none!important}}
+.menu{position:fixed;inset:4.4rem 0 0;z-index:49;display:grid;align-content:center;padding:var(--pad);background:repeating-linear-gradient(90deg,var(--red) 0 12.5%,#9d2828 12.5% 25%);color:#fff;overflow:auto;animation:men .7s var(--out)}
+.menu[hidden]{display:none}.menu a{display:inline-block;padding:.35rem 0;font:600 clamp(1.7rem,6vw,3rem)/1.2 var(--disp)}.menu a:hover{color:var(--cream);transform:translateX(.5rem)}
+@keyframes men{from{clip-path:inset(0 0 100% 0)}}
+
+/* the walk */
+.walk{height:820vh;position:relative;background:var(--paper)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+/* louvres: photographs open like slats of light */
+.lv{position:relative;display:block;overflow:hidden;background:var(--cream)}.lv img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--out)}
+.js .lv::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,var(--lc,var(--white)) 0 100%);-webkit-mask:linear-gradient(90deg,#000 var(--m,100%),transparent 0) 0/12.5% 100%;mask:linear-gradient(90deg,#000 var(--m,100%),transparent 0) 0/12.5% 100%;transition:--m 1.3s var(--out)}
+@property --m{syntax:"<percentage>";inherits:true;initial-value:100%}
+.js .lv.in::after{--m:0%}.js .lv:not(.in) img{transform:scale(1.18)}
+.w,.site-footer .wrap{width:min(100% - 2*var(--pad),112rem)}
+.nav-l a{white-space:nowrap}@media(min-width:76rem) and (max-width:94rem){.nav-l{gap:1.05rem;font-size:.86rem}.nav-in{gap:1.1rem}.nav .logo img{width:12.2rem}.nav-r .adm{padding:.75rem 1rem}}
+.walk{height:640vh}
+.ti{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(5.5rem,13vh,8rem);color:var(--bur);transform-origin:30% 100%;will-change:transform,opacity}
+.ti h1{font-size:clamp(2.9rem,8.4vw,9.4rem);line-height:.96;letter-spacing:-.03em}
+.ti h1 span{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}.ti h1 i{display:block;font-style:normal;animation:upw 1.3s var(--out) both}.ti h1 span:nth-child(2) i{animation-delay:.12s}.ti h1 span:nth-child(3) i{animation-delay:.24s}
+@keyframes upw{from{transform:translateY(105%)}}
+.mo{position:absolute;left:var(--pad);bottom:clamp(1.6rem,4vh,2.6rem);display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;align-items:baseline;color:var(--bur);font:500 clamp(1rem,1.2vw,1.25rem)/1.4 var(--disp)}
+.sc{position:absolute;right:var(--pad);bottom:1.4rem;width:2.75rem;height:4.4rem;border:2px solid var(--red);border-radius:2rem}.sc::after{content:"";position:absolute;left:50%;top:.7rem;width:.5rem;height:.5rem;margin-left:-.25rem;border-radius:50%;background:var(--red);animation:scr 1.8s var(--out) infinite}@keyframes scr{70%,to{transform:translateY(2.1rem);opacity:0}}
+.lq{position:absolute;inset:0;display:grid;place-items:center;padding:var(--pad);opacity:0;visibility:hidden}
+.lq p{max-width:min(70vw,66vh);text-align:center;font:600 clamp(1.15rem,min(5.4vw,4.7vh),3.4rem)/1.22 var(--disp);color:#fff;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;gap:.8rem;min-height:3.2rem;padding:0 1.6rem;border-radius:2rem;background:#fff;color:var(--red);font-weight:600;transition:background .35s,color .35s}.btn .ico{transition:transform .4s var(--out)}.btn:hover{background:var(--bur);color:#fff}.btn:hover .ico{transform:translateX(5px)}
+.lk{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:600;border-bottom:2px solid currentColor}
+.wb{white-space:nowrap;display:inline-block}
+
+/* two choices hanging in the hallway */
+.door{position:absolute;left:0;top:0;visibility:hidden;color:var(--red);display:flex;align-items:flex-end;will-change:transform;outline-offset:6px}
+.door span{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 5%;height:var(--lh,3rem);font:600 calc(var(--lh,3rem)*.46)/1 var(--disp);letter-spacing:-.02em;white-space:nowrap}
+.door .ico{width:calc(var(--lh,3rem)*.42);height:calc(var(--lh,3rem)*.42);transition:transform .5s var(--out)}.door:hover .ico{transform:translateX(.4em)}.door:hover{color:var(--bur)}
+
+/* full-screen layers: the film, and the tour */
+.layer{position:fixed;inset:0;z-index:80;background:var(--bur);color:#fff;overflow:hidden}.layer[hidden]{display:none}
+.x{display:inline-flex;align-items:center;gap:.6rem;min-height:2.9rem;padding:0 1.2rem;border-radius:2rem;background:#fff;color:var(--red);font-weight:600;transition:background .3s,color .3s}.x:hover{background:var(--red);color:#fff}.x svg{width:1rem;height:1rem;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ltop{position:absolute;z-index:3;top:clamp(.8rem,2vw,1.4rem);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;gap:.6rem;pointer-events:none}.ltop>*{pointer-events:auto}
+#look video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--bur)}
+
+#tour{background:var(--cream);display:grid;grid-template-rows:minmax(0,1fr) auto}#tour[hidden]{display:none}
+.tv{position:relative;min-height:0;overflow:hidden;touch-action:none;cursor:grab}.tv.drag{cursor:grabbing}.tv.hit{cursor:pointer}.tv canvas{position:absolute;inset:0;width:100%;height:100%}
+.tv-h{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);padding:.55rem 1.1rem;border-radius:2rem;background:rgba(255,255,255,.92);color:var(--bur);font-size:.9rem;line-height:1.35;text-align:center;width:max-content;max-width:calc(100% - 2rem);transition:opacity .6s;pointer-events:none}.tv-h.off{opacity:0}
+.tb{position:relative;z-index:2;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:.6rem clamp(1rem,2.4vw,2.4rem);align-items:center;padding:.9rem var(--pad);background:var(--white);color:var(--bur);min-height:8.4rem}
+.tb h2{font-size:clamp(1.35rem,2.1vw,2.1rem);color:var(--red)}.tb p{margin-top:.3rem;max-width:52rem;font-size:.98rem;line-height:1.5}
+.tb .rb{display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--red);color:#fff;transition:background .3s}.rb:hover{background:var(--bur)}.rb.l .ico{transform:scaleX(-1)}
+.plan{width:6.6rem;height:6.6rem;overflow:visible}.plan g[role]{cursor:pointer}.plan g[role] circle{transition:r .3s}
+#tp{position:absolute;inset:0;z-index:2;background:var(--bur);visibility:hidden;opacity:0;transition:opacity .45s,visibility .45s;cursor:zoom-out}#tp.on{opacity:1;visibility:visible}#tp img{width:100%;height:100%;object-fit:cover}#tour.flat #tp{opacity:1;visibility:visible;cursor:default}
+@media(max-width:59.99rem){.tb{grid-template-columns:auto 1fr auto;min-height:13.4rem;align-content:start}.tb .tx{grid-column:1/-1;order:-1;min-height:7.4rem}.plan{justify-self:center;width:4.2rem;height:4.2rem}.tb .rb{width:3rem;height:3rem}}
+@media(max-width:59.99rem) and (orientation:landscape){.tb{grid-template-columns:auto 1fr auto auto;min-height:5rem}.tb .tx{grid-column:auto;order:0;min-height:0}.tb p{font-size:.82rem;line-height:1.35}}
+
+@media(max-width:59.99rem){.sc{display:none}}
+/* the institution, in brief */
+.bri{position:relative;height:240vh;background:var(--white)}.bri-s{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:2rem 0}
+.bri-g{display:grid;gap:2rem clamp(2rem,6vw,6rem)}.bri h2{font-size:clamp(2.3rem,min(1rem + 3.2vw,8vh),4.8rem);color:var(--bur)}
+.ink{font:500 clamp(1.4rem,min(2.75vw,5.6vh),3.5rem)/1.36 var(--sans);letter-spacing:-.02em;color:var(--bur)}.bri .go{color:var(--red);margin-top:1.6rem}
+.bsun{width:min(100%,25rem,50vh);aspect-ratio:1;margin-top:1.8rem;border-radius:50%;overflow:hidden}.bsun img{width:100%;height:100%;object-fit:cover}
+@media(min-width:60rem){.bri-g{grid-template-columns:minmax(0,4fr) minmax(0,8.6fr);align-items:center}}
+@media(max-width:59.99rem){.bsun{width:min(58vw,30vh);margin:1rem 0 0}}
+.fct{background:var(--white);padding:0 0 clamp(4rem,8vw,8rem)}.fct dl{display:grid;gap:2.2rem 3rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));border-top:2px solid var(--red);padding-top:2rem}.fct dt{font:600 clamp(2.8rem,5vw,5.2rem)/1 var(--disp);letter-spacing:-.04em;color:var(--red);font-variant-numeric:lining-nums}.fct dd{margin-top:.6rem;max-width:17rem}
+
+/* rankings: the graphic IIMB publishes */
+.rk{background:var(--white);color:var(--bur);padding:clamp(3.4rem,6vw,6rem) 0}.rk-h{display:grid;gap:.8rem 4rem;margin-bottom:clamp(1.4rem,2.6vw,2.6rem)}.rk-h p{max-width:38rem;align-self:end}@media(min-width:60rem){.rk-h{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(min-width:60rem){.rk .h{font-size:clamp(2.3rem,4vw,5rem)}}
+.rk figure>span{display:block;overflow:hidden}.rk img{width:100%;height:auto}.js .rk figure>span{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s cubic-bezier(.8,0,.15,1)}.js .rk figure.in>span{clip-path:inset(0)}.js .rk img{transform:scale(1.12);transition:transform 2s var(--out) .2s}.js .rk .in img{transform:none}
+.rk figcaption{margin-top:.8rem;font-size:.88rem}.rk figcaption a{text-decoration:underline;text-underline-offset:.2em}
+
+.adv{background:var(--red);color:#fff;padding:clamp(3.4rem,7vw,7rem) 0}.adv :focus-visible{outline-color:#fff}
+.sts{display:grid;gap:2rem 3rem;grid-template-columns:repeat(2,1fr);margin:2.4rem 0 0}.st dt{font:600 clamp(2.6rem,6.2vw,6.6rem)/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}.st dd{margin-top:.7rem;max-width:15rem;color:var(--cream)}
+.acc{display:flex;flex-wrap:wrap;gap:.6rem 3rem;margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.4);font-weight:500}
+@media(min-width:60rem){.sts{grid-template-columns:repeat(4,auto);justify-content:space-between}}
+
+.wh{height:720vh;position:relative;background:#fff;color:var(--bur)}.wh-s{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y;cursor:grab}.wh-s.drag{cursor:grabbing}
+.wh-h{position:absolute;z-index:3;left:var(--pad);right:var(--pad);top:clamp(1.2rem,3.4vh,2.4rem);display:flex;flex-wrap:wrap;gap:.6rem 2rem;justify-content:space-between;align-items:center}.wh-h h2{font-size:clamp(1.9rem,3.5vw,3.6rem)}
+.aud{display:flex;align-items:center;gap:.7rem;font:600 1.15rem/1 var(--disp)}.aud select{font:500 1rem/1.2 var(--sans);color:var(--red);min-height:2.75rem;padding:0 2.4rem 0 1.1rem;border:2px solid var(--red);border-radius:2rem;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23A92D2D' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 1rem center/.7rem}
+.ry,.dk,.wl{position:absolute;left:50%;top:var(--cy)}.ry{width:calc(var(--R)*3.2);height:calc(var(--R)*3.2);margin:calc(var(--R)*-1.6) 0 0 calc(var(--R)*-1.6);border-radius:50%;background:repeating-conic-gradient(rgba(169,45,45,.1) 0 4deg,transparent 4deg 8deg);will-change:transform}
+.dk{width:calc(var(--r)*2);height:calc(var(--r)*2);margin:calc(var(--r)*-1) 0 0 calc(var(--r)*-1);border-radius:50%;background:var(--red)}
+.cd{position:absolute;width:var(--cw);height:var(--ch);left:calc(var(--cw)/-2);top:calc(var(--ch)/-2);will-change:transform;transition:opacity .5s}.cd.off{opacity:.2}
+.cd a{display:block;height:100%;position:relative;overflow:hidden;border-radius:calc(var(--cw)/2) calc(var(--cw)/2) .5rem .5rem;background:var(--bur);box-shadow:0 30px 50px -30px rgba(99,17,17,.6)}.cd img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--out);user-select:none}.cd a:hover img{transform:scale(1.07)}
+.cd-t{position:absolute;inset:auto 0 0;padding:4rem 1rem 1.1rem;background:linear-gradient(transparent,var(--bur) 80%);color:#fff;text-align:center;display:grid;gap:.25rem}.cd-t b{font:600 1.7rem/1 var(--disp)}.cd-t span{font-size:.85rem;line-height:1.35}
+.wi{position:absolute;z-index:2;left:50%;top:var(--ty);width:min(46rem,100% - 2*var(--pad));transform:translateX(-50%);text-align:center;color:#fff;display:grid;justify-items:center;gap:.6rem}.wi h3{font-size:clamp(1.3rem,2.1vw,2.1rem);max-width:17em}.wi p{max-width:40rem;line-height:1.55}.wi .wt{font-weight:600;color:var(--cream)}.wi .btn{margin-top:.4rem}.wi.ch>*{animation:wi .6s var(--out) both}.wi.ch>:nth-child(2){animation-delay:.05s}.wi.ch>:nth-child(3){animation-delay:.1s}.wi.ch>:nth-child(4){animation-delay:.15s}@keyframes wi{from{opacity:0;transform:translateY(1.4rem)}}
+.aud-b{position:relative}.aud-b button{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-width:16rem;min-height:2.9rem;padding:0 1.2rem;border:2px solid var(--red);border-radius:1.5rem;background:#fff;color:var(--red);font:600 1rem/1.2 var(--sans);cursor:pointer;transition:background .25s,color .25s}.aud-b button:hover,.aud-b [aria-expanded=true]{background:var(--red);color:#fff}.aud-b svg{width:.8rem;fill:none;stroke:currentColor;stroke-width:2;transition:transform .35s var(--out)}.aud-b [aria-expanded=true] svg{transform:rotate(180deg)}
+#audo{position:absolute;z-index:9;top:calc(100% + .5rem);left:0;right:0;max-height:calc(100svh - 9rem);overflow:auto;overscroll-behavior:contain;padding:.5rem;border-radius:1.2rem;background:#fff;border:1px solid rgba(99,17,17,.18);box-shadow:0 30px 60px -20px rgba(60,8,8,.45);transform-origin:50% 0;animation:audo .35s var(--out);outline:0;cursor:default}#audo[hidden]{display:none}@keyframes audo{from{opacity:0;transform:translateY(-.6rem) scaleY(.92)}}
+#audo li{display:flex;align-items:center;min-height:2.75rem;padding:.3rem .9rem;border-radius:.8rem;font:500 1rem/1.25 var(--sans);color:var(--bur);cursor:pointer}#audo li.at{background:var(--cream)}#audo li[aria-selected=true]{background:var(--red);color:#fff}#audo li.at[aria-selected=true]{box-shadow:inset 0 0 0 2px var(--bur)}
+.wh .cd{transition:opacity .45s}.wh .cd.off{opacity:0;pointer-events:none}
+
+/* news: a plain, formal front page */
+.news{background:var(--white);padding:clamp(4.5rem,8vw,8rem) 0}.hd{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:end;margin-bottom:clamp(1.4rem,3vw,2.8rem)}.hd .h{color:var(--bur)}.hd .go{color:var(--red)}
+.news .hd{border-bottom:4px double var(--bur);padding-bottom:1.1rem;margin-bottom:clamp(1.4rem,2.4vw,2.2rem)}
+.ngf{--ng:clamp(2.2rem,3.6vw,4rem);display:grid;gap:clamp(2rem,3vw,3rem) var(--ng)}
+.nf a{display:grid;gap:1.1rem;height:100%;align-content:start}.nf-b{display:grid;align-content:start;justify-items:start}.nf h3{margin:.5rem 0 .6rem;font-size:clamp(1.2rem,1.5vw,1.55rem);line-height:1.27;color:var(--bur);letter-spacing:-.005em}.nf h3{background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:color .3s}.nf p{font-size:1rem;line-height:1.6}.nf .lv{aspect-ratio:16/10;border-radius:.3rem}.nf a:hover h3{color:var(--red)}.nf a:hover img{transform:scale(1.04)}
+.rd{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;color:var(--red);font-weight:600}.rd .ico{transition:transform .4s var(--out)}.nf a:hover .rd .ico{transform:translateX(.35rem)}
+.nf:first-child h3{font-size:clamp(1.8rem,3.3vw,3.7rem);line-height:1.1;letter-spacing:-.02em;margin:.8rem 0 1rem}.nf:first-child p{font-size:clamp(1rem,1.15vw,1.2rem);max-width:34rem}
+@media(min-width:60rem){.ngf{grid-template-columns:repeat(3,minmax(0,1fr))}.nf:first-child{grid-column:1/-1}.nf:first-child a{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,4vw,4.5rem);align-items:center}.nf:first-child .lv{order:2;aspect-ratio:auto;height:min(58vh,36rem)}.nf:not(:first-child){position:relative}.nf:nth-child(n+3)::before{content:"";position:absolute;left:calc(var(--ng)/-2);top:0;bottom:0;width:1px;background:rgba(99,17,17,.25)}}
+@media(max-width:59.99rem) and (min-width:38rem){.nf:not(:first-child) a{grid-template-columns:15rem minmax(0,1fr);gap:1.6rem}.nf+.nf{border-top:1px solid rgba(99,17,17,.25);padding-top:1.8rem}}
+
+.evs{background:var(--red);color:#fff;padding:clamp(4rem,8vw,8rem) 0 clamp(2rem,4vw,4rem);overflow:hidden}.evs :focus-visible{outline-color:#fff}
+.wire{position:relative;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;padding-bottom:4rem}.wire::-webkit-scrollbar{display:none}.wire.drag{cursor:grabbing}
+.tks{position:relative;display:flex;gap:clamp(1.6rem,3vw,3rem);width:max-content;padding:0 var(--pad);border-top:3px solid var(--cream)}
+.tk{width:min(19rem,74vw);transform-origin:50% -1.2rem;padding-top:3.2rem;position:relative;will-change:transform}.tk::before{content:"";position:absolute;left:50%;top:0;width:2px;height:3.4rem;background:var(--cream)}.tk::after{content:"";position:absolute;left:50%;top:3.75rem;width:1rem;height:1rem;margin-left:-.45rem;border-radius:50%;background:var(--red)}
+.tk a{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;align-content:start;height:100%;min-height:26rem;padding:2.6rem 1.5rem 1.6rem;background:#fff;color:var(--bur);-webkit-mask:radial-gradient(circle .7rem at 0 9.4rem,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle .7rem at 100% 9.4rem,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle .7rem at 0 9.4rem,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle .7rem at 100% 9.4rem,#0000 98%,#000) right/51% 100% no-repeat}.tk:nth-child(even) a{background:var(--paper)}
+.tk-d{grid-row:span 2;font:700 5.6rem/.95 var(--disp);letter-spacing:-.05em;color:var(--red);font-variant-numeric:lining-nums}.tk-m{align-self:end;font-weight:600}.tk-k{font-size:.92rem}.tk h3,.tk p{grid-column:1/-1}.tk h3{margin-top:1.8rem;padding-top:1.4rem;border-top:2px dashed rgba(169,45,45,.45);font-size:1.2rem;line-height:1.28}.tk p{margin-top:.6rem;font-size:.92rem;line-height:1.5}
+.evs .hd .h,.evs .hd .go{color:#fff}
+
+/* faculty and students: round portraits */
+.ins{background:var(--cream);color:var(--bur);padding:clamp(3.6rem,6vw,6.4rem) 0;overflow:hidden}.ins.wt{background:var(--white)}
+.pfs{display:grid;gap:3rem clamp(1.4rem,3.4vw,4rem);grid-template-columns:minmax(0,1fr)}@media(min-width:44rem){.pfs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pf a{display:grid;justify-items:center;text-align:center;gap:.55rem}.pf-s{display:block;width:min(100%,19rem,52vh);aspect-ratio:1;margin-bottom:.9rem;perspective:900px}
+.pf-c{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}.pf-c img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform 1.1s var(--out)}.js .pf .pf-c{clip-path:circle(50%);transition:clip-path 1.1s var(--out),transform .5s var(--out)}.js .pf:not(.in) .pf-c{clip-path:circle(0%)}.js .pf:not(.in) .pf-c img{transform:scale(1.5)}.pf a:hover .pf-c img{transform:scale(1.07)}.pf:nth-child(2) .pf-c{transition-delay:.12s,0s}.pf:nth-child(3) .pf-c{transition-delay:.24s,0s}
+.pf-j{color:var(--red);font-weight:600;font-size:.92rem;line-height:1.4}.pf h3{font-size:clamp(1.15rem,1.6vw,1.6rem);line-height:1.27;max-width:21em}.pf p{max-width:30rem;font-size:1rem;line-height:1.55}.pf a:hover h3{color:var(--red)}
+
+/* priorities: five panels, each slides over the last */
+.pr5{background:var(--paper);color:var(--bur);padding:clamp(3.4rem,6vw,6rem) 0 clamp(4rem,7vw,7rem)}.pr5 .h{margin-bottom:clamp(1.4rem,2.6vw,2.6rem)}
+.pks{--ph:clamp(22rem,66vh,38rem);display:grid;gap:1.6rem}.pk{position:sticky;top:calc((100vh - var(--ph))/2 - 1.6rem + var(--i)*.8rem);height:var(--ph)}
+.pk-i{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);overflow:hidden;border-radius:.6rem;background:var(--bur);color:#fff;box-shadow:0 -18px 40px -28px rgba(60,8,8,.55);transform-origin:50% 0;will-change:transform}.pk-i::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--bur);opacity:var(--o,0)}.pk:nth-child(2) .pk-i,.pk:nth-child(4) .pk-i{background:#fff;color:var(--bur)}.pk:nth-child(3) .pk-i{background:var(--red)}.pk:nth-child(even) .btn{background:var(--red);color:#fff}
+.pk-t{display:grid;align-content:center;justify-items:start;gap:clamp(.9rem,2.2vh,1.5rem);padding:clamp(1.4rem,4vw,4.6rem)}.pk h3{font-size:clamp(1.9rem,min(3.9vw,8vh),4.6rem);line-height:1.06}.pk p{max-width:33rem;font-size:clamp(1rem,1.2vw,1.25rem);line-height:1.6}.pk .btn{margin-top:.4rem}.pk :focus-visible{outline-color:currentColor}
+.pk-p{overflow:hidden}.pk-p img{width:100%;height:100%;object-fit:cover;will-change:transform}
+@media(max-width:47rem){.pks{--ph:min(35rem,82vh)}.pk-i{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.pk-p{order:-1}.pk-t{padding:1.5rem 1.3rem 1.7rem}}
+@media(max-height:30rem){.pk{position:static;height:auto;min-height:20rem}.pk-i{min-height:20rem}}
+
+/* campus facilities: one large photograph, the rest below it */
+.ring{background:var(--white);color:var(--bur);padding:clamp(2.6rem,4.4vw,5rem) 0}.gl{display:grid;gap:1.6rem clamp(2rem,4vw,4.5rem)}.gm{position:relative;overflow:hidden;border-radius:.4rem;background:var(--cream);height:clamp(15rem,47vh,36rem);touch-action:pan-y}.ga{position:absolute;inset:0;visibility:hidden}.ga.on,.ga.was{visibility:visible}.ga.on{z-index:1}.ga img{width:100%;height:100%;object-fit:cover;user-select:none}
+.gi{display:grid;align-content:center;justify-items:start;gap:1.1rem}.gi h3{font-size:clamp(1.9rem,3.2vw,3.7rem);line-height:1.08}.gi p{max-width:34rem;font-size:clamp(1rem,1.15vw,1.2rem);line-height:1.65}.gi .btn{background:var(--red);color:#fff}.gh{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:clamp(1.4rem,2.6vw,2.6rem)}
+.ra{display:flex;gap:.7rem}.ra button{display:grid;place-items:center;width:3.2rem;height:3.2rem;border-radius:50%;border:2px solid var(--red);color:var(--red);transition:background .3s,color .3s}.ra button:hover{background:var(--red);color:#fff}.ra button:first-child .ico{transform:scaleX(-1)}
+.gts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(.6rem,1.1vw,1.2rem);margin-top:clamp(1rem,1.6vw,1.6rem)}.gts button{display:block;width:100%;text-align:left}.gt{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:.3rem}.gt img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--out)}.gts button:hover .gt img{transform:scale(1.06)}.gn{position:relative;display:block;padding-top:.75rem;margin-top:.6rem;font-weight:600;font-size:.97rem;line-height:1.3}.gn::before,.gn::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:rgba(99,17,17,.18)}.gn::after{background:var(--red);transform-origin:0 50%;transform:scaleX(var(--g,0))}.gts [aria-current=true]{color:var(--red)}
+@media(min-width:60rem){.gl{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+@media(max-width:59.99rem){.ring .w{display:grid}.gl{display:contents}.gi{order:3;align-content:start;min-height:17rem;margin-top:1.8rem}.gm{height:clamp(15rem,56vw,34rem)}.gts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.ring{padding:clamp(3.4rem,6vw,6rem) 0}.ring .rs{height:calc(var(--w)*.74);margin-top:0}.ring .ri{margin-top:2.6rem}
+@media(min-width:60rem) and (orientation:landscape){.rise-t h3{font-size:clamp(2.3rem,3.9vw,5.6rem)}}
+
+.end{position:relative;overflow:hidden;height:min(100vh,52rem);min-height:30rem;display:grid;place-items:center;background:var(--bur);color:#fff}.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform}.end::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(99,17,17,.35),rgba(99,17,17,.62) 45%,rgba(99,17,17,.88))}
+.end-t{position:relative;z-index:1;text-align:center;padding:0 var(--pad);display:grid;gap:clamp(1rem,3vh,2rem);justify-items:center}.end-t h2{font-size:clamp(2.5rem,min(7vw,15vh),8rem)}.end-t p{font:500 clamp(1.3rem,2.2vw,2.3rem)/1.5 var(--disp)}
+
+.js .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}.js .wd>i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1.1s var(--out);transition-delay:calc(var(--k)*60ms)}.js .in .wd>i,.js .in.sw .wd>i{transform:none}
+.js .wd{padding-inline:.09em;margin-inline:-.09em}
+
+@media(prefers-reduced-motion:reduce){.sc::after,.ti h1 i,.menu,.wi.ch>*{animation:none}.js .lv::after{display:none}.js .lv:not(.in) img{transform:none}.js .wd>i{transform:none;transition:none}.js .pf:not(.in) .pf-c{clip-path:circle(50%)}.js .pf:not(.in) .pf-c img,.js .rk img{transform:none}.js .rk figure>span{clip-path:none}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js")</script>
+<a class="skip" href="#bri">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol><symbol id="s-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4A21 21 0 0 0 14.4 4C12 4 10.5 5.4 10.5 8v2.5H8v3h2.5V21z" fill="currentColor" stroke="none"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M4 4l6.6 8.8L4.3 20h1.5l5.5-6.3 4.7 6.3H20l-6.9-9.3L19 4h-1.5l-5 5.8L8.1 4z" fill="currentColor" stroke="none"/></symbol><symbol id="s-linkedin" viewBox="0 0 24 24"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.5 9h2.9v1.4c.4-.8 1.4-1.6 3-1.6 3.1 0 3.6 2 3.6 4.6V19h-3v-4.9c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v5h-3z" fill="currentColor" stroke="none"/></symbol><symbol id="s-youtube" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z" fill="currentColor" stroke="none"/></symbol><symbol id="s-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".9" fill="currentColor" stroke="none"/></symbol><symbol id="s-whatsapp" viewBox="0 0 24 24"><path d="M4.5 19.5l1.1-3.9A8 8 0 1 1 8.6 18.5z"/><path d="M9.2 8.6c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c.6 1.2 1.6 2.1 2.8 2.7l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.6v.5c0 .6-.6 1.3-1.4 1.4-1 .1-2.6-.3-4.3-1.8S9 11.1 9 10.1c0-.6.1-1.1.2-1.5z" fill="currentColor" stroke="none"/></symbol></svg>
+<header class="nav" id="nav"><div class="w nav-in">
+  <a class="logo" href="index.html"><img src="assets/brand/iimb-logo-official-960.png" width="960" height="159" alt="Indian Institute of Management Bangalore, home"></a>
+  <nav aria-label="Main"><ul class="nav-l"><li><a href="about.html">About</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="research.html">Research</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="centres.html">Centres of Excellence</a></li><li><a href="campus.html">Campus Life</a></li><li><a href="join.html">Join &amp; Grow @ IIMB</a></li></ul></nav>
+  <div class="nav-r"><a class="sq" href="search.html" aria-label="Search"><svg class="ico"><use href="#i-search"/></svg></a><a class="adm" href="admissions.html">Admissions</a><button class="sq brg" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button></div>
+</div></header>
+<nav class="menu" id="menu" aria-label="Menu" hidden><ul><li><a href="about.html">About</a></li><li><a href="programmes.html">Programmes</a></li><li><a href="research.html">Research</a></li><li><a href="faculty.html">Faculty</a></li><li><a href="centres.html">Centres of Excellence</a></li><li><a href="campus.html">Campus Life</a></li><li><a href="join.html">Join &amp; Grow @ IIMB</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="search.html">Search</a></li></ul></nav>
+<main id="main">
+<section class="walk" id="walk" aria-label="Indian Institute of Management Bangalore">
+  <div class="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="ti" id="ti"><h1 aria-label="Indian Institute of Management Bangalore"><span><i>Indian Institute</i></span><span><i>of Management</i></span><span><i>Bangalore</i></span></h1></div>
+    <p class="mo" id="mo"><span lang="sa">तेजस्वि नावधीतमस्तु</span><span>Let our study be enlightening</span></p>
+    <button class="door" id="d0" type="button"><span>Virtual tour<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+    <button class="door" id="d1" type="button"><span>Actual look<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+    <div class="lq" id="lq"><p>From the logo that portrays the rays of the rising sun to the design of the IIMB complex, light plays a crucial role.</p></div>
+    <span class="sc" id="sc" aria-hidden="true"></span>
+  </div>
+</section>
+
+<section class="bri" id="bri" aria-labelledby="bri-h"><div class="bri-s"><div class="w bri-g">
+  <div><h2 id="bri-h" class="sw">The institution, in brief</h2><div class="bsun" id="bsun"><img src="assets/img/life/aerial-top-1600.jpg" alt="The IIMB campus from above: low stone blocks and courtyards in a dense green canopy." loading="lazy"></div></div>
+  <div><p class="ink" id="ink">The Indian Institute of Management Bangalore (IIMB) is a leading graduate school of management in Asia. Under the IIM Act of 2017, IIMB is an Institute of National Importance. Our vision is to be a global, renowned academic institution fostering excellence in management, innovation and entrepreneurship for business, government and society.</p><a class="go" href="about.html">Read the institutional story<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</div></div></section>
+<div class="fct"><div class="w"><dl>
+  <div><dt>1973</dt><dd>Inaugurated by Prime Minister Indira Gandhi on 28 October 1973</dd></div>
+  <div><dt>1983</dt><dd>B V Doshi’s stone campus on Bannerghatta Road completed</dd></div>
+  <div><dt>11</dt><dd>academic areas, from Decision Sciences to Strategy</dd></div>
+  <div><dt>2017</dt><dd>Institute of National Importance under the IIM Act</dd></div>
+</dl></div></div>
+
+<section class="rk" aria-labelledby="rk-h"><div class="w">
+  <div class="rk-h"><h2 class="h sw" id="rk-h">Rankings and recognition</h2><p>Accreditation and the latest published rankings for IIMB and its programmes, in the graphic IIMB publishes on iimb.ac.in.</p></div>
+  <figure id="rkf"><span><img src="assets/img/accreditation-rankings-2025.jpg" width="1921" height="1081" alt="IIMB rankings and recognition: #1 in India; QS MiM 2027 #31 globally; QS Global MBA 2027 #8 APAC and #64 globally; QS Master’s in Business Analytics 2027 #60 globally; QS EMBA 2026 #12 APAC; FT MiM 2026 #21 globally; Bloomberg 2026 #2 APAC; Eduniversal 2025 #1 Central Asia; Positive Impact Rating 2026 level 5; FT Global MBA (EPGP) 2026 #34; FT Executive Education 2026 #35 custom programmes; NIRF 2025 #2 in India; EQUIS accredited."></span><figcaption>Accreditation and rankings, as published on iimb.ac.in. Source: <a href="https://www.iimb.ac.in/about-institute" target="_blank" rel="noopener">About IIMB, iimb.ac.in</a></figcaption></figure>
+</div></section>
+<section class="adv"><div class="w"><h2 class="h sw">The IIMB Advantage</h2><dl class="sts" id="sts"><div class="st"><dt data-n="1500+">1500+</dt><dd>Students</dd></div><div class="st"><dt data-n="150+">150+</dt><dd>Faculty</dd></div><div class="st"><dt data-n="5300+">5300+</dt><dd>Executive education programme participants</dd></div><div class="st"><dt data-n="46800+">46800+</dt><dd>Executive education programme days</dd></div></dl>
+  <p class="acc"><span>EQUIS accredited since 2010; re-accredited in December 2021</span><span>Member of the Global Network for Advanced Management since 2012</span></p></div></section>
+
+<section class="wh" id="wh" aria-labelledby="wh-h"><div class="wh-s" id="whs">
+  <div class="wh-h"><h2 id="wh-h">Explore our Programmes</h2><div class="aud"><span id="aud-l">I am</span><div class="aud-b"><button type="button" id="aud" aria-haspopup="listbox" aria-expanded="false" aria-controls="audo" aria-labelledby="aud-l aud-v"><span id="aud-v">Select</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></button><ul id="audo" role="listbox" aria-labelledby="aud-l" tabindex="-1" data-lenis-prevent hidden></ul></div></div></div>
+  <div id="ry" hidden></div><div class="dk"></div>
+  <ul class="wl" id="wl"><li class="cd"><a href="programme.html?id=pgp"><img src="assets/img/hr-pgp-batch-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>PGP</b><span>Post Graduate Programme in Management</span></span></a></li><li class="cd"><a href="programme.html?id=pgpba"><img src="assets/img/hr-pgpba-class-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>PGPBA</b><span>Post Graduate Programme in Business Analytics</span></span></a></li><li class="cd"><a href="programme.html?id=epgp"><img src="assets/img/hr-epgp-batch-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>EPGP</b><span>Executive Post Graduate Programme in Management</span></span></a></li><li class="cd"><a href="programme.html?id=pgpem"><img src="assets/img/hr-pgpem-batch-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>PGPEM</b><span>Post Graduate Programme in Enterprise Management</span></span></a></li><li class="cd"><a href="programme.html?id=pgppm"><img src="assets/img/hr-pgppm-class-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>PGPPM</b><span>Post Graduate Programme in Public Policy and Management</span></span></a></li><li class="cd"><a href="programme.html?id=phd"><img src="assets/img/phd-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>PhD</b><span>Doctoral Programme</span></span></a></li><li class="cd"><a href="programme.html?id=nsr-predoc"><img src="assets/img/hr-predoc-steps-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>NSR Pre-doc</b><span>N. S. Ramaswamy Pre-doctoral Fellowship</span></span></a></li><li class="cd"><a href="programme.html?id=bsc-data-sciences"><img src="assets/img/ug-students-1-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>BSc DS</b><span>BSc (Honours) in Data Sciences</span></span></a></li><li class="cd"><a href="programme.html?id=bsc-economics"><img src="assets/img/ug-students-2-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>BSc Econ</b><span>BSc (Honours) in Economics</span></span></a></li><li class="cd"><a href="programme.html?id=bba-dbe"><img src="assets/img/main-block-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>BBA DBE</b><span>BBA in Digital Business and Entrepreneurship</span></span></a></li><li class="cd"><a href="programme.html?id=executive-education"><img src="assets/img/exec-ed-800.jpg" alt="" loading="lazy" draggable="false"><span class="cd-t"><b>Exec Ed</b><span>Executive Education Programmes</span></span></a></li></ul>
+  <div class="wi" id="wi" aria-live="polite"><h3></h3><p class="wt"></p><p class="wd2"></p><a class="btn" href="programmes.html">Explore programme<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</div></section>
+
+<section class="news"><div class="w"><div class="hd"><h2 class="h">News</h2><a class="go" href="news.html">View all news<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="ngf"><article class="nf"><a href="story.html?id=ft-executive-mba-ranking-2026"><span class="lv"><img src="assets/img/news/ft-executive-mba-ranking-2026-750.jpg" alt="" loading="lazy"></span><span class="nf-b"><span class="mt">Rankings, 12 October 2026</span><h3>PGPEM enters global top 10 for salary increase in FT Executive MBA Ranking 2026</h3><p>Alumni salary growth surges to 102% as the MBA for working professionals climbs eight places to #64 globally</p><span class="rd">Read the story<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a></article><article class="nf"><a href="story.html?id=doctoral-student-research-paper-award-2026"><span class="lv"><img src="assets/img/news/doctoral-student-research-paper-award-2026-750.jpg" alt="" loading="lazy"></span><span class="nf-b"><span class="mt">Research, 12 October 2026</span><h3>IIM Bangalore announces PhD Fellowship recipients for 2026-27 and Doctoral Student Research Paper Award recipients for 2026</h3><p>14 doctoral students received scholarship and fellowship awards</p><span class="rd">Read the story<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a></article><article class="nf"><a href="story.html?id=iimb-ranks-11th-globally-financial-times"><span class="lv"><img src="assets/img/film-classroom-1600.jpg" alt="" loading="lazy"></span><span class="nf-b"><span class="mt">Rankings, 9 October 2026</span><h3>IIM Bangalore ranks 11th globally as Financial Times assesses impact of B-School teaching cases</h3><p>Around 680 higher-education institutions used the Institute’s cases across nearly 50 countries in 2024 and 2025</p><span class="rd">Read the story<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a></article><article class="nf"><a href="story.html?id=iitkanpur-iimb-nsrcel-have-signed-mou"><span class="lv"><img src="assets/img/news/iitkanpur-iimb-nsrcel-have-signed-mou-750.jpg" alt="" loading="lazy"></span><span class="nf-b"><span class="mt">Partnerships, 8 October 2026</span><h3>IIT Kanpur and IIM Bangalore’s NSRCEL partner to strengthen India’s deep-tech and defence ecosystem</h3><p>The partnership will enable joint incubation and acceleration initiatives, co-incubation opportunities, knowledge exchange and stronger connections with industry and the startup ecosystem</p><span class="rd">Read the story<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span></span></a></article></div></div></section>
+
+<section class="evs"><div class="w hd"><h2 class="h sw">Events</h2><a class="go" href="news.html#events">All events<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="wire" id="wire" tabindex="0" role="region" aria-label="Events"><ol class="tks"><li class="tk"><a href="story.html?id=node-10906" draggable="false"><span class="tk-d">22</span><span class="tk-m">Oct 2026</span><span class="tk-k">Seminar</span><h3>Research &amp; Publications Office to host seminar on ‘Does Bank Lending to Nonbanks Affect Credit Allocation and Systemic Risk?’</h3><p>Office of Research &amp; Publications</p></a></li><li class="tk"><a href="story.html?id=iimb-to-celebrate-53rd-foundation-day" draggable="false"><span class="tk-d">28</span><span class="tk-m">Oct 2026</span><span class="tk-k">Institutional</span><h3>IIM Bangalore to celebrate its 53rd Foundation Day with special lecture on ‘India’s Energy Journey: IndianOil’s Role in Securing Energy, Navigating Geopolitics and Building Resilience’</h3><p>IIM Bangalore</p></a></li><li class="tk"><a href="story.html?id=node-683" draggable="false"><span class="tk-d">2</span><span class="tk-m">Nov 2026</span><span class="tk-k">Programme</span><h3>Centre for Teaching &amp; Learning to host seventh cohort of Nurturing Future Leadership Programme (NFLP)</h3><p>Centre for Teaching &amp; Learning · until 6 Nov</p></a></li><li class="tk"><a href="story.html?id=node-10481" draggable="false"><span class="tk-d">20</span><span class="tk-m">Nov 2026</span><span class="tk-k">Conference</span><h3>CCGS to host International Corporate Governance &amp; Sustainability Conference 2026</h3><p>Centre for Corporate Governance &amp; Sustainability · until 21 Nov</p></a></li><li class="tk"><a href="story.html?id=ccmrm-national-student-case-challenge-2026" draggable="false"><span class="tk-d">28</span><span class="tk-m">Nov 2026</span><span class="tk-k">Competition</span><h3>GIFT Finance Olympiad: National Student Case Challenge 2026</h3><p>Centre for Capital Markets &amp; Risk Management</p></a></li><li class="tk"><a href="story.html?id=node-768" draggable="false"><span class="tk-d">1</span><span class="tk-m">Dec 2026</span><span class="tk-k">Workshop</span><h3>CSITM invites paper submissions for &#x27;The India Lens: Building Theory from Indian Phenomena&#x27;, a Scholarly Advancement Mentorship Workshop</h3><p>Centre for Software &amp; IT Management · until 2 Dec</p></a></li></ol></div></section>
+
+<section class="ins"><div class="w"><div class="hd"><h2 class="h sw">Insights from our Faculty</h2><a class="go" href="page.html?id=iimb-research">View all<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><ul class="pfs"><li class="pf"><a href="https://www.iimb.ac.in/node/14841" target="_blank" rel="noopener"><span class="pf-s"><span class="pf-c"><img src="assets/img/faculty/ludvig-levasseur.jpg" alt="Prof. Ludvig Levasseur" loading="lazy"></span></span><span class="pf-j">The Journal of Technology Transfer</span><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><p>By Prof. Ludvig Levasseur</p></a></li><li class="pf"><a href="https://www.iimb.ac.in/node/14837" target="_blank" rel="noopener"><span class="pf-s"><span class="pf-c"><img src="assets/img/faculty/neha-bellamkonda.jpg" alt="Prof. Neha Bellamkonda" loading="lazy"></span></span><span class="pf-j">Organizational Dynamics</span><h3>Why Your Change Champions Are Burning Out: CARE Framework for Emotionally Sustainable Change</h3><p>By Prof. Neha Bellamkonda</p></a></li><li class="pf"><a href="https://www.iimb.ac.in/node/14826" target="_blank" rel="noopener"><span class="pf-s"><span class="pf-c"><img src="assets/img/faculty/sandeep-yadav.jpg" alt="Prof. Sandeep Yadav" loading="lazy"></span></span><span class="pf-j">Journal of Business Research</span><h3>Unpacking the Speed of MNE Internationalization: Theoretical Insights and Future Directions</h3><p>By Prof. Sandeep Yadav</p></a></li></ul></div></section>
+<section class="ins wt"><div class="w"><div class="hd"><h2 class="h sw">Student Achievements</h2><a class="go" href="https://www.iimb.ac.in/student-achievement" target="_blank" rel="noopener">View all achievements<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><ul class="pfs"><li class="pf"><a href="https://www.iimb.ac.in/phd-joel-win-best-paper-award-icfmcf-2026" target="_blank" rel="noopener"><span class="pf-s"><span class="pf-c"><img src="assets/img/home/ach-joel.jpg" alt="M. Joel Christopher, PhD scholar at IIM Bangalore" loading="lazy"></span></span><span class="pf-j">Doctoral Programme, 9 July 2026</span><h3>PhD scholar M. Joel Christopher and IIMB faculty win Best Paper Award at ICFMCF 2026</h3><p>Award-winning research examines how political alignment influences corporate lending and credit allocation in India.</p></a></li><li class="pf"><a href="https://www.iimb.ac.in/madhurya-pgppm-student-selected-unog" target="_blank" rel="noopener"><span class="pf-s"><span class="pf-c"><img src="assets/img/home/ach-madhurya.jpg" alt="Madhurya Tarafder, PGPPM student" loading="lazy"></span></span><span class="pf-j">PGPPM, 7 July 2026</span><h3>PGPPM student selected for 64th UN Graduate Study Programme in Geneva</h3><p>Madhurya Tarafder joins 57 graduate students from around the world for the United Nations’ flagship programme on AI, emerging technologies and global policy.</p></a></li><li class="pf"><a href="https://www.iimb.ac.in/node/9860" target="_blank" rel="noopener"><span class="pf-s"><span class="pf-c"><img src="assets/img/home/ach-indu.jpg" alt="Indu Poornima, doctoral scholar at IIM Bangalore" loading="lazy"></span></span><span class="pf-j">Doctoral Programme, 22 June 2026</span><h3>IIMB doctoral scholar Indu Poornima awarded Fulbright-Nehru Doctoral Fellowship 2026-27</h3><p>Fellowship to support continuation of dissertation research at Saxena Center for Contemporary South Asia, Brown University.</p></a></li></ul></div></section>
+
+<section class="pr5" id="pr5" aria-labelledby="pr-h"><div class="w"><h2 class="h sw" id="pr-h">Our Priorities</h2><ul class="pks" id="pks"><li class="pk"><div class="pk-i"><div class="pk-t"><h3>Nation Building</h3><p>Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.</p><a class="btn" href="about.html">Learn more<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="pk-p"><img src="assets/img/home/priority-nation.jpg" alt="" loading="lazy"></div></div></li><li class="pk"><div class="pk-i"><div class="pk-t"><h3>Sustainability</h3><p>Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.</p><a class="btn" href="about.html#sustainability">Learn more<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="pk-p"><img src="assets/img/sustainability-800.jpg" alt="" loading="lazy"></div></div></li><li class="pk"><div class="pk-i"><div class="pk-t"><h3>Innovation &amp; Entrepreneurship</h3><p>Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs.</p><a class="btn" href="https://www.nsrcel.org/" target="_blank" rel="noopener">Learn more<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="pk-p"><img src="assets/img/home/priority-innovation.jpg" alt="" loading="lazy"></div></div></li><li class="pk"><div class="pk-i"><div class="pk-t"><h3>Women Leadership</h3><p>With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.</p></div><div class="pk-p"><img src="assets/img/women-leadership-800.jpg" alt="" loading="lazy"></div></div></li><li class="pk"><div class="pk-i"><div class="pk-t"><h3>Inclusion &amp; Diversity</h3><p>Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.</p><a class="btn" href="page.html?id=office-of-diversity-and-inclusion">Learn more<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div><div class="pk-p"><img src="assets/img/diversity-800.jpg" alt="" loading="lazy"></div></div></li></ul></div></section>
+
+<section class="ring" id="ring" aria-labelledby="rg-h"><div class="w">
+  <div class="gh"><h2 class="h sw" id="rg-h">Campus facilities</h2><div class="ra"><button type="button" id="rb" aria-label="Previous"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><button type="button" id="rn" aria-label="Next"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div></div>
+  <div class="gl"><div class="gm" id="gm"><a class="ga on" href="page.html?id=library" draggable="false" aria-label="Library"><img src="assets/img/life/lib-floor-1600.jpg" alt="" loading="lazy" draggable="false"></a><a class="ga" href="campus.html#learn" draggable="false" aria-label="Auditorium"><img src="assets/img/life/life-audit-782.jpg" alt="" loading="lazy" draggable="false"></a><a class="ga" href="campus.html#sport" draggable="false" aria-label="Sports Facilities"><img src="assets/img/sport-1600.jpg" alt="" loading="lazy" draggable="false"></a><a class="ga" href="campus.html#living" draggable="false" aria-label="Student Accommodation"><img src="assets/img/life/life-room-1600.jpg" alt="" loading="lazy" draggable="false"></a><a class="ga" href="campus.html#food" draggable="false" aria-label="Cafeteria"><img src="assets/img/life/life-dining-1185.jpg" alt="" loading="lazy" draggable="false"></a><a class="ga" href="campus.html#arts" draggable="false" aria-label="Music Room"><img src="assets/img/life/life-dhwani-1000.jpg" alt="" loading="lazy" draggable="false"></a></div><div class="gi" id="gi"><h3 id="rk2"></h3><p id="rp"></p><a class="btn" id="ru" href="campus.html">Learn more<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+  <ul class="gts" id="gts"><li><button type="button"><span class="gt"><img alt=""></span><span class="gn">Library</span></button></li><li><button type="button"><span class="gt"><img alt=""></span><span class="gn">Auditorium</span></button></li><li><button type="button"><span class="gt"><img alt=""></span><span class="gn">Sports Facilities</span></button></li><li><button type="button"><span class="gt"><img alt=""></span><span class="gn">Student Accommodation</span></button></li><li><button type="button"><span class="gt"><img alt=""></span><span class="gn">Cafeteria</span></button></li><li><button type="button"><span class="gt"><img alt=""></span><span class="gn">Music Room</span></button></li></ul></div></section>
+
+<section class="end" id="end"><img src="assets/img/life/gal-courtyard-1600.jpg" alt="" loading="lazy"><div class="end-t"><p lang="sa">तेजस्वि नावधीतमस्तु</p><h2>Let our study be enlightening</h2><a class="btn" href="programmes.html#track">Find your programme<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
+</main>
+<footer class="site-footer on-burgundy">
+  <div class="wrap">
+    <div class="ft-top">
+      <a class="white-logo" href="index.html"><img src="assets/brand/iimb-logo-white-960.png" width="960" height="159" alt="Indian Institute of Management Bangalore, home" loading="lazy"></a>
+      <ul class="social" aria-label="IIM Bangalore on social media">
+        <li><a href="https://www.facebook.com/IIMBOfficial" aria-label="Facebook"><svg class="ico"><use href="#s-facebook"/></svg></a></li>
+        <li><a href="https://twitter.com/iimb_official" aria-label="X (Twitter)"><svg class="ico"><use href="#s-x"/></svg></a></li>
+        <li><a href="https://www.linkedin.com/school/indian-institute-of-management-bangalore/" aria-label="LinkedIn"><svg class="ico"><use href="#s-linkedin"/></svg></a></li>
+        <li><a href="https://www.youtube.com/channel/UCZAWa1UvCXDqD9pBPDAqQ0Q" aria-label="YouTube"><svg class="ico"><use href="#s-youtube"/></svg></a></li>
+        <li><a href="https://www.instagram.com/iimbofficial/" aria-label="Instagram"><svg class="ico"><use href="#s-instagram"/></svg></a></li>
+        <li><a href="https://whatsapp.com/channel/0029VaFsWsu3GJOxRnVKtj23" aria-label="WhatsApp channel"><svg class="ico"><use href="#s-whatsapp"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="cols">
+      <div><h2>Useful Links</h2><ul>
+        <li><a href="https://www.iimb.ac.in/sites/default/files/2023-09/IIMB-Regulations-Gazetted_31.08.2023.pdf">IIMB Regulations</a></li>
+        <li><a href="rti.html">Right to Information</a></li>
+        <li><a href="student-verification.html">Student Verification</a></li>
+        <li><a href="tender-notices.html">Tender Notices</a></li>
+        <li><a href="media-room.html">Media Room</a></li>
+        <li><a href="campus.html">Campus Tour</a></li>
+        <li><a href="page.html?id=library">Library</a></li>
+        <li><a href="https://webmail.iimb.ac.in">IIMB Webmail</a></li>
+      </ul></div>
+      <div><h2>Policies</h2><ul>
+        <li><a href="https://www.iimb.ac.in/iim-act-rules">IIM Act and Rules</a></li>
+        <li><a href="page.html?id=anti-ragging-policy">Anti-ragging Policy</a></li>
+        <li><a href="page.html?id=policy-for-sexual-harassment-free-campus">Policy for Sexual Harassment Free Campus</a></li>
+        <li><a href="accessibility-statement.html">Accessibility Statement</a></li>
+        <li><a href="copyright-policy.html">Copyright Policy</a></li>
+        <li><a href="https://www.iimb.ac.in/hyperlinking-policy">Hyperlink Policy</a></li>
+        <li><a href="feedback.html">Feedback</a></li>
+        <li><a href="https://www.iimb.ac.in/calendar-2026/">Holiday Calendar 2026</a></li>
+      </ul></div>
+      <div><h2>Publications</h2><ul>
+        <li><a href="annual-reports.html">Annual Reports</a></li>
+        <li><a href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025/">IIMB Impact Report 2025</a></li>
+        <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Golden-Jubilee-Week_Report.pdf">Golden Jubilee Week Report</a></li>
+        <li><a href="nirf.html">NIRF</a></li>
+        <li><a href="history-project.html">History Project</a></li>
+        <li><a href="alumni-relations-development-report.html">Alumni Relations and Development Report</a></li>
+        <li><a href="carbon-footprint-report.html">Carbon Footprint Report</a></li>
+        <li><a href="iimb-digest.html">IIMB Digest</a></li>
+        <li><a href="https://www.iimb.ac.in/sites/default/files/2022-09/IIMB-Review-Committee-Report-2022.pdf">IIMB Review Committee Report</a></li>
+        <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf">IIMB Sustainability Report 2025</a></li>
+        <li><a href="thought-leadership-articles.html">Thought Leadership Articles</a></li>
+      </ul></div>
+      <div><h2>Contact us</h2>
+        <address>Indian Institute of Management Bangalore<br>Bannerghatta Road, Bengaluru, India - 560076<br>Phone: <a href="tel:+918026993000">+91-80-26993000</a> / <a href="tel:+918026582450">26582450</a></address>
+        <ul class="ft-quick"><li><a href="https://blog.iimb.ac.in/">Blog</a></li><li><a href="https://www.iimb.ac.in/screen-reader-access">Screen Reader Access</a></li></ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>Copyright © 2009-2026 Indian Institute of Management Bangalore. All Rights Reserved.</span>
+      <span class="legal-links"><a href="disclaimer.html">Disclaimer</a><a href="https://www.iimb.ac.in/sitemap">Site Map</a><a href="help.html">Help</a><a href="terms-of-use.html">Terms of Use</a></span>
+    </div>
+    <p class="concept-note">A design concept, not the official IIMB website. Content from iimb.ac.in and official IIMB channels, checked 16–24 October 2026. <a href="credits.html">Sources and credits</a></p>
+  </div>
+</footer>
+
+<div class="layer" id="look" role="dialog" aria-modal="true" aria-label="Actual look" hidden>
+  <video id="film" muted loop playsinline preload="none" poster="assets/img/poster-campus-1600.jpg" src="assets/video/iimb-campus.mp4" aria-label="Official IIM Bangalore campus film"></video>
+  <div class="ltop"><button class="x" type="button" data-x><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg>Close</button><button class="x" type="button" data-on>Continue<svg viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5"/></svg></button></div>
+</div>
+<div class="layer" id="tour" role="dialog" aria-modal="true" aria-label="Virtual tour" hidden>
+  <div class="tv" id="tv"><canvas id="tc" aria-hidden="true"></canvas><div id="tp"><img alt=""></div>
+    <p class="tv-h" id="tvh">Drag to look around. Tap the floor to walk there. Tap a photograph to open it.</p>
+    <div class="ltop"><button class="x" type="button" data-x><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg>Close</button><button class="x" type="button" data-on>Continue<svg viewBox="0 0 16 16"><path d="M8 2v12M3 9l5 5 5-5"/></svg></button></div></div>
+  <div class="tb"><button class="rb l" type="button" id="tprev" aria-label="Previous place"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button><div class="tx" aria-live="polite"><h2 id="tt"></h2><p id="td"></p></div><svg class="plan" id="plan" viewBox="-20 -20 40 40" aria-label="Places on the tour"></svg><button class="rb" type="button" id="tnext" aria-label="Next place"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+</div>
+
+<script src="assets/vendor/lenis.min.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, hov = matchMedia("(hover:hover)").matches;
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, seg = (p, a, b) => cl((p - a) / (b - a));
+const io3 = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, smooth = (t) => t * t * (3 - 2 * t);
+const prog = (el) => { const r = el.getBoundingClientRect(); return cl(-r.top / (r.height - innerHeight)); };
+const near = (el) => { const r = el.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; };
+let lenis; if (!calm && window.Lenis) lenis = new Lenis({ lerp: .09 });
+const goTo = (y, dur = 1.2) => lenis ? lenis.scrollTo(y, { duration: dur, force: true }) : scrollTo(0, y);
+const film = $("#film"), petals = (n, r0, r1, w) => Array.from({ length: n }, (_, k) => `<path transform="rotate(${k * 360 / n})" d="M0-${r0}C${w}-${r0 + (r1 - r0) * .3} ${w}-${r0 + (r1 - r0) * .66} ${w * .2}-${r1}-${w * .8}-${r0 + (r1 - r0) * .72}-${w}-${r0 + (r1 - r0) * .35} 0-${r0}z"/>`).join("");
+
+/* ---------- menu ---------- */
+const nav = $("#nav"), menu = $("#menu"), brg = $(".brg");
+const setMenu = (o) => { menu.hidden = !o; brg.setAttribute("aria-expanded", o); if (lenis) o ? lenis.stop() : lenis.start(); document.body.style.overflow = o ? "hidden" : ""; if (o) $("a", menu).focus(); };
+brg.onclick = () => setMenu(menu.hidden);
+const pinned = () => { const r = $("#wh").getBoundingClientRect(); return r.top < 70 && r.bottom > innerHeight * .6; };
+let ly = 0; addEventListener("scroll", () => { const y = scrollY; if (Math.abs(y - ly) > 6) { nav.classList.toggle("up", (y > ly || pinned()) && y > 300 && menu.hidden); ly = y; } }, { passive: true });
+
+/* ---------- headings rise word by word; photographs open like louvres ---------- */
+$$(".sw").forEach((h) => { const w = h.textContent.trim().split(/\s+/); h.innerHTML = w.map((x, k) => `<span class="wd" style="--k:${k}"><i>${x.replace(/&/g, "&amp;")}</i></span>`).join(" "); });
+const see = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); see.unobserve(e.target); } }), { threshold: .2 });
+$$(".sw,.lv,.pf").forEach((e) => see.observe(e));
+$$("h3").forEach((h) => { if (/\d{4}-\d\d/.test(h.textContent)) h.innerHTML = h.innerHTML.replace(/\d{4}-\d\d/g, '<span style="white-space:nowrap">$&</span>'); });
+new IntersectionObserver((es, o) => es.forEach((e) => { if (!e.isIntersecting) return; o.disconnect(); if (calm) return;
+  $$("dt", e.target).forEach((d, i) => { const n = parseInt(d.dataset.n, 10), t0 = performance.now() + i * 120; (function f(t) { const k = cl((t - t0) / 1800); d.textContent = Math.round(n * (1 - Math.pow(1 - k, 4))) + "+"; if (k < 1) requestAnimationFrame(f); })(t0); }); }), { threshold: .3 }).observe($("#sts"));
+
+/* =====================================================================
+   THE WALK: a pergola drawn in perspective on a canvas
+   ===================================================================== */
+const cv = $("#cv"), g = cv.getContext("2d", { alpha: false }), walk = $("#walk");
+const PV = new Image(); PV.src = "assets/img/home/tour-preview.jpg"; const PO = new Image(); PO.src = "assets/img/poster-campus-1600.jpg"; const FRR = [null, null], hv = [0, 0], hvt = [0, 0];
+const Wd = 2.75, Ht = 4.5, EYE = 1.7, BAY = 5, END = 66, FZ = 27;
+let FR = [];
+let W = 0, Hh = 0, F = 900, port = false, D = 3.7, cx = 0, cy = 0, camX = 0, camY = 0, camZ = 0, mx = 0, my = 0, sky = [242, 238, 232];
+const RED = [169, 45, 45], BUR = [99, 17, 17];
+function size() { const d = Math.min(devicePixelRatio || 1, 1.6); W = innerWidth; Hh = cv.parentNode.clientHeight; cv.width = W * d; cv.height = Hh * d; g.setTransform(d, 0, 0, d, 0, 0); port = W < Hh * 1.05; F = port ? Math.max(W * 1.1, Hh * .78) : Math.max(W * .62, Hh * .95); cx = W / 2; cy = Hh * .5;
+  if (port) { D = Math.max(F * 2.3 / (W * .84), F * 3.75 / (Hh * .8)); FR = [{ x: 0, y: EYE + .9, w: 2.3, h: 1.42, p: .34 }, { x: 0, y: EYE - 1.0, w: 2.3, h: 1.42, p: .34 }]; }
+  else { D = Math.max(F * 5.2 / (W * .86), F * 2.05 / (Hh * .74)); FR = [{ x: -1.34, y: EYE, w: 2.48, h: 1.56, p: .36 }, { x: 1.34, y: EYE, w: 2.48, h: 1.56, p: .36 }]; } }
+addEventListener("resize", size); size();
+addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; } }, { passive: true });
+const rnd = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(1973);
+/* bougainvillea over the left beam, and loose petals in the air */
+const FLW = []; for (let b = 1; b < 20; b++) { if (b % 4 === 3) continue; const z0 = b * BAY, n = 170; for (let i = 0; i < n; i++) { const st = Math.floor(rnd() * 9), dr = Math.pow(rnd(), 1.5) * (.5 + ((st * 37 + b * 11) % 10) / 6), w = .16 * (1 - dr / 3); FLW.push({ x: -Wd - .55 + st * .13 + (rnd() - .5) * w * 2.4, y: Ht + .62 - dr, z: z0 - 1.9 + ((st * 5) % 9) * .46 + (rnd() - .5) * w * 3, r: .038 + rnd() * .04, c: rnd(), a: rnd() * 6.28 }); } }
+FLW.sort((a, b) => b.z - a.z);
+const PET = Array.from({ length: 70 }, () => ({ x: (rnd() - .5) * 7, y: rnd() * 5, z: rnd() * 20, s: .03 + rnd() * .05, v: .2 + rnd() * .35, a: rnd() * 6.28 }));
+const col = (c, d, m = 1) => { const f = 1 - Math.exp(-Math.max(0, d - 2) / 24); return `rgb(${mix(c[0] * m, sky[0], f) | 0},${mix(c[1] * m, sky[1], f) | 0},${mix(c[2] * m, sky[2], f) | 0})`; };
+/* blossoms are painted once, in 8 turns and 8 distances, then stamped */
+const BLM = document.createElement("canvas"); BLM.width = 512; BLM.height = 64 * 24; { const o = BLM.getContext("2d"); [RED, [201, 84, 84], BUR].forEach((c, j) => { for (let h = 0; h < 8; h++) for (let v = 0; v < 8; v++) { o.fillStyle = col(c, (h * 6 + 3) * .6); const x = v * 64 + 32, y = (j * 8 + h) * 64 + 32, r = 16; o.beginPath(); for (let q = 0; q < 3; q++) { const an = v * .262 + q * 2.094, e = Math.cos(an), n = Math.sin(an); o.moveTo(x, y); o.quadraticCurveTo(x + (e * .5 - n * .62) * r * 1.7, y + (n * .5 + e * .62) * r * 1.7, x + e * r * 1.75, y + n * r * 1.75); o.quadraticCurveTo(x + (e * .5 + n * .62) * r * 1.7, y + (n * .5 - e * .62) * r * 1.7, x, y); } o.fill(); } }); }
+const X = (x, d) => cx + (x - camX) * F / d, Y = (y, d) => cy - (y - camY) * F / d;
+function quad(a, b, c, e, f) { g.fillStyle = f; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(c[0], c[1]); g.lineTo(e[0], e[1]); g.closePath(); g.fill(); }
+const NEAR = .22;
+/* a horizontal strip between two depths */
+const flat = (x0, x1, y, d0, d1, f, sk = 0) => { if (d1 <= NEAR) return; d0 = Math.max(d0, NEAR); quad([X(x0, d0), Y(y, d0)], [X(x1, d0), Y(y, d0)], [X(x1 + sk, d1), Y(y, d1)], [X(x0 + sk, d1), Y(y, d1)], f); };
+/* a wall strip at constant x */
+const side = (x, y0, y1, d0, d1, f) => { if (d1 <= NEAR) return; d0 = Math.max(d0, NEAR); quad([X(x, d0), Y(y0, d0)], [X(x, d0), Y(y1, d0)], [X(x, d1), Y(y1, d1)], [X(x, d1), Y(y0, d1)], f); };
+const face = (x0, x1, y0, y1, d, f) => { if (d <= NEAR) return; g.fillStyle = f; g.fillRect(X(x0, d), Y(y1, d), (x1 - x0) * F / d, (y1 - y0) * F / d); };
+const STONE = [214, 205, 191], LIT = [255, 252, 246], SHD = [172, 160, 144], FLR = [205, 195, 181], WALL = [222, 214, 202];
+function box(x0, x1, y0, y1, z0, z1) { const d0 = z0 - camZ, d1 = z1 - camZ; if (d1 <= NEAR) return; if (camX > x1) side(x1, y0, y1, d0, d1, col(LIT, d0, .965)); else if (camX < x0) side(x0, y0, y1, d0, d1, col(SHD, d0)); if (camY < y0) flat(x0, x1, y0, d0, d1, col(SHD, d0, .9)); if (d0 > NEAR) face(x0, x1, y0, y1, d0, col(STONE, d0)); }
+let sz = END + 1.5;
+/* the sun waits at the far end, then comes down the corridor, holds the sentence, and fills the screen */
+function sun(t, p) {
+  const hold = F * 2.05 / (Math.min(W * .92, Hh * .9) / 2), e1 = io3(seg(p, .62, .73)), e2 = Math.pow(seg(p, .87, .965), 2.2);
+  const d = mix(mix(END + 1.5 - camZ, hold, e1), .12, e2), R = mix(1.5, 2.05, e1), r = F * R / d, x = mix(X(0, d), cx, e1), y = mix(Y(2.2, d), Hh * .5, e1), far = Math.hypot(W, Hh); sz = camZ + d;
+  return () => { if (r < far) { const gl = g.createRadialGradient(x, y, r * .9, x, y, r * 3); gl.addColorStop(0, "rgba(169,45,45,.30)"); gl.addColorStop(1, "rgba(169,45,45,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, Hh);
+    g.save(); g.translate(x, y); g.rotate(t * .06 + p * 9); g.fillStyle = "rgb(169,45,45)"; for (let k = 0; k < 22; k++) { g.rotate(Math.PI / 11); g.beginPath(); g.moveTo(r * 1.1, 0); g.bezierCurveTo(r * 1.22, -r * .13, r * 1.4, -r * .12, r * 1.56, r * .03); g.bezierCurveTo(r * 1.42, r * .1, r * 1.26, r * .12, r * 1.1, 0); g.fill(); } g.restore(); }
+  g.fillStyle = "rgb(169,45,45)"; if (r > far * 1.2) g.fillRect(0, 0, W, Hh); else { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } };
+}
+/* scroll position to camera depth, slowing down at every photograph */
+const KEY = () => { const s = FZ - D; return [[0, 0], [.07, 4], [.27, s - .35], [.47, s + .25], [.66, END - 16], [.9, END - 13], [1, END - 13]]; };
+const depth = (p) => { const K = KEY(); for (let i = 1; i < K.length; i++) if (p <= K[i][0]) { const t = (p - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return mix(K[i - 1][1], K[i][1], i === 2 || i === 4 ? io3(t) * .7 + smooth(t) * .3 : t); } return K[K.length - 1][1]; };
+let cz = null;
+function scene(p, now) {
+  const t = now / 1000, zt = depth(p); const dt = Math.min(.1, (now - (scene.l || now)) / 1000); scene.l = now; cz = cz === null || calm ? zt : mix(cz, zt, 1 - Math.exp(-dt * 10)); camZ = cz;
+  const st = 0; hvt.forEach((v, i) => hv[i] = mix(hv[i], v, .14));
+  camX += ((calm ? 0 : mx * .9 + Math.sin(camZ * .16) * .12) + (port ? st * .98 : 0) - camX) * (calm ? 1 : .09); camY += (EYE - my * .5 + Math.sin(camZ * 1.25) * .028 - camY) * (calm ? 1 : .09);
+  const e = seg(p, .56, .74); sky = [mix(244, 236, e), mix(240, 196, e), mix(234, 184, e)]; FRR[0] = FRR[1] = null;
+  const G = g.createLinearGradient(0, 0, 0, Hh); G.addColorStop(0, "#fffdf9"); G.addColorStop(.55, `rgb(${sky.map((v) => v | 0)})`); g.fillStyle = G; g.fillRect(0, 0, W, Hh);
+  const drawSun = sun(t, p); let lit = false; if (p > .975) return drawSun();
+  const bMin = Math.floor(camZ / BAY), bMax = Math.min(bMin + 13, Math.floor((END - 2) / BAY)), lean = .9 + Math.sin(t * .12) * .25 + p * 1.4;
+  let fi = FLW.findIndex((f) => f.z < (bMax + 1) * BAY);
+  for (let b = bMax; b >= bMin; b--) {
+    const z0 = b * BAY; if (!lit && sz >= z0) { drawSun(); lit = true; }
+    /* floor, light falling through the slats */
+    for (let k = 4; k >= 0; k--) { const d0 = z0 + k - camZ, d1 = d0 + 1; if (d1 < NEAR) continue; flat(-Wd - 3.4, Wd + 1.1, 0, d0, d1, col(FLR, d0, (b * 5 + k) % 2 ? 1 : .975)); flat(-Wd + .1, Wd + .6, .001, d0 + .12, d0 + .66, col(LIT, d0), .0 + lean * .12); }
+    /* right wall with stone courses and slanting light */
+    side(Wd + 1.1, 0, Ht + .3, z0 - camZ, z0 + BAY - camZ, col(WALL, z0 - camZ, .93));
+    for (let k = 4; k >= 0; k--) { const d0 = z0 + k - camZ; if (d0 + 1 < NEAR) continue; const a = Math.max(d0 + .1, NEAR), c = Math.max(d0 + .62, NEAR), s = lean * .55; quad([X(Wd + 1.09, a), Y(Ht, a)], [X(Wd + 1.09, c), Y(Ht, c)], [X(Wd + 1.09, c + s), Y(1.1, c + s)], [X(Wd + 1.09, a + s), Y(1.1, a + s)], col(LIT, d0)); }
+    for (let y = .55; y < Ht; y += .55) side(Wd + 1.08, y, y + .025, z0 - camZ, z0 + BAY - camZ, col(SHD, z0 - camZ + 1));
+    /* low wall on the garden side */
+    box(-Wd - .7, -Wd - .25, 0, .55, z0, z0 + BAY);
+    /* long beams */
+    box(-Wd - .55, -Wd + .1, Ht, Ht + .45, z0, z0 + BAY); box(Wd - .1, Wd + .55, Ht, Ht + .45, z0, z0 + BAY);
+    for (let k = 4; k >= 0; k--) box(-Wd - 1.1, Wd + 1.1, Ht + .45, Ht + .8, z0 + k, z0 + k + .2);
+    /* flowers behind this pair of columns */
+    while (fi >= 0 && fi < FLW.length && FLW[fi].z > z0) { const f = FLW[fi++], d = f.z - camZ; if (d < .6 || (d > 22 && fi % 3) || (d > 11 && fi % 2)) continue; const r = f.r * F / d * (d > 22 ? 1.7 : d > 11 ? 1.35 : 1), fx = X(f.x + Math.sin(t + f.z * 3) * .02, d), fy = Y(f.y, d); if (fx < -60 || fy < -60) continue; const q = r * 4; g.drawImage(BLM, (Math.floor(f.a * 1.27) % 8) * 64, ((f.c < .5 ? 0 : f.c < .8 ? 1 : 2) * 8 + Math.min(7, d / 6 | 0)) * 64, 64, 64, fx - q / 2, fy - q / 2, q, q); }
+    /* columns */
+    box(-Wd - .5, -Wd + .05, 0, Ht, z0, z0 + .55); box(Wd - .05, Wd + .5, 0, Ht, z0, z0 + .55);
+    /* the two choices hang from the slats: a drawn campus, and the campus film itself */
+    if (Math.floor(FZ / BAY) === b) { const d = FZ - camZ; if (d > .4) FR.forEach((q, i) => {
+      const go = smooth(seg(p, .47, .56)), s = 1 + hv[i] * .045, w = q.w * s, h = q.h * s, pl = q.p * s, sw = calm ? 0 : Math.sin(t * .8 + i * 2) * .015, x = X(q.x + sw + (port ? 0 : (i ? 1 : -1) * go * 1.9), d), k = F / d, y = Y(q.y, d) - (pl * k) / 2, pw = w * k, ph = h * k, m = pw * .022, im = i ? (film.readyState > 1 ? film : PO) : PV, nw = im.videoWidth || im.naturalWidth, nh = im.videoHeight || im.naturalHeight;
+      g.globalAlpha = cl((d - .4) / 1.6) * (port ? 1 - go : 1); g.strokeStyle = col(BUR, d); g.lineWidth = Math.max(1, .012 * k); g.beginPath(); for (const e of [-.42, .42]) { g.moveTo(x + pw * e, y - ph / 2); g.lineTo(X(q.x + w * e, d), port && i ? Y(FR[0].y - FR[0].h / 2 - FR[0].p / 2, d) : Y(Ht + .5, d)); } g.stroke();
+      g.fillStyle = "rgba(99,17,17,.17)"; g.fillRect(x - pw / 2 + pw * .03, y - ph / 2 + pw * .035, pw, ph + pl * k); g.fillStyle = "#fff"; g.fillRect(x - pw / 2 - m, y - ph / 2 - m, pw + 2 * m, ph + pl * k + m);
+      if (nw) { const ar = nw / nh, tr = w / h, iw = ar > tr ? nh * tr : nw, ih = ar > tr ? nh : nw / tr; g.drawImage(im, (nw - iw) / 2, (nh - ih) / 2, iw, ih, x - pw / 2, y - ph / 2, pw, ph); }
+      const fo = 1 - Math.exp(-Math.max(0, d - D - .4) / 13); g.fillStyle = `rgba(${sky.map((v) => v | 0)},${fo})`; g.fillRect(x - pw / 2 - m, y - ph / 2 - m, pw + 2 * m, ph + pl * k + m); FRR[i] = { x: x - pw / 2 - m, y: y - ph / 2 - m, w: pw + 2 * m, h: ph + pl * k + m, ph: ph + m, a: g.globalAlpha * (1 - fo) }; g.globalAlpha = 1; }); }
+  }
+  if (!lit) drawSun();
+  if (!calm) PET.forEach((q) => { const y = 5 - ((t * q.v + q.y) % 5), z = ((q.z - camZ) % 20 + 20) % 20 + .6, x = q.x + Math.sin(t * .8 + q.a) * .5, r = q.s * F / z; g.save(); g.translate(X(x, z), Y(y, z)); g.rotate(t * 1.2 + q.a); g.scale(1, .35 + .5 * Math.abs(Math.sin(t * 1.7 + q.a))); g.fillStyle = col(q.a > 3 ? RED : [201, 84, 84], z * .7); g.beginPath(); g.ellipse(0, 0, Math.min(r, 26), Math.min(r * .7, 18), 0, 0, 7); g.fill(); g.restore(); });
+}
+const ti = $("#ti"), mo = $("#mo"), sc = $("#sc"), lq = $("#lq"), doors = [$("#d0"), $("#d1")];
+const show = (el, o, tr) => { el.style.opacity = o; el.style.visibility = o > .01 ? "visible" : "hidden"; if (tr !== undefined) el.style.transform = tr; };
+function words(p) {
+  const a = seg(p, .015, .1); show(ti, 1 - smooth(seg(a, .35, 1)), `scale(${1 + a * a * 1.6}) translateY(${a * 4}vh)`); show(mo, 1 - seg(p, .01, .05)); show(sc, 1 - seg(p, .005, .03));
+  doors.forEach((d, i) => { const r = FRR[i], o = r ? smooth(seg(p, .15, .23)) * r.a * (1 - seg(p, .47, .52)) : 0; show(d, o > .3 ? 1 : 0); if (!r) return; d.style.transform = `translate(${r.x}px,${r.y}px)`; d.style.width = r.w + "px"; d.style.height = r.h + "px"; d.style.setProperty("--lh", r.h - r.ph + "px"); d.firstChild.style.opacity = cl((o - .3) / .5); });
+  const l = smooth(seg(p, .71, .76)), x = smooth(seg(p, .87, .975)); show(lq, l, `scale(${.92 + l * .08 + x * .26})`);
+  if (!calm && !LAY) { if (p > .06 && p < .54) { if (film.paused) film.play().catch(() => {}); } else if (!film.paused) film.pause(); }
+}
+doors.forEach((d, i) => { d.onpointerenter = d.onfocus = () => hvt[i] = 1; d.onpointerleave = d.onblur = () => hvt[i] = 0; });
+
+/* ---------- full-screen layers ---------- */
+let LAY = null, back = null;
+function openL(el, from) { const r = from.getBoundingClientRect(); LAY = el; back = from; el.hidden = false; lenis && lenis.stop(); document.body.style.overflow = "hidden"; if (!calm) el.animate([{ clipPath: `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px)` }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 900, easing: "cubic-bezier(.7,0,.15,1)" }); $("[data-on]", el).focus({ preventScroll: true }); }
+function closeL(on) { const el = LAY; if (!el) return; LAY = null; document.body.style.overflow = ""; lenis && lenis.start(); const fin = () => el.hidden = true; if (calm) fin(); else el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: "none" }).onfinish = fin; if (el === $("#look")) { film.controls = false; film.muted = true; } else T.stop(); if (on) { const r = walk.getBoundingClientRect(); goTo(scrollY + r.top + (r.height - innerHeight) * .8, 3.2); } else back.focus({ preventScroll: true }); }
+$$("[data-x]").forEach((b) => b.onclick = () => closeL(false)); $$("[data-on]").forEach((b) => b.onclick = () => closeL(true));
+$("#d1").onclick = (e) => { openL($("#look"), e.currentTarget); film.controls = true; film.play().catch(() => {}); };
+$("#d0").onclick = (e) => { openL($("#tour"), e.currentTarget); T.start(); };
+addEventListener("keydown", (e) => { if (e.key === "Escape") { if (LAY) { if (!T.esc()) closeL(false); } else if (!menu.hidden) { setMenu(false); brg.focus(); } } if (e.key === "Tab" && LAY) { const f = $$("button,[tabindex='0'],video", LAY).filter((x) => x.offsetParent !== null || x.ownerSVGElement), i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } } });
+
+/* =====================================================================
+   PROGRAMMES: cards on the rim of a great sun
+   ===================================================================== */
+const INF = [{"n": "Post Graduate Programme in Management", "d": "The two-year full-time residential programme is designed to equip students to take on leadership roles in an increasingly complex and dynamic global scenario.", "g": "Master of Business Administration (MBA)", "t": "Two years · six trimesters with a summer project", "u": "programme.html?id=pgp", "a": ["graduate"]}, {"n": "Post Graduate Programme in Business Analytics", "d": "Designed to equip students to take on leadership roles in using analytics and artificial intelligence.", "g": "MBA (Business Analytics)", "t": "Two years", "u": "programme.html?id=pgpba", "a": ["graduate"]}, {"n": "Executive Post Graduate Programme in Management", "d": "An intensive one-year residential MBA for professionals with a minimum of five years of work experience, preparing them for senior management roles.", "g": "Master of Business Administration (MBA)", "t": "One year, with a two-week international immersion", "u": "programme.html?id=epgp", "a": ["professional"]}, {"n": "Post Graduate Programme in Enterprise Management", "d": "Launched in 1998, the programme is rigorous and scheduled on weekends to make it accessible to those who do not want to leave their jobs while pursuing a master’s degree.", "g": "Master of Business Administration (MBA)", "t": "Two years minimum, up to five years", "u": "programme.html?id=pgpem", "a": ["professional"]}, {"n": "Post Graduate Programme in Public Policy and Management", "d": "IIMB’s primary educational engagement in the public policy arena, designed for working professionals from the civil services, social, infrastructural, CSR, consulting and other service sectors.", "g": "Master of Management Studies (Public Policy)", "t": "14 months", "u": "programme.html?id=pgppm", "a": ["professional", "public"]}, {"n": "Doctoral Programme", "d": "We train individuals who will excel in their area of research through publication of high-quality work of international standard.", "g": "Doctor of Philosophy (PhD)", "t": "Five years", "u": "programme.html?id=phd", "a": ["researcher"]}, {"n": "N. S. Ramaswamy Pre-doctoral Fellowship", "d": "Launched in 2018 and instituted with the aim of increasing the social diversity of management academia in India.", "g": "Certificate (fellowship)", "t": "One year", "u": "programme.html?id=nsr-predoc", "a": ["researcher"]}, {"n": "BSc (Honours) in Data Sciences", "d": "A full-time undergraduate Data Sciences programme with an Economics minor, blending stochastic processes, algorithms, data structures and psychology with applied business learning.", "g": "Bachelor of Science (Honours) in Data Sciences", "t": "Four years", "u": "programme.html?id=bsc-data-sciences", "a": ["school"]}, {"n": "BSc (Honours) in Economics", "d": "A full-time undergraduate Economics programme with a Data Science minor, combining economic theory with statistical inference, econometrics and behavioural insights.", "g": "Bachelor of Science (Honours) in Economics", "t": "Four years", "u": "programme.html?id=bsc-economics", "a": ["school"]}, {"n": "BBA in Digital Business and Entrepreneurship", "d": "An online, innovative, market-aligned three-year degree programme to equip future leaders for the digital economy.", "g": "Bachelor of Business Administration", "t": "Three years", "u": "programme.html?id=bba-dbe", "a": ["school"]}, {"n": "Executive Education Programmes", "d": "Short-duration, long-duration and custom programmes for working professionals and organisations, taught on the Bannerghatta Road campus.", "g": "Certificates (non-degree)", "t": "Days to months", "u": "programme.html?id=executive-education", "a": ["public", "organisation"]}], wh = $("#wh"), whs = $("#whs"), cds = $$(".cd"), ry = $("#ry"), wi = $("#wi"), aud = $("#aud"), NC = cds.length; let ST = 17, RR = 1000, wa = -1, wc = null;
+function wheel() { const w = innerWidth, h = whs.clientHeight, cw = cl(Math.min(w * .6, h * (h < 700 ? .25 : .3)), 140, 300), ch = cw * 1.28, R = Math.max(w * .72, 640, h * .95), top = h < 620 ? 74 : w < 700 ? h * .17 : h * .145; whs.style.cssText = `--cw:${cw}px;--ch:${ch}px;--R:${R}px;--cy:${top + ch / 2 + R}px;--r:${R - ch / 2 - h * .035}px;--ty:${top + ch + h * (w < 700 ? .1 : h < 700 ? .08 : .112)}px`; ST = (cw + cl(w * .022, 14, 34)) / R * 57.3; RR = R; }
+addEventListener("resize", wheel); wheel();
+const AUDS = [{"id": "school", "t": "finishing school"}, {"id": "graduate", "t": "a graduate"}, {"id": "professional", "t": "a working professional"}, {"id": "public", "t": "in public service"}, {"id": "researcher", "t": "a future researcher"}, {"id": "organisation", "t": "an organisation"}], ALL = INF.map((_, i) => i), slot = ALL.slice(); let LS = ALL;
+const wY = (k) => { const r = wh.getBoundingClientRect(); return r.top + scrollY + (r.height - innerHeight) * ((k + .25) / (LS.length - .5)); };
+cds.forEach((c, i) => $("a", c).addEventListener("focus", (e) => { if (e.target.matches(":focus-visible")) { whs.scrollLeft = whs.scrollTop = 0; goTo(wY(LS.indexOf(i))); } }));
+/* "I am": choose who you are and only your programmes stay on the wheel */
+const audo = $("#audo"), audv = $("#aud-v"); let av = "", ai = 0, ay = 0;
+audo.innerHTML = [{ id: "", t: "All programmes" }, ...AUDS].map((a, i) => `<li role="option" id="ao${i}" data-v="${a.id}" aria-selected="${!i}">${a.t}</li>`).join(""); const aos = $$("li", audo);
+const aAt = (i) => { ai = (i + aos.length) % aos.length; aos.forEach((o, k) => o.classList.toggle("at", k === ai)); audo.setAttribute("aria-activedescendant", "ao" + ai); aos[ai].scrollIntoView({ block: "nearest" }); whs.scrollTop = 0; };
+const aOpen = (on, back) => { if (audo.hidden === !on) return; audo.hidden = !on; aud.setAttribute("aria-expanded", on); if (on) { ay = scrollY; aAt(aos.findIndex((o) => o.dataset.v === av)); audo.focus({ preventScroll: true }); } else if (back) aud.focus({ preventScroll: true }); };
+function choose(v) {
+  av = v; const r0 = wh.getBoundingClientRect(), hit = v ? ALL.filter((i) => INF[i].a.includes(v)) : ALL; LS = hit; wa = -1;
+  aos.forEach((o) => o.setAttribute("aria-selected", o.dataset.v === v)); audv.textContent = v ? AUDS.find((a) => a.id === v).t : "Select";
+  cds.forEach((c, i) => { const off = !hit.includes(i); c.classList.toggle("off", off); $("a", c).tabIndex = off ? -1 : 0; });
+  wh.style.height = v ? 100 + (hit.length - .5) * 60 + "vh" : ""; if (lenis) lenis.resize();
+  const y = wY(0); if (r0.top > 2 || calm) goTo(y); else if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+}
+aud.onclick = () => aOpen(audo.hidden); aud.onkeydown = (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); aOpen(true); } };
+aos.forEach((o, i) => { o.onpointermove = () => { if (ai !== i) aAt(i); }; o.onclick = () => { aOpen(false, true); choose(o.dataset.v); }; });
+audo.onkeydown = (e) => { const k = e.key, n = aos.length, go = { ArrowDown: ai + 1, ArrowUp: ai - 1, Home: 0, End: n - 1 }[k]; if (go !== undefined) { e.preventDefault(); aAt(go); } else if (k === "Enter" || k === " ") { e.preventDefault(); aos[ai].click(); } else if (k === "Escape") { e.preventDefault(); e.stopPropagation(); aOpen(false, true); } else if (k === "Tab") aOpen(false, true); };
+addEventListener("pointerdown", (e) => { if (!e.target.closest(".aud-b")) aOpen(false); }); addEventListener("scroll", () => { if (!audo.hidden && Math.abs(scrollY - ay) > 120) aOpen(false); }, { passive: true });
+function turn() { const N = LS.length, p = prog(wh) * (N - .5) - .25, x = cl(p, 0, N - 1), n = Math.round(x), z = cl(n + Math.sign(x - n) * Math.pow(Math.abs(x - n) * 2, 1.8) / 2, 0, N - 1); wc = wc === null || calm ? z : mix(wc, z, .13);
+  cds.forEach((c, i) => { const k = LS.indexOf(i); if (k >= 0) slot[i] = calm ? k : mix(slot[i], k, .12); const a = (slot[i] - wc) * ST, d = Math.abs(slot[i] - wc); c.style.transform = `rotate(${a}deg) translateY(${-RR - Math.max(0, 1 - d) * 10}px) scale(${1 - Math.min(d, 1) * .1})`; c.style.visibility = Math.abs(a) < 80 ? "" : "hidden"; });
+  if (n !== wa) { wa = n; const f = INF[LS[n]]; wi.children[0].textContent = f.n; wi.children[1].textContent = f.t; wi.children[2].textContent = f.d; wi.children[3].href = f.u; wi.classList.remove("ch"); void wi.offsetWidth; wi.classList.add("ch"); } }
+/* drag anywhere on the wheel */
+var drag = (el, move, done) => { let on = false, lx = 0, sum = 0; el.addEventListener("pointerdown", (e) => { sum = 0; if (e.button || e.target.closest("button,.aud")) return; on = true; lx = e.clientX; sum = 0; }); addEventListener("pointermove", (e) => { if (!on) return; const d = e.clientX - lx; lx = e.clientX; sum += Math.abs(d); if (sum > 5) { el.classList.add("drag"); move(d); } }, { passive: true }); const up = () => { if (on) { on = false; el.classList.remove("drag"); done && done(); } }; addEventListener("pointerup", up); addEventListener("pointercancel", up); el.addEventListener("click", (e) => { if (sum > 5) { e.preventDefault(); e.stopPropagation(); } }, true); el.addEventListener("dragstart", (e) => e.preventDefault()); };
+drag(whs, (d) => { const k = (wh.offsetHeight - innerHeight) / (LS.length - .5) / (ST / 57.3 * RR); if (lenis) lenis.scrollTo(lenis.targetScroll - d * k, { immediate: false, lerp: .2 }); else scrollBy(0, -d * k); });
+
+
+
+/* ---------- in brief: the words take ink as you read ---------- */
+const bri = $("#bri"), ink = $("#ink"), bsun = $("#bsun"); 
+ink.innerHTML = ink.textContent.trim().split(/\s+/).map((w) => `<span>${w}</span>`).join(" "); const iw = $$("span", ink);
+function brief() { const r = bri.getBoundingClientRect(), p = calm ? 1 : seg(-r.top, -innerHeight * .25, r.height - innerHeight * 1.25), n = p * (iw.length + 8); iw.forEach((s, i) => s.style.opacity = cl((n - i) / 8, .17)); $("img", bsun).style.transform = `scale(${1.3 - seg(innerHeight - r.top, 0, innerHeight * 1.6) * .3})`; }
+
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { $("#rkf").classList.add("in"); o.disconnect(); } }, { threshold: .15 }).observe($("#rkf"));
+
+/* ---------- priorities: each panel slides over the last ---------- */
+const pr5 = $("#pr5"), pks = $$(".pk"), pki = pks.map((x) => $(".pk-i", x)), pkm = pks.map((x) => $("img", x)); pks.forEach((x, i) => x.style.setProperty("--i", i));
+function prior() { if (calm) return; const ts = pks.map((x) => x.getBoundingClientRect()); pks.forEach((x, i) => { const r = ts[i], n = ts[i + 1], c = n ? cl(1 - (n.top - r.top) / r.height) : 0; pki[i].style.transform = `scale(${1 - c * .05})`; pki[i].style.setProperty("--o", (c * .45).toFixed(3)); pkm[i].style.transform = `scale(${1.16 - seg(innerHeight - r.top, 0, innerHeight * .85) * .16})`; }); }
+/* ---------- events: tickets swing on a wire ---------- */
+const wire = $("#wire"), tks = $$(".tk").map((e, i) => ({ e, a: 0, v: 0, k: .9 + (i % 3) * .14 })); let wl = 0, wsy = 0, fling = 0; drag(wire, (d) => { wire.scrollLeft -= d; fling = -d; });
+tks.forEach((t) => { t.e.addEventListener("pointerenter", (e) => { t.v += (e.movementX || 2) * .22; }); });
+function swing(dt) { const x = wire.scrollLeft, y = scrollY; if (!wire.classList.contains("drag") && Math.abs(fling) > .3) { wire.scrollLeft += fling; fling *= .94; } const f = cl((x - wl) * .12 + (y - wsy) * .016, -2.4, 2.4); wl = x; wsy = y; if (calm) return; const s = Math.min(2, dt * 60); tks.forEach((t, i) => { t.v += (f * (i % 2 ? 1 : .8) - t.a * .022 * t.k + Math.sin(performance.now() / 1700 + i) * .006) * s; t.v *= Math.pow(.968, s); t.a = cl(t.a + t.v * s, -24, 24); t.e.style.transform = `rotate(${t.a}deg)`; }); }
+/* ---------- campus ring ---------- */
+/* ---------- campus facilities ---------- */
+const RI = [{"k": "Library", "d": "The library is home to an exceptional collection of world-class books by renowned authors, a rarity in most institutions.", "u": "page.html?id=library"}, {"k": "Auditorium", "d": "IIM Bangalore boasts one of the finest auditoriums for teaching of all kinds, offering a top-notch learning environment.", "u": "campus.html#learn"}, {"k": "Sports Facilities", "d": "With a strong focus on the overall development of the student’s personality, IIMB has robust sporting infrastructure: soccer, cricket, tennis, basketball, volleyball, throwball, badminton and indoor games.", "u": "campus.html#sport"}, {"k": "Student Accommodation", "d": "Student accommodation at IIMB offers comfort and community, a nurturing environment that supports every student’s intellectual journey.", "u": "campus.html#living"}, {"k": "Cafeteria", "d": "The IIMB Cafeteria caters to a diverse spectrum of palates, and student services ensure that every need, academic or personal, is met with care.", "u": "campus.html#food"}, {"k": "Music Room", "d": "IIMB values music deeply, guiding students in playing instruments and in using music to cultivate calm.", "u": "campus.html#arts"}], ring = $("#ring"), gm = $("#gm"), gas = $$(".ga"), gbs = $$("#gts button"), gi = $("#gi"), rp = $("#rp"); let gn = -1, gw = 0, auto = !calm, gd = 0;
+gbs.forEach((b, i) => { $("img", b).src = $("img", gas[i]).src; b.onclick = () => { auto = false; show2(i); }; });
+function show2(i, d) { i = (i + RI.length) % RI.length; if (i === gn) { $(".gn", gbs[i]).style.setProperty("--g", 1); return; } const o = gn, dir = d || (i > o ? 1 : -1); gn = i; gw = 0; const a = RI[i];
+  $("#rk2").textContent = gas[i].getAttribute("aria-label"); rp.textContent = a.d; $("#ru").href = gas[i].href; gbs.forEach((b, k) => { b.setAttribute("aria-current", k === i); $(".gn", b).style.setProperty("--g", k === i && !auto ? 1 : 0); });
+  gas.forEach((g, k) => { g.classList.toggle("on", k === i); g.classList.toggle("was", k === o); g.tabIndex = k === i ? 0 : -1; });
+  if (o < 0 || calm) return; const ez = "cubic-bezier(.75,0,.15,1)"; gas[i].animate([{ clipPath: dir > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 950, easing: ez }); $("img", gas[i]).animate([{ transform: `translateX(${dir * 12}%) scale(1.14)` }, { transform: "none" }], { duration: 1300, easing: "cubic-bezier(.16,1,.3,1)" }); [...gi.children].forEach((c, k) => c.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 650, delay: 180 + k * 80, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" })); }
+const step = (d) => { auto = false; show2(gn + d, d); }; $("#rb").onclick = () => step(-1); $("#rn").onclick = () => step(1); drag(gm, (d) => { gd += d; }, () => { if (Math.abs(gd) > 50) step(gd < 0 ? 1 : -1); gd = 0; }); show2(0);
+function spin(dt) { if (!auto) return; const r = gm.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight * .8 || ring.querySelector(":focus-visible") || gm.matches(":hover") || gi.matches(":hover")) return; gw += dt; if (gw > 6) show2(gn + 1, 1); $(".gn", gbs[gn]).style.setProperty("--g", cl(gw / 6)); }
+
+/* ---------- portraits lean towards the pointer ---------- */
+if (!calm && hov) $$(".pf").forEach((f) => { const l = $(".pf-c", f), b = $(".pf-s", f); f.onpointermove = (e) => { const r = b.getBoundingClientRect(); l.style.transform = `rotateY(${cl((e.clientX - r.left) / r.width - .5, -.5, .5) * 22}deg) rotateX(${-cl((e.clientY - r.top) / r.height - .5, -.5, .5) * 22}deg)`; }; f.onpointerleave = () => l.style.transform = ""; });
+const end = $("#end"), endi = $("#end img");
+function close() { const r = end.getBoundingClientRect(), p = seg(innerHeight - r.top, 0, innerHeight + r.height); endi.style.transform = `translateY(${(p - .5) * 12}%) scale(1.16)`; }
+
+/* =====================================================================
+   THE VIRTUAL TOUR: a stone court with pergola walks, drawn live (WebGL 2).
+   One sun, real shadows; IIMB photographs hang on the walls.
+   ===================================================================== */
+const T = (() => {
+  const box = $("#tour"), tv = $("#tv"), c = $("#tc"), tp = $("#tp"), tt = $("#tt"), td = $("#td"), hint = $("#tvh"), plan = $("#plan");
+  const ri2 = $$(".ga img").map((i) => i.getAttribute("src")), f = (i) => ({ k: RI[i].k, d: RI[i].d, s: ri2[i] });
+  const PL = [{ k: "A pergola corridor", d: "The high corridors are sometimes open; sometimes partly covered with skylights and sometimes with only pergolas to heighten the spatial experience.", s: "assets/img/life/gal-pergola-1600.jpg" }, f(0), f(1), { k: "The amphitheatre", d: "Fatehpur Sikri’s courtyards and the gardens of Bangalore merged in B V Doshi’s mind’s eye.", s: "assets/img/amphitheatre-1600.jpg" }, f(2), f(3), f(4), f(5)];
+  const N = PL.length, AX = 6.5, WALL3 = 18, TOP = 5.3, QR = Math.PI / 2, side3 = (k) => [[0, -1, 1, 0], [1, 0, 0, 1], [0, 1, -1, 0], [-1, 0, 0, -1]][k]; // outward x,z; along x,z
+  const at3 = (k, r, a) => { const s = side3(k); return [s[0] * r + s[2] * a, s[1] * r + s[3] * a]; };
+  let gl = null, ok = false, pr = {}, vao, count = 0, sh, shT, SM = 2048, texs = [], LV, run = false, raf = 0, cur = -1, path = null, lt = 0;
+  const cam = { x: 0, y: 17, z: 25, yaw: 0, pit: -.6 }, tg = { x: 0, y: 17, z: 25, yaw: 0, pit: -.6 }, keys = {}; let fov = 54, asp = 1.7, stopR = 12, stopP = .05;
+
+  /* ---- small matrix kit (column-major) ---- */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; };
+  const persp = (fy, as, n, fa) => { const t = 1 / Math.tan(fy / 2); return new Float32Array([t / as, 0, 0, 0, 0, t, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0]); };
+  const view = (r, u, b, e) => new Float32Array([r[0], u[0], b[0], 0, r[1], u[1], b[1], 0, r[2], u[2], b[2], 0, -(r[0] * e[0] + r[1] * e[1] + r[2] * e[2]), -(u[0] * e[0] + u[1] * e[1] + u[2] * e[2]), -(b[0] * e[0] + b[1] * e[1] + b[2] * e[2]), 1]);
+  const nrm = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const SUN = nrm([.42, .72, .6]);
+
+  /* ---- the court ---- */
+  function build() {
+    const V = [], R = ((s) => () => (s = (s * 16807) % 2147483647) / 2147483647)(1983), big = innerWidth > 800;
+    const q = (a, b, c, d, n, m, r, uv) => { const U = uv || [[0, 0], [1, 0], [1, 1], [0, 1]]; [[a, 0], [b, 1], [c, 2], [a, 0], [c, 2], [d, 3]].forEach(([p, i]) => V.push(p[0], p[1], p[2], n[0], n[1], n[2], U[i][0], U[i][1], m, r)); };
+    const bx = (x0, x1, y0, y1, z0, z1, m = 0, r = R()) => { q([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], [0, 0, 1], m, r); q([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [0, 0, -1], m, r); q([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [1, 0, 0], m, r); q([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], [-1, 0, 0], m, r); q([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], [0, 1, 0], m, r); q([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [0, -1, 0], m, r); };
+    const bs = (k, r0, r1, y0, y1, a0, a1, m, r) => { const a = at3(k, r0, a0), b = at3(k, r1, a1); bx(Math.min(a[0], b[0]), Math.max(a[0], b[0]), y0, y1, Math.min(a[1], b[1]), Math.max(a[1], b[1]), m, r); };
+    const leaf = (x, y, z, s, m) => { const a = R() * 6.28, b = R() * 1.9 - .95, u = [Math.cos(a) * s, Math.sin(b) * s * .6, Math.sin(a) * s], w = [-Math.sin(a) * Math.sin(b) * s, Math.cos(b) * s, Math.cos(a) * Math.sin(b) * s], n = nrm(crs(u, w)).map((v, i) => v * (n0 => n0)(1)); if (n[1] < 0) n.forEach((v, i) => n[i] = -v); q([x - u[0] - w[0], y - u[1] - w[1], z - u[2] - w[2]], [x + u[0] - w[0], y + u[1] - w[1], z + u[2] - w[2]], [x + u[0] + w[0], y + u[1] + w[1], z + u[2] + w[2]], [x - u[0] + w[0], y - u[1] + w[1], z - u[2] + w[2]], n, m, R()); };
+    const tube = (p, e, r0, r1, m) => { const ax = nrm([e[0] - p[0], e[1] - p[1], e[2] - p[2]]), u = nrm(crs(ax, Math.abs(ax[1]) > .9 ? [1, 0, 0] : [0, 1, 0])), w = crs(ax, u), n = 9; for (let i = 0; i < n; i++) { const o = [i, i + 1].map((k) => { const t = k / n * 6.2832; return u.map((v, j) => v * Math.cos(t) + w[j] * Math.sin(t)); }); q(p.map((v, j) => v + o[0][j] * r0), p.map((v, j) => v + o[1][j] * r0), e.map((v, j) => v + o[1][j] * r1), e.map((v, j) => v + o[0][j] * r1), nrm(o[0].map((v, j) => v + o[1][j])), m, .5); } };
+    q([-400, 0, 400], [400, 0, 400], [400, 0, -400], [-400, 0, -400], [0, 1, 0], 1, .5);
+    for (let k = 0; k < 4; k++) {
+      bs(k, WALL3, 18.7, 0, TOP, -18.7, 18.7, 0, .5); bs(k, 17.9, 18.85, TOP, TOP + .22, -18.85, 18.85, 4, .3);
+      bs(k, 12.72, 13.28, 4.45, 4.95, -13.28, 13.28, 4, .4);
+      for (let a = -12.8, i = 0; a < 17.8; a += .82, i++) bs(k, a > 12.6 ? 12.9 : 11.9, 17.98, 4.95, 5.25, a, a + .2, 4, .35 + (i % 3) * .12);
+      [-10.7, -2.3, 2.3, 10.7, 13].forEach((a) => { bs(k, 12.68, 13.32, .0, 4.45, a - .32, a + .32, 0, R()); bs(k, 12.58, 13.42, 0, .3, a - .42, a + .42, 0, .2); });
+      bs(k, 12.75, 13.25, .36, .5, -2, 2, 4, .7);
+      [-AX, AX].forEach((a) => bs(k, 17.84, WALL3, .36, 4.28, a - 3.78, a + 3.78, 7, .5));
+      const cl3 = big ? 1150 : 650, spot = [-12.4, -10.4, -2.6, 2.4, 9.9, 12.4]; for (let i = 0; i < cl3; i++) { const s = spot[(R() * 6) | 0], dr = Math.pow(R(), 1.7) * (1.3 + (s * 7 % 1) * .6), p = at3(k, 12.95 + (R() - .5) * .9 * (1 - dr * .25), s + (R() - .5) * 2.6 * (1 - dr * .3)); leaf(p[0], 5.35 - dr + R() * .15, p[1], .05 + R() * .055, 2); }
+    }
+    /* the tree in the middle */
+    const ring = 22; for (let i = 0; i < ring; i++) { const a = i / ring * 6.2832, b = (i + 1) / ring * 6.2832, P = (t, r, y) => [Math.cos(t) * r, y, Math.sin(t) * r], n = P((a + b) / 2, 1, 0); q(P(a, 1.75, 0), P(b, 1.75, 0), P(b, 1.75, .46), P(a, 1.75, .46), n, 4, .4); q(P(a, 1.75, .46), P(b, 1.75, .46), P(b, 1.35, .46), P(a, 1.35, .46), [0, 1, 0], 4, .55); }
+    tube([0, 0, 0], [.25, 2.5, -.1], .34, .24, 5); const tip = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28 + R() * .4, r = 1.7 + R() * 2.2, e = [Math.cos(a) * r, 4.6 + R() * 1.9, Math.sin(a) * r], m3 = [e[0] * .42 + .2, 3.5 + R() * .3, e[2] * .42]; tube([.25, 2.4, -.1], m3, .16, .1, 5); tube(m3, e, .1, .035, 5); tip.push(e); } tip.push([0, 6.4, 0], [.8, 6, .9], [-.9, 6.1, -.6]);
+    for (let i = 0, n = big ? 9500 : 4800; i < n; i++) { const t = tip[(R() * tip.length) | 0], a = R() * 6.28, v = Math.acos(R() * 2 - 1), r = 1.65 * Math.cbrt(R()); leaf(t[0] + Math.cos(a) * Math.sin(v) * r, t[1] + Math.cos(v) * r * .55, t[2] + Math.sin(a) * Math.sin(v) * r, .07 + R() * .085, 2); }
+    for (const x of [-9.6, 9.6]) for (const z of [-9.6, 9.6]) { bx(x - .55, x + .55, 0, .75, z - .55, z + .55, 0, .3); for (let i = 0; i < 420; i++) { const a = R() * 6.28, v = Math.acos(R() * 1.5 - .5), r = .95 * Math.cbrt(R()); leaf(x + Math.cos(a) * Math.sin(v) * r, 1.1 + Math.cos(v) * r * .9, z + Math.sin(a) * Math.sin(v) * r, .06 + R() * .06, 2); } }
+    for (let i = 0, n = big ? 260 : 130; i < n; i++) { const p = [(R() - .5) * 32, R() * 8, (R() - .5) * 32]; q(p, p, p, p, [R(), R(), R()], 3, R()); }
+    return new Float32Array(V);
+  }
+
+  const VS3 = `#version 300 es
+in vec3 p;in vec3 n;in vec2 uv;in vec2 m;uniform mat4 vp,lv;uniform highp float t;uniform highp vec3 rt,up,eye;out vec3 w,nn;out vec2 q;out vec4 s;flat out vec2 mm;
+void main(){vec3 a=p;nn=n;if(m.x>2.5&&m.x<3.5){a.y=8.-mod(t*(.35+n.x*.5)+p.y,8.);a.x+=sin(t*.7+n.y*6.3)*.6;a.z+=cos(t*.5+n.z*6.3)*.6;vec2 c=(uv-.5)*.13*smoothstep(1.,4.,distance(a,eye));c.y*=.35+.6*abs(sin(t*1.6+n.y*6.3));float r=t*1.1+n.z*6.;c=mat2(cos(r),-sin(r),sin(r),cos(r))*c;a+=rt*c.x+up*c.y;nn=vec3(0,1,0);}
+else if(m.x>1.5&&m.x<2.5){a+=vec3(sin(t*1.1+p.x*2.+p.y),.0,cos(t*.9+p.z*2.))*.018;}w=a;q=uv;mm=m;s=lv*vec4(a+nn*.03,1.);gl_Position=vp*vec4(a,1.);}`;
+  const FS3 = `#version 300 es
+precision highp float;precision highp sampler2DShadow;in vec3 w,nn;in vec2 q;in vec4 s;flat in vec2 mm;uniform sampler2DShadow sm;uniform highp vec3 eye,sun;uniform highp float t,tx;out vec4 o;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float fb(vec2 p){return vn(p)*.5+vn(p*2.1+7.)*.28+vn(p*4.7+3.)*.22;}
+float shd(){vec3 c=s.xyz/s.w*.5+.5;if(c.x<0.||c.x>1.||c.y<0.||c.y>1.)return 1.;float r=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)r+=texture(sm,vec3(c.xy+vec2(x,y)*tx,c.z-.0007));return r/9.;}
+void main(){float m=mm.x;vec3 n=normalize(nn),c;float ao=1.;if(!gl_FrontFacing&&m>1.5&&m<2.5)n=n;
+vec2 a=abs(n.y)>.5?w.xz:abs(n.x)>.5?w.zy:w.xy;
+if(m>1.5&&m<3.5){vec2 d=q-.5;float l=length(d),an=atan(d.y,d.x);if(m<2.5){if(l>.24+.25*abs(cos(an*1.5)))discard;}else if(l>.5)discard;float r=mm.y;c=r<.55?vec3(.66,.16,.16):r<.82?vec3(.8,.33,.32):vec3(.4,.07,.08);c*=.66+.3*l*2.;}
+else if(m>4.5&&m<5.5)c=vec3(.5,.4,.35)*(.75+.5*fb(a*vec2(9.,2.)));
+else if(m>6.5){o=vec4(.985,.975,.96,1.);return;}
+else if(m>3.5){c=vec3(.85,.80,.73)*(.9+.2*fb(a*3.))*(.93+.14*mm.y);}
+else if(m>.5){float r=length(w.xz),k=max(abs(w.x),abs(w.z));vec2 g=w.xz/(k>13.?1.3:2.1667),f=fract(g);float e=min(min(f.x,1.-f.x),min(f.y,1.-f.y));c=vec3(.86,.82,.755)*(.9+.14*h(floor(g))+.12*(fb(w.xz*5.)-.5));c*=mix(.8,1.,smoothstep(.0,.018,e));
+ if(k<13.){float an=atan(w.z,w.x),se=6.28318/22.,u=mod(an+t*.0,se)-se*.5,v=(r-5.4)/2.7;float pw=.36*sin(clamp(v,0.,1.)*3.14159)*(1.15-v*.5);float pe=smoothstep(.05,.0,abs(u*r)-pw)*step(0.,v)*step(v,1.);float di=smoothstep(5.0,4.96,r);c=mix(c,vec3(.64,.16,.155)*(.88+.24*fb(w.xz*6.)),max(pe,di));}
+ else ao*=mix(.6,1.,smoothstep(0.,1.5,18.-k));if(k>18.7)c=vec3(.88,.84,.78);}
+else{float row=floor(a.y/.52),of=h(vec2(row,3.))*2.;vec2 g=vec2(a.x/1.25+of,a.y/.52),f=fract(g);float e=min(min(f.x,1.-f.x)*1.25,min(f.y,1.-f.y)*.52),b=h(floor(g)+.5);float nz=fb(a*3.4);c=mix(vec3(.88,.85,.81),vec3(.97,.95,.91),b)*(.95+.1*nz);c*=mix(.74,1.,smoothstep(.004,.03,e));vec3 tn=abs(n.y)>.5?vec3(1,0,0):abs(n.x)>.5?vec3(0,0,1):vec3(1,0,0);n=normalize(n+tn*(fb(a*7.)-.5)*.22+vec3(0,(fb(a*7.+9.)-.5)*.22,0));ao*=mix(.66,1.,smoothstep(0.,.9,w.y));}
+float nl=max(dot(n,sun),0.),sh=shd();if(m>1.5&&m<3.5)nl=.55+.45*abs(dot(n,sun));vec3 amb=mix(vec3(.86,.80,.77),vec3(.82,.83,.86),n.y*.5+.5)*.96;
+vec3 l=c*(amb*ao+vec3(1.0,.94,.86)*nl*sh*.62);float d=length(w-eye),fo=1.-exp(-max(0.,d-14.)*.013);l=mix(l,vec3(.975,.945,.915),fo);l=l/(1.+max(0.,max(l.r,max(l.g,l.b))-1.)*.8);o=vec4(pow(l,vec3(.96)),1.);}`;
+  const VSP = `#version 300 es
+in vec3 p;in vec2 uv;uniform mat4 vp;out vec2 q;void main(){q=uv;gl_Position=vp*vec4(p,1.);}`;
+  const FSP = `#version 300 es
+precision highp float;in vec2 q;uniform sampler2D x;uniform float hv;out vec4 o;void main(){vec4 c=texture(x,q);if(c.a<.05)discard;o=vec4(c.rgb*(1.+hv*.12),c.a);}`;
+  const VSS = `#version 300 es
+in vec2 p;out vec2 q;void main(){q=p;gl_Position=vec4(p,.99999,1.);}`;
+  const FSS = `#version 300 es
+precision highp float;in vec2 q;uniform vec3 f,r,u,sd;uniform vec2 k;uniform float t;out vec4 o;void main(){vec3 d=normalize(f+r*q.x*k.x+u*q.y*k.y);vec3 c=mix(vec3(.975,.945,.915),vec3(1.,.992,.98),smoothstep(0.,.5,d.y));
+vec3 sx=normalize(cross(sd,vec3(0,1,0))),sy=cross(sx,sd);float z=dot(d,sd);vec2 v=vec2(dot(d,sx),dot(d,sy))/max(z,.001);float l=length(v),R=.115;if(z>0.){c=mix(c,vec3(.93,.72,.68),.55*exp(-max(0.,l-R)*7.));float a=atan(v.y,v.x)+t*.03,se=6.28318/22.,w=mod(a,se)-se*.5,h=(l-R*1.12)/(R*.55),pw=R*.1*sin(clamp(h,0.,1.)*3.14159)*(1.2-h*.5);float e=smoothstep(.0022,-.0008,abs(w*l)-pw)*step(0.,h)*step(h,1.);c=mix(c,vec3(.663,.176,.176),max(e,smoothstep(R+.0012,R-.0012,l)));}o=vec4(c,1.);}`;
+  const VSD = `#version 300 es
+in vec3 p;in vec2 uv;in vec2 m;uniform mat4 lv;out vec2 q;flat out float mt;void main(){q=uv;mt=m.x;gl_Position=lv*vec4(p,1.);if(m.x>2.5&&m.x<3.5)gl_Position=vec4(2.,2.,2.,1.);}`;
+  const FSD = `#version 300 es
+precision highp float;in vec2 q;flat in float mt;void main(){if(mt>1.5&&mt<2.5){vec2 d=q-.5;if(length(d)>.24+.25*abs(cos(atan(d.y,d.x)*1.5)))discard;}}`;
+  const prg3 = (v, f2) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f2]].forEach(([t, s]) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); }); ["p", "n", "uv", "m"].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p)); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i).name; u[a] = gl.getUniformLocation(p, a); } return { p, u }; };
+  function texOf(cv2) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, cv2); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); const e = gl.getExtension("EXT_texture_filter_anisotropic"); if (e) gl.texParameterf(gl.TEXTURE_2D, e.TEXTURE_MAX_ANISOTROPY_EXT, 8); return t; }
+  const mk = (w, h, fn) => { const o = document.createElement("canvas"); o.width = w; o.height = h; fn(o.getContext("2d")); return o; };
+  function photoQuad(i, kind) { const k = i >> 1, a = i % 2 ? AX : -AX, hw = 3.66, y0 = kind ? 4.3 : .48, y1 = kind ? 5 : 4.16, r = kind ? 17.97 : 17.82, A = at3(k, r, a - hw), B = at3(k, r, a + hw); return [A[0], y0, A[1], 0, 0, B[0], y0, B[1], 1, 0, B[0], y1, B[1], 1, 1, A[0], y0, A[1], 0, 0, B[0], y1, B[1], 1, 1, A[0], y1, A[1], 0, 1]; }
+  let pv, pq;
+  function init() {
+    if (ok || gl === false) return; gl = c.getContext("webgl2", { antialias: true, powerPreference: "high-performance" }); if (!gl) { gl = false; box.classList.add("flat"); hint.remove(); return; }
+    SM = innerWidth > 800 ? Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)) : 2048;
+    pr.m = prg3(VS3, FS3); pr.p = prg3(VSP, FSP); pr.s = prg3(VSS, FSS); pr.d = prg3(VSD, FSD);
+    const d = build(); count = d.length / 10; vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, d, gl.STATIC_DRAW); [[0, 3, 0], [1, 3, 12], [2, 2, 24], [3, 2, 32]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 40, o); });
+    pv = gl.createVertexArray(); gl.bindVertexArray(pv); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([...PL.flatMap((_, i) => photoQuad(i, 0)), ...PL.flatMap((_, i) => photoQuad(i, 1))]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 20, 12);
+    pq = gl.createVertexArray(); gl.bindVertexArray(pq); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    PL.forEach((x, i) => { texs[i] = texOf(mk(8, 8, (g2) => { g2.fillStyle = "#E8E3DB"; g2.fillRect(0, 0, 8, 8); })); const im = new Image(); im.onload = () => { texs[i] = texOf(mk(1366, 695, (g2) => { const ar = im.naturalWidth / im.naturalHeight, tr = 1366 / 695, w = ar > tr ? im.naturalHeight * tr : im.naturalWidth, h = ar > tr ? im.naturalHeight : im.naturalWidth / tr; g2.drawImage(im, (im.naturalWidth - w) / 2, (im.naturalHeight - h) / 2, w, h, 0, 0, 1366, 695); })); }; im.src = x.s;
+      const nm = () => texs[N + i] = texOf(mk(2048, 196, (g2) => { g2.fillStyle = "#A92D2D"; g2.font = '700 138px "Playfair Display"'; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(x.k, 1024, 104, 1960); })); nm(); document.fonts.ready.then(nm); });
+    /* one shadow map, drawn once: nothing in the court moves but the petals */
+    const b = SUN, r = nrm(crs([0, 1, 0], b)), u = crs(b, r), E = b.map((v) => v * 50), S3 = 27; LV = mul(new Float32Array([1 / S3, 0, 0, 0, 0, 1 / S3, 0, 0, 0, 0, -2 / 90, 0, 0, 0, -(90 + 2 * 5) / 90, 1]), view(r, u, b, E));
+    shT = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, shT); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM); [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, v]) => gl.texParameteri(gl.TEXTURE_2D, a, v));
+    const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shT, 0); gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.viewport(0, 0, SM, SM); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(pr.d.p); gl.uniformMatrix4fv(pr.d.u.lv, false, LV); gl.bindVertexArray(vao); gl.drawArrays(gl.TRIANGLES, 0, count); gl.bindFramebuffer(gl.FRAMEBUFFER, null); ok = true;
+  }
+  let w3 = 0, h3 = 0, q3 = 1;
+  function fit() { if (!gl) return; const d = Math.min(devicePixelRatio || 1, 1.75) * q3; w3 = tv.clientWidth; h3 = tv.clientHeight; c.width = w3 * d; c.height = h3 * d; asp = w3 / h3; fov = asp < .8 ? 66 : asp < 1.2 ? 60 : 54; const tn = Math.tan(fov * Math.PI / 360), dist = cl(Math.max(3.95 / (tn * asp), (asp > 1.2 ? 3.75 : 3.2) / tn), 5, 14.6); stopR = WALL3 - dist; stopP = Math.atan2(.72, dist) + (asp < 1 ? -.02 : 0); if (cur >= 0 && !path && !freed) { const p = home(cur); tg.x = p[0]; tg.z = p[1]; tg.pit = stopP; } }
+  addEventListener("resize", () => run && fit());
+  const home = (i) => at3(i >> 1, stopR, i % 2 ? AX : -AX), yawOf = (i) => (i >> 1) * QR; let freed = false;
+
+  /* ---- going from place to place, through the pergola walk ---- */
+  function caption(i) { const ch = i !== cur; cur = i; tt.textContent = PL[i].k; td.textContent = PL[i].d; const im = $("img", tp); if (gl === false || ch) { im.src = PL[i].s; im.alt = PL[i].k; } if (ch && !calm) [tt, td].forEach((e, k) => e.animate([{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: k * 70, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" })); $$("g[role]", plan).forEach((g2, k) => { g2.firstChild.setAttribute("r", k === i ? 2.5 : 1.7); g2.firstChild.setAttribute("fill", k === i ? "#A92D2D" : "#fff"); }); }
+  function go(i, intro) {
+    i = (i + N) % N; tp.classList.remove("on"); freed = false; const from = cur, P = [[cam.x, cam.z]]; caption(i); if (!ok) return; const h = home(i);
+    if (calm) { Object.assign(tg, { x: h[0], z: h[1], y: 1.7, yaw: yawOf(i), pit: stopP }); Object.assign(cam, tg); path = null; return; }
+    if (!intro) { const st = from < 0 ? i : from; let n = (i - st + N) % N, dir = 1; if (n > N / 2) { n = N - n; dir = -1; } if (n) { const aa = (j) => j % 2 ? AX : -AX; let j = st; P.push(at3(st >> 1, 15.5, aa(st) + dir * 3)); for (let s = 0; s < n; s++) { const nx = (j + dir + N) % N; if (nx >> 1 !== j >> 1) P.push(at3(j >> 1, 15.5, dir * 15.5)); j = nx; if (s < n - 1) P.push(at3(j >> 1, 15.5, aa(j))); } P.push(at3(i >> 1, 15.5, aa(i) - dir * 3)); } }
+    P.push(h); const L = [0]; for (let k = 1; k < P.length; k++) L.push(L[k - 1] + Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1])); const len = L[L.length - 1] || .01; path = { P, L, len, t: 0, T: intro ? 4.2 : cl(len / 5.4, 1.1, 8), yaw: yawOf(i), y0: cam.y, p0: cam.pit, intro }; }
+  const along = (pt, s) => { s = cl(s, 0, pt.len); let k = 1; while (k < pt.L.length - 1 && pt.L[k] < s) k++; const u = (s - pt.L[k - 1]) / Math.max(.001, pt.L[k] - pt.L[k - 1]); return [mix(pt.P[k - 1][0], pt.P[k][0], u), mix(pt.P[k - 1][1], pt.P[k][1], u)]; };
+  const turnTo = (a, b) => a + (((b - a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+  function walkTo(x, z) { const p = [cl(x, -17.2, 17.2), cl(z, -17.2, 17.2)], len = Math.hypot(p[0] - cam.x, p[1] - cam.z); path = { P: [[cam.x, cam.z], p], L: [0, len], len, t: 0, T: cl(len / 5, .7, 5), free: true }; freed = true; }
+  function nearest() { let b = 0, bd = 1e9; for (let i = 0; i < N; i++) { const a = at3(i >> 1, 16, i % 2 ? AX : -AX), d = Math.hypot(a[0] - cam.x, a[1] - cam.z); if (d < bd) { bd = d; b = i; } } return b; }
+  function move(dt) {
+    if (path) { path.t += dt / path.T; const k = cl(path.t), e = path.intro ? io3(k) : smooth(k), s = e * path.len, p = along(path, s); tg.x = p[0]; tg.z = p[1];
+      if (path.intro) { tg.y = mix(path.y0, 1.7, e); tg.pit = mix(path.p0, stopP, smooth(seg(k, .35, 1))); tg.yaw = turnTo(cam.yaw, path.yaw); }
+      else { tg.y = 1.7 + Math.sin(s * 2.1) * .022; if (!path.free) { const rem = path.len - s; if (rem < 4.2 || path.len < 4) { tg.yaw = turnTo(cam.yaw, path.yaw); tg.pit = stopP; } else { const q4 = along(path, s + 3.2); tg.yaw = turnTo(cam.yaw, Math.atan2(q4[0] - p[0], -(q4[1] - p[1]))); tg.pit = .03; } } }
+      if (k >= 1) path = null; }
+    let fx = 0, fz = 0; if (keys.ArrowUp || keys.w) fz += 1; if (keys.ArrowDown || keys.s) fz -= 1; if (keys.d) fx += 1; if (keys.a) fx -= 1; if (keys.ArrowLeft) { tg.yaw -= dt * 1.5; freed = true; } if (keys.ArrowRight) { tg.yaw += dt * 1.5; freed = true; }
+    if (fx || fz) { path = null; freed = true; const v = 4.2 * dt, sn2 = Math.sin(tg.yaw), cs = Math.cos(tg.yaw); tg.x += (sn2 * fz + cs * fx) * v; tg.z += (-cs * fz + sn2 * fx) * v; tg.y = 1.7; }
+    if (!path || path.free) { tg.x = cl(tg.x, -17.2, 17.2); tg.z = cl(tg.z, -17.2, 17.2); const push = (x, z, r) => { const dx = tg.x - x, dz = tg.z - z, d = Math.hypot(dx, dz); if (d < r) { tg.x = x + dx / (d || 1) * r; tg.z = z + dz / (d || 1) * r; } }; if (freed) { push(0, 0, 2.2); for (let k = 0; k < 4; k++) [-10.7, -2.3, 2.3, 10.7, 13].forEach((a) => { const p = at3(k, 13, a); push(p[0], p[1], .75); }); const n = nearest(); if (n !== cur) caption(n); } }
+    const s = calm ? 1 : 1 - Math.exp(-dt * 6), y = calm ? 1 : 1 - Math.exp(-dt * (path && !path.free ? 3.4 : 9)); cam.x = mix(cam.x, tg.x, s); cam.z = mix(cam.z, tg.z, s); cam.y = mix(cam.y, tg.y, s); cam.yaw = mix(cam.yaw, tg.yaw, y); cam.pit = mix(cam.pit, tg.pit, y);
+  }
+  let B = null, hot = -1, slow = 0;
+  function frame(now) {
+    if (!run) return; raf = requestAnimationFrame(frame); const dt0 = (now - lt) / 1000, dt = Math.min(.05, dt0); lt = now; if (!ok) return;
+    if (dt0 > .028 && dt0 < .3) { if (++slow > 50 && q3 > .5) { q3 *= .8; slow = 0; fit(); } } else slow = Math.max(0, slow - .5);
+    move(dt); const cy3 = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pit), sp = Math.sin(cam.pit), f3 = [sy * cp, sp, -cy3 * cp], r3 = [cy3, 0, sy], u3 = crs(r3, f3), e3 = [cam.x, cam.y, cam.z], tn = Math.tan(fov * Math.PI / 360), vp = mul(persp(fov * Math.PI / 180, asp, .12, 160), view(r3, u3, f3.map((v) => -v), e3)), t = calm ? 3 : now / 1000; B = { f3, r3, u3, e3, tn };
+    gl.viewport(0, 0, c.width, c.height); gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
+    let p = pr.m; gl.useProgram(p.p); gl.bindVertexArray(vao); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shT); gl.uniform1i(p.u.sm, 0); gl.uniformMatrix4fv(p.u.vp, false, vp); gl.uniformMatrix4fv(p.u.lv, false, LV); gl.uniform1f(p.u.t, t); gl.uniform1f(p.u.tx, 1 / SM); gl.uniform3fv(p.u.eye, e3); gl.uniform3fv(p.u.sun, SUN); gl.uniform3fv(p.u.rt, r3); gl.uniform3fv(p.u.up, u3); gl.drawArrays(gl.TRIANGLES, 0, count);
+    p = pr.s; gl.useProgram(p.p); gl.depthFunc(gl.LEQUAL); gl.bindVertexArray(pq); gl.uniform3fv(p.u.f, f3); gl.uniform3fv(p.u.r, r3); gl.uniform3fv(p.u.u, u3); gl.uniform3fv(p.u.sd, nrm([SUN[0], .5, SUN[2]])); gl.uniform2f(p.u.k, tn * asp, tn); gl.uniform1f(p.u.t, t); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    p = pr.p; gl.useProgram(p.p); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.bindVertexArray(pv); gl.uniformMatrix4fv(p.u.vp, false, vp); gl.uniform1i(p.u.x, 0); for (let i = 0; i < 2 * N; i++) { gl.bindTexture(gl.TEXTURE_2D, texs[i]); gl.uniform1f(p.u.hv, i === hot ? 1 : 0); gl.drawArrays(gl.TRIANGLES, i * 6, 6); }
+    you.setAttribute("transform", `translate(${cl(cam.x, -19, 19)} ${cl(cam.z, -19, 19)}) rotate(${cam.yaw * 57.2958})`);
+  }
+  /* ---- pointer: drag to look, tap to walk, tap a photograph to open it ---- */
+  function pick3(e) { if (!B) return null; const r = tv.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width * 2 - 1) * B.tn * asp, y = (1 - (e.clientY - r.top) / r.height * 2) * B.tn, d = B.f3.map((v, i) => v + B.r3[i] * x + B.u3[i] * y); for (let k = 0; k < 4; k++) { const s = side3(k), dn = d[0] * s[0] + d[2] * s[1]; if (dn <= .01) continue; const t = (17.82 - (B.e3[0] * s[0] + B.e3[2] * s[1])) / dn, hx = B.e3[0] + d[0] * t, hz = B.e3[2] + d[2] * t, a = hx * s[2] + hz * s[3], hy = B.e3[1] + d[1] * t; if (Math.abs(a) < 18 && hy > .4 && hy < 4.95 && Math.abs(Math.abs(a) - AX) < 3.5) return { i: k * 2 + (a > 0 ? 1 : 0) }; } if (d[1] < -.02) { const t = -B.e3[1] / d[1]; return { x: B.e3[0] + d[0] * t, z: B.e3[2] + d[2] * t }; } return null; }
+  let dn = null; const used = () => hint.classList.add("off");
+  tv.addEventListener("pointerdown", (e) => { if (e.target.closest("button") || !ok) return; dn = { x: e.clientX, y: e.clientY, s: 0 }; });
+  addEventListener("pointermove", (e) => { if (!run) return; if (dn) { const dx = e.clientX - dn.x, dy = e.clientY - dn.y; dn.x = e.clientX; dn.y = e.clientY; dn.s += Math.abs(dx) + Math.abs(dy); if (dn.s > 6) { used(); tv.classList.add("drag"); if (path && !path.free) { path = null; } freed = freed || false; tg.yaw -= dx * .0042; tg.pit = cl(tg.pit + dy * .0034, -.95, .95); tg.y = 1.7; } } else if (hov && e.target.closest && e.target.closest("#tv") && !e.target.closest("button")) { const h = pick3(e); hot = h && h.i >= 0 ? h.i : -1; tv.classList.toggle("hit", hot >= 0); } });
+  addEventListener("pointerup", (e) => { if (!dn) return; const tap = dn.s <= 6; dn = null; tv.classList.remove("drag"); if (!tap || !run) return; used(); if (tp.classList.contains("on")) { tp.classList.remove("on"); return; } const h = pick3(e); if (!h) return; if (h.i >= 0) { if (h.i === cur && !path && !freed) tp.classList.add("on"); else go(h.i); } else walkTo(h.x, h.z); });
+  addEventListener("pointercancel", () => { dn = null; tv.classList.remove("drag"); });
+  tv.addEventListener("wheel", (e) => { e.preventDefault(); if (!ok || tp.classList.contains("on")) return; used(); path = null; freed = true; const v = -cl(e.deltaY, -120, 120) * .009; tg.x += Math.sin(tg.yaw) * v; tg.z -= Math.cos(tg.yaw) * v; tg.y = 1.7; }, { passive: false });
+  addEventListener("keydown", (e) => { if (!run) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (/^(Arrow|[wasd]$)/.test(k)) { keys[k] = true; used(); tp.classList.remove("on"); e.preventDefault(); } }); addEventListener("keyup", (e) => { keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; }); addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+  $("#tprev").onclick = () => { used(); go(cur - 1); }; $("#tnext").onclick = () => { used(); go(cur + 1); };
+  /* ---- the plan ---- */
+  plan.innerHTML = `<rect x="-19" y="-19" width="38" height="38" fill="#E8E3DB" stroke="#631111" stroke-width=".8"/><rect x="-13" y="-13" width="26" height="26" fill="#F9F6F1" stroke="#631111" stroke-width=".4"/><circle r="3.4" fill="#A92D2D" fill-opacity=".25"/>` + PL.map((x, i) => { const p = at3(i >> 1, 16, i % 2 ? AX : -AX); return `<g role="button" tabindex="0" aria-label="${x.k}"><circle cx="${p[0]}" cy="${p[1]}" r="1.7" fill="#fff" stroke="#A92D2D" stroke-width=".7"/><circle cx="${p[0]}" cy="${p[1]}" r="4.4" fill="transparent"/></g>`; }).join("") + `<g id="you"><path d="M0 0L-4.5-9 4.5-9z" fill="#A92D2D" fill-opacity=".28"/><circle r="1.5" fill="#631111"/></g>`; const you = $("#you"); $$("g[role]", plan).forEach((g2, i) => { g2.onclick = () => { used(); go(i); }; g2.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(i); } }; });
+  return { start() { init(); run = true; lt = performance.now(); Object.assign(cam, { x: -9, y: 15, z: 27, yaw: .3, pit: -.5 }); Object.assign(tg, cam); cur = -1; path = null; hint.classList.remove("off"); fit(); go(0, true); raf = requestAnimationFrame(frame); }, stop() { run = false; cancelAnimationFrame(raf); tp.classList.remove("on"); for (const k in keys) keys[k] = false; }, esc() { if (run && ok && tp.classList.contains("on")) { tp.classList.remove("on"); return true; } return false; }, go, cam, tg, state: () => ({ cur, path: !!path, freed, q3 }) };
+})();
+window.IIMBTour = T;
+
+let last = performance.now();
+(function loop(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now; if (lenis) lenis.raf(now);
+  if (!LAY || LAY === $("#look")) {
+    if (near(walk) && !LAY) { const p = prog(walk); scene(p, now); words(p); }
+    if (near(bri)) brief(); if (near(wh)) turn(); if (near(wire)) swing(dt); if (near(pr5)) prior(); if (near(ring)) spin(dt); if (near(end)) close();
+  }
+  requestAnimationFrame(loop);
+})(last);
+})();
+</script>
+</body>
+</html>
