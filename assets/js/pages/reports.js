@@ -4,7 +4,7 @@
                        students, placements, research and outreach, spending, accessible campus, sustainable campus */
 (() => {
   const { I, $, $$, esc, icon } = J;
-  const R = I.reports, PAGE = $("[data-reports]").dataset.reports;
+  const R = I.reports;
   const ext = (u, t, cls = "") => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-keep>${t}</a>`;
   const kick = (t) => `<p class="ax-k">${esc(t)}</p>`;
   const band = (tone, inner, attrs = "") => `<section class="ax-band ax-${tone}" ${attrs}><div class="wrap">${inner}</div></section>`;
@@ -14,12 +14,10 @@
   const lakh = (r) => `₹${IN(r / 1e5, 2)} lakh`;
   const ord = (n) => n + (["th", "st", "nd", "rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0] || "th");
   const yr = (y) => y.replace("-", "–");
-  const MENU = [["Annual Reports", "annual-reports.html", "ar"], ["NIRF", "nirf.html", "nirf"], ["History Project", "history-project.html", "history"], ["Alumni Relations and Development Report", "alumni-relations-development-report.html", "alumni"], ["Carbon Footprint Report", "carbon-footprint-report.html", "carbon"], ["Thought Leadership Articles", "thought-leadership-articles.html", "tl"]];
   const top = (title, line, photo, extra = "") => `<header class="ul-top" data-keep-bg><div class="wrap ul-top-in">
       <div class="ul-top-t"><p class="ax-crumbs"><a href="index.html">Home</a><span aria-hidden="true">/</span>Publications</p>
         <h1 class="ax-title">${esc(title)}</h1>${line ? `<p class="ul-lead">${line}</p>` : ""}${extra}</div>
-      <figure class="ul-top-img">${J.img(photo, { want: 1600, lazy: false, sizes: "(min-width: 900px) 45vw, 100vw" })}</figure></div>
-      <div class="wrap"><nav class="ax-menu ul-menu" aria-label="Publications">${MENU.map(([t, h, k]) => `<a href="${h}"${k === PAGE ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav></div></header>`;
+      <figure class="ul-top-img">${J.img(photo, { want: 1600, lazy: false, sizes: "(min-width: 900px) 45vw, 100vw" })}</figure></div></header>`;
   const src = (html) => `<p class="wrap src ax-src">${html}</p>`;
 
   /* ---------------- NIRF ---------------- */

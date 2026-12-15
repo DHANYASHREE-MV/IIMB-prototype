@@ -36,33 +36,42 @@
     tree: '<path d="M12 21v-7M12 17l3-2.5"/><path d="M12 14.5c-4 0-6.5-2-6.5-5.2C5.5 5.800 8.400 3 12 3s6.500 2.800 6.500 6.300c0 3.200-2.500 5.200-6.500 5.200z"/>'
   };
   const art = (k) => `<span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${P[k] || P.doc}</svg></span>`;
+  /* a campus photo that takes up whatever height its card has left */
+  const shot = (k, want = 800) => `<span class="pb-shot">${J.img(k, { want, sizes: "(min-width: 1000px) 33vw, 100vw" })}</span>`;
   const num = (n) => `<span class="pb-count" aria-hidden="true">${n}</span>`;
   const head = (h, o = {}) => `<header class="pb-hd"><div>${o.k ? `<p class="pb-k">${esc(o.k)}</p>` : ""}<h2 class="pb-h2">${esc(h)}${o.n ? num(o.n) : ""}</h2></div>${o.a || ""}</header>`;
   const page = (title, photos, secs, o = {}) => `${hero(title, photos, o)}${secs.filter(Boolean).map((s, i) => `<section class="pb-s ${i % 2 ? "is-cream" : "is-white"} ${s.cls || ""}"${s.id ? ` id="${s.id}"` : ""}><div class="wrap">${s.in}</div></section>`).join("")}`;
 
-  const MENU = [["Annual Reports", "annual-reports.html", "ar"], ["NIRF", "nirf.html", "nirf"], ["History Project", "history-project.html", "history"], ["Alumni Relations and Development Report", "alumni-relations-development-report.html", "alumni"], ["Carbon Footprint Report", "carbon-footprint-report.html", "carbon"], ["Thought Leadership Articles", "thought-leadership-articles.html", "tl"]];
   /* a photo is a key of IIMB.photos, or [url, alt] */
   const pic = (x, i) => (Array.isArray(x) ? `<img src="${esc(x[0])}" alt="${esc(x[1] || "")}" decoding="async">` : J.img(x, { want: i === 0 || i === 5 ? 1600 : 800, lazy: false, sizes: "(min-width: 960px) 25vw, 50vw" }));
   const hero = (title, photos, o) => `<header class="pb-hero" data-keep-bg><div class="wrap pb-hero-in">
       <div class="pb-hero-t"><nav class="pb-crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>Publications</span></nav><h1 class="pb-title">${esc(title)}</h1>${o.lead ? `<p class="pb-lead">${o.lead}</p>` : ""}${o.src ? ext(o.src, esc(o.src.replace(/^https?:\/\/(www\.)?/, "")), "pb-src") : ""}</div>
-      <div class="pb-mo" data-n="${photos.length}">${photos.map((x, i) => `<figure class="${i ? "" : "is-on"}">${pic(x, i)}</figure>`).join("")}</div></div></header>
-      <nav class="pb-menu" aria-label="Publications"><div class="wrap"><ul>${MENU.map(([t, h, k]) => `<li><a href="${h}"${k === PAGE ? ' aria-current="page"' : ""}>${t}</a></li>`).join("")}</ul></div></nav>`;
+      <div class="pb-mo" data-n="${photos.length}">${photos.map((x, i) => `<figure class="${i ? "" : "is-on"}">${pic(x, i)}</figure>`).join("")}</div></div></header>`;
 
   /* ---------------- Annual Reports ---------------- */
+  /* one IIMB photo per cover, newest first: campus photos, then IIMB Archives photos (those on the 1970s reports and
+     on 1980-81 are of those years) */
+  const AP = "https://www.iimb.ac.in/archives/images/photo/";
+  const COVERS = ["pergola-light",
+    "main-block", "hr-exchange", "library-commons", "hr-epgp-essec", "columns",
+    "aerial", "hr-pgpem-steps", "stone-bougainvillea", "hr-predoc-walk", "corridor", "hr-pgpba-class", "amphitheatre", "hr-epgp-group", "hr-ee-corridor", "unmaad",
+    "library-hall", "hr-pgppm-class", "lawn", "hr-epgp-batch", "hr-ee-avenue", "hr-pgp-group", "auditorium", "pergola", "sport", "cafeteria",
+    "hr-about-avenue", "art", "hr-recruiters", "main-gate", "music", "banneratta-6.png", "banneratta-7.png", "banneratta-5.jpg", "banneratta-2.png", "banneratta-4.jpg",
+    "banneratta-12.jpg", "banneratta-15.png", "banneratta-20.png", "banneratta-11.jpg", "banneratta-18.png", "banneratta-13.jpg", "banneratta-16.png", "banneratta-17.png", "banneratta-19.png", "annual-6.png",
+    "annual-1.png", "guddali-pooja-5.png", "early-3.png", "early-2.png", "Bannerghatta-Inauguration1.jpg"];
+  const coverPic = (k, big) => (/\.(png|jpg)$/.test(k) ? `<img src="${AP}${k}" alt="" loading="lazy" decoding="async">` : J.img(k, { want: big ? 1600 : 800, alt: "", sizes: big ? "(min-width: 760px) 35vw, 100vw" : "(min-width: 760px) 20vw, 50vw" }));
   function ar() {
-    const R = I.reports, A = [...R.ar, ...D.older.map(([y, u]) => ({ y, u }))], L = A[0];
-    const dec = (x) => `${x.y.slice(0, 3)}0s`, decs = [...new Set(A.map(dec))];
+    const R = I.reports, A = [...R.ar, ...D.older.map(([y, u]) => ({ y, u }))].map((x, i) => ({ ...x, k: COVERS[i] })), L = A[0], B = A.slice(1);
+    const dec = (x) => `${x.y.slice(0, 3)}0s`, decs = [...new Set(B.map(dec))];
     const tags = (x) => [x.bi ? "Bilingual" : "", x.hi ? "Hindi" : ""].filter(Boolean).map((t) => `<i>${t}</i>`).join("");
-    const cover = (x, i, big) => ext(x.u, `<span class="pb-cv-k">IIM Bangalore</span><span class="pb-cv-y">${yr(x.y)}</span><span class="pb-cv-t">${x.ed ? `${ord(x.ed)} ` : ""}Annual Report</span><span class="pb-cv-f"><span>PDF</span>${tags(x)}${icon("arrow-up")}</span>`, `pb-cv ${big ? "is-big is-red" : ["is-red", "is-white", "is-burg", "is-cream"][i % 4]}`);
+    const cover = (x, i, big) => ext(x.u, `<span class="pb-cv-p">${coverPic(x.k, big)}</span><span class="pb-cv-b"><span class="pb-cv-y">${yr(x.y)}</span><span class="pb-cv-t">${x.ed ? `${ord(x.ed)} ` : ""}Annual Report</span><span class="pb-cv-f"><span>PDF</span>${tags(x)}${icon("arrow-up")}</span></span>`, `pb-cv ${big ? "is-big is-red" : ["is-red", "is-white", "is-burg", "is-cream"][i % 4]}`);
     return page("Annual Reports", ["aerial", "main-block", "library-hall", "columns", "pergola", "amphitheatre", "stone-bougainvillea"], [
-      { in: `<div class="pb-latest">${cover(L, 0, true)}<div class="pb-latest-b">${head(`${ord(L.ed)} Annual Report`, { k: yr(L.y) })}
-          <figure class="pb-wide">${J.img("hr-about-avenue", { want: 1600, sizes: "(min-width: 960px) 60vw, 100vw" })}</figure>
-          <div class="pb-acts">${btn(L.u, `${ord(L.ed)} Annual Report, ${yr(L.y)}`)}</div>
+      { in: `<div class="pb-latest">${cover(L, 0, true)}<div class="pb-latest-b">${head(`${ord(L.ed)} Annual Report`, { k: yr(L.y), a: btn(L.u, yr(L.y)) })}
+          <figure class="pb-wide">${J.img("hr-pgp-batch", { want: 1600, sizes: "(min-width: 960px) 60vw, 100vw" })}</figure>
           <ol class="pb-recent">${A.slice(1, 7).map((x) => `<li>${ext(x.u, `<b>${x.ed}</b><span>${yr(x.y)}</span>${icon("arrow-up")}`)}</li>`).join("")}</ol></div></div>` },
-      { id: "reports", in: `${head("Annual Reports", { k: `${A.at(-1).y.slice(0, 4)} – ${L.y.slice(0, 2)}${L.y.slice(-2)}`, n: A.length })}
-        <div class="pb-chips" role="group" aria-label="Annual Reports"><button type="button" aria-pressed="true" data-dec="">All <b>${A.length}</b></button>${decs.map((d) => `<button type="button" aria-pressed="false" data-dec="${d}">${d} <b>${A.filter((x) => dec(x) === d).length}</b></button>`).join("")}</div>
-        ${decs.map((d) => `<div class="pb-dec" data-dec="${d}"><p class="pb-dec-k">${d}</p><ol class="pb-shelf" data-n="${A.filter((x) => dec(x) === d).length}">${A.filter((x) => dec(x) === d).map((x, i) => `<li>${cover(x, i)}</li>`).join("")}</ol></div>`).join("")}` },
-      { in: `${head("Publications")}<ul class="pb-links">${[...R.more, ["NIRF", "nirf.html"], ["Thought Leadership Articles", "thought-leadership-articles.html"]].map(([t, u], i) => `<li>${ext(u, `${art(/carbon|sustain/i.test(t) ? "leaf" : /alumni/i.test(t) ? "people" : /history|jubilee/i.test(t) ? "book" : /thought/i.test(t) ? "chat" : "doc")}<span>${esc(t)}</span>${icon(/^https?:/.test(u) ? "arrow-up" : "arrow")}`)}</li>`).join("")}</ul>` }
+      { id: "reports", in: `${head("Annual Reports", { k: `${B.at(-1).y.slice(0, 4)} – ${B[0].y.slice(0, 2)}${B[0].y.slice(-2)}`, n: B.length })}
+        <div class="pb-chips" role="group" aria-label="Annual Reports"><button type="button" aria-pressed="true" data-dec="">All <b>${B.length}</b></button>${decs.map((d) => `<button type="button" aria-pressed="false" data-dec="${d}">${d} <b>${B.filter((x) => dec(x) === d).length}</b></button>`).join("")}</div>
+        ${decs.map((d) => `<div class="pb-dec" data-dec="${d}"><p class="pb-dec-k">${d}</p><ol class="pb-shelf">${B.filter((x) => dec(x) === d).map((x, i) => `<li>${cover(x, i)}</li>`).join("")}</ol></div>`).join("")}` }
     ], { src: R.arSrc });
   }
 
@@ -98,14 +107,14 @@
     const J5 = A.jubilee;
     return page("Alumni Relations and Development Report", ["hr-pgp-batch", "unmaad", "hr-epgp-group", "pgp-cohort", "hr-pgp-group", "hr-pgpem-steps", "hr-exchange"], [
       { in: `<ul class="pb-reps">${A.reports.map((r, i) => `<li class="${["is-red", "is-burg", "is-cream"][i]}"><p class="pb-reps-y">${r.y}</p><h2>${esc(r.t)}</h2><ol>${r.c.map(([t, n]) => `<li>${r.p ? ext(`${r.u}#p=${n}`, `<span>${esc(t)}</span><b>${n}</b>`) : `<p><span>${esc(t)}</span><b>${n}</b></p>`}</li>`).join("")}</ol>${btn(r.u, r.t, `btn ${i < 2 ? "pb-btn-w" : ""}`)}</li>`).join("")}</ul>` },
-      { in: `${head("Development Office", { a: ext(at(41), `<span>2021</span>${icon("arrow-up")}`, "pb-more") })}<div class="pb-do"><div class="pb-panel"><p>${A.office.map(esc).join("</p><p>")}</p></div>
+      { in: `${head("Development Office", { a: ext(at(41), `<span>2021</span>${icon("arrow-up")}`, "pb-more") })}<div class="pb-do"><div class="pb-panel has-shot">${shot("main-block", 1600)}<p>${A.office.map(esc).join("</p><p>")}</p></div>
           <div class="pb-chart"><h3>Total funds raised as money received and pledged</h3><ol class="pb-cols">${A.raised.map(([y, v, l]) => `<li><b>${esc(l)}</b><span><i style="height:${(v / mx) * 100}%"></i></span><small>${yr(y)}</small></li>`).join("")}</ol></div>
           <div class="pb-chart"><h3>FY 2020–21, INR lakhs</h3><p class="pb-big">${IN(total)}</p><ul class="pb-stack">${A.funds.map(([t, a, b]) => `<li><p><span>${t}</span><b>${IN(a + b)}</b></p><span class="pb-stack-b"><i style="width:${(a / fm) * 100}%"></i><i style="width:${(b / fm) * 100}%"></i></span></li>`).join("")}</ul><ul class="pb-key"><li><i></i>Funds received</li><li><i></i>Funds pledged</li></ul></div>
           <div class="pb-chart"><h3>The significant contributors, Rs. lakhs</h3>${bars(A.top)}</div></div>` },
-      { in: `${head("Alumni Activities", { a: ext(at(27), `<span>2021</span>${icon("arrow-up")}`, "pb-more") })}<ul class="pb-cards">${A.acts.map(([k, t, p, n, v]) => `<li>${ext(at(n), `<span class="pb-card-h">${art(k)}${v ? `<b>${v}</b>` : ""}</span><h3>${esc(t)}</h3><p>${esc(p)}</p>${icon("arrow-up")}`)}</li>`).join("")}</ul>
+      { in: `${head("Alumni Activities", { a: ext(at(27), `<span>2021</span>${icon("arrow-up")}`, "pb-more") })}<ul class="pb-cards">${A.acts.map(([k, t, p, n, v], i) => `<li>${ext(at(n), `${shot(["library-hall", "hr-pgp-group", "corridor", "auditorium", "hr-about-avenue", "library-commons"][i])}<span class="pb-card-h">${art(k)}${v ? `<b>${v}</b>` : ""}</span><h3>${esc(t)}</h3><p>${esc(p)}</p>${icon("arrow-up")}`)}</li>`).join("")}</ul>
           <div class="pb-authors"><h3>Author Talk series</h3><ul>${A.books.map(([b, n, y]) => `<li>${art("book")}<b>${esc(b)}</b><span>${esc(n)}</span><small>${esc(y)}</small></li>`).join("")}</ul></div>` },
       { in: `<div class="pb-jub"><figure>${J.img("aerial", { want: 1600, sizes: "100vw" })}</figure><div class="pb-jub-t"><p class="pb-jub-n" aria-hidden="true">500<small>by</small>50</p><h2 class="pb-h2">${esc(J5.t)}</h2><p>${esc(J5.p)}</p></div></div>
-          <ol class="pb-cards is-3">${J5.d.map(([k, t, p, n], i) => `<li>${ext(at(n), `<span class="pb-card-h">${art(k)}<b>${two(i)}</b></span><h3>${esc(t)}</h3><p>${esc(p)}</p>${icon("arrow-up")}`)}</li>`).join("")}</ol>` }
+          <ol class="pb-cards is-3">${J5.d.map(([k, t, p, n], i) => `<li>${ext(at(n), `${shot(["ug", "hr-pgpba-class", "hr-predoc-walk"][i])}<span class="pb-card-h">${art(k)}<b>${two(i)}</b></span><h3>${esc(t)}</h3><p>${esc(p)}</p>${icon("arrow-up")}`)}</li>`).join("")}</ol>` }
     ], { src: A.src });
   }
 
@@ -116,15 +125,15 @@
     const ring = (r) => `<div class="pb-chart"><h3>Scope-wise Emissions</h3>${donut(r.scope, r.total, U)}</div>`;
     return page("Carbon Footprint Report", ["hr-ee-avenue", "sustainability", "lawn", "corridor", "stone-bougainvillea", "amphitheatre", "pergola-light"], [
       { in: `<ul class="pb-trio">${[a, b, c].map((r, i) => `<li><a href="#y${r.t.slice(-4)}" class="${["is-red", "is-burg", "is-cream"][i]}">${art(["leaf", "sun", "tree"][i])}<span class="pb-trio-t">${esc(r.t)}</span><span class="pb-trio-v">${IN(r.total)}<small>${U}</small></span><span class="pb-trio-p">${esc(r.per)}</span>${icon("arrow")}</a></li>`).join("")}</ul>` },
-      { id: "y2025", in: `${head(a.t, { k: a.per, a: btn(a.u, a.t) })}<div class="pb-c1"><div class="pb-panel is-red"><p class="pb-panel-v">-6.17%</p><p>${esc(a.intro)}</p></div>${ring(a)}<div class="pb-chart"><h3>Top 5 Emitters, ${U}</h3>${bars(a.top)}</div></div>
-          <ul class="pb-cards is-3 pb-def">${a.def.map(([s, t, p, k]) => `<li><div>${`<span class="pb-card-h">${art(k)}<b>${s}</b></span>`}<h3>${esc(t)}</h3><p>${esc(p)}</p></div></li>`).join("")}</ul>` },
+      { id: "y2025", in: `${head(a.t, { k: a.per, a: btn(a.u, a.t) })}<div class="pb-c1"><div class="pb-panel is-red is-photo">${shot("hr-ee-avenue", 1600)}<p class="pb-panel-v">-6.17%</p><p>${esc(a.intro)}</p></div>${ring(a)}<div class="pb-chart"><h3>Top 5 Emitters, ${U}</h3>${bars(a.top)}</div></div>
+          <ul class="pb-cards is-3 pb-def">${a.def.map(([s, t, p, k], i) => `<li><div>${shot(["cafeteria", "main-block", "main-gate"][i])}${`<span class="pb-card-h">${art(k)}<b>${s}</b></span>`}<h3>${esc(t)}</h3><p>${esc(p)}</p></div></li>`).join("")}</ul>` },
       { in: `${head("Comparison of GHG Emissions and Sustainability Metrics")}<div class="pb-cmp"><div class="pb-tw" tabindex="0" role="region" aria-label="Institutional Emission Metrics"><table class="pb-table"><thead><tr><th scope="col">Metric</th><th scope="col">2024–25</th><th scope="col">2025–26</th><th scope="col">% Change YoY</th></tr></thead><tbody>${a.cmp.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${r[1]}</td><td>${r[2]}</td><td><b class="${r[3][0] === "-" ? "is-dn" : "is-up"}">${r[3]}</b></td></tr>`).join("")}</tbody></table></div>
           <div class="pb-net"><h3>Net Zero Target Year</h3>${a.net.map(([t, y]) => `<p><b>${y}</b><span>${t}</span></p>`).join("")}</div></div>` },
-      { in: `${head("Campus Sustainability Initiatives")}<ul class="pb-cards is-3">${a.acts.map(([k, v, p]) => `<li><div><span class="pb-card-h">${art(k)}${v ? `<b>${v}</b>` : ""}</span><p>${esc(p)}</p></div></li>`).join("")}</ul>` },
+      { in: `${head("Campus Sustainability Initiatives")}<ul class="pb-cards is-3">${a.acts.map(([k, v, p], i) => `<li><div>${shot(["library-commons", "hr-exchange", "hr-ee-corridor"][i])}<span class="pb-card-h">${art(k)}${v ? `<b>${v}</b>` : ""}</span><p>${esc(p)}</p></div></li>`).join("")}</ul>` },
       { id: "y2024", in: `${head(b.t, { k: yr(b.per), a: btn(b.u, b.t) })}<div class="pb-c2">${ring(b)}${facts(b.facts)}</div><h3 class="pb-h3">The Sustainable Path</h3><ol class="pb-path">${b.path.map(([k, p], i) => `<li>${art(k)}<p>${esc(p)}</p><span aria-hidden="true">${two(i)}</span></li>`).join("")}</ol>` },
       { id: "y2023", in: `${head(c.t, { k: yr(c.per), a: btn(c.u, c.t) })}<div class="pb-c2">${ring(c)}${facts(c.facts)}</div>
           <div class="pb-split pb-stock"><figure>${J.img("amphitheatre", { want: 1600, sizes: "(min-width: 960px) 45vw, 100vw" })}</figure><div class="pb-panel is-red"><h3>Carbon Stocks Assessment</h3><p>${esc(c.stock)}</p><ul class="pb-trees">${c.trees.map(([v, l]) => `<li><b>${v}</b><span>${l}</span></li>`).join("")}</ul></div></div>
-          <ul class="pb-cards is-2">${c.acts.map((p, i) => `<li><div><span class="pb-card-h">${art(["bin", "drop"][i])}<b>${["100%", "57"][i]}</b></span><p>${esc(p)}</p></div></li>`).join("")}</ul>` },
+          <ul class="pb-cards is-2">${c.acts.map((p, i) => `<li><div>${shot(["stone-bougainvillea", "hr-ee-avenue"][i], 1600)}<span class="pb-card-h">${art(["bin", "drop"][i])}<b>${["100%", "57"][i]}</b></span><p>${esc(p)}</p></div></li>`).join("")}</ul>` },
       { in: `<div class="pb-split"><figure>${J.img("sustainability", { want: 800, sizes: "(min-width: 960px) 45vw, 100vw" })}</figure><div class="pb-panel is-burg">${head("IIMB Sustainability Report")}${btn(C.sus[1], C.sus[0], "btn pb-btn-w")}</div></div>` }
     ], { src: C.src });
   }
@@ -155,10 +164,16 @@
       x.who = x.by.split(/,| and | & /).map(T).filter((n) => n && !/^(Director|IIMB)/.test(n));
       x.s = T(`${x.t} ${x.by} ${x.p.join(" ").replace(/<[^>]+>/g, " ")}`).toLowerCase();
     });
+    /* an author pictured once is pictured on all their articles; anyone else gets a campus photo */
+    const key = (n) => n.toLowerCase().replace(/^(prof|dr)\.?\s+/, "").replace(/[^a-z]/g, ""), seen = {};
+    ARTS.forEach((x) => { if (x.who.length === 1 && x.img.length === 1) seen[key(x.who[0])] = seen[key(x.who[0])] || x.img[0]; });
+    (I.faculty || []).forEach((f) => { const q = (I.portraits || {})[f.id]; if (q && !seen[key(f.name)]) seen[key(f.name)] = q.src; });
+    const C = ["pergola", "stone-bougainvillea", "columns", "hr-ee-corridor", "library-hall", "main-block", "corridor", "hr-ee-avenue"];
+    let c = 0; ARTS.forEach((x) => { if (!x.img.length) x.img = x.who.map((n) => seen[key(n)]).filter(Boolean).slice(0, 2); if (!x.img.length) x.bg = C[c++ % C.length]; });
   }
   const initials = (n) => n.replace(/^(Prof|Dr)\.?\s*/i, "").split(/\s+/).filter(Boolean).map((w) => w[0]).filter((c, i, l) => i === 0 || i === l.length - 1).join("").toUpperCase();
-  const faces = (x) => `<span class="pb-faces">${x.img.length ? x.img.slice(0, 2).map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("") : `<span aria-hidden="true">${esc(initials(x.who[0] || x.by || x.t))}</span>`}</span>`;
-  const card = (x, lead) => `<li class="pb-art${lead ? " is-lead" : ""}"><div class="pb-art-h">${faces(x)}<p>${x.by ? `<b>${esc(x.by)}</b>` : ""}<span>${esc(x.y)}</span></p></div><h3>${esc(x.t)}</h3><div class="pb-art-p">${x.p.map((p) => `<p>${p}</p>`).join("")}</div>${x.u ? ext(x.u, `<span>Read More</span>${icon("arrow-up")}`, "pb-art-a") : ""}</li>`;
+  const faces = (x) => `<span class="pb-por">${x.img.length ? x.img.slice(0, 2).map((u) => `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">`).join("") : J.img(x.bg, { want: 800, alt: "", sizes: "(min-width: 1100px) 33vw, 100vw" })}</span>`;
+  const card = (x, lead) => `<li class="pb-art${lead ? " is-lead" : ""}">${faces(x)}<div class="pb-art-b"><p class="pb-art-h">${x.by ? `<b>${esc(x.by)}</b>` : ""}<span>${esc(x.y)}</span></p><h3>${esc(x.t)}</h3><div class="pb-art-p">${x.p.map((p) => `<p>${p}</p>`).join("")}</div>${x.u ? ext(x.u, `<span>Read More</span>${icon("arrow-up")}`, "pb-art-a") : ""}</div></li>`;
   const STEP = 12, S = { y: "", q: "", n: STEP + 1 }; // one wide lead card, then full rows
   const found = () => { const w = S.q.toLowerCase().split(/\s+/).filter(Boolean); return ARTS.filter((x) => (!S.y || x.y === S.y) && w.every((k) => x.s.includes(k))); };
   function draw(focusAt) {
@@ -186,8 +201,6 @@
   /* the hero photos take turns, as on the centres */
   const F = $$(".pb-mo figure"); let at = 0;
   if (F.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (document.hidden) return; F[at].classList.remove("is-on"); at = (at + 1) % F.length; F[at].classList.add("is-on"); }, 3200);
-  /* keep the current page in view in the tab bar on small screens */
-  const cur = $(".pb-menu [aria-current]"), ul = $(".pb-menu ul"); if (cur && ul) ul.scrollLeft = cur.offsetLeft - ul.offsetLeft - 16;
   /* same-page links */
   $$('a[href^="#"]', root).forEach((x) => x.addEventListener("click", (e) => { const t = x.getAttribute("href"); if (t.length > 1 && $(t)) { e.preventDefault(); J.scrollTo(t); } }));
 
