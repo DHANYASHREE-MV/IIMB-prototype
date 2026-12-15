@@ -9149,3 +9149,154 @@ a.ctl-case-t:hover { color: var(--red); }
 .scm-pf-b > * + * { margin-top: .9rem; }
 @media (max-width: 1099px) { .scm-pf-m img { aspect-ratio: 4 / 5; } }
 @media (max-width: 599px) { .scm-pf-m, .scm-pf:nth-child(even) .scm-pf-m { float: none; width: 100%; margin: 0 0 1rem; } .scm-pf-m img { aspect-ratio: 4 / 4.2; } }
+
+/* ---- zz-zz-zzfamily.css ---- */
+/* 15 Dec 2026 (2): one family look for the four designed centres (Public Policy, Israel, Teaching and Learning, Supply
+   Chain): the same photo set on every section, one body text size, justified paragraphs. Layout only; no new words. */
+
+/* ---------- photo mosaic: no empty cells whatever the number of photos ---------- */
+@media (min-width: 600px) {
+  :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(7) { grid-column: span 2; }
+  :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-slides:not([data-own]):has(> .cx-slide:nth-child(6):last-child) > :is(:nth-child(4), :nth-child(5)) { grid-row: span 2; }
+}
+
+/* ---------- tabs start from the left on every centre ---------- */
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-tabs ul { justify-content: flex-start; }
+
+/* ---------- one body text size, justified ---------- */
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) [data-cx-page] :is(
+  .cpp-lead, .cpp-cols p, .cpp-items p, .cpp-prose p, .cpp-pillar p:not(.cpp-pillar-t), .cpp-notes p, .cpp-proj p, .cpp-it-t, .cpp-feat-b p, .cx-prose p,
+  .isr-note, .isr-sect p, .isr-sect, .isr-msg .is-first, .isr-more-b p, .isr-ev-b p, .isr-adv-s, .isr-mis, .isr-eep p, .isr-obj li p, .isr-act p,
+  .ctl-p, .ctl-intro-r p, .ctl-area p, .ctl-ev p, .ctl-tip-d p, .ctl-tip-i, .ctl-obj-g p) { font-family: var(--f-sans); font-size: 1rem; font-weight: 400; line-height: 1.75; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+/* the site-wide narrow-column check sets some paragraphs ragged; these centres stay justified */
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) [data-cx-page] p.ta-start { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) [data-cx-page] :is(.isr-quote p, .isr-quote p.is-first, .isr-mis p, .isr-sect > p, .isr-role-c p, .isr-acts p, .isr-num p, .cpp-bio p:not(.cpp-bio-m, .cpp-bio-act), .ctl-tip-d p, .ctl-ev p, .ctl-area p, .ctl-intro-r p) { font: 400 1rem/1.75 var(--f-sans); text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+[data-cx-id="ctl"] .ctl-area p + p { color: var(--ink); }
+[data-cx-id="ctl"] .ctl-lead-s { max-width: none; }
+/* names and short lines keep their natural spacing */
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) [data-cx-page] :is(.cpp-it-n, .cpp-proj p.cpp-proj-g) { text-align: left !important; hyphens: manual; }
+[data-cx-id="cpp"] .cpp-proj p.cpp-proj-g { display: block; }
+
+/* ---------- faces and event photos fill their tile (Israel has no logos in its set) ---------- */
+[data-cx-id="israel-centre"] .cx-slide.is-fit img { object-fit: cover; padding: 0; object-position: 50% 18%; }
+/* seven photos: the fourth is a tall portrait, so every cell is used */
+@media (min-width: 600px) {
+  [data-cx-id="scmc"] .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(4) { grid-row: span 2; }
+  [data-cx-id="scmc"] .cx-slides:not([data-own]):has(> .cx-slide:nth-child(7):last-child) > :nth-child(7) { grid-column: auto; }
+}
+
+/* ---------- running text as a designed panel: red rule, drop cap, even columns ---------- */
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) .cpp-intro-g .cpp-lead { padding-left: 1.2rem; border-left: 4px solid var(--red); }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) .cpp-intro-g .cpp-cols { margin-top: 1.4rem; padding: clamp(1.2rem, 2.4vw, 2rem); background: var(--cream-2); border-top: 3px solid var(--red); columns: 2 20rem; column-gap: clamp(1.8rem, 3vw, 3rem); column-rule: 1px solid var(--rule-strong); }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) .cpp-cream .cpp-intro-g .cpp-cols { background: var(--white); }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) .cpp-intro-g .cpp-cols p { break-inside: auto; orphans: 2; widows: 2; }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) .cpp-intro-g .cpp-cols p:last-child { margin-bottom: 0; }
+:is([data-cx-id="cpp"], [data-cx-id="israel-centre"]) .cpp-intro-g .cpp-cols p:first-child::first-letter { float: left; margin: .08em .12em 0 0; font: 600 3.3rem/.8 var(--f-display); color: var(--red); }
+[data-cx-id="cpp"] .cpp-pboxes { margin-top: 1.4rem; }
+@media (min-width: 960px) {
+  /* Saksham and the Summer School: words run the full width under the picture, no empty side */
+  [data-cx-id="cpp"] :is(.cpp-ss, .cpp-sak) .cpp-intro-g { row-gap: 1.6rem; align-items: stretch; }
+  [data-cx-id="cpp"] :is(.cpp-ss, .cpp-sak) .cpp-intro-l { position: static; align-self: stretch; }
+  [data-cx-id="cpp"] :is(.cpp-ss, .cpp-sak) .cpp-intro-r { display: contents; }
+  [data-cx-id="cpp"] :is(.cpp-ss, .cpp-sak) .cpp-lead { margin: 0; padding: 1.2rem 1.8rem; align-content: center; background: var(--cream-2); }
+  [data-cx-id="cpp"] :is(.cpp-ss, .cpp-sak) .cpp-cols { grid-column: 1 / -1; margin-top: 0; columns: 3; }
+  /* Overview introduction: the last two cards run the full width under the red card */
+  [data-cx-id="cpp"] .cpp-intro .cpp-intro-g { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.3rem 1.3rem; }
+  [data-cx-id="cpp"] .cpp-intro .cpp-intro-l { position: static; grid-column: 1 / span 4; grid-row: 1 / span 2; padding-right: 1.4rem; align-self: stretch; align-content: space-between; }
+  [data-cx-id="cpp"] .cpp-intro :is(.cpp-intro-r, .cpp-pillars) { display: contents; }
+  [data-cx-id="cpp"] .cpp-intro .cpp-lead { grid-column: 5 / -1; margin: 0; align-self: start; }
+  [data-cx-id="cpp"] .cpp-intro .cpp-pillars > :first-child { grid-column: 5 / -1; }
+  [data-cx-id="cpp"] .cpp-intro .cpp-pillars > :not(:first-child) { grid-column: span 6; }
+}
+
+/* ---------- people: rows end evenly ---------- */
+@media (min-width: 900px) { [data-cx-id="cpp"] .cpp-cards.is-few:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; } }
+@media (min-width: 760px) { [data-cx-id="cpp"] .cpp-notes > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- Practice in Public Spaces: link card and report card ---------- */
+[data-cx-id="cpp"] .cpp-talks li.is-more { display: grid; align-content: space-between; justify-items: start; gap: 1rem; background: var(--red); border-top-color: var(--burgundy); }
+[data-cx-id="cpp"] .cpp-talks li.is-more .cpp-talk-t { color: var(--white); font-size: 1.25rem; }
+[data-cx-id="cpp"] .cpp-talks li.is-more .cpp-btn { color: var(--white); border-color: var(--white); }
+@media (min-width: 1000px) { [data-cx-id="cpp"] .cpp-talks { grid-template-columns: repeat(3, minmax(0, 1fr)); } [data-cx-id="cpp"] .cpp-talks li.is-more:nth-child(3n+2):last-child { grid-column: span 2; } }
+.cpp-repc { display: grid; gap: clamp(1.4rem, 3vw, 3rem); align-items: center; margin-bottom: clamp(1.8rem, 3.4vw, 2.8rem); padding: clamp(1.4rem, 3vw, 2.6rem); background: var(--burgundy) radial-gradient(rgba(255, 255, 255, .1) 1.1px, transparent 1.2px) 0 0 / 20px 20px; color: var(--white); }
+.cpp-repc img { width: min(100%, 16rem); height: auto; box-shadow: 0 26px 50px -26px rgba(0, 0, 0, .6); }
+.cpp-repc .cpp-h3 { margin: 0 0 1.4rem; color: var(--white); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.2; }
+.cpp-repc .cpp-btn { background: var(--white); color: var(--red); }
+@media (min-width: 700px) { .cpp-repc { grid-template-columns: 16rem minmax(0, 1fr); } }
+
+/* ---------- Senior Fellow: wide card with the portrait, biography panel, numbered cards ---------- */
+[data-cx-id="cpp"] .cpp-sf-g { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+[data-cx-id="cpp"] .cpp-sf-card { position: static; background: var(--red); border-top: 0; color: var(--white); }
+[data-cx-id="cpp"] .cpp-cream .cpp-sf-card { background: var(--burgundy); }
+[data-cx-id="cpp"] .cpp-sf-card :is(.cpp-h3, .cpp-bio-m, .cpp-bio-m a, .cpp-bio-m strong) { color: var(--white); }
+[data-cx-id="cpp"] .cpp-sf-card .cpp-h3 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); }
+@media (min-width: 700px) { [data-cx-id="cpp"] .cpp-sf-card { grid-template-columns: 11rem minmax(0, 1fr); column-gap: clamp(1.4rem, 3vw, 2.6rem); align-content: center; } [data-cx-id="cpp"] .cpp-sf-card .cpp-bio-ph { grid-row: 1 / span 6; width: 11rem; margin: 0; align-self: center; } }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose { max-width: none; display: grid; gap: 1rem 1.2rem; }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose > * { margin: 0; max-width: none; min-width: 0; }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose > p.is-bio { padding: clamp(1.2rem, 2.4vw, 2rem); background: var(--cream-2); border-top: 3px solid var(--red); }
+[data-cx-id="cpp"] .cpp-cream .cpp-sf-g .cpp-prose > p.is-bio { background: var(--white); }
+@media (min-width: 960px) { [data-cx-id="cpp"] .cpp-sf .cpp-prose { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-cx-id="cpp"] .cpp-sf .cpp-prose > * { grid-column: 1 / -1; } [data-cx-id="cpp"] .cpp-sf .cpp-prose > p.is-bio:has(+ p.is-bio), [data-cx-id="cpp"] .cpp-sf .cpp-prose > p.is-bio + p.is-bio { grid-column: auto; } }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose > :is(ul, ol) { list-style: none; padding: 0; counter-reset: sfn; display: grid; gap: .8rem; }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose > :is(ul, ol) > li { counter-increment: sfn; position: relative; margin: 0; padding: 1rem 1.2rem 1rem 3.9rem; background: var(--cream-2); border-left: 3px solid var(--red); font: 400 1rem/1.6 var(--f-sans); text-align: left; hyphens: manual; }
+[data-cx-id="cpp"] .cpp-cream .cpp-sf-g .cpp-prose > :is(ul, ol) > li { background: var(--white); }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose > :is(ul, ol) > li::before { content: counter(sfn, decimal-leading-zero); position: absolute; left: 1.2rem; top: .9rem; width: auto; height: auto; background: none; border-radius: 0; font: 600 1.35rem/1.3 var(--f-display); color: var(--red); font-variant-numeric: lining-nums; }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose > :is(ul, ol) > li::marker { content: ""; }
+[data-cx-id="cpp"] .cpp-sf .cpp-prose li p { margin: 0; }
+@media (min-width: 800px) { [data-cx-id="cpp"] .cpp-sf .cpp-prose > :is(ul, ol) { grid-template-columns: repeat(2, minmax(0, 1fr)); } [data-cx-id="cpp"] .cpp-sf .cpp-prose > :is(ul, ol) > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* ---------- Israel ---------- */
+/* Activities: the heading stays above its cards */
+[data-cx-id="israel-centre"] .isr-act .cpp-intro-l { position: static; margin-bottom: clamp(1.2rem, 2.4vw, 2rem); }
+.isr-role-g { display: grid; gap: clamp(1rem, 2vw, 1.6rem); }
+@media (min-width: 900px) { .isr-role-g { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.isr-role-c { position: relative; display: grid; align-content: start; gap: 1.1rem; padding: clamp(1.4rem, 2.8vw, 2.2rem); background: var(--white); border-top: 3px solid var(--red); box-shadow: 0 22px 44px -36px rgba(99, 17, 17, .4); }
+.isr-role-c .isr-ic { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; padding: .7rem; border-radius: 50%; background: var(--red); color: var(--white); }
+.isr-role-c p { margin: 0; color: var(--ink); }
+[data-cx-id="israel-centre"] .isr-mis { align-content: start; }
+[data-cx-id="israel-centre"] .isr-num li { align-content: start; }
+@media (min-width: 700px) { [data-cx-id="israel-centre"] .isr-adv-g { align-items: stretch; } [data-cx-id="israel-centre"] .isr-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Teaching and Learning ---------- */
+@media (min-width: 900px) { [data-cx-id="ctl"] .ctl-intro-g { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+[data-cx-id="ctl"] .ctl-adv .cpp-intro-r { padding: clamp(1.2rem, 2.4vw, 2rem); background: var(--cream-2); border-top: 3px solid var(--red); align-content: center; }
+[data-cx-id="ctl"] .ctl-adv .cpp-intro-r > :last-child { margin-bottom: 0; }
+[data-cx-id="ctl"] .ctl-adv .cpp-cream .cpp-intro-r { background: var(--white); }
+@media (min-width: 1100px) {
+  [data-cx-id="ctl"] .ctl-nc:last-child:nth-child(6) { grid-column: 1 / -1; }
+  [data-cx-id="ctl"] .ctl-nc:last-child:nth-child(6) a { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; }
+  [data-cx-id="ctl"] .ctl-nc:last-child:nth-child(6) .ctl-nc-m { aspect-ratio: 16 / 6; }
+  [data-cx-id="ctl"] .ctl-nc:last-child:nth-child(6) .ctl-nc-b { align-content: center; padding: 1.6rem 2rem; border-top: 0; border-left: 3px solid var(--red); }
+  [data-cx-id="ctl"] .ctl-nc:last-child:nth-child(6) .ctl-nc-t { font-size: 1.3rem; }
+}
+/* the arrow stays at the end of the title */
+a.ctl-case-t .ico { display: inline-block; white-space: nowrap; }
+/* the film's name is already the card heading below it */
+[data-cx-id="ctl"] .ctl-tip-f .play > span { display: none; }
+/* five cards: two on the last row, full width */
+@media (min-width: 960px) {
+  :is([data-cx-id="ctl"], [data-cx-id="scmc"]) .ctl-obj-g:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  :is([data-cx-id="ctl"], [data-cx-id="scmc"]) .ctl-obj-g:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  :is([data-cx-id="ctl"], [data-cx-id="scmc"]) .ctl-obj-g:has(> li:nth-child(5):last-child) > li:nth-child(n+4) { grid-column: span 3; }
+}
+
+/* ---------- finishing touches ---------- */
+[data-cx-id="scmc"] .cx-slide.is-fit img { object-fit: cover; padding: 0; object-position: 50% 18%; }
+[data-cx-id="israel-centre"] .isr-ev-b, [data-cx-id="israel-centre"] .isr-ev-b > * { max-width: none; }
+[data-cx-id="israel-centre"] .isr-adv { align-content: start; }
+[data-cx-id="israel-centre"] .isr-adv-ph { aspect-ratio: 1; }
+[data-cx-id="ctl"] .ctl-tip-i { max-width: none; }
+[data-cx-id="ctl"] .ctl-adv .cpp-intro-r > :first-child { margin-top: 0; }
+[data-cx-id="cpp"] .cpp-talks li.is-more .cpp-btn { padding: .7rem 1.1rem; }
+[data-cx-id="cpp"] .cpp-pps > .wrap > .cpp-lead { padding-left: 1.2rem; border-left: 4px solid var(--red); }
+@media (min-width: 960px) {
+  [data-cx-id="cpp"] .cpp-pintro .cpp-intro-l { position: static; align-self: stretch; grid-template-rows: auto 1fr; align-content: stretch; }
+  [data-cx-id="cpp"] .cpp-pintro .cpp-dir { display: grid; align-content: stretch; }
+}
+[data-cx-id="israel-centre"] [data-cx-page] .isr-num p, [data-cx-id="ctl"] [data-cx-page] .ctl-intro-r p { text-align: justify !important; hyphens: auto; -webkit-hyphens: auto; }
+[data-cx-id="scmc"] [data-cx-page] .scm-tl-b p { font-size: 1rem; line-height: 1.7; }
+
+/* ---------- photo set on tablets and phones ---------- */
+@media (max-width: 959px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-slides { width: 100%; max-width: none; margin: 0; align-self: stretch; box-sizing: border-box; } }
+@media (min-width: 600px) and (max-width: 959px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-slides { grid-auto-rows: clamp(7.5rem, 16vw, 9.5rem); } }
+@media (max-width: 599px) { :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-slides { grid-auto-rows: 5.6rem; } :is([data-cx-id="cpp"], [data-cx-id="israel-centre"], [data-cx-id="ctl"], [data-cx-id="scmc"]) .cx-slides > .cx-slide:nth-child(6) { grid-column: 1 / -1; grid-row: span 2; } }
+@media (max-width: 959px) { [data-cx-id="cpp"] .cpp-sak-m { max-width: 24rem; } [data-cx-id="cpp"] .cpp-figs2 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

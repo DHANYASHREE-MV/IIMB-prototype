@@ -126,7 +126,7 @@
     const role = h2(f, /^Role of Israel Centre/);
     if (role) {
       const ps = after(role).filter((e) => e.tagName === "P");
-      S.push(sec("isr-role", `<div class="cpp-intro-g"><div class="cpp-intro-l">${head(txt(role))}</div><div class="cpp-intro-r"><p class="cpp-lead">${ps[0] ? ps[0].innerHTML : ""}</p><div class="cpp-cols cpp-cols-1">${ps.slice(1).map((e) => e.outerHTML).join("")}</div></div></div>`));
+      S.push(sec("isr-role", `${head(txt(role))}<div class="isr-role-g">${ps.map((e, i) => `<article class="isr-role-c">${art(i ? "people" : "search")}<p>${e.innerHTML}</p></article>`).join("")}</div>`));
     }
     const mis = h2(f, /^Mission of Israel Centre/);
     if (mis) {
@@ -208,20 +208,17 @@
 
   const R = { home, eep, people, media, contact };
   window.CX_DESIGN = window.CX_DESIGN || {};
-  /* the hero picture for each section: the section's own official photos; a drawing where the page has none */
-  const HERO_ART = { eep: "case", media: "quote", contact: "pin" };
-  const hTile = (u, cls = "") => `<span class="cx-slide cpq-t${cls}"><img src="${J.esc(u)}" alt=""></span>`;
-  const hImgs = (p) => { const t = document.createElement("template"); t.innerHTML = p.h; return [...new Set([...t.content.querySelectorAll("img")].map((i) => i.getAttribute("src") || "").filter((u) => u && !/\.svg(\?|$)/i.test(u)))]; };
-  function hero(p, ctx) {
-    X = ctx;
-    const s = p.slug;
-    if (s === "home") {
-      const L = hImgs(p), wide = L.filter((u) => /Daniel%20Carmon|Daniel Carmon/i.test(u)), ph = L.filter((u) => /\/israel1?\.png/i.test(u));
-      if (wide.length) return hTile(wide[0], " cpq-wide") + ph.slice(0, 2).map((u) => hTile(u, " cpq-half")).join("");
-    }
-    if (s === "people") { const L = hImgs(p).slice(0, 6); if (L.length) return L.map((u) => hTile(u, " cpq-face")).join(""); }
-    const k = HERO_ART[s] || "people";
-    return `<span class="cx-slide cpq-t cpq-art" aria-hidden="true"><i class="cpq-ring"></i><i class="cpq-ring cpq-ring2"></i>${art(k, "cpq-art-ic")}</span>`;
-  }
-  window.CX_DESIGN["israel-centre"] = { hero, render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
+  /* every section shows the same photo set: the Overview's official photos, each once, small icons left out */
+  const photos = (D) => {
+    const hp = D && D.pages.find((q) => q.slug === "home"); if (!hp) return null;
+    const t = document.createElement("template"); t.innerHTML = hp.h;
+    const L = [...new Set([...t.content.querySelectorAll("img")].filter((i) => !/\.svg(\?|$)/i.test(i.getAttribute("src") || "") && !(+i.getAttribute("width") > 0 && +i.getAttribute("width") < 200)).map((i) => i.getAttribute("src")))];
+    const faces = (u) => /Nanavati|Sabharwal|Nivruti|Sarkar/i.test(u);
+    const ev = L.filter((u) => !faces(u)), fc = L.filter(faces);
+    /* the wide group photo takes the large tile (sixth) */
+    const big = ev.find((u) => /israel1\.png/i.test(u)), rest = ev.filter((u) => u !== big);
+    const out = [...rest, ...fc]; if (big) out.splice(5, 0, big);
+    return out;
+  };
+  window.CX_DESIGN["israel-centre"] = { photos, render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
 })();

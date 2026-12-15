@@ -215,7 +215,7 @@
         vids.push({ t: txt(e), id, who, desc, linksH, ul });
       });
       return `${intro.map((x) => `<p class="ctl-tip-i">${x.innerHTML}</p>`).join("")}<ol class="ctl-tips">${vids.map((v, i) => `<li class="ctl-tip">
-        ${v.id ? `<div class="ctl-tip-f">${J.filmTile(v.id, v.t)}</div>` : ""}<div class="ctl-tip-b"><span class="ctl-n">${two(i)}</span><h3>${esc(v.t)}</h3>${v.who ? `<p class="ctl-tip-w"><span class="ctl-mono" aria-hidden="true">${esc(v.who.split(",")[0].replace(/^(Prof\.?|Professor|Dr\.?)\s+/i, "").split(/\s+/).filter((w) => /^\p{L}/u.test(w)).map((w) => w[0]).slice(0, 2).join(""))}</span>${esc(v.who)}</p>` : ""}
+        ${v.id ? `<div class="ctl-tip-f">${J.filmTile(v.id, v.t)}</div>` : ""}<div class="ctl-tip-b"><span class="ctl-n">${two(i)}</span><h3>${esc(v.t)}</h3>${v.who ? `<p class="ctl-tip-w"><span class="ctl-mono" aria-hidden="true">${esc(v.who.split(",")[0].replace(/^(Prof\.?|Professor|Dr\.?)\s+/i, "").split(/\s+/).filter((w) => /^\p{L}/u.test(w)).map((w) => w[0]).slice(0, 2).join(""))}</span>${esc(v.who.replace(/&amp;/g, "&"))}</p>` : ""}
         <div class="ctl-tip-d" id="ctl-d-${si}-${i}">${v.desc.map((x) => `<p>${x.innerHTML}</p>`).join("")}${v.ul ? `<p class="ctl-k">${esc(txt(v.linksH))}</p><ul class="ctl-tip-l">${[...v.ul.querySelectorAll("a")].map((a) => `<li><a href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener">${esc(txt(a))}</a></li>`).join("")}</ul>` : ""}</div>
         ${v.desc.length || v.ul ? `<button type="button" class="ctl-more" aria-expanded="false" aria-controls="ctl-d-${si}-${i}" aria-label="${esc(v.t)}">${icon("plus")}</button>` : ""}</div></li>`).join("")}</ol>`;
     });

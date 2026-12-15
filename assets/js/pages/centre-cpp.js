@@ -279,27 +279,39 @@
     const f = frag(p), S = [], el = kids(f);
     const intro = el.find((e) => e.tagName === "P");
     const t1 = el.find((e) => e.tagName === "TABLE");
+    const more = t1 && t1.nextElementSibling && /^View More$/i.test(txt(t1.nextElementSibling)) ? t1.nextElementSibling : null;
     const talks = t1 ? [...t1.querySelectorAll("tr")].map((tr) => ({ t: txt(tr.querySelector("h3")), d: txt(tr.querySelector("p")) })).filter((x) => x.t) : [];
-    S.push(sec("cpp-pps", `${head(txt(el[0]))}<p class="cpp-lead">${intro ? intro.innerHTML : ""}</p><ol class="cpp-talks">${talks.map((x) => `<li><p class="cpp-talk-d">${esc(x.d)}</p><p class="cpp-talk-t">${esc(x.t)}</p></li>`).join("")}</ol>`));
+    S.push(sec("cpp-pps", `${head(txt(el[0]))}<p class="cpp-lead">${intro ? intro.innerHTML : ""}</p><ol class="cpp-talks">${talks.map((x) => !x.d && more ? `<li class="is-more"><p class="cpp-talk-t">${esc(x.t)}</p>${link(more.querySelector("a"), "cpp-btn cpp-btn-line")}</li>` : `<li><p class="cpp-talk-d">${esc(x.d)}</p><p class="cpp-talk-t">${esc(x.t)}</p></li>`).join("")}</ol>`));
     /* the rest of the page (report, seminar series, earlier events) in the official order */
-    const rest = t1 ? el.slice(el.indexOf(t1) + 1) : [];
+    const rest = t1 ? el.slice(el.indexOf(t1) + 1).filter((e) => e !== more || !talks.some((x) => !x.d)) : [];
+    /* the report: its cover, title and link as one card */
+    const ri = rest.findIndex((e, i) => e.tagName === "IMG" && rest[i + 1] && rest[i + 1].tagName === "H2" && rest[i + 2] && rest[i + 2].querySelector("a"));
+    let rep = "";
+    if (ri >= 0) { const [a, b, c] = rest.splice(ri, 3); rep = `<article class="cpp-repc"><img src="${esc(a.getAttribute("src"))}" alt="" loading="lazy"><div><h2 class="cpp-h3">${b.innerHTML.replace(/<br\s*\/?>/gi, " ")}</h2>${link(c.querySelector("a"), "cpp-btn")}</div></article>`; }
     const wrap = document.createElement("div"); rest.forEach((e) => wrap.append(e.cloneNode(true)));
     wrap.querySelectorAll("img").forEach((im) => { if (/pdf_2\.png/.test(im.getAttribute("src"))) im.remove(); });
     wrap.querySelectorAll("table").forEach((x) => { const w = document.createElement("div"); w.className = "cx-table"; x.before(w); w.append(x); });
-    S.push(sec("cpp-ppsr", `<div class="cx-prose cpp-prose">${wrap.innerHTML}</div>`));
+    S.push(sec("cpp-ppsr", `${rep}<div class="cx-prose cpp-prose">${wrap.innerHTML}</div>`));
     return page(S);
   }
 
   /* ------------------------------------------------------------------ Senior Fellow */
   function fellows(p) {
-    const f = frag(p), el = kids(f).slice(1), groups = [[]];
+    const f = frag(p);
+    /* official text that sits loose between the paragraphs (a biography) becomes a paragraph, so none is lost */
+    let run = [];
+    const flush = () => { if (run.some((n) => n.textContent.trim())) { const q = document.createElement("p"); run[0].before(q); run.forEach((n) => q.append(n)); } run = []; };
+    [...f.childNodes].forEach((n) => { if (n.nodeType === 3 || /^(B|STRONG|I|EM|A|SPAN)$/.test(n.nodeName)) run.push(n); else flush(); });
+    flush();
+    const el = kids(f).slice(1), groups = [[]];
     el.forEach((e) => { if (/^-{4,}$/.test(txt(e))) groups.push([]); else groups[groups.length - 1].push(e); });
-    const S = [sec("cpp-sfh", head(txt(kids(f)[0])))];
-    groups.filter((g) => g.length).forEach((g) => {
+    const S = [], title = head(txt(kids(f)[0]));
+    groups.filter((g) => g.length).forEach((g, gi) => {
       const im = g.find((e) => e.tagName === "IMG"), name = g.find((e) => e.tagName === "P" && e.querySelector("strong") && txt(e) === txt(e.querySelector("strong")));
       const meta = g.filter((e) => e.tagName === "P" && e !== name && (/^(Area|Qualification|Email)\b/.test(txt(e)) || /^Chairperson/.test(txt(e))));
       const rest = g.filter((e) => e !== im && e !== name && !meta.includes(e));
-      S.push(sec("cpp-sf", `<div class="cpp-sf-g"><aside class="cpp-sf-card">${im ? `<span class="cpp-bio-ph"><img src="${esc(im.getAttribute("src"))}" alt="" loading="lazy"></span>` : ""}<h2 class="cpp-h3">${esc(txt(name))}</h2>${meta.map((m) => `<p class="cpp-bio-m">${m.innerHTML}</p>`).join("")}</aside>
+      rest.forEach((e) => { if (e.tagName === "P" && txt(e).length > 200) e.classList.add("is-bio"); });
+      S.push(sec("cpp-sf", `${gi ? "" : title}<div class="cpp-sf-g"><aside class="cpp-sf-card">${im ? `<span class="cpp-bio-ph"><img src="${esc(im.getAttribute("src"))}" alt="" loading="lazy"></span>` : ""}<h2 class="cpp-h3">${esc(txt(name))}</h2>${meta.map((m) => `<p class="cpp-bio-m">${m.innerHTML}</p>`).join("")}</aside>
         <div class="cx-prose cpp-prose">${html(rest)}</div></div>`));
     });
     return page(S);
@@ -324,25 +336,6 @@
   window.CX_DESIGN = window.CX_DESIGN || {};
   /* tab wording: the official all-capitals title "DEGREE GRANTING PROGRAMMES" shown in title case */
   const tab = (s) => (s === s.toUpperCase() && /[A-Z]{3}/.test(s) ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : s);
-  /* the hero picture for each section: that section's own official photos; a drawing where the page has none.
-     The Overview keeps the photo mosaic (returns null). */
-  const HERO_ART = { publications: "doc", conferences: "globe", "past-event": "people" };
-  const tile = (src, cls = "") => `<span class="cx-slide cpq-t${cls}"><img src="${esc(src)}" alt=""></span>`;
-  const pageImgs = (p) => { const f = frag(p); return [...new Set([...f.querySelectorAll("img")].map((i) => i.getAttribute("src") || "").filter((u) => u && !/\.svg(\?|$)|pdf_2\.png/i.test(u)))]; };
-  function hero(p, ctx) {
-    X = ctx;
-    const s = p.slug;
-    if (s === "home") return null;
-    let list = [];
-    if (s === "people") { const g = IIMB.cppExtra && IIMB.cppExtra.people.groups.find((x) => x.cards); list = g ? g.cards.map((c) => c.img).filter(Boolean).slice(0, 6) : []; }
-    else if (s === "programmes") { list = pageImgs(p); list = [...list.filter((u) => /Everyday/i.test(u)), ...list.filter((u) => !/Everyday/i.test(u))].slice(0, 3); }
-    else if (s === "inequality-conversations") { const f = frag(p); list = [...f.querySelectorAll("iframe")].map((fr) => ytId(fr.getAttribute("src"))).filter(Boolean).slice(0, 3).map((id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`); }
-    else if (s === "saksham") { const homeP = ctx.D && ctx.D.pages.find((q) => q.slug === "home"); list = homeP ? pageImgs(homeP).filter((u) => /WA0031|saksham/i.test(u)).slice(0, 1) : []; }
-    else if (s === "senior-fellow") list = pageImgs(p).slice(0, 1);
-    else list = pageImgs(p).slice(0, 3);
-    if (list.length) return list.map((u, i) => tile(u, s === "people" ? " cpq-face" : i === 0 ? " cpq-main" : "")).join("");
-    const k = HERO_ART[s] || "idea";
-    return `<span class="cx-slide cpq-t cpq-art" aria-hidden="true"><i class="cpq-ring"></i><i class="cpq-ring cpq-ring2"></i>${art(k, "cpq-art-ic")}</span>`;
-  }
-  window.CX_DESIGN.cpp = { tab, hero, render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
+  /* every section shows the centre's photo set, as on the other designed centres */
+  window.CX_DESIGN.cpp = { tab, render: (p, ctx) => { X = ctx; const fn = R[p.slug]; return fn ? fn(p) : null; } };
 })();

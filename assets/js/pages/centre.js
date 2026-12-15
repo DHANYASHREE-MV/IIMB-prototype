@@ -28,7 +28,7 @@
     /* ... and its own tab order (e.g. a message moved next to the Overview) */
     const ordered = (list) => (DZt && DZt.order ? DZt.order(list) : list);
     $("[data-cx-tabs]").innerHTML = ordered(C.pages).map((p) => `<li><a href="${href(p.slug)}" data-go="${esc(p.slug)}">${esc(DZt && DZt.tab ? DZt.tab(label(p)) : label(p))}</a></li>`).join("");
-    slides(C.imgs || []);
+    slides(photos());
   }
 
   /* tab labels: the page's own title, shortened where it only repeats the centre's name */
@@ -43,6 +43,9 @@
 
   /* logos, posters and report covers (very wide or tall) are marked so a design can show them whole */
   function markFit(box) { $$(".cx-slide img", box).forEach((im) => { const fit = () => { const r = im.naturalWidth / (im.naturalHeight || 1); if (r > 2.2 || r < 0.9) im.parentNode.classList.add("is-fit"); }; if (im.complete) fit(); else im.addEventListener("load", fit, { once: true }); }); }
+
+  /* a designed centre may name its own photo set from its official pages; otherwise the centre's listed photos */
+  function photos() { const Z = window.CX_DESIGN && window.CX_DESIGN[C.id]; let L = null; if (Z && Z.photos) { try { L = Z.photos(IIMB.centrePages && IIMB.centrePages[C.id]); } catch (e) { L = null; } } return L && L.length ? L : C.imgs || []; }
 
   function slides(imgs) {
     const box = $("[data-cx-slides]"), dots = $("[data-cx-dots]");
@@ -119,7 +122,7 @@
     if (designed && DZ.hero) { try { hx = DZ.hero(p, { href, pageByUrl, C, D }); } catch (err) { hx = null; } }
     const hb = $("[data-cx-slides]");
     if (hx) { clearInterval(slideT); $("[data-cx-dots]").innerHTML = ""; hb.classList.remove("is-empty"); hb.innerHTML = hx; hb.dataset.own = p.slug; hb.dataset.n = hb.children.length; markFit(hb); }
-    else if (hb.dataset.own) { hb.removeAttribute("data-own"); hb.removeAttribute("data-n"); slides(C.imgs || []); }
+    else if (hb.dataset.own) { hb.removeAttribute("data-own"); hb.removeAttribute("data-n"); slides(photos()); }
     const srcLine = `<p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
     const html = designed ? `${designed}<div class="wrap cpp-src">${srcLine}</div>` : `<header class="cx-ph-head"><p class="cx-ph-k">${esc(C.name)}</p><h2 class="cx-ph-t" data-split>${esc(p.slug === "home" ? (p.t || C.name) : p.t || label(p))}</h2></header><div class="cx-prose">${enhance(p)}</div>
       <p class="src">Source: <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.url.replace(/^https?:\/\//, ""))}</a>, read ${esc(new Date((D.scraped || IDX.scraped) + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }))}.</p>`;
@@ -192,7 +195,7 @@
     addEventListener("popstate", () => D && show(J.param("p") || "home", false));
     const s = document.createElement("script");
     s.src = `data/centres/${C.id}.js?v=${IDX.scraped}`;
-    s.onload = () => { D = IIMB.centrePages[C.id]; show(J.param("p") || "home", false); };
+    s.onload = () => { D = IIMB.centrePages[C.id]; if (window.CX_DESIGN && window.CX_DESIGN[C.id] && window.CX_DESIGN[C.id].photos) slides(photos()); show(J.param("p") || "home", false); };
     s.onerror = () => { $("[data-cx-page]").innerHTML = `<p>This centre’s pages could not be loaded. <a href="${esc(C.url)}">Open the official site</a>.</p>`; };
     document.head.append(s);
   }
