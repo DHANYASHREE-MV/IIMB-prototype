@@ -25,7 +25,9 @@
     /* a centre with its own design may set its own tab wording (e.g. an all-capitals official title in title case) */
     const DZt = window.CX_DESIGN && window.CX_DESIGN[C.id];
     $("[data-centre]").dataset.cxId = C.id;
-    $("[data-cx-tabs]").innerHTML = C.pages.map((p) => `<li><a href="${href(p.slug)}" data-go="${esc(p.slug)}">${esc(DZt && DZt.tab ? DZt.tab(label(p)) : label(p))}</a></li>`).join("");
+    /* ... and its own tab order (e.g. a message moved next to the Overview) */
+    const ordered = (list) => (DZt && DZt.order ? DZt.order(list) : list);
+    $("[data-cx-tabs]").innerHTML = ordered(C.pages).map((p) => `<li><a href="${href(p.slug)}" data-go="${esc(p.slug)}">${esc(DZt && DZt.tab ? DZt.tab(label(p)) : label(p))}</a></li>`).join("");
     slides(C.imgs || []);
   }
 
@@ -160,7 +162,7 @@
     const files = $$(".cx-prose a.cx-file", $("[data-cx-page]"));
     $("[data-cx-side]").innerHTML = `${hs.length > 1 ? `<p class="cx-side-h">On this page</p><ol class="cx-toc">${hs.map((h) => `<li class="${h.tagName === "H3" ? "sub" : ""}"><a href="#${h.id}">${esc(h.textContent.trim().slice(0, 70))}</a></li>`).join("")}</ol>` : ""}
       ${files.length ? `<p class="cx-side-h">Documents <span>${files.length}</span></p><ul class="cx-docs">${files.slice(0, 12).map((a) => `<li><a href="${esc(a.href)}" target="_blank" rel="noopener">${esc(a.textContent.trim().slice(0, 60) || "Document")}</a></li>`).join("")}</ul>` : ""}
-      <p class="cx-side-h">Pages <span>${D.pages.length}</span></p><ol class="cx-pl">${D.pages.map((x) => `<li><a href="${href(x.slug)}" data-go="${esc(x.slug)}"${x.slug === p.slug ? ' aria-current="page"' : ""}>${esc(label(x))}</a></li>`).join("")}</ol>
+      <p class="cx-side-h">Pages <span>${D.pages.length}</span></p><ol class="cx-pl">${(window.CX_DESIGN && window.CX_DESIGN[C.id] && window.CX_DESIGN[C.id].order ? window.CX_DESIGN[C.id].order(D.pages) : D.pages).map((x) => `<li><a href="${href(x.slug)}" data-go="${esc(x.slug)}"${x.slug === p.slug ? ' aria-current="page"' : ""}>${esc(label(x))}</a></li>`).join("")}</ol>
       <a class="rx-act cx-off" href="${esc(p.url)}" target="_blank" rel="noopener">Official page${icon("arrow-up")}</a>`;
   }
 

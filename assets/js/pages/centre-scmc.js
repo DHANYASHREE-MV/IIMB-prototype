@@ -113,7 +113,7 @@
     });
     if (team.length) {
       S.push(sec("scm-team", `<ul class="scm-tm">${team.map((m) => `<li class="scm-pf">${m.img ? `<span class="scm-pf-m"><img src="${esc(src(m.img))}" alt="${esc(m.img.getAttribute("alt") || "")}" loading="lazy"></span>` : ""}
-        <div class="scm-pf-b"><h2 class="scm-pf-h">${esc(m.t)}</h2>${m.ps[0] ? `<p class="scm-pf-l">${m.ps[0].innerHTML}</p>` : ""}${m.ps.length > 1 ? more(m.t, m.ps.slice(1).map((x) => `<p>${x.innerHTML}</p>`).join("")) : ""}</div></li>`).join("")}</ul>`));
+        <div class="scm-pf-b"><h2 class="scm-pf-h">${esc(m.t)}</h2>${m.ps[0] ? `<p class="scm-pf-l">${m.ps[0].innerHTML}</p>` : ""}${m.ps.slice(1).map((x) => `<p class="scm-pf-l">${x.innerHTML}</p>`).join("")}</div></li>`).join("")}</ul>`));
     }
     /* Advisory Council */
     const hd = h2(f, /^Advisory Council/);
@@ -283,5 +283,7 @@
   });
 
   window.CX_DESIGN = window.CX_DESIGN || {};
-  window.CX_DESIGN.scmc = { render: (p, ctx) => { X = ctx; uid = 0; const fn = R[p.slug]; return fn ? fn(p) : null; } };
+  /* Chairperson's Message sits right after the Overview */
+  const order = (list) => { const i = list.findIndex((x) => x.slug === "chairperson-message"); if (i < 1) return list; const out = list.slice(); const [m] = out.splice(i, 1); out.splice(1, 0, m); return out; };
+  window.CX_DESIGN.scmc = { order, render: (p, ctx) => { X = ctx; uid = 0; const fn = R[p.slug]; return fn ? fn(p) : null; } };
 })();

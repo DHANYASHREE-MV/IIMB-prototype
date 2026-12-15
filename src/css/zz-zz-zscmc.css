@@ -187,3 +187,52 @@
 .scm-tl-b p { margin: 0; font: 400 .88rem/1.55 var(--f-sans); color: var(--mute); }
 .scm-rep-g { grid-template-columns: minmax(0, 26rem); }
 .scm-fr-i { margin-bottom: clamp(1.4rem, 2.6vw, 2rem); }
+
+/* 15 Dec 2026: bigger photos, one paragraph size, every paragraph justified */
+[data-cx-id="scmc"] .cpp-lead, [data-cx-id="scmc"] .ctl-p, [data-cx-id="scmc"] .scm-pf-l, [data-cx-id="scmc"] .scm-mb p,
+[data-cx-id="scmc"] .scm-cols p, [data-cx-id="scmc"] .scm-sc-b p, [data-cx-id="scmc"] .scm-intro-g p, [data-cx-id="scmc"] .ctl-obj-g p,
+[data-cx-id="scmc"] .scm-br-c .cpp-lead, [data-cx-id="scmc"] .scm-br-c .ctl-p { font: 400 1rem/1.75 var(--f-sans); text-align: justify; hyphens: auto; }
+[data-cx-id="scmc"] .ctl-lead-s { max-width: none; }
+[data-cx-id="scmc"] .scm-intro-g .cpp-lead { padding-left: 1rem; }
+[data-cx-id="scmc"] .ctl-obj-g p { text-align: left; font-size: .98rem; line-height: 1.6; }
+/* team: one wide card each, a large portrait beside the text */
+.scm-tm { grid-template-columns: 1fr !important; }
+.scm-pf { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+.scm-pf:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.scm-pf:nth-child(even) .scm-pf-m { order: 2; }
+.scm-pf-m { min-height: 30rem; }
+.scm-pf-b { align-content: center; padding: clamp(1.4rem, 3vw, 2.8rem); padding-right: clamp(3.6rem, 5vw, 4.4rem); }
+.scm-pf .scm-more { top: 1.4rem; right: 1.4rem; }
+@media (max-width: 799px) { .scm-pf, .scm-pf:nth-child(even) { grid-template-columns: 1fr; } .scm-pf:nth-child(even) .scm-pf-m { order: 0; } .scm-pf-m { min-height: 0; aspect-ratio: 4 / 4.2; } }
+/* chairperson: a large portrait and one justified column */
+@media (min-width: 900px) { .scm-ch { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+.scm-ch-f img { aspect-ratio: 4 / 4.6; }
+@media (max-width: 899px) { .scm-ch-f { display: block; } .scm-ch-f img { aspect-ratio: 4 / 4.2; height: auto; } }
+.scm-cols { columns: auto !important; }
+/* keep every Supply Chain paragraph justified (the site-wide narrow-column check would otherwise set some ragged) */
+[data-cx-id="scmc"] [data-cx-page] p.ta-start { text-align: justify !important; hyphens: auto !important; -webkit-hyphens: auto !important; }
+[data-cx-id="scmc"] .scm-vm-t { font: 400 1rem/1.75 var(--f-sans); }
+[data-cx-id="scmc"] .ctl-obj-g p.ta-start, [data-cx-id="scmc"] .scm-pf-h { text-align: left !important; }
+.scm-pf-b { align-content: start; gap: .9rem; }
+.scm-pf-m { min-height: 26rem; position: relative; }
+.scm-pf-m img { position: absolute; inset: 0; }
+@media (max-width: 799px) { .scm-pf-m img { position: static; } }
+@media (max-width: 799px) { .scm-pf, .scm-pf:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .scm-pf-m img { width: 100%; height: 100%; } }
+[data-cx-id="scmc"] .scm-vm-t, [data-cx-id="scmc"] .scm-tl-b p { text-align: justify; hyphens: auto; }
+@media (max-width: 799px) { .scm-pf-m { min-height: 0; width: 100%; } }
+@media (min-width: 600px) and (max-width: 899px) { .scm-ch-f { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } .scm-ch-f img { aspect-ratio: 4 / 4.4; } }
+/* team portraits keep their shape and stay in view beside a long biography */
+.scm-pf-m { min-height: 0 !important; height: auto; background: transparent; overflow: visible; }
+.scm-pf-m img { position: sticky !important; top: calc(var(--header-h, 80px) + 4.5rem); inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+@media (max-width: 1099px) { .scm-pf, .scm-pf:nth-child(even) { grid-template-columns: minmax(0, 1fr); } .scm-pf:nth-child(even) .scm-pf-m { order: 0; } .scm-pf-m img { position: static !important; aspect-ratio: 16 / 12; } }
+@media (max-width: 599px) { .scm-pf-m img { aspect-ratio: 4 / 4.2; } }
+/* team: the biography wraps around a large portrait, so no blank space is left beside a long text */
+.scm-pf, .scm-pf:nth-child(even) { display: block !important; padding: clamp(1.2rem, 2.6vw, 2.2rem); position: relative; }
+.scm-pf::after { content: ""; display: table; clear: both; }
+.scm-pf-m { float: left; width: min(40%, 30rem); margin: 0 clamp(1.4rem, 3vw, 2.6rem) 1rem 0; }
+.scm-pf:nth-child(even) .scm-pf-m { float: right; margin: 0 0 1rem clamp(1.4rem, 3vw, 2.6rem); }
+.scm-pf-m img { position: static !important; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px -40px rgba(99, 17, 17, .6); }
+.scm-pf-b { display: block; padding: 0; }
+.scm-pf-b > * + * { margin-top: .9rem; }
+@media (max-width: 1099px) { .scm-pf-m img { aspect-ratio: 4 / 5; } }
+@media (max-width: 599px) { .scm-pf-m, .scm-pf:nth-child(even) .scm-pf-m { float: none; width: 100%; margin: 0 0 1rem; } .scm-pf-m img { aspect-ratio: 4 / 4.2; } }
