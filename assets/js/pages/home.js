@@ -49,14 +49,9 @@
     const priOpen = (i) => $$(".pri-p").forEach((li, j) => li.classList.toggle("on", j === i));
     $$("[data-pri-i]").forEach((a) => { const i = +a.dataset.priI; a.addEventListener("mouseenter", () => priOpen(i)); a.addEventListener("focus", () => priOpen(i)); a.addEventListener("click", (e) => { if (matchMedia("(hover: none)").matches && !a.closest(".pri-p").classList.contains("on")) { e.preventDefault(); priOpen(i); } }); });
 
-    /* campus facilities: a list that drives one large photograph (tabs; advances on its own while in view) */
-    const FX = I.facilitiesHome || [];
-    $("[data-fx-list]").innerHTML = FX.map((f, i) => `<button class="fx-tab" type="button" role="tab" id="fx-t${i}" aria-controls="fx-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="fx-k">${esc(f.k)}</span><span class="fx-ar" aria-hidden="true">${icon("arrow")}</span><i class="fx-bar" aria-hidden="true"></i></button>`).join("");
-    $("[data-fx-stage]").innerHTML = FX.map((f, i) => `<figure class="fx-slide${i === 0 ? " on" : ""}" id="fx-p${i}" role="tabpanel" aria-labelledby="fx-t${i}"${i === 0 ? "" : " hidden"}>
-      <span class="fx-img">${J.img(f.img, { want: 1600, sizes: "(min-width: 900px) 58vw, 100vw" })}</span>
-      <figcaption><h3>${esc(f.k)}</h3><p>${esc(f.d)}</p><a href="${f.u}">${f.u.startsWith("page.html") ? "The library pages" : "More on Campus Life"}${icon("arrow")}</a></figcaption>
-      <p class="fx-credit">Photo: ${esc(J.photo(f.img) ? J.photo(f.img).credit : "")}</p></figure>`).join("");
-    fxSetup();
+    /* campus facilities: a ring of photographs that turns in 3D */
+    $("[data-fr-ring]").innerHTML = (I.facilitiesHome || []).map((f) => `<li class="fr-c"><a href="${f.u}" draggable="false">${J.img(f.img, { want: 1600, alt: "", sizes: "(min-width: 752px) 46vw, 76vw" })}<h3>${esc(f.k)}</h3></a></li>`).join("");
+    facilityRing();
 
     /* events */
     const ups = I.events.filter((e) => (e.end || e.start) >= J.today).sort((a, b) => a.start.localeCompare(b.start)).slice(0, 6);
@@ -98,9 +93,6 @@
 
     /* rankings: the headline figure lands with a red rule; rows draw their rules in sequence */
     J.rankFigIn();
-    /* campus facilities: the stage opens from the bottom, the list rows follow */
-    g.fromTo(".fx-stage", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut", clearProps: "clipPath", scrollTrigger: { trigger: ".fx", start: "top 85%", once: true } });
-    g.fromTo(".fx-tab", { autoAlpha: 0, x: -24 }, { autoAlpha: 1, x: 0, duration: 0.8, ease: J.ease, stagger: 0.06, delay: 0.3, scrollTrigger: { trigger: ".fx", start: "top 85%", once: true } });
     g.fromTo(".rk-row", { "--rw": 0, autoAlpha: 0, x: 24 }, { "--rw": 1, autoAlpha: 1, x: 0, duration: 0.8, ease: J.ease, stagger: 0.07, scrollTrigger: { trigger: ".rk-list", start: "top 94%", once: true } });
     g.fromTo(".adv-i", { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: J.ease, stagger: 0.08, scrollTrigger: { trigger: ".adv-list", start: "top 95%", once: true } });
 
@@ -113,48 +105,43 @@
     g.utils.toArray(".ci-day").forEach((n) => J.countUp(n, { trigger: n, start: "top 97%", once: true }));
   }
 
-  /* Facilities tabs: click, hover (fine pointers) or arrow keys pick a facility; while the section is in view and
-     nobody is pointing at it, it moves on every 6 s (the red bar under the active row shows the time). */
-  function fxSetup() {
-    const box = $("[data-fx]"); if (!box) return;
-    const tabs = $$(".fx-tab", box), slides = $$(".fx-slide", box), g = J.gsap;
-    let cur = 0, timer = 0, inView = false, held = false;
-    const DUR = 6000;
-    const show = (i, user) => {
-      if (i === cur) return;
-      const prev = slides[cur], next = slides[i];
-      tabs[cur].setAttribute("aria-selected", "false"); tabs[cur].tabIndex = -1;
-      tabs[i].setAttribute("aria-selected", "true"); tabs[i].tabIndex = 0;
-      next.hidden = false; next.classList.add("on"); prev.classList.remove("on");
-      if (g) {
-        g.killTweensOf([prev, next]);
-        g.set(next, { zIndex: 2 }); g.set(prev, { zIndex: 1 });
-        g.fromTo(next, { clipPath: i > cur ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "expo.inOut", onComplete: () => { if (!prev.classList.contains("on")) prev.hidden = true; g.set(next, { clearProps: "clipPath" }); } });
-        g.fromTo(J.$("img", next), { scale: 1.14 }, { scale: 1, duration: 1.6, ease: J.ease });
-        g.fromTo(J.$("figcaption", next).children, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.06, delay: 0.45, ease: J.ease });
-      } else prev.hidden = true;
-      cur = i;
-      if (user) stop(); else arm();
-    };
-    const stop = () => { clearTimeout(timer); box.classList.remove("running"); };
-    const arm = () => {
-      stop();
-      if (J.rm || !inView || held) return;
-      void box.offsetWidth; box.classList.add("running");
-      timer = setTimeout(() => show((cur + 1) % tabs.length), DUR);
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener("click", () => { show(i, true); held = true; });
-      if (!J.touch) t.addEventListener("mouseenter", () => show(i, true));
-      t.addEventListener("keydown", (e) => {
-        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!k) return;
-        e.preventDefault(); const n = (cur + k + tabs.length) % tabs.length; show(n, true); held = true; tabs[n].focus();
+  /* Campus facilities ring: drag it, use the arrows, or let it turn; the text follows the photograph in front. */
+  function facilityRing() {
+    const box = $("[data-fr]"), view = $("[data-fr-view]"), ring = $("[data-fr-ring]"), cards = $$(".fr-c", ring), text = $("[data-fr-d]"), F = I.facilitiesHome || [], N = cards.length;
+    if (!N) return;
+    const STEP = 360 / N, snap = (v) => Math.round(v / STEP) * STEP;
+    let at = J.rm ? 0 : 2 * STEP, to = at, front = -1, idle = 0, last = 0, raf = 0, met = false, down = false, held = false, x0 = 0, v = 0, moved = 0;
+    const turn = (s) => { to = snap(to) - s * STEP; idle = 0; };
+    text.innerHTML = F.map((f) => `<span hidden>${esc(f.d)}</span>`).join("");
+    function paint() {
+      const R = cards[0].offsetWidth * 1.16;
+      ring.style.transform = `translateZ(${-R}px) rotateX(-4deg) rotateY(${at}deg)`;
+      cards.forEach((c, i) => {
+        const a = ((i * STEP + at) % 360 + 540) % 360 - 180, k = Math.cos(a * Math.PI / 180);
+        c.style.transform = `rotateY(${i * STEP}deg) translateZ(${R}px) rotateY(${-a * .62}deg)`;
+        c.style.setProperty("--s", (.5 - k * .5).toFixed(2)); c.style.pointerEvents = k > .3 ? "" : "none";
       });
-    });
-    box.addEventListener("mouseenter", () => { held = true; stop(); });
-    box.addEventListener("mouseleave", () => { held = false; arm(); });
-    box.addEventListener("focusin", () => { held = true; stop(); });
-    new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) arm(); else stop(); }, { threshold: 0.35 }).observe(box);
+      const n = ((Math.round(-at / STEP) % N) + N) % N;
+      if (n === front) return;
+      front = n; [...text.children].forEach((s, i) => { s.hidden = i !== n; });
+      if (!J.rm) text.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "cubic-bezier(.16,1,.3,1)" });
+    }
+    function frame(now) {
+      const dt = Math.min(.1, Math.max(0, now - last) / 1000); last = now;
+      if (down || held || box.querySelector(":focus-visible")) idle = 0; else if ((idle += dt) > 4.5 && !J.rm) turn(1);
+      at = J.rm ? to : at + (to - at) * (1 - Math.exp(-dt * 4.5)); paint(); raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(([e]) => { cancelAnimationFrame(raf); if (!e.isIntersecting) return; if (!met) { met = true; to = 0; } last = performance.now(); raf = requestAnimationFrame(frame); }).observe(view);
+    $("[data-fr-prev]").addEventListener("click", () => turn(-1)); $("[data-fr-next]").addEventListener("click", () => turn(1));
+    view.addEventListener("pointerenter", (e) => { held = e.pointerType === "mouse"; }); view.addEventListener("pointerleave", () => { held = false; });
+    view.addEventListener("pointerdown", (e) => { if (e.button) return; down = true; x0 = e.clientX; moved = v = 0; });
+    addEventListener("pointermove", (e) => { if (!down) return; const d = e.clientX - x0; x0 = e.clientX; moved += Math.abs(d); if (moved > 5) { view.classList.add("drag"); v = d * .16; to += v; } }, { passive: true });
+    const up = () => { if (!down) return; down = false; view.classList.remove("drag"); if (moved > 5) to = snap(to + v * 6); };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    view.addEventListener("click", (e) => { if (moved > 5) { e.preventDefault(); e.stopPropagation(); } }, true);
+    view.addEventListener("dragstart", (e) => e.preventDefault());
+    cards.forEach((c, i) => $("a", c).addEventListener("focus", (e) => { if (!e.target.matches(":focus-visible")) return; view.scrollLeft = 0; const a = -i * STEP; to = a + Math.round((to - a) / 360) * 360; }));
+    paint();
   }
 
   J.page(render, intro);
