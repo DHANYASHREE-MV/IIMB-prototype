@@ -637,17 +637,22 @@
     return t ? [trText(t) || t, url.hostname.replace(/^www\./, "")] : null;
   };
   const leafText = (leaf, [t, s]) => { J.$(".ttl", leaf).textContent = t; J.$(".sub", leaf).textContent = s; leaf.dataset.len = t.length > 64 ? "xl" : t.length > 26 ? "l" : ""; };
+  const leafLift = (hold) => {
+    const leaf = J.$(".leaf"), g = G(), words = J.$$(".ttl, .sub", leaf), rule = J.$(".rule", leaf);
+    g.to([...words, rule], { yPercent: -40, autoAlpha: 0, duration: 0.4, ease: "power2.in", stagger: 0.04, delay: hold, overwrite: false });
+    g.to(leaf, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.85, ease: "expo.inOut", delay: hold + 0.15, onComplete: () => g.set([...words, rule], { clearProps: "all" }) });
+  };
   function setupLeaf() {
     const leaf = J.$(".leaf");
     const g = G();
     const down = () => { h.classList.remove("leaf-in"); leaf.style.clipPath = "inset(100% 0 0 0)"; };
-    const rise = (href, words, outside) => {
+    const rise = (href, words, outside, arrive) => {
       g.killTweensOf([leaf, ...J.$$(".ttl, .sub, .rule", leaf)]); // a click while the last screen is still lifting
       leafText(leaf, words);
-      if (!outside) try { sessionStorage.setItem("j-leaf", JSON.stringify([...words, new URL(href, location.href).href.split("#")[0]])); } catch (_) {}
+      if (!outside && !arrive) try { sessionStorage.setItem("j-leaf", JSON.stringify([...words, new URL(href, location.href).href.split("#")[0]])); } catch (_) {}
       J.closeContents && J.$("#contents.is-open") && (J.$("#contents").style.zIndex = 110);
       // a link that leaves the site may turn out to be a download: the screen then steps aside again
-      const tl = g.timeline({ onComplete: () => { location.href = href; if (outside) setTimeout(down, 8000); } });
+      const tl = g.timeline({ onComplete: () => { if (arrive) { arrive(); return; } location.href = href; if (outside) setTimeout(down, 8000); } });
       tl.fromTo(leaf, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.inOut" })
         .fromTo(J.$$(".ttl, .sub", leaf), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: J.ease, stagger: 0.06 }, 0.22)
         .fromTo(J.$(".rule", leaf), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.inOut" }, 0.28);
@@ -662,6 +667,16 @@
       if (!/\.html$|\/$/.test(url.pathname)) return;
       if (url.pathname === location.pathname && url.search === location.search) { // same page: smooth-scroll to the anchor
         const t = url.hash && d.getElementById(decodeURIComponent(url.hash.slice(1)));
+        if (a.closest("header, footer, .utility, #contents") && (t || !url.hash)) { // a menu link to this same page: the screen plays too, then lifts on the section asked for
+          e.preventDefault();
+          const land = () => { const y = t ? Math.max(0, t.getBoundingClientRect().top + scrollY - 90) : 0; if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: "instant" }); };
+          rise(url.href, J.leafWords(url.href), false, () => {
+            J.closeContents && J.$("#contents.is-open") && J.closeContents();
+            land(); history.replaceState(null, "", url.hash || location.pathname + location.search);
+            setTimeout(() => { land(); if (t) { t.setAttribute("tabindex", t.getAttribute("tabindex") || "-1"); t.focus({ preventScroll: true }); } leafLift(0.15); }, 350); // once more: parts above may have grown while being passed
+          });
+          return;
+        }
         if (t) { e.preventDefault(); J.scrollTo(t); history.replaceState(null, "", url.hash); t.setAttribute("tabindex", t.getAttribute("tabindex") || "-1"); setTimeout(() => t.focus({ preventScroll: true }), 900); }
         return;
       }
@@ -687,8 +702,7 @@
       g.fromTo(words, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: J.ease, stagger: 0.06 });
       g.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.inOut" });
     } else g.set(rule, { scaleX: 1 });
-    g.to([...words, rule], { yPercent: -40, autoAlpha: 0, duration: 0.4, ease: "power2.in", stagger: 0.04, delay: hold, overwrite: false });
-    g.to(leaf, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.85, ease: "expo.inOut", delay: hold + 0.15, onComplete: () => g.set([...words, rule], { clearProps: "all" }) });
+    leafLift(hold);
     return hold + 0.55;
   }
 
