@@ -35,7 +35,7 @@ Object.assign(IIMB.photos, {
 IIMB.sections = [
   { id: "about", t: "About IIMB", sub: "The institutional story", u: "about.html", img: "archive-inauguration" },
   { id: "programmes", t: "Programmes", sub: "The decision journey", u: "programmes.html", img: "pgp-cohort" },
-  { id: "admissions", t: "Admissions", sub: "Admissions 2027", u: "programmes.html#steps", img: "hr-pgp-batch" },
+  { id: "admissions", t: "Admissions", sub: "Admissions 2027", u: "admissions.html", img: "hr-pgp-batch" },
   { id: "research", t: "Research", sub: "Ideas in focus", u: "research.html", img: "library-commons" },
   { id: "faculty", t: "Faculty", sub: "People and ideas", u: "faculty.html", img: "film-classroom" },
   { id: "centres", t: "Centres", sub: "Research communities", u: "centres.html", img: "columns" },

@@ -17,7 +17,7 @@ NAV = [
     ("join", "Join & Grow @ IIMB", "join.html"),
 ]
 
-ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps"]
+ALL_DATA = ["institute", "faculty", "portraits", "news", "events", "photos", "life-photos", "publications", "obs", "journal", "programme-detail", "admissions", "pages-urls", "life", "prog-steps", "leaf-words"]
 
 RX_DATA = ["research-official", "research-hub", "research-ui"]
 
@@ -27,22 +27,22 @@ PAGES = [
     ("about", "About IIMB — The institutional story", "IIM Bangalore from 1972 to today: mission, history, the B V Doshi campus, leadership and governance.", "about", "About IIMB", "The institutional story", ALL_DATA, "about"),
     ("programmes", "Programmes & Admissions — IIM Bangalore", "Find an IIMB programme by who you are, compare up to three, and reach the official admissions pages.", "programmes", "Programmes & Admissions", "The decision journey", ALL_DATA, "programmes"),
     ("programme", "Programme — IIM Bangalore", "Eligibility, curriculum, admissions and official application links for an IIMB programme.", "programmes", "Programmes & Admissions", "The decision journey", ALL_DATA + ["prog-official"], "programme"),
-    ("research", "Research & Publications — IIM Bangalore", "IIMB Research & Publications: journal publications, working papers, cases, books, research projects, seminars, workshops and annual reports.", "research", "Research", "Research & Publications", ALL_DATA + RX_DATA, "research"),
-    ("research-list", "Research & Publications — IIM Bangalore", "A Research & Publications list from IIM Bangalore: every item from iimb.ac.in, searchable and filterable.", "research", "Research", "Research & Publications", ALL_DATA + RX_DATA, "research-list"),
+    ("research", "Research & Publications — IIM Bangalore", "IIMB Research & Publications: journal publications, working papers, cases, books, research projects, seminars, workshops and annual reports.", "research", "Research & Publications", "Ideas in focus", ALL_DATA + RX_DATA, "research"),
+    ("research-list", "Research & Publications — IIM Bangalore", "A Research & Publications list from IIM Bangalore: every item from iimb.ac.in, searchable and filterable.", "research", "Research & Publications", "Ideas in focus", ALL_DATA + RX_DATA, "research-list"),
     ("theme", "Research theme — IIM Bangalore", "A research theme at IIMB: papers, faculty, centres and stories.", "research", "Research", "Ideas in focus", ALL_DATA, "theme"),
     ("faculty", "Faculty — People and Ideas — IIM Bangalore", "Search 109 IIMB faculty by name, area or research interest.", "faculty", "Faculty", "People and ideas", ALL_DATA, "faculty"),
     ("person", "Faculty profile — IIM Bangalore", "An IIMB faculty profile: research, roles, publications and colleagues.", "faculty", "Faculty", "People and ideas", ALL_DATA + ["accomplishments"], "person"),
     ("partnerships", "Partnership Studio — IIM Bangalore", "How organisations work with IIMB: recruitment, executive education, research with centres, ventures, cases and giving.", "partnerships", "Business Engagement", "Partnership studio", ALL_DATA, "partnerships"),
     ("news", "News & Events — IIM Bangalore", "The living institution: stories, announcements and upcoming events at IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "news"),
     ("story", "Story — IIM Bangalore", "A story from IIM Bangalore.", "news", "News & Events", "The living institution", ALL_DATA, "story"),
-    ("centres", "Centres of Excellence — IIM Bangalore", "IIMB's Centres of Excellence and initiatives.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centres"),
-    ("centre", "Centre — IIM Bangalore", "A centre of excellence at IIM Bangalore.", "centres", "Centres of Excellence", "IIM Bangalore", ALL_DATA + ["centres-index"], "centre"),
+    ("centres", "Centres of Excellence — IIM Bangalore", "IIMB's Centres of Excellence and initiatives.", "centres", "Centres of Excellence", "Research communities", ALL_DATA + ["centres-index"], "centres"),
+    ("centre", "Centre — IIM Bangalore", "A centre of excellence at IIM Bangalore.", "centres", "Centres of Excellence", "Research communities", ALL_DATA + ["centres-index"], "centre"),
     ("campus", "Campus & Student Life — The IIMB Experience", "Student life at IIM Bangalore: clubs, festivals, facilities, films and stories from the Bannerghatta Road campus.", "campus", "Campus & Student Life", "The IIMB experience", ALL_DATA, "campus"),
     ("industry", "Recruiters & Alumni — IIM Bangalore", "For recruiters and alumni: placement calendar, programmes to hire from, alumni stories and ways to give.", "industry", "Recruiters & Alumni", "Beyond the classroom", ALL_DATA, "industry"),
-    ("admissions", "Admissions 2027 — IIM Bangalore", "Admissions to every IIMB programme: eligibility, selection, the IIMB Test, dates, questions and the official application.", "admissions", "Admissions", "Admissions 2027", ALL_DATA + ["pages-index"], "admissions"),
+    ("admissions", "Admissions 2027 — IIM Bangalore", "Admissions to every IIMB programme: eligibility, selection, the IIMB Test, dates, questions and the official application.", "admissions", "Admissions 2027", "Programmes & Admissions", ALL_DATA + ["pages-index"], "admissions"),
     ("page", "IIM Bangalore", "A page of IIM Bangalore, rebuilt in this site's design from iimb.ac.in.", "about", "IIM Bangalore", "From iimb.ac.in", ALL_DATA + ["pages-index"], "page"),
     ("join", "Join & Grow @ IIMB — IIM Bangalore", "Work at IIMB, hire IIMB graduates, or stay connected as an alumnus: faculty recruitments, job opportunities, recruiters and the IIMB Alumni Association.", "join", "Join & Grow @ IIMB", "Careers, recruiting and alumni", ALL_DATA + ["join"], "join"),
-    ("imr", "IIMB Management Review — Journal — IIM Bangalore", "IIMB Management Review (IMR), the journal of IIM Bangalore: metrics, the current issue, aims and scope, milestones, editors and journal links.", "research", "Journal", "IIMB Management Review", ALL_DATA + ["imr"], "imr"),
+    ("imr", "IIMB Management Review — Journal — IIM Bangalore", "IIMB Management Review (IMR), the journal of IIM Bangalore: metrics, the current issue, aims and scope, milestones, editors and journal links.", "research", "IIMB Management Review", "Journal", ALL_DATA + ["imr"], "imr"),
     ("archives", "IIMB Archives — About IIMB — IIM Bangalore", "The IIMB Archives: introduction, the 50-year timeline, oral history narratives, photographs, IIMB directors, Golden Jubilee films, publications, song and interviews, the Silver Jubilee volume, annual reports and documents, snippets, In Memoriam and contacts.", "about", "IIMB Archives", "About IIMB", ALL_DATA + ["archives"], "archives"),
     ("rti", "Right to Information — IIM Bangalore", "Statutory information under the RTI Act, 2005 and IIM Act, 2017: the IIMB handbook in 19 parts, officers to contact, the Board, budget and RTI figures.", "useful", "Right to Information", "Useful Links", ALL_DATA + ["useful"], "useful"),
     ("student-verification", "Student Verification — IIM Bangalore", "E-verify the affiliation and graduation details of an IIMB graduate, and the years each programme covers.", "useful", "Student Verification", "Useful Links", ALL_DATA + ["useful"], "useful"),
@@ -211,12 +211,13 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/journal.css">
 <link rel="stylesheet" href="assets/css/pages.css">
-<script>(function(d){{var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){{h.classList.add('mp');setTimeout(function(){{h.classList.remove('mp');h.classList.remove('leaf-in')}},3500)}}try{{var fz=localStorage.getItem('j-fs');if(fz)h.style.fontSize=fz+'%';if(!rm&&sessionStorage.getItem('j-leaf'))h.classList.add('leaf-in');if(localStorage.getItem('j-lang')==='hi'){{h.lang='hi';h.classList.add('lang-hi')}}}}catch(e){{}}}})(document)</script>
+<script>(function(d){{var h=d.documentElement;h.classList.add('js');var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm){{h.classList.add('mp');setTimeout(function(){{h.classList.remove('mp');h.classList.remove('leaf-in','leaf-first')}},3500)}}try{{var fz=localStorage.getItem('j-fs');if(fz)h.style.fontSize=fz+'%';if(!rm){{var lw=JSON.parse(sessionStorage.getItem('j-leaf'));if(lw&&lw[2]!==location.href.split('#')[0]){{lw=null;sessionStorage.removeItem('j-leaf')}}if(lw)h.classList.add('leaf-in');else{{var nv=performance.getEntriesByType('navigation')[0];if(nv&&nv.type==='navigate'&&!/(\\/|index\\.html)$/.test(location.pathname))h.classList.add('leaf-in','leaf-first')}}}}if(localStorage.getItem('j-lang')==='hi'){{h.lang='hi';h.classList.add('lang-hi')}}}}catch(e){{}}}})(document)</script>
 </head>
 <body data-page="{name}">
 {ICONS}
 <a class="skip" href="#main">Skip to content</a>
 <div class="leaf" aria-hidden="true"><div class="inner"><img class="leaf-mark" src="assets/brand/iimb-monogram-white-320.png" width="320" height="245" alt=""><span class="ttl">{html.escape(leaf_t)}</span><span class="sub">{html.escape(leaf_s)}</span><span class="rule"></span></div></div>
+<script>/* the words of the page being opened, before anything else loads */(function(){{try{{var w=JSON.parse(sessionStorage.getItem('j-leaf')),l=document.querySelector('.leaf');if(w){{l.querySelector('.ttl').textContent=w[0];l.querySelector('.sub').textContent=w[1];l.dataset.len=w[0].length>64?'xl':w[0].length>26?'l':''}}}}catch(e){{}}}})()</script>
 
 <div class="utility" data-intro>
   <div class="wrap util-in">
@@ -301,7 +302,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
     </div>
     <div class="cols">
       <div><h2>Useful Links</h2><ul>
-        <li><a href="https://www.iimb.ac.in/sites/default/files/2023-09/IIMB-Regulations-Gazetted_31.08.2023.pdf">IIMB Regulations</a></li>
+        <li><a href="page.html?id=iimb-regulations">IIMB Regulations</a></li>
         <li><a href="rti.html">Right to Information</a></li>
         <li><a href="student-verification.html">Student Verification</a></li>
         <li><a href="tender-notices.html">Tender Notices</a></li>
@@ -311,7 +312,7 @@ def build(name, title, desc, navkey, leaf_t, leaf_s, data, script):
         <li><a href="https://webmail.iimb.ac.in">IIMB Webmail</a></li>
       </ul></div>
       <div><h2>Policies</h2><ul>
-        <li><a href="https://www.iimb.ac.in/iim-act-rules">IIM Act and Rules</a></li>
+        <li><a href="about.html#act">IIM Act and Rules</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf">Anti-ragging Policy</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf">Policy for Sexual Harassment Free Campus</a></li>
         <li><a href="accessibility-statement.html">Accessibility Statement</a></li>

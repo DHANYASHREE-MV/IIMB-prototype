@@ -30,7 +30,7 @@ ABOUT = [
             ("Anti-ragging Policy", "page.html?id=anti-ragging-policy"),
             ("Office of Diversity and Inclusion", "page.html?id=office-of-diversity-and-inclusion"),
             ("Policy for Sexual Harassment-Free Campus", "page.html?id=policy-for-sexual-harassment-free-campus"),
-            ("Internal Committee", "page.html?id=iimb-policies"),
+            ("Internal Committee", "page.html?id=internal-committee-july-2026"),
         ], {"d": "Clubs, festivals, sport, hostels and food, and the offices that look after students.", "img": "ug-steps", "first": "Campus Life"}),
     ]},
     {"h": "Sustainability and global links", "links": [
@@ -163,7 +163,7 @@ FACULTY = [
         ("Areas", "page.html?id=areas"),
         ("Faculty Profile Book", "page.html?id=faculty-profile-book"),
         ("Faculty Recruitments", "page.html?id=faculty-recruitments"),
-        ("Thought Leadership Articles", "page.html?id=thought-leadership-articles"),
+        ("Thought Leadership Articles", "thought-leadership-articles.html"),
     ]},
 ]
 

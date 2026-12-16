@@ -562,7 +562,7 @@
       if (e.key === "Escape") closeIt();
       else if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
       else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
-      else if (e.key === "Enter" && d.activeElement === input) { const it = J.$$(".res-item", out)[Math.max(sel, 0)]; if (it) { e.preventDefault(); it.click(); } else { location.href = full.href; } }
+      else if (e.key === "Enter" && d.activeElement === input) { const it = J.$$(".res-item", out)[Math.max(sel, 0)]; if (it) { e.preventDefault(); it.click(); } else J.go(full.href); }
       trap(panel, e);
     });
     d.addEventListener("keydown", (e) => {
@@ -572,46 +572,124 @@
   }
 
   /* ---------------------------------------------------------------- page leaf: route transition */
-  const LEAF = { "index": ["The Global Leadership Journal", "IIM Bangalore"], "about": ["About IIMB", "The institutional story"], "programmes": ["Programmes & Admissions", "The decision journey"], "programme": ["Programmes & Admissions", "The decision journey"], "research": ["Research", "Ideas in focus"], "theme": ["Research", "Ideas in focus"], "faculty": ["Faculty", "People and ideas"], "person": ["Faculty", "People and ideas"], "partnerships": ["Business Engagement", "Partnership studio"], "news": ["News & Events", "The living institution"], "story": ["News & Events", "The living institution"], "centres": ["Centres", "Research communities"], "centre": ["Centres", "Research communities"], "campus": ["Campus & Student Life", "The IIMB experience"], "industry": ["Recruiters & Alumni", "Beyond the classroom"], "search": ["Search", "Find anything"], "join": ["Join & Grow @ IIMB", "Careers, recruiting and alumni"], "imr": ["Journal", "IIMB Management Review"], "archives": ["IIMB Archives", "About IIMB"], "rti": ["Right to Information", "Useful Links"], "annual-reports": ["Annual Reports", "Publications"], "iimb-digest": ["IIMB Digest", "Publications"], "history-project": ["History Project", "Publications"], "alumni-relations-development-report": ["Alumni Relations and Development Report", "Publications"], "carbon-footprint-report": ["Carbon Footprint Report", "Publications"], "thought-leadership-articles": ["Thought Leadership Articles", "Publications"], "nirf": ["NIRF", "Publications"], "terms-of-use": ["Terms of Use", "Website policies"], "disclaimer": ["Disclaimer", "Website policies"], "copyright-policy": ["Copyright Policy", "Website policies"], "accessibility-statement": ["Accessibility Statement", "Website policies"], "help": ["Help", "Website policies"], "feedback": ["Feedback", "Website policies"], "student-verification": ["Student Verification", "Useful Links"], "tender-notices": ["Tender Notices", "Useful Links"], "media-room": ["Media Room", "Useful Links"], "credits": ["Sources & credits", "How this concept was made"] };
+  /* The words are those of the page being opened, [title, section]: pages with one address are listed here; sections of
+     a page (menu links with #) in LEAF_AT; every sub-page comes from data/leaf-words.js (tools/leaf_words.mjs) or from
+     the programme, faculty, story and theme data each page already loads. */
+  const LEAF = {
+    "index": ["The Global Leadership Journal", "IIM Bangalore"], "about": ["About IIMB", "The institutional story"],
+    "programmes": ["Programmes & Admissions", "The decision journey"], "programme": ["Programmes & Admissions", "The decision journey"],
+    "admissions": ["Admissions 2027", "Programmes & Admissions"],
+    "research": ["Research & Publications", "Ideas in focus"], "research-list": ["Research & Publications", "Ideas in focus"], "theme": ["Research", "Ideas in focus"],
+    "faculty": ["Faculty", "People and ideas"], "person": ["Faculty", "People and ideas"],
+    "partnerships": ["Business Engagement", "Partnership studio"], "news": ["News & Events", "The living institution"], "story": ["News & Events", "The living institution"],
+    "centres": ["Centres of Excellence", "Research communities"], "centre": ["Centres of Excellence", "Research communities"],
+    "campus": ["Campus & Student Life", "The IIMB experience"], "industry": ["Recruiters & Alumni", "Beyond the classroom"],
+    "search": ["Search", "Find anything"], "join": ["Join & Grow @ IIMB", "Careers, recruiting and alumni"],
+    "imr": ["IIMB Management Review", "Journal"], "archives": ["IIMB Archives", "About IIMB"], "page": ["Page not found", "IIM Bangalore"],
+    "rti": ["Right to Information", "Useful Links"], "student-verification": ["Student Verification", "Useful Links"], "tender-notices": ["Tender Notices", "Useful Links"], "media-room": ["Media Room", "Useful Links"],
+    "annual-reports": ["Annual Reports", "Publications"], "iimb-digest": ["IIMB Digest", "Publications"], "history-project": ["History Project", "Publications"],
+    "alumni-relations-development-report": ["Alumni Relations and Development Report", "Publications"], "carbon-footprint-report": ["Carbon Footprint Report", "Publications"],
+    "thought-leadership-articles": ["Thought Leadership Articles", "Publications"], "nirf": ["NIRF", "Publications"],
+    "terms-of-use": ["Terms of Use", "Website policies"], "disclaimer": ["Disclaimer", "Website policies"], "copyright-policy": ["Copyright Policy", "Website policies"],
+    "accessibility-statement": ["Accessibility Statement", "Website policies"], "help": ["Help", "Website policies"], "feedback": ["Feedback", "Website policies"],
+    "credits": ["Sources & credits", "How this concept was made"]
+  };
+  const LEAF_AT = {
+    "about": { s: "About IIMB", leadership: "Board", act: "IIM Act and Rules", sustainability: "Sustainability @ IIMB", timeline: "Timeline" },
+    "programmes": { s: "Programmes & Admissions", track: "Find your programme", glance: "All programmes at a glance", degrees: "All programmes", ug: "UG Programmes", exec: "Executive Education", compare: "Compare programmes", rankings: "Rankings" },
+    "admissions": { s: "Admissions 2027", steps: "Four steps from interest to offer", dates: "Admissions calendar", faq: "Admissions FAQs", test: "IIMB Test", choose: "Choose a programme" },
+    "faculty": { s: "Faculty", directory: "Faculty List A to Z", areas: "Faculty List Area-Wise", overview: "Faculty Overview" },
+    "campus": { s: "Campus & Student Life", clubs: "Clubs and community", sport: "Sport", arts: "Music, theatre and art", fests: "Festivals and annual events", living: "Living on campus", food: "Food and the cafeteria", learn: "Library and learning spaces" },
+    "news": { s: "News & Events", events: "Events" },
+    "industry": { s: "Recruiters & Alumni", recruiters: "For recruiters", alumni: "For alumni" }
+  };
+  const HASH0 = location.hash;
+  const leafWords = (url) => {
+    const page = (url.pathname.split("/").pop() || "index.html").replace(".html", "") || "index", q = url.searchParams, id = q.get("id");
+    const at = LEAF_AT[page], part = at && url.hash && at[url.hash.slice(1)];
+    if (part) return [part, at.s];
+    if (page === "page" && id === "thought-leadership-articles") return LEAF[id]; // an in-site page that now has its own address
+    const W = I.leafWords;
+    if (W) { // the fullest match first: centre?id=cpp&p=people, then centre?id=cpp
+      const ks = [...q].filter(([k]) => /^(id|p|s|t|a|stage|v)$/.test(k)).map(([k, v]) => `${k}=${v}`);
+      for (let n = ks.length; n; n--) { const w = W.w[`${page}?${ks.slice(0, n).join("&")}`]; if (w) return [w[0], W.s[w[1]]]; }
+    }
+    if (page === "programme") { const p = J.prog(id); if (p) return [p.name, "Programmes & Admissions"]; }
+    if (page === "theme") { const t = J.theme(id); if (t) return [t.t, "Research"]; }
+    if (page === "story") { const s = J.byId(I.news, id) || J.byId(I.events, id); if (s) return [s.title, "News & Events"]; }
+    if (page === "person") {
+      const f = J.fac(id);
+      if (f) { const dean = (f.roles || []).find((r) => /^(Dean|Director)/.test(r)); return [f.name, dean || [f.title, (f.areas || [])[0]].filter(Boolean).map(J.t).join(", ") || "Faculty"]; }
+    }
+    return LEAF[page] || LEAF.index;
+  };
+  J.leafWords = (href) => leafWords(new URL(href, location.href)).map((x) => trText(x) || x);
+  /* Links in the menus and footer, and the centres with their own IIMB website, also open with the screen when they leave
+     this site: the link's own words, and the address it goes to. */
+  const leafOutside = (a, url) => {
+    if (!/^https?:$/.test(url.protocol)) return null;
+    const own = Object.keys(J.centreOut).find((k) => J.centreOut[k] === a.href), c = own && (I.centres || []).find((x) => x.id === own);
+    let t = c && c.name;
+    if (!t && a.closest("header, footer, .utility, #contents")) {
+      const k = a.cloneNode(true); J.$$("svg, .sr, .vh, .visually-hidden, .sr-only", k).forEach((x) => x.remove());
+      t = (k.textContent.trim() || a.getAttribute("aria-label") || "").replace(/\(official site\)/, "").replace(/\s+/g, " ").trim();
+    }
+    return t ? [trText(t) || t, url.hostname.replace(/^www\./, "")] : null;
+  };
+  const leafText = (leaf, [t, s]) => { J.$(".ttl", leaf).textContent = t; J.$(".sub", leaf).textContent = s; leaf.dataset.len = t.length > 64 ? "xl" : t.length > 26 ? "l" : ""; };
   function setupLeaf() {
     const leaf = J.$(".leaf");
     const g = G();
+    const down = () => { h.classList.remove("leaf-in"); leaf.style.clipPath = "inset(100% 0 0 0)"; };
+    const rise = (href, words, outside) => {
+      g.killTweensOf([leaf, ...J.$$(".ttl, .sub, .rule", leaf)]); // a click while the last screen is still lifting
+      leafText(leaf, words);
+      if (!outside) try { sessionStorage.setItem("j-leaf", JSON.stringify([...words, new URL(href, location.href).href.split("#")[0]])); } catch (_) {}
+      J.closeContents && J.$("#contents.is-open") && (J.$("#contents").style.zIndex = 110);
+      // a link that leaves the site may turn out to be a download: the screen then steps aside again
+      const tl = g.timeline({ onComplete: () => { location.href = href; if (outside) setTimeout(down, 8000); } });
+      tl.fromTo(leaf, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.inOut" })
+        .fromTo(J.$$(".ttl, .sub", leaf), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: J.ease, stagger: 0.06 }, 0.22)
+        .fromTo(J.$(".rule", leaf), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.inOut" }, 0.28);
+    };
+    J.go = (href) => { const to = new URL(href, location.href); if (g && leaf) rise(to.href, J.leafWords(to.href)); else location.href = to.href; };
     d.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]");
       if (!a || !g || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
       if (a.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
       const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !/\.html$|\/$/.test(url.pathname)) return;
+      if (url.origin !== location.origin) { const w = leafOutside(a, url); if (w) { e.preventDefault(); rise(url.href, w, true); } return; }
+      if (!/\.html$|\/$/.test(url.pathname)) return;
       if (url.pathname === location.pathname && url.search === location.search) { // same page: smooth-scroll to the anchor
         const t = url.hash && d.getElementById(decodeURIComponent(url.hash.slice(1)));
         if (t) { e.preventDefault(); J.scrollTo(t); history.replaceState(null, "", url.hash); t.setAttribute("tabindex", t.getAttribute("tabindex") || "-1"); setTimeout(() => t.focus({ preventScroll: true }), 900); }
         return;
       }
-      const page = (url.pathname.split("/").pop() || "index.html").replace(".html", "") || "index";
-      const [t, s] = LEAF[page] || LEAF.index;
       e.preventDefault();
-      J.$(".ttl", leaf).textContent = J.t(t); J.$(".sub", leaf).textContent = J.t(s);
-      try { sessionStorage.setItem("j-leaf", JSON.stringify([J.t(t), J.t(s)])); } catch (_) {}
-      J.closeContents && J.$("#contents.is-open") && (J.$("#contents").style.zIndex = 110);
-      const tl = g.timeline({ onComplete: () => (location.href = url.href) });
-      tl.fromTo(leaf, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "expo.inOut" })
-        .fromTo(J.$$(".ttl, .sub", leaf), { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: J.ease, stagger: 0.06 }, 0.22)
-        .fromTo(J.$(".rule", leaf), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.inOut" }, 0.28);
+      rise(url.href, J.leafWords(url.href));
     });
-    addEventListener("pageshow", (e) => { if (e.persisted) { h.classList.remove("leaf-in"); leaf.style.clipPath = "inset(100% 0 0 0)"; } });
+    addEventListener("pageshow", (e) => { if (e.persisted) down(); });
   }
   function leafOut() {
     const leaf = J.$(".leaf");
     let data = null;
     try { data = JSON.parse(sessionStorage.getItem("j-leaf") || "null"); sessionStorage.removeItem("j-leaf"); } catch (_) {}
     if (!h.classList.contains("leaf-in") || !G()) { h.classList.remove("leaf-in"); return 0; }
-    if (data) { J.$(".ttl", leaf).textContent = data[0]; J.$(".sub", leaf).textContent = data[1]; }
-    const g = G();
-    g.set(leaf, { clipPath: "inset(0% 0% 0% 0%)" }); g.set(J.$(".rule", leaf), { scaleX: 1 });
-    h.classList.remove("leaf-in");
-    g.to(J.$$(".ttl, .sub, .rule", leaf), { yPercent: -40, autoAlpha: 0, duration: 0.4, ease: "power2.in", stagger: 0.04 });
-    g.to(leaf, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.85, ease: "expo.inOut", delay: 0.15, onComplete: () => g.set(J.$$(".ttl, .sub, .rule", leaf), { clearProps: "all" }) });
-    return 0.55;
+    /* opened from a link: the words are already showing. Opened directly (an address, a new tab, another site): this page's
+       own words come in first, then the screen lifts */
+    if (data && data[2] !== location.href.split("#")[0]) data = null;
+    const first = !data;
+    leafText(leaf, data || J.leafWords(location.href));
+    const g = G(), words = J.$$(".ttl, .sub", leaf), rule = J.$(".rule", leaf), hold = first ? 1 : 0;
+    g.set(leaf, { clipPath: "inset(0% 0% 0% 0%)" });
+    h.classList.remove("leaf-in", "leaf-first");
+    if (first) {
+      g.fromTo(words, { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: J.ease, stagger: 0.06 });
+      g.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "expo.inOut" });
+    } else g.set(rule, { scaleX: 1 });
+    g.to([...words, rule], { yPercent: -40, autoAlpha: 0, duration: 0.4, ease: "power2.in", stagger: 0.04, delay: hold, overwrite: false });
+    g.to(leaf, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.85, ease: "expo.inOut", delay: hold + 0.15, onComplete: () => g.set([...words, rule], { clearProps: "all" }) });
+    return hold + 0.55;
   }
 
   /* ---------------------------------------------------------------- media */
@@ -918,7 +996,9 @@
       J.$$("[data-intro],[data-split]").forEach((el) => (el.style.visibility = "visible"));
       J.reveals();
     }
-    if (location.hash) { const t = J.$(location.hash); if (t) setTimeout(() => J.scrollTo(t), 600); }
+    // a page that tidies its address while drawing its filters must still open at the section the link asked for
+    const at = location.hash || HASH0;
+    if (at) { const t = d.getElementById(decodeURIComponent(at.slice(1))); if (t) { if (!location.hash) history.replaceState(null, "", location.pathname + location.search + at); setTimeout(() => J.scrollTo(t), 600); } }
   }
   /* justified text only where it reads well. After layout, each justified paragraph is measured: if any of its lines
      would open wide gaps between words (a narrow column, a phone, a long link or address on one line), that paragraph

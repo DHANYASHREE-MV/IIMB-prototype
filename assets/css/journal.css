@@ -283,7 +283,12 @@ html { scrollbar-color: var(--burgundy) var(--cream-2); scrollbar-width: thin; }
 .leaf .ttl { font: 600 clamp(2.4rem, 1.4rem + 4vw, 5rem)/1 var(--f-display); }
 .leaf .sub { display: block; margin-top: .8rem; font: 400 1.1rem/1.2 var(--f-serif); color: var(--blush); }
 .leaf .rule { display: block; height: 2px; width: min(380px, 60vw); background: var(--red); margin: 1.4rem auto 0; transform: scaleX(0); box-shadow: 0 0 0 0 transparent; }
+/* longer page names step down in size so they always fit, on a phone too */
+.leaf .ttl, .leaf .sub { max-width: min(1080px, 88vw); text-wrap: balance; overflow-wrap: break-word; }
+.leaf[data-len="l"] .ttl { font-size: clamp(2rem, 1.1rem + 3vw, 4rem); line-height: 1.08; }
+.leaf[data-len="xl"] .ttl { font-size: clamp(1.45rem, 1rem + 1.6vw, 2.6rem); line-height: 1.18; }
 html.leaf-in .leaf { clip-path: inset(0 0 0 0); }
+html.leaf-first .leaf .ttl, html.leaf-first .leaf .sub { visibility: hidden; }
 
 /* ------------------------------------------------------------------ Footer (sections as on iimb.ac.in) */
 .site-footer { background: var(--burgundy); color: var(--white); padding-top: var(--s5); }

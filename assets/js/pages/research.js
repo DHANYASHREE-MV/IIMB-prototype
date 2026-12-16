@@ -81,7 +81,7 @@
       if (J.gsap && !J.rm) J.gsap.fromTo(out.querySelectorAll(".rh-res-l li, .rh-res-chips a"), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.025, ease: J.ease });
     };
     q.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(run, 140); });
-    f.addEventListener("submit", (e) => { e.preventDefault(); const h = X.searchAll(q.value)[0]; if (h) location.href = `${L(h.c.id)}&q=${encodeURIComponent(q.value.trim())}`; });
+    f.addEventListener("submit", (e) => { e.preventDefault(); const h = X.searchAll(q.value)[0]; if (h) J.go(`${L(h.c.id)}&q=${encodeURIComponent(q.value.trim())}`); });
   }
 
   /* hero: the photographs from the top of the official page, each with its official caption, cross-fading slowly */
