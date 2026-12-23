@@ -202,6 +202,66 @@ details[open]::details-content{opacity:1}
   .bar{gap:0 14px}.adm{padding-inline:12px}#searchBtn{display:none}
   .menu{font-size:0;gap:0;width:32px;justify-content:center}.menu::before{width:24px;height:9px}
 }
+/* campus colour: the hanging panels on campus, beside IIMB red */
+:root{--red:#b5271f;--orange:#c93f12;--gold:#f6b51e;--green:#17593f;--plum:#6d1533}
+.hero .say{background:var(--red);color:#fff}
+.hero .qs p{color:#ffe3da}
+.panels{position:absolute;inset:0;display:flex;pointer-events:none}
+.panels i{flex:1;margin-right:-1px;transform:scaleY(0);transform-origin:top;animation:lift 1s cubic-bezier(.7,0,.2,1) both}
+.panels i:nth-child(1){background:var(--orange);animation-delay:.15s}
+.panels i:nth-child(2){background:var(--gold);animation-delay:.3s}
+.panels i:nth-child(3){background:var(--green);animation-delay:.45s}
+@keyframes lift{from{transform:scaleY(1)}}
+
+.stats{gap:0;border:0;padding:0;margin-top:18px;align-items:start}
+.stats div{display:flex;flex-direction:column;justify-content:flex-end;padding:24px clamp(16px,2vw,28px);color:#fff}
+.stats div:nth-child(1){background:var(--orange);height:190px}
+.stats div:nth-child(2){background:var(--gold);height:250px;color:var(--ink)}
+.stats div:nth-child(3){background:var(--green);height:215px}
+.stats div:nth-child(4){background:var(--plum);height:275px}
+.stats strong{color:inherit;font-size:clamp(2.5rem,4.4vw,4rem);line-height:1}
+.stats span{color:inherit;margin-top:8px}
+
+.switch:not(.flip) .stage{background:var(--c,var(--orange));transition:background var(--calm)}
+.switch:not(.flip) .stage img{left:12%;width:88%}
+.switch li>a span{transition:translate .5s cubic-bezier(.3,0,.2,1)}
+.switch li>a:hover span{translate:-8px 0}
+
+.events{background:var(--green);color:#fff}
+.events .more,.events time{color:var(--gold)}
+.events a:hover h3{color:var(--gold)}
+.events :focus-visible,.hero .say :focus-visible{outline-color:#fff}
+
+.pri{background:var(--gold)}
+.pri .switch li{border-color:rgb(33 24 22/.35)}
+.pri .fold-p p{color:var(--ink)}
+.pri .switch li>button:hover,.pri [aria-expanded=true],.pri .film-link{color:#8a1a14}
+
+.ins .ph,.ach .ph{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--c)}
+.ins a:nth-child(1),.ach a:nth-child(3){--c:var(--orange)}
+.ins a:nth-child(2),.ach a:nth-child(1){--c:var(--green)}
+.ins a:nth-child(3),.ach a:nth-child(2){--c:var(--gold)}
+.ins,.ach{padding:9px 0 9px 9px}
+
+footer{background:var(--plum);color:#fff}
+footer .fgrid .fold summary{border-color:rgb(255 255 255/.4)}
+footer li a,footer address,footer .base{color:#f6dfe6}
+footer a:hover,footer .fold summary:hover{color:var(--gold)}
+footer :focus-visible{outline-color:#fff}
+
+@supports(animation-timeline:view()){
+  .stats div{animation:hang linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,260px)}
+}
+@keyframes hang{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+
+@media(max-width:760px){
+  .hero h1{background:var(--red);color:#fff;padding-top:26px}
+  .hero .qs{background:var(--red);color:#fff;padding-bottom:18px}
+  .stats{align-items:stretch}
+  .stats div:nth-child(n){height:auto;min-height:150px}
+  .stats div:nth-child(3){background:var(--plum)}
+  .stats div:nth-child(4){background:var(--green)}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,*::details-content{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -322,6 +382,7 @@ details[open]::details-content{opacity:1}
     </div>
     <div class="film">
       <video id="film" src="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-campus-video-2.mp4" autoplay muted loop playsinline aria-label="Film of the IIMB campus"></video>
+      <div class="panels" aria-hidden="true"><i></i><i></i><i></i></div>
       <button class="pause" type="button" aria-label="Pause film"></button>
     </div>
   </section>
@@ -542,11 +603,15 @@ details[open]::details-content{opacity:1}
   film.playbackRate=.7;
   show();
 
+  setTimeout(()=>{$('.panels').hidden=true;$('.panels').style.display='none'},2500);
+
+  const tones=['orange','gold','green','plum','red'];
   $$('.switch').forEach(box=>{
     const items=[...box.querySelectorAll('li>a,li>button')], pics=[...box.querySelectorAll('.stage img')];
     items.forEach((el,i)=>{
       const pick=()=>{
         pics.forEach((p,n)=>p.classList.toggle('on',n===i));
+        pics[0].parentNode.style.setProperty('--c',`var(--${tones[i]})`);
         if(el.matches('button'))items.forEach((t,n)=>t.setAttribute('aria-expanded',n===i));
       };
       el.onclick=el.onfocus=pick;
