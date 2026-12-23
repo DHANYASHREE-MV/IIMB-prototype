@@ -8,251 +8,263 @@
 <meta name="description" content="Homepage design concept for the Indian Institute of Management Bangalore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Mukta:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600&family=Playfair+Display:wght@600&display=swap">
 <style>
+/* Colours: only those used on iimb.ac.in. Type: scale and faces of home design 3. */
 :root{
   color-scheme:light;
-  --ink:#1d1a1c; --soft:#5d575a; --line:#e2dfe0;
-  --red:#b5271f; --deep:#6f1a17; --forest:#17443a;
-  --sage:#dfeae0; --blush:#fbe1d8; --butter:#fdeeba; --mauve:#ecdfe9;
-  --edge:clamp(10px,1vw,16px); --gutter:max(4vw,20px); --gap:clamp(12px,1.4vw,20px);
-  --r:clamp(20px,2vw,30px);
-  --ease:cubic-bezier(.25,.1,.15,1);
+  --maroon:#740000; --red:#b12322; --beige:#e8e3db; --white:#fff; --black:#000; --grey:#636363; --line:#e5e5e5;
+  --disp:"Playfair Display","Noto Serif Devanagari",Georgia,serif;
+  --sans:Inter,"Noto Serif Devanagari",system-ui,sans-serif;
+  --pad:clamp(1.1rem,4vw,4rem); --sec:clamp(4rem,7vw,7rem); --r:clamp(1.1rem,1.9vw,2rem); --gap:clamp(1rem,2vw,2rem);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.55 "Hanken Grotesk",Mukta,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--beige);color:var(--black);font:400 1rem/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
-h1,h2,h3{font-weight:500;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(2.125rem,4.2vw,3.75rem);line-height:1.04;letter-spacing:-.035em}
-h3{font-size:1.1875rem;line-height:1.3;letter-spacing:-.012em;text-wrap:pretty}
-button,input{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:600;color:var(--maroon)}
+.h{font-size:clamp(2.5rem,5.4vw,6rem);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:clamp(1.15rem,1.4vw,1.5rem);line-height:1.24;letter-spacing:-.01em;text-wrap:pretty}
+h3.big{font-size:clamp(1.6rem,2.8vw,3.2rem);line-height:1.1;letter-spacing:-.015em}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:0;background:var(--red);color:#fff;padding:12px 20px;z-index:99}
-.skip:focus{left:0}
-.band{padding:clamp(44px,5.4vw,84px) var(--gutter) 0}
-.wrap{max-width:1400px;margin-inline:auto}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 28px;margin-bottom:clamp(22px,2.6vw,38px)}
-.head p{color:var(--soft);margin-top:12px;font-size:1.125rem}
-.more{flex:none;display:inline-flex;align-items:center;min-height:46px;padding-inline:22px;border-radius:99px;background:#f1eff0;font-weight:500;transition:background .5s,color .5s}
-.more:hover{background:var(--ink);color:#fff}
-.meta{color:var(--soft);font-size:.9375rem}
-.ph{overflow:clip;background:#eceaeb}
-.ph img,.ph video{width:100%;height:100%;object-fit:cover;transition:scale 1.4s var(--ease)}
-a:hover .ph img,article:hover .ph :is(img,video){scale:1.03}
+.dark :focus-visible{outline-color:var(--white)}
+.skip{position:absolute;left:-999px;top:0;background:var(--maroon);color:#fff;padding:12px 20px;z-index:99}.skip:focus{left:0}
+.sec{padding:var(--sec) var(--pad)}
+.w{max-width:100rem;margin-inline:auto}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:clamp(1.8rem,3.4vw,3.4rem)}
+.hd p{margin-top:.9rem;font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.62}
+.go{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;font-weight:600;color:var(--red)}
+.go::after,.b.ar::after{content:"";width:1.25rem;height:.8rem;flex:none;background:currentColor;clip-path:polygon(0 43%,82% 43%,58% 9%,66% 0,100% 50%,66% 100%,58% 91%,82% 57%,0 57%);transition:translate .4s var(--ease)}
+.go:hover::after,.b.ar:hover::after{translate:.3rem 0}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;min-height:3.3rem;padding:0 1.7rem;border-radius:9rem;background:var(--red);color:#fff;font-weight:600;transition:background .3s,color .3s}
+.b:hover{background:var(--maroon)}
+.b.lt{background:#fff;color:var(--red)}.b.lt:hover{background:var(--beige);color:var(--maroon)}
+.dark{color:#fff}.dark :is(h2,h3,.go){color:#fff}
+.mt{color:var(--red);font-weight:600;font-size:.92rem;line-height:1.4}
+.ph{position:relative;overflow:clip;border-radius:var(--r);background:var(--maroon)}
+.ph>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
+a:hover .ph>:is(img,video),a.ph:hover>:is(img,video){scale:1.035}
 
-.concept{background:var(--ink);color:#e9e5e7;font-size:.875rem;line-height:1.4;padding:8px var(--gutter);text-align:center}
-.concept a{text-decoration:underline;text-underline-offset:4px}
+.concept{background:var(--maroon);color:#fff;font-size:.8rem;line-height:1.4;padding:7px var(--pad);text-align:center}
+.concept a{text-decoration:underline;text-underline-offset:3px}
 
-/* header: a floating bar that opens into the menu */
-header{position:sticky;top:var(--edge);z-index:20;margin:var(--edge) calc(var(--edge)*2) calc(-10px - var(--h,68px));border-radius:36px;background:#fff;box-shadow:0 10px 40px -18px rgb(29 26 28/.35);max-height:calc(100dvh - 2*var(--edge));overflow:auto;scrollbar-width:none}
-header::-webkit-scrollbar{display:none}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:10px 12px 10px 26px}
-.logo{margin-right:auto}.logo img{width:clamp(136px,18vw,240px);height:auto}
-.bar>a,.bar>button{min-height:48px;display:inline-flex;align-items:center;font-weight:500}
-#searchBtn,.menu{padding-inline:18px;border-radius:99px;transition:background .4s}
-#searchBtn:hover,.menu:hover{background:#f1eff0}
-.adm{background:var(--red);color:#fff;padding-inline:24px;border-radius:99px;transition:background .5s}
-.adm:hover{background:var(--deep)}
-.menu{gap:10px}
-.menu::before{content:"";width:18px;height:7px;border-block:2px solid;transition:height .4s}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--beige);max-height:100dvh;overflow:auto;scrollbar-width:none;margin-bottom:calc(var(--bar,76px) - var(--h,76px))}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem;padding:0 var(--pad);min-height:76px}
+.logo{margin-right:auto}.logo img{width:clamp(150px,17vw,226px);height:auto}
+.bar>a,.bar>button{display:inline-flex;align-items:center;min-height:2.9rem}
+#searchBtn,.menu{padding-inline:1rem;font-size:.95rem;font-weight:500;color:var(--maroon)}
+#searchBtn:hover,.menu:hover{color:var(--red)}
+.adm{background:var(--red);color:#fff;font-weight:600;padding:0 1.35rem;border-radius:9rem;transition:background .3s}.adm:hover{background:var(--maroon)}
+.menu{gap:.6rem;padding-right:0}
+.menu::before{content:"";width:20px;height:8px;border-block:2px solid;transition:height .3s}
 .open .menu::before{height:2px;border-bottom:0}
 nav.main,.util{display:none}
-.open nav.main{display:block;order:9;width:100%;padding:16px 14px 8px 0}
-.open nav.main>*{border-top:1px solid var(--line)}
-nav.main>a,nav.main summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;font-size:1.5rem;font-weight:500;letter-spacing:-.02em;transition:color .3s}
+header.open{border-bottom:2px solid var(--maroon)}
+.open nav.main{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;align-items:start;order:9;width:100%;padding:1rem 0}
+nav.main>a,nav.main summary{min-height:3.6rem;display:flex;align-items:center;justify-content:space-between;font:600 clamp(1.4rem,2vw,1.9rem)/1.2 var(--disp);color:var(--maroon);transition:color .3s}
+nav.main>*{border-top:1px solid rgb(116 0 0/.2)}
 nav.main>a:hover,nav.main summary:hover{color:var(--red)}
 nav.main summary::after,.fold summary::after{content:"";flex:none;width:13px;height:13px;margin-left:14px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;transition:rotate .5s var(--ease)}
 nav.main [open] summary::after,.fold[open] summary::after{rotate:45deg}
-.panel{display:grid;grid-template-columns:repeat(3,1fr);gap:0 36px;padding:0 0 22px}
-.panel a{padding:7px 0;color:var(--soft)}.panel a:hover{color:var(--red)}
-.panel b{grid-column:1/-1;font-weight:600;margin-top:12px}
-.open .util{display:flex;flex-wrap:wrap;gap:0 24px;padding:10px 26px 16px}
-.util a,.util button{min-height:44px;display:inline-flex;align-items:center;color:var(--soft)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;padding-bottom:1.2rem;font-size:.95rem;line-height:1.45}
+.panel a{padding:.35rem 0}.panel a:hover{color:var(--red)}
+.panel b{grid-column:1/-1;margin-top:.7rem;color:var(--red)}
+.open .util{display:flex;flex-wrap:wrap;gap:0 1.5rem;padding:.4rem var(--pad) 1.4rem;font-size:.95rem}
+.util a,.util button{min-height:2.75rem;display:inline-flex;align-items:center}
 .util a:hover,.util button:hover{color:var(--red)}
-.util .size{display:flex}.util .size button{min-width:36px;justify-content:center}
-.search{display:none;padding:6px 14px 18px 26px;gap:12px}
+.util .size{display:flex}.util .size button{min-width:2.2rem;justify-content:center}
+.search{display:none;gap:.8rem;padding:.3rem var(--pad) 1.2rem}
 .search.on{display:flex}
-.search input{flex:1;height:52px;border:0;border-radius:99px;padding-inline:22px;background:#f1eff0;font-size:1.0625rem}
-.search button{background:var(--ink);color:#fff;border-radius:99px;padding-inline:24px;font-weight:500}
+.search input{flex:1;height:3.3rem;border:2px solid var(--maroon);border-radius:9rem;padding-inline:1.5rem;background:#fff}
+.search button{background:var(--red);color:#fff;border-radius:9rem;padding-inline:1.7rem;font-weight:600}
 
-/* opening: the film is the page */
-.hero{margin:0 var(--edge)}
-.film{position:relative;height:clamp(520px,calc(100svh - 34px - 2*var(--edge)),900px);border-radius:calc(var(--r) + 8px);overflow:clip;background:#59634f;color:#fff}
-.film>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.film::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(20 14 14/.18),transparent 30%,rgb(20 14 14/.25) 48%,rgb(20 14 14/.78))}
-.say{position:absolute;z-index:1;inset:auto clamp(20px,3vw,44px) clamp(20px,3vw,40px);display:flex;justify-content:space-between;align-items:end;gap:28px}
-.hero h1{font-size:clamp(2.625rem,6.7vw,6.75rem);line-height:.96;letter-spacing:-.045em;max-width:9.2em}
-.qs{flex:none;display:flex;align-items:center;gap:16px;width:min(100%,336px);padding:16px 20px 16px 16px;border-radius:24px;background:#fff;color:var(--ink)}
-.qs img{width:66px;height:auto;flex:none}
-.qs h2{font-size:1.125rem;line-height:1.2;letter-spacing:-.015em}.qs p{color:var(--soft);font-size:.9375rem;line-height:1.35;margin-top:4px}
-.pause{position:absolute;z-index:2;right:clamp(20px,3vw,44px);top:100px;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
-.pause::before{content:"";width:11px;height:13px;border:solid var(--ink);border-width:0 3.5px}
-.pause.off::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
+/* opening */
+.hero h1{padding:0 var(--pad);font-size:min(9.1vw,10.2rem);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.hero h1 span{display:block}
+.film{position:relative;height:clamp(400px,calc(100svh - 112px - 21vw),860px);margin-top:1.8vw}
+.film>.ph{position:absolute;inset:0;border-radius:0;clip-path:inset(0 var(--pad) round 2.4rem)}
+.film>.ph::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(116 0 0/.62))}
+.on-film{position:absolute;z-index:1;inset:auto calc(var(--pad) + clamp(1rem,2vw,2rem)) clamp(1rem,2vw,2rem);display:flex;justify-content:space-between;align-items:end;gap:1.5rem}
+.fd{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;padding:1rem 1rem 1rem 1.6rem;border-radius:2.7rem;background:#fff;color:var(--maroon)}
+.fd label{font:600 clamp(1.3rem,1.5vw,1.6rem)/1 var(--disp)}
+.se{position:relative;display:inline-block}
+.se select{appearance:none;width:19.5rem;max-width:100%;min-height:3.3rem;padding:0 3rem 0 1.5rem;border:2px solid var(--maroon);border-radius:9rem;background:none;font-weight:600;line-height:1.2;cursor:pointer}
+.se option{color:var(--maroon);background:#fff}
+.se::after{content:"";position:absolute;right:1.4rem;top:50%;width:.55rem;height:.55rem;border:solid var(--red);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.qs{display:flex;align-items:center;gap:.9rem;color:#fff;max-width:21rem}
+.qs img{width:74px;height:auto;flex:none}
+.qs h2{font-size:1.2rem;line-height:1.2;color:#fff}.qs p{font-size:.92rem;line-height:1.45;margin-top:.2rem}
+.pause{position:fixed;z-index:15;right:1rem;bottom:1rem;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:0 0 0 1px rgb(116 0 0/.18)}
+.pause::before{content:"";width:11px;height:13px;border:solid;border-width:0 4px}
+.pause.off::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;margin-left:3px}
 
-/* advantage */
-.adv h2{font-size:1.25rem;letter-spacing:-.015em;color:var(--red)}
-.adv .wrap>p,.adv .lead-text{font-size:clamp(1.5rem,3.05vw,2.75rem);line-height:1.22;letter-spacing:-.03em;font-weight:500;margin-top:16px;text-wrap:pretty}
-.stats{display:grid;grid-template-columns:3fr 3fr 4fr 4fr;gap:var(--gap);margin-top:clamp(28px,3.4vw,48px)}
-.stats div{border-radius:var(--r);padding:clamp(20px,2vw,30px);min-height:clamp(170px,17vw,240px);display:flex;flex-direction:column;justify-content:space-between;gap:18px}
-.stats div:nth-child(1){background:var(--blush);color:#7a1f16}
-.stats div:nth-child(2){background:var(--butter);color:#5b4300}
-.stats div:nth-child(3){background:var(--sage);color:var(--forest)}
-.stats div:nth-child(4){background:var(--mauve);color:#5a1f4c}
-.stats strong{font-weight:500;font-size:clamp(2.5rem,5.6vw,5.25rem);line-height:.95;letter-spacing:-.055em}
-.stats span{order:-1;line-height:1.3;max-width:15em}
-.marks{display:flex;align-items:center;gap:36px;margin-top:24px}
-.marks img{height:62px;width:auto}
+/* advantage: moving portrait beside the statement and figures */
+.adv .w{display:grid;grid-template-columns:4fr 7fr;gap:clamp(2rem,6vw,6.5rem)}
+.adv .ph{min-height:clamp(420px,46vw,720px);border-radius:50vw 50vw var(--r) var(--r)}
+.adv .tx{align-self:center}
+.adv .tx>p{font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.62;margin-top:1.4rem;max-width:44em}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(1.5rem,4vw,4rem);margin-top:clamp(1.6rem,2.8vw,2.8rem)}
+.figs div{border-top:2px solid var(--red);padding:1rem 0 1.5rem}
+.figs strong{display:block;font:600 clamp(2.6rem,4.5vw,5.2rem)/1 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.035em;color:var(--red);margin-bottom:.5rem}
+.marks{display:flex;align-items:center;gap:2.4rem}
+.marks img{height:62px;width:auto;mix-blend-mode:multiply}
 
-/* programmes: five doors, one open */
-.cards{display:flex;gap:var(--gap);height:clamp(400px,37vw,540px)}
-.card{position:relative;flex:1 1 0;border-radius:var(--r);overflow:clip;color:#fff;background:#6b6467;transition:flex-grow 1s var(--ease)}
-.card.on{flex-grow:3.6}
-.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(20 14 14/.8))}
-.card div{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(16px,1.6vw,26px);display:flex;justify-content:space-between;align-items:end;gap:12px}
-.card h3{font-size:clamp(1.0625rem,1.45vw,1.375rem);line-height:1.15;transition:font-size .8s var(--ease)}
-.card.on h3{font-size:clamp(1.5rem,2.7vw,2.5rem);letter-spacing:-.035em}
-.card span{flex:none;display:none;align-items:center;min-height:44px;padding-inline:20px;border-radius:99px;background:#fff;color:var(--ink);font-weight:500}
-.card.on span{display:inline-flex}
+/* programmes */
+.pro{background:var(--maroon)}
+.match{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 2rem}
+.match[hidden]{display:none}
+.match strong{font:600 clamp(1.3rem,1.5vw,1.6rem)/1.2 var(--disp);margin-right:.8rem}
+.match button{min-height:2.75rem;padding:0 .8rem;text-decoration:underline;text-underline-offset:4px}
+.mos{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.mos .ph{display:block;height:clamp(300px,31vw,500px);color:#fff;transition:opacity .6s}
+.mos .ph:nth-child(1){grid-column:span 4}.mos .ph:nth-child(2){grid-column:span 8}
+.mos .ph:nth-child(n+3){grid-column:span 4;height:clamp(260px,25vw,400px)}
+.mos.pick .ph:not(.hit){opacity:.32}
+.cap{position:absolute;z-index:1;inset:auto 0 0;padding:4.5rem 1.5rem 1.2rem;background:linear-gradient(transparent,rgb(116 0 0/.88) 72%)}
+.cap .go{min-height:2rem}
+.mos .cap h3{font-size:clamp(1.4rem,2vw,2.1rem);line-height:1.1}
 
-/* news */
-.news{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.news .lead{position:relative;border-radius:var(--r);overflow:clip;color:#fff;min-height:clamp(420px,40vw,580px)}
-.news .lead .ph{position:absolute;inset:0}
-.news .lead .ph img{object-position:50% 30%}
-.news .lead::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgb(20 14 14/.55) 38%,rgb(20 14 14/.9))}
-.news .lead h3,.news .lead p{position:absolute;z-index:1;inset-inline:clamp(18px,2vw,32px)}
-.news .lead h3{bottom:clamp(50px,4.4vw,66px);font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.12;letter-spacing:-.03em}
-.news .lead p{bottom:clamp(18px,2vw,30px);color:#f0e9ea}
-.news ul{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
-.news li a{display:flex;flex-direction:column-reverse;justify-content:flex-end;height:100%;border-radius:var(--r);overflow:clip;background:#f5f3f4;transition:background .6s}
-.news li a:hover{background:var(--butter)}
-.news li .ph{height:clamp(110px,11vw,160px)}
-.news li a>div:first-child{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
-.news li h3{font-size:1.0625rem;line-height:1.3}
+/* news: front-page picture with the headline laid over its edge */
+.lead{display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
+.lead .ph{grid-area:1/1/2/13;height:clamp(340px,42vw,640px)}
+.lead .ph img{object-position:50% 42%}
+.lead .card{grid-area:2/1/3/10;z-index:1;background:#fff;border-radius:var(--r);padding:clamp(1.3rem,2.6vw,2.6rem);margin:-4rem 0 0 clamp(1rem,3vw,3rem)}
+.lead .card h3{font-size:clamp(1.6rem,2.9vw,3.2rem);line-height:1.1;letter-spacing:-.015em;margin-top:.6rem}
+a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:calc(var(--gap)*1.4)}
+.strip a{display:grid;grid-template-columns:5.6rem 1fr;gap:1rem;align-items:start;border-top:2px solid var(--red);padding-top:1rem}
+.strip .ph{height:5.6rem;border-radius:50%}
+.strip h3{font-size:clamp(1.02rem,1.15vw,1.25rem);line-height:1.32;margin-top:.3rem}
 
-/* events */
-.events{margin:clamp(44px,5.4vw,84px) var(--edge) 0;padding:clamp(32px,4vw,64px) calc(var(--gutter) - var(--edge));border-radius:calc(var(--r) + 8px);background:var(--forest);color:#fff}
-.events .more{background:rgb(255 255 255/.14)}.events .more:hover{background:#fff;color:var(--ink)}
-.events ul{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.events li a{display:grid;grid-template-columns:auto 1fr;gap:20px;height:100%;padding:clamp(18px,1.8vw,26px);border-radius:var(--r);background:#215648;transition:background .6s,color .6s}
-.events li a:hover{background:var(--butter);color:#2e2300}
-.events time{color:#f7d774;line-height:1.1;min-width:3.4rem;transition:color .6s}
-.events li a:hover time{color:var(--red)}
-.events time b{display:block;font-weight:500;font-size:3rem;line-height:.95;letter-spacing:-.05em}
-.events h3{font-size:1.0625rem;font-weight:400}
-.events :focus-visible,footer :focus-visible,.film :focus-visible{outline-color:#fff}
+/* events: one line through the season */
+.ev{background:var(--red)}
+.ev .mt{color:#fff}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:0 var(--gap);position:relative}
+.rail::before{content:"";position:absolute;left:0;right:calc(-1*var(--pad));top:6px;height:2px;background:#fff}
+.rail a{display:block;padding-top:2rem;position:relative;height:100%}
+.rail a::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff;transition:background .4s}
+.rail a:hover::before{background:#fff}
+.rail time{display:block;font-weight:600;font-size:.92rem;line-height:1.4}
+.rail time b{display:block;font:600 clamp(3rem,4vw,4.6rem)/.95 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.05em;margin-bottom:.3rem}
+.rail h3{font-size:clamp(1.05rem,1.2vw,1.3rem);line-height:1.34;margin-top:.7rem}
 
-/* people */
-.ins,.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.ins a,.ach a{display:grid;grid-template-columns:40% 1fr;grid-template-rows:1fr auto;border-radius:var(--r);overflow:clip;min-height:clamp(210px,18vw,250px)}
-.ins .ph,.ach .ph{grid-row:1/3;position:relative}
-.ins .ph img,.ach .ph img{position:absolute;inset:0;object-position:50% 20%}
-.ins h3,.ach h3{padding:20px 20px 0}
-.ins p{padding:10px 20px 20px;font-size:.9375rem;line-height:1.4}.ins cite{font-style:normal}
-.ins a:nth-child(1){background:var(--sage)}.ins a:nth-child(2){background:var(--mauve)}.ins a:nth-child(3){background:var(--blush)}
-.ach a:nth-child(1){background:var(--butter)}.ach a:nth-child(2){background:var(--blush)}.ach a:nth-child(3){background:var(--sage)}
-.ach h3{padding-bottom:20px;align-self:end;grid-row:1/3;grid-column:2}
+/* faculty: one large paper, two beside it */
+.white{background:#fff}
+.fac{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,5.5rem)}
+.fac a{display:grid;gap:clamp(1.2rem,2.4vw,2.4rem)}
+.fac .one{grid-template-columns:5fr 6fr;align-items:end}
+.fac .one .ph{height:clamp(340px,34vw,540px)}
+.fac .one h3{font-size:clamp(1.7rem,2.8vw,3.2rem);line-height:1.1;letter-spacing:-.015em}
+.fac p{margin-top:.9rem;color:var(--grey);line-height:1.55}.fac cite{font-style:normal;color:var(--red);font-weight:600;font-size:.92rem}
+.fac .two{display:grid;align-content:space-between;gap:var(--gap)}
+.fac .two a{grid-template-columns:9.5rem 1fr;align-items:center}
+.fac .two .ph{height:clamp(9.5rem,15.5vw,15.5rem)}
+.fac .ph img{object-position:50% 20%}
 
-/* priorities */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--gap)}
-.tabs button{min-height:48px;padding-inline:22px;border-radius:99px;background:#f1eff0;font-weight:500;transition:background .6s,color .6s}
-.tabs button:hover{background:var(--blush)}
-.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{background:var(--red);color:#fff}
-.show{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);height:clamp(340px,31vw,460px)}
-.says{border-radius:var(--r);background:var(--t,var(--blush));transition:background 1s;display:grid;padding:clamp(22px,2.6vw,40px)}
-.says>p{grid-area:1/1;align-self:end;font-size:clamp(1.375rem,2.25vw,2.125rem);line-height:1.2;letter-spacing:-.028em;font-weight:500;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.says>p.on{opacity:1;visibility:visible;transition:opacity .9s .3s,visibility 0s .3s}
-.says a{display:block;width:max-content;margin-top:18px;font-size:1.0625rem;letter-spacing:0;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.stage{position:relative;border-radius:var(--r);overflow:clip;background:#d9d5d6}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
-.stage img.on{opacity:1}
+/* priorities: the picture is the room */
+.pri{position:relative;min-height:min(820px,94svh);display:grid;align-items:stretch;background:var(--maroon);overflow:clip}
+.back{position:absolute;inset:0}
+.back>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}
+.back>.on{opacity:1}
+.back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(116 0 0/.9),rgb(116 0 0/.62) 55%,rgb(116 0 0/.12))}
+.pri .w{position:relative;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.pri h2{font-size:clamp(1.5rem,2.3vw,2.6rem);letter-spacing:-.02em}
+.pn{display:block;font:600 clamp(2rem,4.5vw,5rem)/1.12 var(--disp);letter-spacing:-.035em;color:#fff;opacity:.55;transition:opacity .5s,translate .8s var(--ease)}
+.pn:hover{opacity:.85}.pn[aria-pressed=true]{opacity:1;translate:clamp(0rem,2vw,2rem) 0}
+.says{display:grid;max-width:36rem}
+.says p{grid-area:1/1;font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.55;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.says .on{opacity:1;visibility:visible;transition:opacity .8s .25s,visibility 0s .25s}
+.says a{display:inline-block;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+
+/* students: three portraits, stepping down */
+.stu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start}
+.stu .ph{height:clamp(300px,30vw,480px);margin-bottom:1.2rem}
+.stu .ph img{object-position:50% 20%}
+.stu a:nth-child(2){margin-top:clamp(0rem,5vw,5rem)}.stu a:nth-child(2) .ph{border-radius:50vw 50vw var(--r) var(--r)}
+.stu h3{font-size:clamp(1.3rem,1.8vw,2.1rem);line-height:1.2;letter-spacing:-.015em}
 
 /* campus */
-.life .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
-.life article{position:relative;height:clamp(340px,31vw,440px);border-radius:var(--r);overflow:clip;color:#fff;display:flex;align-items:end}
-.life .ph{position:absolute;inset:0}
-.life article:nth-child(1) .ph img{object-position:30% 50%}
-.life article:nth-child(2) .ph img{object-position:58% 50%}
-.life article:nth-child(4) .ph img{object-position:97% 50%}
-.life details{position:relative;width:100%;padding:70px 20px 14px;background:linear-gradient(transparent,rgb(20 14 14/.8) 60%)}
-.life details[open]{background:linear-gradient(transparent,rgb(20 14 14/.88) 70px)}
-.fold summary{display:flex;align-items:center;justify-content:space-between;min-height:48px}
-.life h3{font-size:1.375rem;letter-spacing:-.025em}
-.life p{font-size:1rem;line-height:1.45}
-.life .more{min-height:44px;padding:0;background:none;text-decoration:underline;text-underline-offset:5px}
-.life .more:hover{color:var(--butter)}
+.life .w{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.life article{height:clamp(320px,33vw,540px);display:flex;align-items:end;color:#fff}
+.life article:nth-child(odd){grid-column:span 7}
+.life article:nth-child(even){grid-column:span 5}
+.life article:nth-child(2) img{object-position:58% 50%}.life article:nth-child(4) img{object-position:70% 50%}
+.life details{position:relative;z-index:1;width:100%;padding:5rem 1.6rem 1rem;background:linear-gradient(transparent,rgb(116 0 0/.88) 75%)}
+.life details[open]{background:linear-gradient(transparent,rgb(116 0 0/.92) 5rem)}
+.fold summary{display:flex;align-items:center;justify-content:space-between;min-height:3rem}
+.life h3{font-size:clamp(1.5rem,2.3vw,2.4rem);color:#fff}
+.life p{max-width:38rem;line-height:1.55}.life .go{color:#fff}
 
 /* footer */
-footer{margin:clamp(44px,5.4vw,84px) var(--edge) var(--edge);padding:clamp(32px,4vw,60px) calc(var(--gutter) - var(--edge)) 22px;border-radius:calc(var(--r) + 8px);background:var(--deep);color:#fff}
-.fgrid{display:grid;grid-template-columns:repeat(3,2fr) 5fr;gap:12px clamp(24px,4vw,60px);align-items:start}
-.fgrid .fold summary{border-bottom:1px solid rgb(255 255 255/.3)}
-.fgrid h2{font-size:1.1875rem;letter-spacing:-.015em}
-.contact h2{font-size:clamp(1.75rem,2.6vw,2.375rem);margin-bottom:12px}
-.fgrid ul{padding-top:10px}
-footer li a{display:block;padding:4px 0}
-footer li a,address,.base{color:#f7dfda}
-footer a:hover{text-decoration:underline;text-underline-offset:4px}
+footer{background:var(--maroon);padding:var(--sec) var(--pad) 1.8rem}
+.fgrid{display:grid;grid-template-columns:repeat(3,2fr) 5fr;gap:.8rem clamp(1.5rem,4vw,4rem);align-items:start}
+.fgrid .fold summary{border-bottom:1px solid rgb(255 255 255/.35)}
+.fgrid h2{font-size:1.15rem;line-height:1.3}
+.contact h2{font-size:clamp(2.5rem,4.5vw,5rem);line-height:1;letter-spacing:-.035em;margin-bottom:1rem}
+.fgrid ul{padding-top:.6rem}footer li a{display:block;padding:.25rem 0;font-size:.95rem;line-height:1.5}
+footer,footer li a{color:var(--beige)}footer a:hover{text-decoration:underline;text-underline-offset:4px}
 address{font-style:normal}
-.links{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:6px}
-.links a{min-height:36px;display:inline-flex;align-items:center}
-.base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 28px;margin-top:32px;font-size:.9375rem}
-.base div{display:flex;flex-wrap:wrap;gap:0 18px}
+.links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.4rem}.links a{min-height:2.3rem;display:inline-flex;align-items:center}
+.base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1.8rem;margin-top:2.6rem;padding-right:3rem;font-size:.84rem}
+.base div{display:flex;flex-wrap:wrap;gap:0 1.2rem}
 
-/* motion: slow, small, tied to scrolling */
+/* motion */
 @supports(animation-timeline:view()){
-  .head,.stats div,.cards,.news,.events li,.ins a,.ach a,.show,.life article{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,260px)}
-  .adv .lead-text{color:transparent;background:linear-gradient(var(--ink) 0 45%,#c9c3c5 60%) 0 100%/100% 260%;background-clip:text;-webkit-background-clip:text;animation:read linear both;animation-timeline:view();animation-range:entry 30% cover 48%}
+  .hd,.lead .card,.strip a,.rail li,.fac a,.stu a,.figs div,.mos .ph,.life article{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
+  .mos .ph{animation-name:lift}
+  .film>.ph{animation:widen linear both;animation-timeline:scroll();animation-range:0 420px}
+  .rail::before{transform-origin:0 0;animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 }
-@keyframes rise{from{opacity:0;translate:0 26px}}
-@keyframes read{from{background-position:0 100%}to{background-position:0 0}}
-.fold::details-content{opacity:0;transition:opacity .7s}
-.fold[open]::details-content{opacity:1}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@keyframes lift{from{translate:0 34px}}
+@keyframes widen{to{clip-path:inset(0 0 round 0)}}
+@keyframes draw{from{transform:scaleX(0)}}
+.fold::details-content{opacity:0;transition:opacity .6s}.fold[open]::details-content{opacity:1}
 @starting-style{.fold[open]::details-content{opacity:0}}
 
-@media(max-width:1000px){
-  .cards{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
-  .card,.card.on{flex:none;width:44vw;height:52vw;scroll-snap-align:start}
-  .card h3,.card.on h3{font-size:1.625rem;letter-spacing:-.03em}.card span{display:inline-flex}
-  .news{grid-template-columns:1fr}.news .lead{min-height:clamp(360px,60vw,480px)}
-  .events ul,.life .wrap{grid-template-columns:1fr 1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .ins,.ach{grid-template-columns:1fr}.ins a,.ach a{grid-template-columns:32% 1fr;min-height:180px}
-  .fgrid{grid-template-columns:repeat(3,1fr)}.contact{grid-column:1/-1;margin-top:20px}
+@media(max-width:1180px){
+  .on-film{flex-direction:column-reverse;align-items:flex-start}
+  .film{height:clamp(440px,calc(100svh - 112px - 21vw),860px)}
+  .strip{grid-template-columns:1fr 1fr}
+  .rail{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}.rail::before{display:none}
+  .rail a{border-top:2px solid #fff;padding-top:1.4rem}.rail a::before{top:-8px}
+  .fac{grid-template-columns:1fr}.fgrid{grid-template-columns:repeat(3,1fr)}.contact{grid-column:1/-1;margin-top:2rem}
 }
 @media(max-width:760px){
-  header{border-radius:30px}
-  .bar{padding:7px 8px 7px 18px;gap:0 4px}
-  .bar>a,.bar>button{min-height:44px}.adm{padding-inline:16px}
+  .bar{min-height:66px;gap:0 .2rem}header{margin-bottom:calc(var(--bar,66px) - var(--h,66px))}
+  .logo img{width:138px}.adm{min-height:2.75rem!important;padding:0 1.05rem}
   #searchBtn{display:none}.open .search{display:flex}
-  .menu{font-size:0;gap:0;width:44px;padding:0;justify-content:center}.menu::before{width:20px;height:8px}
-  .film{height:clamp(520px,calc(100svh - 72px),760px)}
-  .say{flex-direction:column;align-items:stretch;gap:18px}
-  .hero h1{font-size:clamp(2.5rem,12vw,4rem)}
-  .qs{width:100%}.pause{top:80px}
-  .stats div{min-height:148px}
-  .card,.card.on{width:76vw;height:96vw}
-  .card div{flex-direction:column;align-items:flex-start}
-  .life .wrap{grid-auto-flow:dense}
-  .news .lead{min-height:400px}
-  .news ul{grid-template-columns:1fr}
-  .news li a{display:grid;grid-template-columns:1fr 34%}.news li .ph{height:auto;min-height:120px;position:relative}
-  .news li .ph img{position:absolute;inset:0}
-  .events ul{grid-template-columns:1fr}
-  .tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*var(--gutter));padding-inline:var(--gutter);scrollbar-width:none}
-  .tabs button{flex:none}
-  .show{grid-template-columns:1fr;height:auto}.stage{aspect-ratio:3/2;order:-1}.says{min-height:230px}
-  .life article{height:auto;min-height:230px}.life article:has([open]){grid-column:1/-1;min-height:380px}
-  .life h3{font-size:1.125rem}.life details{padding:60px 14px 8px}
-  .fgrid,.panel{grid-template-columns:1fr}.fgrid{gap:0}
+  .menu{font-size:0!important;gap:0;width:2.75rem;justify-content:center;padding:0}
+  .open nav.main,.panel{grid-template-columns:1fr}
+  .hero h1{font-size:15.2vw;white-space:normal;letter-spacing:-.04em}
+  .film{height:auto;margin-top:1.2rem;padding:clamp(110px,19svh,200px) 1rem 1rem}
+  .pause{position:absolute;right:1.2rem;top:1rem;bottom:auto}
+  .film>.ph{clip-path:inset(0 .5rem round 1.6rem)}.film>.ph::after{inset:20% 0 0;background:linear-gradient(transparent,rgb(116 0 0/.8) 60%)}
+  .on-film{position:relative;inset:auto;padding:0 .5rem;align-items:stretch}
+  .fd{border-radius:1.6rem;padding:1.1rem}.fd :is(.se,select,.b){width:100%}
+  .adv .w{grid-template-columns:1fr}.adv .ph{min-height:86vw}
+  .figs{gap:0 1.2rem}
+  .mos{grid-template-columns:1fr 1fr}.mos .ph:nth-child(n){grid-column:span 2;height:52vw}
+  .mos .ph:nth-child(3),.mos .ph:nth-child(4){grid-column:span 1;height:56vw}.mos .cap{padding:3rem 1rem .8rem}
+  .lead .ph{grid-area:1/1/2/13;height:70vw}.lead .card{grid-area:2/1/3/13;margin:-2.4rem .8rem 0}
+  .strip{grid-template-columns:1fr}
+  .rail{grid-template-columns:1fr;row-gap:0;border-left:2px solid #fff;margin-left:6px}
+  .rail a{border:0;padding:0 0 1.8rem 1.6rem;display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem}.rail a::before{left:-8px;top:.9rem}.rail h3{margin:.3rem 0 0}
+  .fac .one{grid-template-columns:1fr}.fac .one .ph{height:78vw}.fac .two a{grid-template-columns:7rem 1fr;align-items:start}.fac .two .ph{height:9rem}
+  .back::after{background:rgb(116 0 0/.7)}
+  .stu{grid-template-columns:1fr}.stu a:nth-child(n){margin-top:0;display:grid;grid-template-columns:36vw 1fr;gap:1.1rem;align-items:center}.stu .ph{height:40vw;margin:0}
+  .life article:nth-child(n){grid-column:span 12;height:auto;min-height:54vw}
+  .fgrid{grid-template-columns:1fr;gap:0}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,*::details-content{animation:none!important;transition:none!important}.adv .lead-text{color:var(--ink);background:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,*::details-content{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -363,11 +375,16 @@ address{font-style:normal}
 
 <main id="main">
   <section class="hero" aria-label="Welcome">
+    <h1><span>Indian Institute of</span> <span>Management Bangalore</span></h1>
     <div class="film">
-      <video id="film" src="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-campus-video-2.mp4" autoplay muted loop playsinline aria-label="Film of the IIMB campus"></video>
-      <button class="pause" type="button" aria-label="Pause film"></button>
-      <div class="say">
-        <h1>Indian Institute of Management Bangalore</h1>
+      <div class="ph"><video id="film" src="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-campus-video-2.mp4" autoplay muted loop playsinline aria-label="Film of the IIMB campus"></video></div>
+      <button class="pause" type="button" aria-label="Pause all films"></button>
+      <div class="on-film">
+        <form class="fd" id="fd" action="#programmes">
+          <label for="who">I am</label>
+          <span class="se"><select id="who"><option value="school">finishing school</option><option value="graduate">a graduate</option><option value="professional">a working professional</option><option value="public">in public service</option><option value="researcher">a future researcher</option><option value="organisation">an organisation</option></select></span>
+          <button class="b ar" type="submit">Show my programmes</button>
+        </form>
         <div class="qs">
       <img src="https://www.iimb.ac.in/sites/default/files/inline-images/Global%20top%2050.png" alt="Global top 52" width="424" height="461">
       <div><h2>QS World University Rankings 2026</h2><p>Only one of two Indian <span style="white-space:nowrap">B-schools</span> featured</p></div>
@@ -376,58 +393,57 @@ address{font-style:normal}
     </div>
   </section>
 
-  <section class="band adv">
-    <div class="wrap">
-      <h2>The IIMB Advantage</h2>
-      <p class="lead-text">Driven by rigorous research and grounded in real-world application, IIM Bangalore is at the forefront of addressing today's most critical challenges and seizing new opportunities. Through faculty-led initiatives, IIMB actively engages with practitioners, students, and alumni to develop insights that make a tangible impact in the world today.</p>
-      <div class="stats">
+  <section class="sec adv">
+    <div class="w">
+      <div class="ph"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="50.8" data-out="52.8" muted playsinline preload="none" aria-label="Students on the campus steps"></video></div>
+      <div class="tx">
+        <h2 class="h">The IIMB Advantage</h2>
+        <p>Driven by rigorous research and grounded in real-world application, IIM Bangalore is at the forefront of addressing today's most critical challenges and seizing new opportunities. Through faculty-led initiatives, IIMB actively engages with practitioners, students, and alumni to develop insights that make a tangible impact in the world today.</p>
+        <div class="figs">
         <div><strong>1500+</strong><span>Students</span></div>
         <div><strong>150+</strong><span>Faculty</span></div>
         <div><strong>5300+</strong><span>Executive Education programme participants</span></div>
         <div><strong>46800+</strong><span>Executive Education programme days</span></div>
-      </div>
-          <div class="marks">
+        </div>
+        <div class="marks">
             <a href="https://www.efmdglobal.org/"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/EFMD-Global-EQUIS-Accredited-Pantone_0.png" alt="EQUIS accredited"></a>
             <a href="https://globalnetwork.io/"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/GNAM.png" alt="Global Network for Advanced Management"></a>
           </div>
-    </div>
-  </section>
-
-  <section class="band" id="programmes">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Explore our Programmes</h2><p>Since the years of its existence, IIMB has developed a portfolio of vibrant programmes.</p></div>
-        <a class="more" href="https://www.iimb.ac.in/programmes">View all programmes</a>
-      </div>
-      <div class="cards">
-        <a class="card on" href="https://www.iimb.ac.in/programmes/doctoral-programme"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-06/PhD-2026.jpg" alt="PhD students at IIMB"><div><h3>Doctoral Programme</h3><span>Read more</span></div></a>
-        <a class="card" href="https://www.iimb.ac.in/programmes/"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-06/pgp-student's-at-iimb-campus-2026.JPG" alt="PGP students on the IIMB campus"><div><h3>MBA &amp; Masters Programmes</h3><span>Read more</span></div></a>
-        <a class="card" href="https://www.iimb.ac.in/programmes/nsrpredoc"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/NSR%20Pre-doc-2026.jpg" alt="Pre-doctoral fellows with the IIMB Director"><div><h3>Certificate Programme</h3><span>Read more</span></div></a>
-        <a class="card" href="https://www.iimb.ac.in/programmes"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ug-students-campus-2026.jpg" alt="Students at the IIMB UG campus"><div><h3>UG Programmes</h3><span>Read more</span></div></a>
-        <a class="card" href="https://eep.iimb.ac.in/"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ee-programme-iimb.jpg" alt="Executive Education programme at IIMB"><div><h3>Executive Education</h3><span>Read more</span></div></a>
       </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>News</h2><a class="more" href="https://www.iimb.ac.in/recent-sliders">View all News</a></div>
-      <div class="news">
-        <a class="lead" href="https://www.iimb.ac.in/node/8003"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/SEBI-Chairman-Tuhin%20Kanta%20Pandey-Group%20Photo.jpg" alt=""></div><h3>Good regulation enables growth, says SEBI Chairman Tuhin Kanta Pandey in his valedictory address at IIMB</h3><p class="meta">23 Dec</p></a>
-        <ul>
-          <li><a href="https://www.iimb.ac.in/iimb-signed-mou-south-western-railway"><div><h3>IIM Bangalore and South Western Railway partner to strengthen rail freight transportation in India</h3><p class="meta">23 Dec</p></div><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/IIMB%20-%20SWR%20MoU%20signing.jpeg" alt=""></div></a></li>
-          <li><a href="https://www.iimb.ac.in/iimb-earns-five-year-equis-reaccreditation-third-time"><div><h3>IIM Bangalore earns five-year EQUIS reaccreditation for the third time</h3><p class="meta">18 Dec</p></div><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></div></a></li>
-          <li><a href="https://www.iimb.ac.in/node/7780"><div><h3>Prof. Deepak Chandrashekar to be Associate Editor of International Journal of Global Business and Competitiveness (JGBC)</h3><p class="meta">21 Dec</p></div><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Prof.%20Deepak%20Chandrashekar.jpg" alt=""></div></a></li>
-          <li><a href="https://www.iimb.ac.in/india-strategy-conference-2026"><div><h3>India Strategy Conference 2026 concludes after three days of research exchange, doctoral mentoring, industry-academia engagement and paper awards</h3><p class="meta">13 Dec</p></div><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Panel%20Disussion.jpg" alt=""></div></a></li>
-        </ul>
+  <section class="sec pro dark" id="programmes">
+    <div class="w">
+      <div class="hd"><div><h2 class="h" tabindex="-1">Explore our Programmes</h2><p>Since the years of its existence, IIMB has developed a portfolio of vibrant programmes.</p></div><a class="go" href="https://www.iimb.ac.in/programmes">View all programmes</a></div>
+      <div class="match" id="match" aria-live="polite" hidden></div>
+      <div class="mos">
+        <a class="ph" data-for="researcher" href="https://www.iimb.ac.in/programmes/doctoral-programme"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-06/PhD-2026.jpg" alt="PhD students at IIMB"><div class="cap"><h3>Doctoral Programme</h3><span class="go">Read more</span></div></a>
+        <a class="ph" data-for="graduate professional public" href="https://www.iimb.ac.in/programmes/"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="25.2" data-out="28.7" muted playsinline preload="none" aria-label="A class in session at IIMB"></video><div class="cap"><h3>MBA &amp; Masters Programmes</h3><span class="go">Read more</span></div></a>
+        <a class="ph" data-for="researcher" href="https://www.iimb.ac.in/programmes/nsrpredoc"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/NSR%20Pre-doc-2026.jpg" alt="Pre-doctoral fellows with the IIMB Director"><div class="cap"><h3>Certificate Programme</h3><span class="go">Read more</span></div></a>
+        <a class="ph" data-for="school" href="https://www.iimb.ac.in/programmes"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ug-students-campus-2026.jpg" alt="Students at the IIMB UG campus"><div class="cap"><h3>UG Programmes</h3><span class="go">Read more</span></div></a>
+        <a class="ph" data-for="organisation professional" href="https://eep.iimb.ac.in/"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ee-programme-iimb.jpg" alt="Executive Education programme at IIMB"><div class="cap"><h3>Executive Education</h3><span class="go">Read more</span></div></a>
       </div>
     </div>
   </section>
 
-  <section class="band events">
-    <div class="wrap">
-      <div class="head"><h2>Upcoming events</h2><a class="more" href="https://www.iimb.ac.in/iimb_conferences">View all events</a></div>
-      <ul>
+  <section class="sec">
+    <div class="w">
+      <div class="hd"><h2 class="h">News</h2><a class="go" href="https://www.iimb.ac.in/recent-sliders">View all News</a></div>
+      <a class="lead" href="https://www.iimb.ac.in/node/8003"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/SEBI-Chairman-Tuhin%20Kanta%20Pandey-Group%20Photo.jpg" alt=""></div><div class="card"><p class="mt">23 Dec</p><h3>Good regulation enables growth, says SEBI Chairman Tuhin Kanta Pandey in his valedictory address at IIMB</h3></div></a>
+      <div class="strip">
+        <a href="https://www.iimb.ac.in/iimb-signed-mou-south-western-railway"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/IIMB%20-%20SWR%20MoU%20signing.jpeg" alt=""></div><div><p class="mt">23 Dec</p><h3>IIM Bangalore and South Western Railway partner to strengthen rail freight transportation in India</h3></div></a>
+        <a href="https://www.iimb.ac.in/iimb-earns-five-year-equis-reaccreditation-third-time"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></div><div><p class="mt">18 Dec</p><h3>IIM Bangalore earns five-year EQUIS reaccreditation for the third time</h3></div></a>
+        <a href="https://www.iimb.ac.in/node/7780"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Prof.%20Deepak%20Chandrashekar.jpg" alt=""></div><div><p class="mt">21 Dec</p><h3>Prof. Deepak Chandrashekar to be Associate Editor of International Journal of Global Business and Competitiveness (JGBC)</h3></div></a>
+        <a href="https://www.iimb.ac.in/india-strategy-conference-2026"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Panel%20Disussion.jpg" alt=""></div><div><p class="mt">13 Dec</p><h3>India Strategy Conference 2026 concludes after three days of research exchange, doctoral mentoring, industry-academia engagement and paper awards</h3></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec ev dark">
+    <div class="w">
+      <div class="hd"><h2 class="h">Upcoming events</h2><a class="go" href="https://www.iimb.ac.in/iimb_conferences">View all events</a></div>
+      <ul class="rail">
         <li><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b>Dec</time><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3></a></li>
         <li><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b>Jan</time><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3></a></li>
         <li><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b>Jan</time><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3></a></li>
@@ -438,50 +454,46 @@ address{font-style:normal}
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>Insights from our Faculty</h2><a class="more" href="https://www.iimb.ac.in/iimb-research">View all</a></div>
-      <div class="ins">
-        <a href="https://www.iimb.ac.in/node/14857"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/sumit-saurav.jpg" alt="Prof. Sumit Saurav"></div><h3>Impact of embedded leverage on trading activity in spot, options, and futures markets</h3><p>Prof. Sumit Saurav<br><cite>Journal of Financial Markets</cite></p></a>
-        <a href="https://www.iimb.ac.in/node/14850"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/vijay-venkataraman.jpg" alt="Prof. Vijay Venkataraman"></div><h3>Startup multihoming in enterprise software ecosystems: The role of skill breadth and organizational learning</h3><p>Prof. Vijay Venkataraman<br><cite>Strategic Entrepreneurship Journal</cite></p></a>
-        <a href="https://www.iimb.ac.in/node/14841"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-11/ludvig_levasseur.jpg" alt="Prof. Ludvig Levasseur"></div><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><p>Prof. Ludvig Levasseur<br><cite>The Journal of Technology Transfer</cite></p></a>
+  <section class="sec white">
+    <div class="w">
+      <div class="hd"><h2 class="h">Insights from our Faculty</h2><a class="go" href="https://www.iimb.ac.in/iimb-research">View all</a></div>
+      <div class="fac">
+        <a class="one" href="https://www.iimb.ac.in/node/14857"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/sumit-saurav.jpg" alt="Prof. Sumit Saurav"></div><div><cite>Journal of Financial Markets</cite><h3>Impact of embedded leverage on trading activity in spot, options, and futures markets</h3><p>Prof. Sumit Saurav</p></div></a>
+        <div class="two">
+          <a href="https://www.iimb.ac.in/node/14850"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/vijay-venkataraman.jpg" alt="Prof. Vijay Venkataraman"></div><div><cite>Strategic Entrepreneurship Journal</cite><h3>Startup multihoming in enterprise software ecosystems: The role of skill breadth and organizational learning</h3><p>Prof. Vijay Venkataraman</p></div></a>
+          <a href="https://www.iimb.ac.in/node/14841"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-11/ludvig_levasseur.jpg" alt="Prof. Ludvig Levasseur"></div><div><cite>The Journal of Technology Transfer</cite><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><p>Prof. Ludvig Levasseur</p></div></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band pri">
-    <div class="wrap">
-      <div class="head"><h2>Our Priorities</h2></div>
-      <div class="tabs" role="group" aria-label="Choose a priority">
-        <button type="button" aria-pressed="true">Nation Building</button>
-        <button type="button" aria-pressed="false">Sustainability</button>
-        <button type="button" aria-pressed="false">Innovation &amp; Entrepreneurship</button>
-        <button type="button" aria-pressed="false">Women Leadership</button>
-        <button type="button" aria-pressed="false">Inclusion &amp; Diversity</button>
+  <section class="sec pri dark">
+    <div class="back" aria-hidden="true">
+      <video class="loop on" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="2.9" data-out="7.4" muted playsinline preload="none" aria-hidden="true"></video>
+      <video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="7.8" data-out="11.0" muted playsinline preload="none" aria-hidden="true"></video>
+      <video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="77.0" data-out="78.5" muted playsinline preload="none" aria-hidden="true"></video>
+      <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt="">
+      <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt="">
+    </div>
+    <div class="w">
+      <h2>Our Priorities</h2>
+      <div role="group" aria-label="Choose a priority">
+        <button class="pn" type="button" aria-pressed="true">Nation Building</button><button class="pn" type="button" aria-pressed="false">Sustainability</button><button class="pn" type="button" aria-pressed="false">Innovation &amp; Entrepreneurship</button><button class="pn" type="button" aria-pressed="false">Women Leadership</button><button class="pn" type="button" aria-pressed="false">Inclusion &amp; Diversity</button>
       </div>
-      <div class="show">
-        <div class="says" aria-live="polite">
+      <div class="says" aria-live="polite">
           <p class="on">Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.</p>
           <p>Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.</p>
           <p>Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs. <a href="https://www.youtube.com/watch?v=Bz_pwVBhioQ">Watch the film</a></p>
           <p>With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.</p>
           <p>Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.</p>
         </div>
-        <div class="stage" aria-hidden="true">
-          <img class="on" loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/hand-putting-stacking-wooden-cubes.jpg" alt="">
-          <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/DSC03509.jpg" alt="">
-          <img loading="lazy" src="https://i.ytimg.com/vi/Bz_pwVBhioQ/maxresdefault.jpg" alt="">
-          <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt="">
-          <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt="">
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap">
-      <div class="head"><h2>Student Achievements</h2><a class="more" href="https://www.iimb.ac.in/student-achievement">View all</a></div>
-      <div class="ach">
+  <section class="sec">
+    <div class="w">
+      <div class="hd"><h2 class="h">Student Achievements</h2><a class="go" href="https://www.iimb.ac.in/student-achievement">View all</a></div>
+      <div class="stu">
         <a href="https://www.iimb.ac.in/phd-joel-win-best-paper-award-icfmcf-2026"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/JOEL%20CHRISTOPHER%20copy.jpg" alt=""></div><h3>PhD scholar M. Joel Christopher and IIMB faculty win Best Paper Award at ICFMCF 2026</h3></a>
         <a href="https://www.iimb.ac.in/madhurya-pgppm-student-selected-unog"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Madhurya-Tarafder.jpeg" alt=""></div><h3>PGPPM student selected for 64th UN Graduate Study Programme in Geneva</h3></a>
         <a href="https://www.iimb.ac.in/node/9860"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Indu%201.JPG" alt=""></div><h3>IIMB doctoral scholar Indu Poornima awarded Fulbright-Nehru Doctoral Fellowship 2026-27</h3></a>
@@ -489,18 +501,18 @@ address{font-style:normal}
     </div>
   </section>
 
-  <section class="band life" aria-label="Campus facilities">
-    <div class="wrap">
-      <article><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/sport-life-at-iimb.webp" alt="Students playing sport at IIMB"></div><details class="fold"><summary><h3>Sports Facilities</h3></summary><p>With a strong focus on the overall development of the student's personality, IIMB has robust sporting infrastructure. This includes facilities for soccer, cricket, tennis, basketball, volleyball, throw ball, badminton, indoor games etc.</p><a class="more" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about sports facilities">Read more</a></details></article>
-      <article><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/computer-facilities.webp" alt="Student using the computing facilities"></div><details class="fold"><summary><h3>Computing Facilities</h3></summary><p>IIMB boasts state-of-the-art technology infrastructure, equipped with the latest computers and devices that are continuously updated to maintain cutting-edge standards.</p><a class="more" href="https://www.iimb.ac.in/about-institute/life-iimb" aria-label="Read more about computing facilities">Read more</a></details></article>
-      <article><div class="ph"><video src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4" autoplay muted loop playsinline aria-label="Film of the IIMB library"></video></div><details class="fold"><summary><h3>Library</h3></summary><p>IIMB's library is a prestigious hub of knowledge, featuring an extensive collection of world-class literature. It offers a diverse range of books, journals, and research materials from around the globe, making it a highly respected space on campus for scholars.</p><a class="more" href="https://library.iimb.ac.in/library" aria-label="Read more about the library">Read more</a></details></article>
-      <article><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/IIMB-Republic%20Day-Dhwani_0.jpg" alt="Students of the music club performing"></div><details class="fold"><summary><h3>Music Room</h3></summary><p>IIMB values music deeply, guiding students not only in playing instruments but also in using music to enhance focus and cultivate calmness.</p><a class="more" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about the music room">Read more</a></details></article>
+  <section class="sec white life dark" aria-label="Campus facilities">
+    <div class="w">
+      <article class="ph"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="97.15" data-out="98.7" muted playsinline preload="none" aria-label="Students playing basketball at IIMB"></video><details class="fold"><summary><h3>Sports Facilities</h3></summary><p>With a strong focus on the overall development of the student's personality, IIMB has robust sporting infrastructure. This includes facilities for soccer, cricket, tennis, basketball, volleyball, throw ball, badminton, indoor games etc.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about sports facilities">Read more</a></details></article>
+      <article class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/computer-facilities.webp" alt="Student using the computing facilities"><details class="fold"><summary><h3>Computing Facilities</h3></summary><p>IIMB boasts state-of-the-art technology infrastructure, equipped with the latest computers and devices that are continuously updated to maintain cutting-edge standards.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb" aria-label="Read more about computing facilities">Read more</a></details></article>
+      <article class="ph"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4" data-in="0" data-out="36" muted playsinline preload="none" aria-label="Film of the IIMB library"></video><details class="fold"><summary><h3>Library</h3></summary><p>IIMB's library is a prestigious hub of knowledge, featuring an extensive collection of world-class literature. It offers a diverse range of books, journals, and research materials from around the globe, making it a highly respected space on campus for scholars.</p><a class="go" href="https://library.iimb.ac.in/library" aria-label="Read more about the library">Read more</a></details></article>
+      <article class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/IIMB-Republic%20Day-Dhwani_0.jpg" alt="Students of the music club performing"><details class="fold"><summary><h3>Music Room</h3></summary><p>IIMB values music deeply, guiding students not only in playing instruments but also in using music to enhance focus and cultivate calmness.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about the music room">Read more</a></details></article>
     </div>
   </section>
 </main>
 
-<footer class="on-dark">
-  <div class="wrap">
+<footer class="dark">
+  <div class="w">
     <div class="fgrid">
       <details class="fold"><summary><h2>Useful Links</h2></summary><ul>
         <li><a href="https://www.iimb.ac.in/sites/default/files/2023-09/IIMB-Regulations-Gazetted_31.08.2023.pdf">IIMB Regulations</a></li>
@@ -580,26 +592,69 @@ address{font-style:normal}
     document.documentElement.style.fontSize=size+'%';
   });
 
-  const film=$('#film'), pause=$('.pause'), videos=$$('video');
-  const show=()=>{pause.classList.toggle('off',film.paused);pause.setAttribute('aria-label',film.paused?'Play film':'Pause film')};
-  film.onplay=film.onpause=show;
-  pause.onclick=()=>film.paused?videos.forEach(v=>v.play()):videos.forEach(v=>v.pause());
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)videos.forEach(v=>{v.autoplay=false;v.pause()});
+  // the menu opens over the page instead of pushing it down
+  new ResizeObserver(()=>document.documentElement.style.setProperty('--h',header.offsetHeight+'px')).observe(header);
+
+  // films: each loop plays one shot, loads only when near, and runs only while on screen
+  const film=$('#film'), pause=$('.pause'), loops=$$('.loop'), seen=new Set();
+  let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const wanted=v=>!still&&seen.has(v)&&(v===film||v.src)&&(!v.closest('.back')||v.classList.contains('on'));
+  const run=v=>wanted(v)?v.play().catch(()=>{}):v.pause();
+  const runAll=()=>{[film,...loops].forEach(run);pause.classList.toggle('off',still);pause.setAttribute('aria-label',still?'Play all films':'Pause all films')};
+  loops.forEach(v=>{
+    const a=+v.dataset.in, b=+v.dataset.out;
+    v.onloadedmetadata=()=>{v.currentTime=a;v.playbackRate=b-a<5?.6:.8};
+    const turn=()=>{if(v.currentTime>=b-.06||v.currentTime<a-.3)v.currentTime=a;if(!v.paused)requestAnimationFrame(turn)};
+    v.onplay=turn;
+  });
+  // the server allows only a few downloads at once, so films off screen are released for the photos
+  const close=new Set();
+  const load=v=>{
+    const need=close.has(v)&&(!v.closest('.back')||v.classList.contains('on'));
+    if(need&&!v.src)v.src=v.dataset.src;
+    if(!need&&v.src){v.removeAttribute('src');v.load()}
+  };
+  const near=new IntersectionObserver(es=>es.forEach(e=>{close[e.isIntersecting?'add':'delete'](e.target);load(e.target);run(e.target)}),{rootMargin:'150px'});
+  const live=new IntersectionObserver(es=>es.forEach(e=>{seen[e.isIntersecting?'add':'delete'](e.target);run(e.target)}));
+  live.observe(film);
+  addEventListener('load',()=>loops.forEach(v=>{near.observe(v);live.observe(v)}));
   film.playbackRate=.7;
-  show();
+  pause.onclick=()=>{still=!still;runAll()};
+  runAll();
 
-  new ResizeObserver(([e])=>document.documentElement.style.setProperty('--h',e.target.offsetHeight+'px')).observe($('header'));
+  // "I am": shows the matching programmes
+  const P='https://www.iimb.ac.in/index.php/programmes/', U='https://ug.iimb.ac.in/programmes/';
+  const fits={
+    school:[['BBA in Digital Business and Entrepreneurship','https://dbe.iimb.ac.in/'],['BSc Honours, Economics',U+'bsc-economics/'],['BSc Honours, Data Sciences',U+'bsc-honours-data-sciences/']],
+    graduate:[['PGP',P+'pgp'],['PGPBA',P+'pgpba']],
+    professional:[['EPGP',P+'epgp'],['PGPEM',P+'pgpem'],['PGPPM',P+'pgppm'],['Executive Education','https://eep.iimb.ac.in/']],
+    public:[['PGPPM',P+'pgppm']],
+    researcher:[['PhD',P+'doctoral-programme'],['N. S. Ramaswamy Pre-doctoral Fellowship','https://www.iimb.ac.in/programmes/nsrpredoc']],
+    organisation:[['Executive Education','https://eep.iimb.ac.in/']]
+  };
+  const who=$('#who'), match=$('#match'), mos=$('.mos');
+  const clear=()=>{match.hidden=true;mos.classList.remove('pick')};
+  $('#fd').onsubmit=e=>{
+    e.preventDefault();
+    const title=document.createElement('strong'), all=document.createElement('button');
+    title.textContent='I am '+who.selectedOptions[0].text;
+    all.type='button';all.textContent='Show all';all.onclick=()=>{clear();$('#programmes h2').focus({preventScroll:true})};
+    match.replaceChildren(title,...fits[who.value].map(([t,h])=>Object.assign(document.createElement('a'),{className:'b lt',textContent:t,href:h})),all);
+    match.hidden=false;
+    mos.classList.add('pick');
+    $$('.mos .ph').forEach(x=>x.classList.toggle('hit',x.dataset.for.split(' ').includes(who.value)));
+    $('#programmes').scrollIntoView();
+    $('#programmes h2').focus({preventScroll:true});
+  };
 
-  const cards=$$('.card');
-  cards.forEach(c=>{c.onmouseenter=c.onfocus=()=>cards.forEach(x=>x.classList.toggle('on',x===c))});
-
-  const tabs=$$('.tabs button'), says=$$('.says>p'), pics=$$('.stage img');
-  const tints=['blush','sage','butter','mauve','sage'];
-  tabs.forEach((t,i)=>t.onclick=()=>{
-    tabs.forEach((x,n)=>x.setAttribute('aria-pressed',n===i));
-    says.forEach((x,n)=>x.classList.toggle('on',n===i));
-    pics.forEach((x,n)=>x.classList.toggle('on',n===i));
-    $('.says').style.setProperty('--t',`var(--${tints[i]})`);
+  // priorities
+  const names=$$('.pn'), says=$$('.says>p'), back=$$('.back>*');
+  names.forEach((n,i)=>n.onclick=()=>{
+    names.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
+    says.forEach((x,k)=>x.classList.toggle('on',k===i));
+    back.forEach((x,k)=>x.classList.toggle('on',k===i));
+    loops.forEach(load);
+    runAll();
   });
 }
 </script>
