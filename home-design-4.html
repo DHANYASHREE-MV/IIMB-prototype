@@ -8,19 +8,19 @@
 <meta name="description" content="Homepage design concept for the Indian Institute of Management Bangalore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@600&family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap">
 <style>
 /* Colours: only those used on iimb.ac.in. Type: scale and faces of home design 3. */
 :root{
   color-scheme:light;
   --maroon:#740000; --red:#b12322; --beige:#e8e3db; --white:#fff; --black:#000; --grey:#636363; --line:#e5e5e5;
   --disp:"Playfair Display","Noto Serif Devanagari",Georgia,serif;
-  --sans:Inter,"Noto Serif Devanagari",system-ui,sans-serif;
+  --os:"Open Sans",Arial,sans-serif; --sans:Inter,"Noto Serif Devanagari",system-ui,sans-serif;
   --pad:clamp(1.1rem,4vw,4rem); --sec:clamp(4rem,7vw,7rem); --r:clamp(1.1rem,1.9vw,2rem); --gap:clamp(1rem,2vw,2rem);
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
 body{margin:0;background:var(--beige);color:var(--black);font:400 1rem/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -35,6 +35,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .dark :focus-visible{outline-color:var(--white)}
+h2:focus{outline:none}
 .skip{position:absolute;left:-999px;top:0;background:var(--maroon);color:#fff;padding:12px 20px;z-index:99}.skip:focus{left:0}
 .sec{padding:var(--sec) var(--pad)}
 .w{max-width:100rem;margin-inline:auto}
@@ -48,61 +49,59 @@ summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:n
 .b.lt{background:#fff;color:var(--red)}.b.lt:hover{background:var(--beige);color:var(--maroon)}
 .dark{color:#fff}.dark :is(h2,h3,.go){color:#fff}
 .mt{color:var(--red);font-weight:600;font-size:.92rem;line-height:1.4}
-.ph{position:relative;overflow:clip;border-radius:var(--r);background:var(--maroon)}
+.ph{position:relative;overflow:clip;border-radius:var(--r);background:var(--line)}
 .ph>:is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--ease)}
 a:hover .ph>:is(img,video),a.ph:hover>:is(img,video){scale:1.035}
 
 .concept{background:var(--maroon);color:#fff;font-size:.8rem;line-height:1.4;padding:7px var(--pad);text-align:center}
 .concept a{text-decoration:underline;text-underline-offset:3px}
 
-/* header */
-header{position:sticky;top:0;z-index:20;background:var(--beige);max-height:100dvh;overflow:auto;scrollbar-width:none;margin-bottom:calc(var(--bar,76px) - var(--h,76px))}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 .6rem;padding:0 var(--pad);min-height:76px}
-.logo{margin-right:auto}.logo img{width:clamp(150px,17vw,226px);height:auto}
-.bar>a,.bar>button{display:inline-flex;align-items:center;min-height:2.9rem}
-#searchBtn,.menu{padding-inline:1rem;font-size:.95rem;font-weight:500;color:var(--maroon)}
-#searchBtn:hover,.menu:hover{color:var(--red)}
-.adm{background:var(--red);color:#fff;font-weight:600;padding:0 1.35rem;border-radius:9rem;transition:background .3s}.adm:hover{background:var(--maroon)}
-.menu{gap:.6rem;padding-right:0}
-.menu::before{content:"";width:20px;height:8px;border-block:2px solid;transition:height .3s}
-.open .menu::before{height:2px;border-bottom:0}
-nav.main,.util{display:none}
-header.open{border-bottom:2px solid var(--maroon)}
-.open nav.main{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem;align-items:start;order:9;width:100%;padding:1rem 0}
-nav.main>a,nav.main summary{min-height:3.6rem;display:flex;align-items:center;justify-content:space-between;font:600 clamp(1.4rem,2vw,1.9rem)/1.2 var(--disp);color:var(--maroon);transition:color .3s}
-nav.main>*{border-top:1px solid rgb(116 0 0/.2)}
-nav.main>a:hover,nav.main summary:hover{color:var(--red)}
-nav.main summary::after,.fold summary::after{content:"";flex:none;width:13px;height:13px;margin-left:14px;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;transition:rotate .5s var(--ease)}
-nav.main [open] summary::after,.fold[open] summary::after{rotate:45deg}
-.panel{display:grid;grid-template-columns:1fr 1fr;gap:0 1.6rem;padding-bottom:1.2rem;font-size:.95rem;line-height:1.45}
-.panel a{padding:.35rem 0}.panel a:hover{color:var(--red)}
-.panel b{grid-column:1/-1;margin-top:.7rem;color:var(--red)}
-.open .util{display:flex;flex-wrap:wrap;gap:0 1.5rem;padding:.4rem var(--pad) 1.4rem;font-size:.95rem}
-.util a,.util button{min-height:2.75rem;display:inline-flex;align-items:center}
-.util a:hover,.util button:hover{color:var(--red)}
-.util .size{display:flex}.util .size button{min-width:2.2rem;justify-content:center}
-.search{display:none;gap:.8rem;padding:.3rem var(--pad) 1.2rem}
-.search.on{display:flex}
-.search input{flex:1;height:3.3rem;border:2px solid var(--maroon);border-radius:9rem;padding-inline:1.5rem;background:#fff}
-.search button{background:var(--red);color:#fff;border-radius:9rem;padding-inline:1.7rem;font-weight:600}
+/* header: as on iimb.ac.in */
+header{display:contents;font-family:var(--os)}
+.topbar,.bar,.search,footer,.drop{font-family:var(--os)}
+.topbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .5rem;background:var(--line);color:var(--grey);font-size:.8125rem;font-weight:700;line-height:1.2;padding:3px 1rem;min-height:40px}
+.topbar>a,.topbar button{padding:.5rem .12rem}.topbar a:hover,.topbar button:hover{color:var(--red)}
+.topbar .size{display:flex;gap:.5rem;margin-right:.5rem}.topbar .size button{min-width:1.2rem}
+#searchBtn{padding-inline:.6rem;display:grid}
+.topbar .adm{background:var(--red);color:#fff;padding:.56rem .75rem}.topbar .adm:hover{background:var(--maroon);color:#fff}
+.search{display:none;justify-content:center;gap:.5rem;background:var(--line);padding:.4rem 1rem .8rem}.search.on{display:flex}
+.search input{width:min(30rem,70vw);height:2.75rem;border:1px solid var(--grey);background:#fff;padding-inline:1rem}
+.search button{background:var(--red);color:#fff;font-weight:700;padding-inline:1.3rem}
+.bar{position:sticky;top:0;z-index:20;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:85px;padding:0 max(3rem,calc(50vw - 600px))}
+.logo{flex:0 1 370px}.logo img{width:100%;height:auto}
+.top{display:flex}.top>li{position:relative;display:flex;align-items:center}
+.top>li>a{padding:.5rem .38rem;font-size:.75rem;font-weight:700;line-height:1.7;text-transform:uppercase;white-space:nowrap}
+.has>a{padding-right:1.05rem!important}
+.caret{position:absolute;right:.1rem;top:0;bottom:0;width:.95rem;display:grid;place-items:center}
+.caret::before{content:"";border:4px solid transparent;border-top-color:currentColor;border-bottom:0;opacity:.6}
+.top>li:is(:hover,:focus-within,.on)>:is(a,.caret){color:#fff}.top>li:is(:hover,:focus-within,.on){background:var(--red)}
+.drop{position:absolute;top:100%;left:50%;translate:-50% 0;width:820px;background:var(--red);color:#fff;padding:.8rem 1rem 1.4rem;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s;max-height:calc(100dvh - 90px);overflow:auto}
+.top>li:is(:hover,:focus-within,.on):not(.shut)>.drop{visibility:visible;opacity:1}
+.drop.c2{columns:2;column-gap:2rem}.drop>div:not(:only-child){break-inside:avoid}.drop.c1{width:330px}.top>li:nth-last-child(-n+5)>.drop{left:auto;right:0;translate:none}
+.drop h3{font:700 1.2rem/1.3 var(--os);color:#fff;margin:.4rem 0 .2rem;letter-spacing:0;break-after:avoid}
+.drop li{break-inside:avoid}.drop li a{display:block;position:relative;padding:.22rem 0 .22rem 1.1rem;font-size:.86rem;font-weight:600;line-height:1.6}
+.drop li a::before{content:"";position:absolute;left:.15rem;top:.72rem;width:.38rem;height:.38rem;border:solid;border-width:2px 2px 0 0;rotate:45deg}
+.drop li a:hover{text-decoration:underline;text-underline-offset:3px}
+.menu{display:none}
 
 /* opening */
+.hero{padding-top:1.3rem}
 .hero h1{padding:0 var(--pad);font-size:min(9.1vw,10.2rem);line-height:1;letter-spacing:-.045em;white-space:nowrap}
 .hero h1 span{display:block}
-.film{position:relative;height:clamp(400px,calc(100svh - 112px - 21vw),860px);margin-top:1.8vw}
+.film{position:relative;height:clamp(380px,calc(100svh - 190px - 20vw),820px);margin-top:1.8vw}
 .film>.ph{position:absolute;inset:0;border-radius:0;clip-path:inset(0 var(--pad) round 2.4rem)}
-.film>.ph::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgb(116 0 0/.62))}
-.on-film{position:absolute;z-index:1;inset:auto calc(var(--pad) + clamp(1rem,2vw,2rem)) clamp(1rem,2vw,2rem);display:flex;justify-content:space-between;align-items:end;gap:1.5rem}
-.fd{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;padding:1rem 1rem 1rem 1.6rem;border-radius:2.7rem;background:#fff;color:var(--maroon)}
+.on-film{position:absolute;z-index:1;inset:auto calc(var(--pad) + clamp(1rem,2vw,2rem)) clamp(1rem,2vw,2rem);display:flex;justify-content:space-between;align-items:stretch;gap:1rem}
+.fd,.qs{border-radius:2.7rem;background:#fff;color:var(--maroon)}
+.fd{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;padding:1rem 1rem 1rem 1.6rem}
 .fd label{font:600 clamp(1.3rem,1.5vw,1.6rem)/1 var(--disp)}
 .se{position:relative;display:inline-block}
-.se select{appearance:none;width:19.5rem;max-width:100%;min-height:3.3rem;padding:0 3rem 0 1.5rem;border:2px solid var(--maroon);border-radius:9rem;background:none;font-weight:600;line-height:1.2;cursor:pointer}
+.se select{appearance:none;width:clamp(14rem,22vw,19.5rem);max-width:100%;min-height:3.3rem;padding:0 3rem 0 1.5rem;border:2px solid var(--maroon);border-radius:9rem;background:none;font-weight:600;line-height:1.2;cursor:pointer}
 .se option{color:var(--maroon);background:#fff}
 .se::after{content:"";position:absolute;right:1.4rem;top:50%;width:.55rem;height:.55rem;border:solid var(--red);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
-.qs{display:flex;align-items:center;gap:.9rem;color:#fff;max-width:21rem}
-.qs img{width:74px;height:auto;flex:none}
-.qs h2{font-size:1.2rem;line-height:1.2;color:#fff}.qs p{font-size:.92rem;line-height:1.45;margin-top:.2rem}
-.pause{position:fixed;z-index:15;right:1rem;bottom:1rem;width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;box-shadow:0 0 0 1px rgb(116 0 0/.18)}
+.qs{display:flex;align-items:center;gap:.8rem;padding:.6rem 1.8rem .6rem 1.2rem;max-width:21.5rem}
+.qs img{width:58px;height:auto;flex:none}
+.qs h2{font-size:1.08rem;line-height:1.2}.qs p{font-size:.84rem;line-height:1.4;margin-top:.15rem;color:var(--black)}
+.pause{position:absolute;z-index:2;right:calc(var(--pad) + clamp(1rem,2vw,2rem));top:clamp(1rem,2vw,2rem);width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
 .pause::before{content:"";width:11px;height:13px;border:solid;border-width:0 4px}
 .pause.off::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;margin-left:3px}
 
@@ -117,72 +116,59 @@ nav.main [open] summary::after,.fold[open] summary::after{rotate:45deg}
 .marks{display:flex;align-items:center;gap:2.4rem}
 .marks img{height:62px;width:auto;mix-blend-mode:multiply}
 
+/* photo that turns into a moving clip: never tinted */
+.ph .clip{opacity:0;transition:opacity .5s}.ph .clip.show{opacity:1}
+.play .ph::after{content:"";position:absolute;right:.9rem;bottom:.9rem;width:2.2rem;height:2.2rem;border-radius:50%;background:#fff linear-gradient(var(--red) 0 0) 54% 50%/.7rem .8rem no-repeat;-webkit-mask:none;transition:opacity .4s;clip-path:circle()}
+.play .ph::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath fill='%23b12322' d='M0 0l10 6L0 12z'/%3E%3C/svg%3E") 56% 50%/.7rem .85rem no-repeat}
+.play.live .ph::after{opacity:0}
+
 /* programmes */
 .pro{background:var(--maroon)}
 .match{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 2rem}
 .match[hidden]{display:none}
 .match strong{font:600 clamp(1.3rem,1.5vw,1.6rem)/1.2 var(--disp);margin-right:.8rem}
 .match button{min-height:2.75rem;padding:0 .8rem;text-decoration:underline;text-underline-offset:4px}
-.mos{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
-.mos .ph{display:block;height:clamp(300px,31vw,500px);color:#fff;transition:opacity .6s}
-.mos .ph:nth-child(1){grid-column:span 4}.mos .ph:nth-child(2){grid-column:span 8}
-.mos .ph:nth-child(n+3){grid-column:span 4;height:clamp(260px,25vw,400px)}
-.mos.pick .ph:not(.hit){opacity:.32}
-.cap{position:absolute;z-index:1;inset:auto 0 0;padding:4.5rem 1.5rem 1.2rem;background:linear-gradient(transparent,rgb(116 0 0/.88) 72%)}
-.cap .go{min-height:2rem}
-.mos .cap h3{font-size:clamp(1.4rem,2vw,2.1rem);line-height:1.1}
-
-/* news: front-page picture with the headline laid over its edge */
-.lead{display:grid;grid-template-columns:repeat(12,1fr);align-items:end}
-.lead .ph{grid-area:1/1/2/13;height:clamp(340px,42vw,640px)}
-.lead .ph img{object-position:50% 42%}
-.lead .card{grid-area:2/1/3/10;z-index:1;background:#fff;border-radius:var(--r);padding:clamp(1.3rem,2.6vw,2.6rem);margin:-4rem 0 0 clamp(1rem,3vw,3rem)}
-.lead .card h3{font-size:clamp(1.6rem,2.9vw,3.2rem);line-height:1.1;letter-spacing:-.015em;margin-top:.6rem}
+.mos{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(1.6rem,3vw,3rem) var(--gap)}
+.tile{grid-column:span 2;transition:opacity .6s}.tile:nth-child(n+4){grid-column:span 3}
+.tile .ph{aspect-ratio:3/2}.tile:nth-child(n+4) .ph{aspect-ratio:2/1}
+.cap{padding-top:.9rem}
+.cap h3{font-size:clamp(1.3rem,1.75vw,2rem);line-height:1.15}.cap .go{min-height:2.4rem}
+.mos.pick .tile:not(.hit){opacity:.32}
 a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
-.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:calc(var(--gap)*1.4)}
-.strip a{display:grid;grid-template-columns:5.6rem 1fr;gap:1rem;align-items:start;border-top:2px solid var(--red);padding-top:1rem}
-.strip .ph{height:5.6rem;border-radius:50%}
-.strip h3{font-size:clamp(1.02rem,1.15vw,1.25rem);line-height:1.32;margin-top:.3rem}
 
-/* events: one line through the season */
-.ev{background:var(--red)}
-.ev .mt{color:#fff}
-.rail{display:grid;grid-template-columns:repeat(6,1fr);gap:0 var(--gap);position:relative}
-.rail::before{content:"";position:absolute;left:0;right:calc(-1*var(--pad));top:6px;height:2px;background:#fff}
-.rail a{display:block;padding-top:2rem;position:relative;height:100%}
-.rail a::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid #fff;transition:background .4s}
-.rail a:hover::before{background:#fff}
-.rail time{display:block;font-weight:600;font-size:.92rem;line-height:1.4}
-.rail time b{display:block;font:600 clamp(3rem,4vw,4.6rem)/.95 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.05em;margin-bottom:.3rem}
-.rail h3{font-size:clamp(1.05rem,1.2vw,1.3rem);line-height:1.34;margin-top:.7rem}
+/* news: five equal stories */
+.news{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+.news .ph{aspect-ratio:1/1;margin-bottom:1rem}
+.news h3{font-size:clamp(1.05rem,1.3vw,1.45rem);line-height:1.3;margin-top:.35rem}
 
-/* faculty: one large paper, two beside it */
+/* events: white, with the red date tiles of iimb.ac.in */
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,5rem)}
+.ev li{border-top:1px solid var(--line)}
+.ev a{display:grid;grid-template-columns:6.2rem 1fr;gap:1.6rem;align-items:center;padding:1.5rem 0;height:100%}
+.ev time{display:grid;place-content:center;text-align:center;height:6.2rem;border-radius:1.4rem;background:var(--red);color:#fff;font-weight:600;font-size:.95rem;line-height:1.3;transition:background .4s,border-radius .6s var(--ease)}
+.ev time b{font:600 2.7rem/1 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.04em}
+.ev a:hover time{background:var(--maroon);border-radius:50%}
+.ev h3{font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.3}.ev .go{min-height:2.2rem;font-size:.94rem}
+
+/* faculty: three equal papers */
 .white{background:#fff}
-.fac{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,5.5rem)}
-.fac a{display:grid;gap:clamp(1.2rem,2.4vw,2.4rem)}
-.fac .one{grid-template-columns:5fr 6fr;align-items:end}
-.fac .one .ph{height:clamp(340px,34vw,540px)}
-.fac .one h3{font-size:clamp(1.7rem,2.8vw,3.2rem);line-height:1.1;letter-spacing:-.015em}
-.fac p{margin-top:.9rem;color:var(--grey);line-height:1.55}.fac cite{font-style:normal;color:var(--red);font-weight:600;font-size:.92rem}
-.fac .two{display:grid;align-content:space-between;gap:var(--gap)}
-.fac .two a{grid-template-columns:9.5rem 1fr;align-items:center}
-.fac .two .ph{height:clamp(9.5rem,15.5vw,15.5rem)}
-.fac .ph img{object-position:50% 20%}
+.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.8rem,4vw,4rem)}
+.fac a{border-top:2px solid var(--red);padding-top:1.6rem}
+.fac .ph{width:8.5rem;height:8.5rem;border-radius:50%;margin-bottom:1.4rem}.fac .ph img{object-position:50% 15%}
+.fac cite{display:block;font-style:normal;color:var(--red);font-weight:600;font-size:.92rem}
+.fac h3{font-size:clamp(1.25rem,1.7vw,1.9rem);line-height:1.25;margin-top:.4rem}.fac p{margin-top:.8rem;color:var(--grey)}
 
-/* priorities: the picture is the room */
-.pri{position:relative;min-height:min(820px,94svh);display:grid;align-items:stretch;background:var(--maroon);overflow:clip}
-.back{position:absolute;inset:0}
-.back>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}
-.back>.on{opacity:1}
-.back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(116 0 0/.9),rgb(116 0 0/.62) 55%,rgb(116 0 0/.12))}
-.pri .w{position:relative;width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
-.pri h2{font-size:clamp(1.5rem,2.3vw,2.6rem);letter-spacing:-.02em}
-.pn{display:block;font:600 clamp(2rem,4.5vw,5rem)/1.12 var(--disp);letter-spacing:-.035em;color:#fff;opacity:.55;transition:opacity .5s,translate .8s var(--ease)}
-.pn:hover{opacity:.85}.pn[aria-pressed=true]{opacity:1;translate:clamp(0rem,2vw,2rem) 0}
-.says{display:grid;max-width:36rem}
-.says p{grid-area:1/1;font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.55;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.says .on{opacity:1;visibility:visible;transition:opacity .8s .25s,visibility 0s .25s}
-.says a{display:inline-block;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+/* priorities: names beside a clear, untinted picture */
+.pri{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;gap:clamp(1.6rem,3vw,3rem) clamp(2rem,5vw,5rem)}
+.pri .view{grid-area:1/2/3/3}.names{align-self:end}
+.pn{display:flex;align-items:center;gap:1rem;width:100%;border-top:1px solid var(--line);padding:.95rem 0;font:600 clamp(1.3rem,1.9vw,2.1rem)/1.25 var(--disp);color:var(--grey);transition:color .4s}
+.pn::before{content:"";flex:none;width:0;height:2px;background:var(--red);margin-right:-1rem;transition:width .6s var(--ease),margin .6s var(--ease)}
+.pn[aria-pressed=true]{color:var(--red)}.pn[aria-pressed=true]::before{width:2.4rem;margin-right:0}
+.stage{aspect-ratio:16/10}.stage>:not(.base){opacity:0;transition:opacity .8s!important}.stage>img.on{opacity:1;animation:drift 14s ease-in-out infinite alternate}
+.says{display:grid;margin-top:1.2rem}
+.says p{grid-area:1/1;font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.55;max-width:38em;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.says .on{opacity:1;visibility:visible;transition:opacity .7s .2s,visibility 0s .2s}
+.says a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:5px}
 
 /* students: three portraits, stepping down */
 .stu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start}
@@ -191,80 +177,77 @@ a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 .stu a:nth-child(2){margin-top:clamp(0rem,5vw,5rem)}.stu a:nth-child(2) .ph{border-radius:50vw 50vw var(--r) var(--r)}
 .stu h3{font-size:clamp(1.3rem,1.8vw,2.1rem);line-height:1.2;letter-spacing:-.015em}
 
-/* campus */
-.life .w{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
-.life article{height:clamp(320px,33vw,540px);display:flex;align-items:end;color:#fff}
-.life article:nth-child(odd){grid-column:span 7}
-.life article:nth-child(even){grid-column:span 5}
+/* campus: the one you point at opens and moves */
+.life{display:flex;gap:var(--gap)}
+.life article{flex:1 1 0;overflow-x:clip;transition:flex-grow .9s var(--ease)}.life article.on{flex-grow:3.4}
+.life .ph{height:clamp(320px,34vw,540px)}
+.life h3{font-size:clamp(1.15rem,1.7vw,1.9rem);line-height:1.2;margin-top:1rem;transition:color .4s}.life .on h3{color:var(--red)}
+.life .tx{width:min(42vw,40rem);opacity:0;transition:opacity .3s}.life .on .tx{opacity:1;transition:opacity .7s .3s}
+.life p{margin-top:.5rem;line-height:1.6}
 .life article:nth-child(2) img{object-position:58% 50%}.life article:nth-child(4) img{object-position:70% 50%}
-.life details{position:relative;z-index:1;width:100%;padding:5rem 1.6rem 1rem;background:linear-gradient(transparent,rgb(116 0 0/.88) 75%)}
-.life details[open]{background:linear-gradient(transparent,rgb(116 0 0/.92) 5rem)}
-.fold summary{display:flex;align-items:center;justify-content:space-between;min-height:3rem}
-.life h3{font-size:clamp(1.5rem,2.3vw,2.4rem);color:#fff}
-.life p{max-width:38rem;line-height:1.55}.life .go{color:#fff}
 
-/* footer */
-footer{background:var(--maroon);padding:var(--sec) var(--pad) 1.8rem}
-.fgrid{display:grid;grid-template-columns:repeat(3,2fr) 5fr;gap:.8rem clamp(1.5rem,4vw,4rem);align-items:start}
-.fgrid .fold summary{border-bottom:1px solid rgb(255 255 255/.35)}
-.fgrid h2{font-size:1.15rem;line-height:1.3}
-.contact h2{font-size:clamp(2.5rem,4.5vw,5rem);line-height:1;letter-spacing:-.035em;margin-bottom:1rem}
-.fgrid ul{padding-top:.6rem}footer li a{display:block;padding:.25rem 0;font-size:.95rem;line-height:1.5}
-footer,footer li a{color:var(--beige)}footer a:hover{text-decoration:underline;text-underline-offset:4px}
-address{font-style:normal}
-.links{display:flex;flex-wrap:wrap;gap:0 1.2rem;margin-top:.4rem}.links a{min-height:2.3rem;display:inline-flex;align-items:center}
-.base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.3rem 1.8rem;margin-top:2.6rem;padding-right:3rem;font-size:.84rem}
-.base div{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+/* footer: as on iimb.ac.in */
+footer{background:var(--maroon);color:#fff;padding-top:2.6rem}
+.fgrid,.frow,.base{padding-inline:max(3.9rem,calc(50vw - 585px))}
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem 1.85rem}
+footer h2{font:700 1.875rem/1.13 var(--disp);color:#fff;margin-bottom:.8rem}
+footer li a{display:block;padding:.3rem 0;font-size:1.0625rem;font-weight:500;line-height:1.7}
+footer a:hover{text-decoration:underline;text-underline-offset:4px}
+address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
+.frow{display:flex;flex-wrap:wrap;gap:1rem 1.55rem;align-items:center;padding-block:3.2rem 4.2rem}
+.bx{border:1px solid #fff;min-width:143px;padding:0 1.25rem;text-align:center;font-size:1.125rem;font-weight:700;line-height:50px}.bx.f{background:#fff;color:#000}
+.soc{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}.soc a{width:28px;height:28px;display:grid;place-items:center;border:1px solid #fff}.soc .st{border:0}.soc a:hover{background:var(--red)}
+.base{display:flex;flex-wrap:wrap;gap:.3rem 2rem;border-top:1px solid #fff;padding-block:10px;font-size:.75rem;line-height:1.7}
+.base nav{display:flex;flex-wrap:wrap;gap:0 1.55rem;margin-left:auto;font-weight:700}
+.totop{position:fixed;z-index:15;right:25px;bottom:25px;width:48px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;opacity:0;visibility:hidden;transition:background .3s,opacity .3s,visibility .3s}.totop.on{opacity:1;visibility:visible}.totop:hover{background:var(--maroon)}
+.totop::before{content:"";width:11px;height:11px;border:solid #fff;border-width:4px 0 0 4px;rotate:45deg;margin-top:6px}
 
 /* motion */
 @supports(animation-timeline:view()){
-  .hd,.lead .card,.strip a,.rail li,.fac a,.stu a,.figs div,.mos .ph,.life article{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
-  .mos .ph{animation-name:lift}
+  .hd,.news a,.ev li,.fac a,.stu a,.figs div,.tile,.life article,.pn{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
+  .tile{animation-name:lift}
   .film>.ph{animation:widen linear both;animation-timeline:scroll();animation-range:0 420px}
-  .rail::before{transform-origin:0 0;animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
 }
 @keyframes rise{from{opacity:0;translate:0 24px}}
 @keyframes lift{from{translate:0 34px}}
 @keyframes widen{to{clip-path:inset(0 0 round 0)}}
-@keyframes draw{from{transform:scaleX(0)}}
-.fold::details-content{opacity:0;transition:opacity .6s}.fold[open]::details-content{opacity:1}
-@starting-style{.fold[open]::details-content{opacity:0}}
+@keyframes drift{from{scale:1}to{scale:1.07}}
 
 @media(max-width:1180px){
   .on-film{flex-direction:column-reverse;align-items:flex-start}
-  .film{height:clamp(440px,calc(100svh - 112px - 21vw),860px)}
-  .strip{grid-template-columns:1fr 1fr}
-  .rail{grid-template-columns:repeat(3,1fr);row-gap:2.4rem}.rail::before{display:none}
-  .rail a{border-top:2px solid #fff;padding-top:1.4rem}.rail a::before{top:-8px}
-  .fac{grid-template-columns:1fr}.fgrid{grid-template-columns:repeat(3,1fr)}.contact{grid-column:1/-1;margin-top:2rem}
+  .news{grid-template-columns:1fr 1fr}.news a{display:grid;grid-template-columns:8rem 1fr;grid-template-rows:auto 1fr;gap:0 1.1rem}.news .ph{grid-row:1/3;margin:0;align-self:start}
+  .life{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem var(--gap)}.life .tx{width:auto;opacity:1}.life .ph{height:36vw}.life h3{color:var(--red)}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:1140px){
+  .bar{padding-inline:1.2rem;min-height:72px}
+  .menu{display:grid;place-items:center;width:46px;height:42px;background:var(--red);flex:none}
+  .menu i,.menu i::before,.menu i::after{content:"";display:block;width:22px;height:3px;background:#fff}.menu i::before{translate:0 -7px}.menu i::after{translate:0 4px}
+  #nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-top:1px solid var(--line);max-height:calc(100dvh - 72px);overflow:auto}.open #nav{display:block}
+  .top{display:block}.top>li{display:block;border-bottom:1px solid var(--line)}.top>li>a{display:block;padding:.85rem 1.2rem!important;font-size:.95rem}
+  .caret{left:auto;right:0;width:3.4rem;bottom:auto;height:3.3rem}.caret::before{border-width:7px 7px 0}
+  .top>li>.drop,.top>li:nth-last-child(-n+5)>.drop{display:none;position:static;translate:none;width:auto;columns:1;max-height:none}
+  .top>li.on>.drop{display:block}.top>li:is(:hover,:focus-within):not(.on){background:none}.top>li:is(:hover,:focus-within):not(.on)>:is(a,.caret){color:var(--red)}
 }
 @media(max-width:760px){
-  .bar{min-height:66px;gap:0 .2rem}header{margin-bottom:calc(var(--bar,66px) - var(--h,66px))}
-  .logo img{width:138px}.adm{min-height:2.75rem!important;padding:0 1.05rem}
-  #searchBtn{display:none}.open .search{display:flex}
-  .menu{font-size:0!important;gap:0;width:2.75rem;justify-content:center;padding:0}
-  .open nav.main,.panel{grid-template-columns:1fr}
+  .topbar{gap:0 .7rem;font-size:.75rem}.topbar>a,.topbar button{padding:.42rem .05rem}.logo{flex-basis:250px}
   .hero h1{font-size:15.2vw;white-space:normal;letter-spacing:-.04em}
-  .film{height:auto;margin-top:1.2rem;padding:clamp(110px,19svh,200px) 1rem 1rem}
-  .pause{position:absolute;right:1.2rem;top:1rem;bottom:auto}
-  .film>.ph{clip-path:inset(0 .5rem round 1.6rem)}.film>.ph::after{inset:20% 0 0;background:linear-gradient(transparent,rgb(116 0 0/.8) 60%)}
-  .on-film{position:relative;inset:auto;padding:0 .5rem;align-items:stretch}
-  .fd{border-radius:1.6rem;padding:1.1rem}.fd :is(.se,select,.b){width:100%}
+  .film{height:auto;margin-top:1.2rem;padding:clamp(170px,27svh,260px) 1rem 1rem}
+  .film>.ph{clip-path:inset(0 .5rem round 1.6rem)}.pause{right:1.4rem;top:1rem}
+  .on-film{position:relative;inset:auto;padding:0 .3rem;align-items:stretch;gap:.6rem}
+  .fd,.qs{border-radius:1.6rem;max-width:none}.fd{padding:1.1rem}.fd :is(.se,select,.b){width:100%}
   .adv .w{grid-template-columns:1fr}.adv .ph{min-height:86vw}
   .figs{gap:0 1.2rem}
-  .mos{grid-template-columns:1fr 1fr}.mos .ph:nth-child(n){grid-column:span 2;height:52vw}
-  .mos .ph:nth-child(3),.mos .ph:nth-child(4){grid-column:span 1;height:56vw}.mos .cap{padding:3rem 1rem .8rem}
-  .lead .ph{grid-area:1/1/2/13;height:70vw}.lead .card{grid-area:2/1/3/13;margin:-2.4rem .8rem 0}
-  .strip{grid-template-columns:1fr}
-  .rail{grid-template-columns:1fr;row-gap:0;border-left:2px solid #fff;margin-left:6px}
-  .rail a{border:0;padding:0 0 1.8rem 1.6rem;display:grid;grid-template-columns:4.6rem 1fr;gap:.8rem}.rail a::before{left:-8px;top:.9rem}.rail h3{margin:.3rem 0 0}
-  .fac .one{grid-template-columns:1fr}.fac .one .ph{height:78vw}.fac .two a{grid-template-columns:7rem 1fr;align-items:start}.fac .two .ph{height:9rem}
-  .back::after{background:rgb(116 0 0/.7)}
+  .mos{display:block}.tile{display:block;margin-bottom:1.6rem}.tile .ph,.tile:nth-child(n+4) .ph{aspect-ratio:16/10}
+  .news,.ev,.fac{grid-template-columns:1fr}.news a{grid-template-columns:6.4rem 1fr}
+  .ev a{grid-template-columns:4.8rem 1fr;gap:1.1rem;padding:1.1rem 0}.ev time{height:4.8rem;border-radius:1.1rem;font-size:.85rem}.ev time b{font-size:2rem}
+  .fac a{display:grid;grid-template-columns:5.4rem 1fr;gap:0 1.1rem;padding-top:1.2rem}.fac .ph{width:5.4rem;height:5.4rem;grid-row:1/4}
+  .pri{display:flex;flex-direction:column}.pri .view{order:1}.names{order:2;align-self:stretch}
   .stu{grid-template-columns:1fr}.stu a:nth-child(n){margin-top:0;display:grid;grid-template-columns:36vw 1fr;gap:1.1rem;align-items:center}.stu .ph{height:40vw;margin:0}
-  .life article:nth-child(n){grid-column:span 12;height:auto;min-height:54vw}
-  .fgrid{grid-template-columns:1fr;gap:0}
+  .life{grid-template-columns:1fr}.life .ph{height:58vw}
+  .fgrid{grid-template-columns:1fr}.fgrid,.frow,.base{padding-inline:1.4rem}.soc{margin-left:0}.base nav{margin-left:0}.base{padding-right:5rem}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,*::details-content{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -273,103 +256,27 @@ address{font-style:normal}
 <p class="concept" id="top">Design concept, not the official IIM Bangalore website. <a href="https://www.iimb.ac.in/">Visit iimb.ac.in</a></p>
 
 <header>
+  <div class="topbar">
+    <a href="https://www.iimb.ac.in/faculty-recruitments">Faculty Recruitments</a><a href="https://www.iimb.ac.in/job-opportunities">Job Opportunities</a><a href="https://ug.iimb.ac.in/">UG Programmes</a><a href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025">IIMB Impact Report 2025</a><a href="https://iimbaa.com/">Alumni</a><a href="https://www.iimb.ac.in/recruiters">For Recruiters</a><a href="https://www.iimb.ac.in/JJM/">JJM</a><a href="https://iimbx.iimb.ac.in/">IIMBx</a><a href="https://www.iimb.ac.in/hi/">Hindi</a>
+    <span class="size" role="group" aria-label="Text size"><button type="button" data-size="-1" aria-label="Smaller text"><sup>-</sup>A</button><button type="button" data-size="0" aria-label="Normal text size">A</button><button type="button" data-size="1" aria-label="Larger text"><sup>+</sup>A</button></span>
+    <button type="button" id="searchBtn" aria-label="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M11 11l4 4M7 12.2A5.2 5.2 0 1 0 7 1.8a5.2 5.2 0 0 0 0 10.4z" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
+    <a href="https://iimcat.ac.in/">CAT 2026</a>
+    <a class="adm" href="https://www.iimb.ac.in/admissions">Admissions</a>
+  </div>
+  <form class="search" id="search" role="search" action="https://www.iimb.ac.in/search/node" method="get"><input type="search" name="keys" id="q" aria-label="Search iimb.ac.in" placeholder="Search iimb.ac.in" required><button type="submit">Search</button></form>
   <div class="bar">
     <a class="logo" href="https://www.iimb.ac.in/"><img src="https://www.iimb.ac.in/sites/default/files/inline-images/IIMB-Logo.png" width="3366" height="558" alt="Indian Institute of Management Bangalore"></a>
-    <button type="button" id="searchBtn" aria-expanded="false" aria-controls="search">Search</button>
-    <a class="adm" href="https://www.iimb.ac.in/admissions">Admissions</a>
-    <button class="menu" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
-    <nav class="main" aria-label="Main">
-      <details name="nav"><summary>About</summary><div class="panel">
-        <a href="https://www.iimb.ac.in/index.php/about-institute">About IIMB</a>
-        <a href="https://www.iimb.ac.in/index.php/about-institute/board">Board</a>
-        <a href="https://www.iimb.ac.in/index.php/message-from-the-Chairperson">Chairperson's Message</a>
-        <a href="https://www.iimb.ac.in/user/70/u-dinesh-kumar">Director-in-charge</a>
-        <a href="https://www.iimb.ac.in/index.php/iim-act-rules">IIM Act and Rules</a>
-        <a href="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Regulations-Gazetted-31.08.2023.pdf">IIMB Regulations</a>
-        <a href="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Brochure-2024.pdf">IIMB Brochure</a>
-        <a href="https://www.iimb.ac.in/archives/">IIMB Archives</a>
-        <a href="https://www.iimb.ac.in/about-institute/iimb-policy">IIMB Policies</a>
-        <a href="https://library.iimb.ac.in/library">Library</a>
-        <a href="https://www.iimb.ac.in/index.php/about-institute/life-iimb">Life @IIMB</a>
-        <a href="https://www.iimb.ac.in/node/9855">Photo Gallery</a>
-        <a href="https://www.iimb.ac.in/index.php/about-institute/life-iimb/swo">Student Welfare Office</a>
-        <a href="https://www.iimb.ac.in/index.php/about-institute/equal-opportunity">Office of Diversity and Inclusion</a>
-        <a href="https://www.iimb.ac.in/about-institute/sustainability-iimb">Sustainability</a>
-        <a href="https://www.iimb.ac.in/index.php/internationalization">Internationalization</a>
-        <a href="https://www.iimb.ac.in/iimb-joins-cobs">Council on Business &amp; Society (CoBS)</a>
-        <a href="https://www.iimb.ac.in/gnam/">Global Network for Advanced Management (GNAM)</a>
-      </div></details>
-      <details name="nav"><summary>Programmes</summary><div class="panel">
-        <b>Degree-granting programmes</b>
-        <a href="https://www.iimb.ac.in/index.php/programmes/doctoral-programme">Doctor of Philosophy (PhD)</a>
-        <a href="https://www.iimb.ac.in/index.php/programmes/pgp">MBA, two-year full-time (PGP)</a>
-        <a href="https://www.iimb.ac.in/index.php/programmes/pgpba">MBA in Business Analytics (PGPBA)</a>
-        <a href="https://www.iimb.ac.in/index.php/programmes/epgp">MBA, one-year full-time residential (EPGP)</a>
-        <a href="https://www.iimb.ac.in/index.php/programmes/pgpem">MBA for working professionals (PGPEM)</a>
-        <a href="https://www.iimb.ac.in/index.php/programmes/pgppm">Master of Management Studies, Public Policy (PGPPM)</a>
-        <b>Certificate programmes</b>
-        <a href="https://www.iimb.ac.in/programmes/nsrpredoc">N. S. Ramaswamy Pre-doctoral Fellowship</a>
-        <b>UG programmes</b>
-        <a href="https://dbe.iimb.ac.in/">BBA in Digital Business and Entrepreneurship</a>
-        <a href="https://ug.iimb.ac.in/programmes/bsc-economics/">BSc Honours, Economics</a>
-        <a href="https://ug.iimb.ac.in/programmes/bsc-honours-data-sciences/">BSc Honours, Data Sciences</a>
-      </div></details>
-      <a href="https://eep.iimb.ac.in/">Exec Education</a>
-      <details name="nav"><summary>Centres of Excellence</summary><div class="panel">
-        <a href="https://www.iimb.ac.in/cencomm/index.php">Management Communication</a>
-        <a href="https://www.iimb.ac.in/index.php/centres-of-excellence/cpp">Public Policy</a>
-        <a href="https://www.iimb.ac.in/ccmrm/">Capital Markets &amp; Risk Management</a>
-        <a href="https://www.iimb.ac.in/ccgs/">Corporate Governance &amp; Sustainability</a>
-        <a href="https://www.iimb.ac.in/cdpg/">Digital Public Goods</a>
-        <a href="https://www.iimb.ac.in/chep/">Health Economics and Policy</a>
-        <a href="https://www.iimb.ac.in/centres-of-excellence/israel-centre">Israel</a>
-        <a href="https://www.iimb.ac.in/mijsc/">Mizuho India Japan Study Centre</a>
-        <a href="https://www.nsrcel.org/">NSRCEL</a>
-        <a href="https://www.iimb.ac.in/centres-of-excellence/csitm">Software &amp; IT Management</a>
-        <a href="https://www.iimb.ac.in/centres-of-excellence/scmc">Supply Chain Management</a>
-        <a href="https://www.iimb.ac.in/centres-of-excellence/ctl">Teaching &amp; Learning</a>
-        <a href="https://www.iimb.ac.in/tony-james-centre/">Tony James Centre for Private Equity and Venture Capital</a>
-        <b>IIMB initiatives</b>
-        <a href="https://www.iimb.ac.in/index.php/centres-of-excellence/initiatives/behavioural-lab">Behavioural Sciences Lab</a>
-        <a href="https://www.iimb.ac.in/index.php/centres-of-excellence/initiatives/consumer-insights">Consumer Insights</a>
-        <a href="https://www.iimb.ac.in/index.php/centres-of-excellence/initiatives/dcal">Data Centre &amp; Analytics Lab</a>
-        <a href="https://www.iimb.ac.in/phc4uhc/">PHC4UHC</a>
-        <a href="https://www.iimb.ac.in/reri/">Real Estate Research</a>
-      </div></details>
-      <details name="nav"><summary>Faculty</summary><div class="panel">
-        <a href="https://www.iimb.ac.in/index.php/faculty">Faculty List A to Z</a>
-        <a href="https://www.iimb.ac.in/index.php/faculty-list-area-wise">Faculty List Area-Wise</a>
-        <a href="https://www.iimb.ac.in/index.php/areas">Areas</a>
-        <a href="https://www.iimb.ac.in/index.php/user/119/venkatesh-panchapagesan">Dean Administration</a>
-        <a href="https://www.iimb.ac.in/user/145/vasanthi-srinivasan">Dean Alumni Relations &amp; Development</a>
-        <a href="https://www.iimb.ac.in/user/106/sourav-mukherji">Dean Faculty</a>
-        <a href="https://www.iimb.ac.in/index.php/user/86/mukta-kulkarni">Dean Programmes</a>
-      </div></details>
-      <a href="https://www.iimb.ac.in/index.php/iimb-research">Research</a>
-      <a href="https://www.iimb.ac.in/imr/">Journal</a>
-      <a href="https://www.iimb.ac.in/giving/">Giving</a>
-    </nav>
-  </div>
-  <form class="search" id="search" role="search" action="https://www.iimb.ac.in/search/node" method="get">
-    <input type="search" name="keys" id="q" aria-label="Search iimb.ac.in" placeholder="Search iimb.ac.in" required>
-    <button type="submit">Search</button>
-  </form>
-  <div class="util">
-    <a href="https://www.iimb.ac.in/faculty-recruitments">Faculty Recruitments</a>
-    <a href="https://www.iimb.ac.in/job-opportunities">Job Opportunities</a>
-    <a href="https://ug.iimb.ac.in/">UG Programmes</a>
-    <a href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025">IIMB Impact Report 2025</a>
-    <a href="https://iimbaa.com/">Alumni</a>
-    <a href="https://www.iimb.ac.in/recruiters">For Recruiters</a>
-    <a href="https://www.iimb.ac.in/JJM/">JJM</a>
-    <a href="https://iimbx.iimb.ac.in/">IIMBx</a>
-    <a href="https://www.iimb.ac.in/hi/" lang="hi" aria-label="Hindi">हिन्दी</a>
-    <div class="size" role="group" aria-label="Text size">
-      <button type="button" data-size="-1" aria-label="Smaller text">A−</button>
-      <button type="button" data-size="0" aria-label="Normal text size">A</button>
-      <button type="button" data-size="1" aria-label="Larger text">A+</button>
-    </div>
-    <a href="https://iimcat.ac.in/">CAT 2026</a>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i></button>
+    <nav id="nav" aria-label="Main"><ul class="top">
+      <li class="has"><a href="https://www.iimb.ac.in/index.php/about-institute">About</a><button class="caret" type="button" aria-expanded="false" aria-label="About menu"></button><div class="drop c2"><div><ul><li><a href="https://www.iimb.ac.in/index.php/about-institute">About IIMB</a></li><li><a href="https://www.iimb.ac.in/index.php/about-institute/board">Board</a></li><li><a href="https://www.iimb.ac.in/index.php/message-from-the-Chairperson">Chairperson's Message</a></li><li><a href="https://www.iimb.ac.in/user/70/u-dinesh-kumar">Director-in-charge</a></li><li><a href="https://www.iimb.ac.in/index.php/iim-act-rules">IIM Act and Rules</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Regulations-Gazetted-31.08.2023.pdf">IIMB Regulations</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-Brochure-2024.pdf">IIMB Brochure</a></li><li><a href="https://www.iimb.ac.in/archives/">IIMB Archives</a></li><li><a href="https://www.iimb.ac.in/about-institute/iimb-policy">IIMB Policies</a></li><li><a href="https://library.iimb.ac.in/library">Library</a></li><li><a href="https://www.iimb.ac.in/index.php/about-institute/life-iimb">Life @IIMB</a></li><li><a href="https://www.iimb.ac.in/node/9855">Photo Gallery</a></li><li><a href="https://www.iimb.ac.in/index.php/about-institute/life-iimb/swo">Student Welfare Office</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf">Anti-ragging Policy</a></li><li><a href="https://www.iimb.ac.in/index.php/about-institute/equal-opportunity">Office of Diversity and Inclusion</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf">Policy for Sexual Harassment-Free Campus</a></li><li><a href="https://www.iimb.ac.in/index.php/about-institute/iimb-policy">Internal Committee</a></li><li><a href="https://www.iimb.ac.in/about-institute/sustainability-iimb">Sustainability</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Green-Events_Playbook.pdf">The Green Playbook</a></li><li><a href="https://www.iimb.ac.in/index.php/internationalization">Internationalization</a></li><li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Internationalization-Brochure-2026.pdf">Brochure</a></li><li><a href="https://www.iimb.ac.in/iimb-joins-cobs">Council on Business &amp; Society (CoBS)</a></li><li><a href="https://www.iimb.ac.in/gnam/">Global Network for Advanced Management (GNAM)</a></li></ul></div></div></li>
+      <li class="has"><a href="https://www.iimb.ac.in/index.php/programmes">Programmes</a><button class="caret" type="button" aria-expanded="false" aria-label="Programmes menu"></button><div class="drop c2"><div><h3>Degree-Granting Programmes</h3><ul><li><a href="https://www.iimb.ac.in/index.php/programmes/doctoral-programme">Doctor of Philosophy (PhD), Five-year fulltime programme</a></li><li><a href="https://www.iimb.ac.in/index.php/programmes/pgppm">Master of Management Studies (Public Policy) – PGPPM</a></li><li><a href="https://www.iimb.ac.in/index.php/programmes/pgpem">Master of Business Administration (MBA), Two-year programme for Working Professionals (PGPEM)</a></li><li><a href="https://www.iimb.ac.in/index.php/programmes/epgp">Master of Business Administration (MBA), One-year fulltime residential programme for Experienced Professionals (EPGP)</a></li><li><a href="https://www.iimb.ac.in/index.php/programmes/pgpba">Master of Business Administration (Business Analytics), (MBA(BA)), Two-year fulltime programme (PGPBA)</a></li><li><a href="https://www.iimb.ac.in/index.php/programmes/pgp">Master of Business Administration (MBA), Two-year fulltime programme (PGP)</a></li></ul></div><div><h3>Certificate Programmes</h3><ul><li><a href="https://www.iimb.ac.in/programmes/nsrpredoc">N. S. Ramaswamy Pre-doctoral Fellowship (NSR Pre-doc)</a></li></ul></div><div><h3>UG Programmes</h3><ul><li><a href="https://dbe.iimb.ac.in/">BBA in Digital Business and Entrepreneurship (BBA DBE)</a></li><li><a href="https://ug.iimb.ac.in/programmes/bsc-economics/">BSc Honours - Economics</a></li><li><a href="https://ug.iimb.ac.in/programmes/bsc-honours-data-sciences/">BSc Honours - Data Sciences</a></li></ul></div></div></li>
+      <li><a href="https://eep.iimb.ac.in/">Exec Education</a></li>
+      <li class="has"><a href="https://www.iimb.ac.in/index.php/centres-of-excellence">Centres of Excellence</a><button class="caret" type="button" aria-expanded="false" aria-label="Centres of Excellence menu"></button><div class="drop c2"><div><h3>Centres of Excellence (With Fulltime Faculty)</h3><ul><li><a href="https://www.iimb.ac.in/cencomm/index.php">Management Communication</a></li><li><a href="https://www.iimb.ac.in/index.php/centres-of-excellence/cpp">Public Policy</a></li></ul></div><div><h3>Centres of Excellence</h3><ul><li><a href="https://www.iimb.ac.in/ccmrm/">Capital Markets &amp; Risk Management</a></li><li><a href="https://www.iimb.ac.in/ccgs/">Corporate Governance &amp; Sustainability</a></li><li><a href="https://www.iimb.ac.in/cdpg/">Digital Public Goods</a></li><li><a href="https://www.iimb.ac.in/chep/">Health Economics and Policy</a></li><li><a href="https://www.iimb.ac.in/centres-of-excellence/israel-centre">Israel</a></li><li><a href="https://www.iimb.ac.in/mijsc/">Mizuho India Japan Study Centre</a></li><li><a href="https://www.nsrcel.org/">NSRCEL</a></li><li><a href="https://www.iimb.ac.in/centres-of-excellence/csitm">Software &amp; IT Management</a></li><li><a href="https://www.iimb.ac.in/centres-of-excellence/scmc">Supply Chain Management</a></li><li><a href="https://www.iimb.ac.in/centres-of-excellence/ctl">Teaching &amp; Learning</a></li><li><a href="https://www.iimb.ac.in/tony-james-centre/">Tony James Centre for Private Equity and Venture Capital</a></li></ul></div><div><h3>IIMB Initiatives</h3><ul><li><a href="https://www.iimb.ac.in/index.php/centres-of-excellence/initiatives/behavioural-lab">Behavioural Sciences Lab</a></li><li><a href="https://www.iimb.ac.in/index.php/centres-of-excellence/initiatives/consumer-insights">Consumer Insights</a></li><li><a href="https://www.iimb.ac.in/index.php/centres-of-excellence/initiatives/dcal">Data Centre &amp; Analytics Lab</a></li><li><a href="https://www.iimb.ac.in/phc4uhc/">PHC4UHC</a></li><li><a href="https://www.iimb.ac.in/reri/">Real Estate Research</a></li></ul></div></div></li>
+      <li class="has"><a href="https://www.iimb.ac.in/index.php/faculty">Faculty</a><button class="caret" type="button" aria-expanded="false" aria-label="Faculty menu"></button><div class="drop c1"><div><ul><li><a href="https://www.iimb.ac.in/user/70/u-dinesh-kumar">Director-in-charge</a></li><li><a href="https://www.iimb.ac.in/index.php/user/119/venkatesh-panchapagesan">Dean Administration</a></li><li><a href="https://www.iimb.ac.in/user/145/vasanthi-srinivasan">Dean Alumni Relations &amp; Development</a></li><li><a href="https://www.iimb.ac.in/user/106/sourav-mukherji">Dean Faculty</a></li><li><a href="https://www.iimb.ac.in/index.php/user/86/mukta-kulkarni">Dean Programmes</a></li><li><a href="https://www.iimb.ac.in/index.php/faculty">Faculty List A to Z</a></li><li><a href="https://www.iimb.ac.in/index.php/faculty-list-area-wise">Faculty List Area-Wise</a></li><li><a href="https://www.iimb.ac.in/index.php/areas">Areas</a></li></ul></div></div></li>
+      <li><a href="https://www.iimb.ac.in/index.php/iimb-research">Research</a></li>
+      <li class="has"><a href="https://www.iimb.ac.in/imr/">Journal</a><button class="caret" type="button" aria-expanded="false" aria-label="Journal menu"></button><div class="drop c1"><div><h3>IIMB Management Review</h3><ul><li><a href="https://www.iimb.ac.in/imr/">Journal of Indian Institute of Management Bangalore</a></li></ul></div></div></li>
+      <li><a href="https://www.iimb.ac.in/giving/">Giving</a></li>
+    </ul></nav>
   </div>
 </header>
 
@@ -395,7 +302,7 @@ address{font-style:normal}
 
   <section class="sec adv">
     <div class="w">
-      <div class="ph"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="50.8" data-out="52.8" muted playsinline preload="none" aria-label="Students on the campus steps"></video></div>
+      <div class="ph"><img src="https://www.iimb.ac.in/sites/default/files/inline-images/ug-students-campus-2026.jpg" alt="Students on the campus steps"><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="50.8" data-out="52.8" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
       <div class="tx">
         <h2 class="h">The IIMB Advantage</h2>
         <p>Driven by rigorous research and grounded in real-world application, IIM Bangalore is at the forefront of addressing today's most critical challenges and seizing new opportunities. Through faculty-led initiatives, IIMB actively engages with practitioners, students, and alumni to develop insights that make a tangible impact in the world today.</p>
@@ -418,11 +325,11 @@ address{font-style:normal}
       <div class="hd"><div><h2 class="h" tabindex="-1">Explore our Programmes</h2><p>Since the years of its existence, IIMB has developed a portfolio of vibrant programmes.</p></div><a class="go" href="https://www.iimb.ac.in/programmes">View all programmes</a></div>
       <div class="match" id="match" aria-live="polite" hidden></div>
       <div class="mos">
-        <a class="ph" data-for="researcher" href="https://www.iimb.ac.in/programmes/doctoral-programme"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-06/PhD-2026.jpg" alt="PhD students at IIMB"><div class="cap"><h3>Doctoral Programme</h3><span class="go">Read more</span></div></a>
-        <a class="ph" data-for="graduate professional public" href="https://www.iimb.ac.in/programmes/"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="25.2" data-out="28.7" muted playsinline preload="none" aria-label="A class in session at IIMB"></video><div class="cap"><h3>MBA &amp; Masters Programmes</h3><span class="go">Read more</span></div></a>
-        <a class="ph" data-for="researcher" href="https://www.iimb.ac.in/programmes/nsrpredoc"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/NSR%20Pre-doc-2026.jpg" alt="Pre-doctoral fellows with the IIMB Director"><div class="cap"><h3>Certificate Programme</h3><span class="go">Read more</span></div></a>
-        <a class="ph" data-for="school" href="https://www.iimb.ac.in/programmes"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ug-students-campus-2026.jpg" alt="Students at the IIMB UG campus"><div class="cap"><h3>UG Programmes</h3><span class="go">Read more</span></div></a>
-        <a class="ph" data-for="organisation professional" href="https://eep.iimb.ac.in/"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ee-programme-iimb.jpg" alt="Executive Education programme at IIMB"><div class="cap"><h3>Executive Education</h3><span class="go">Read more</span></div></a>
+        <a class="tile play" data-for="researcher" href="https://www.iimb.ac.in/programmes/doctoral-programme"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-06/PhD-2026.jpg" alt="PhD students at IIMB"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="84.0" data-out="86.2" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="cap"><h3>Doctoral Programme</h3><span class="go">Read more</span></div></a>
+        <a class="tile play" data-for="graduate professional public" href="https://www.iimb.ac.in/programmes/"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-06/pgp-student's-at-iimb-campus-2026.JPG" alt="PGP students on the IIMB campus"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="25.2" data-out="28.7" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="cap"><h3>MBA &amp; Masters Programmes</h3><span class="go">Read more</span></div></a>
+        <a class="tile play" data-for="researcher" href="https://www.iimb.ac.in/programmes/nsrpredoc"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/NSR%20Pre-doc-2026.jpg" alt="Pre-doctoral fellows with the IIMB Director"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="33.45" data-out="35.8" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="cap"><h3>Certificate Programme</h3><span class="go">Read more</span></div></a>
+        <a class="tile play" data-for="school" href="https://www.iimb.ac.in/programmes"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ug-students-campus-2026.jpg" alt="Students at the IIMB UG campus"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="79.65" data-out="81.2" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="cap"><h3>UG Programmes</h3><span class="go">Read more</span></div></a>
+        <a class="tile play" data-for="organisation professional" href="https://eep.iimb.ac.in/"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/ee-programme-iimb.jpg" alt="Executive Education programme at IIMB"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="36.05" data-out="38.5" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="cap"><h3>Executive Education</h3><span class="go">Read more</span></div></a>
       </div>
     </div>
   </section>
@@ -430,63 +337,57 @@ address{font-style:normal}
   <section class="sec">
     <div class="w">
       <div class="hd"><h2 class="h">News</h2><a class="go" href="https://www.iimb.ac.in/recent-sliders">View all News</a></div>
-      <a class="lead" href="https://www.iimb.ac.in/node/8003"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/SEBI-Chairman-Tuhin%20Kanta%20Pandey-Group%20Photo.jpg" alt=""></div><div class="card"><p class="mt">23 Dec</p><h3>Good regulation enables growth, says SEBI Chairman Tuhin Kanta Pandey in his valedictory address at IIMB</h3></div></a>
-      <div class="strip">
-        <a href="https://www.iimb.ac.in/iimb-signed-mou-south-western-railway"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/IIMB%20-%20SWR%20MoU%20signing.jpeg" alt=""></div><div><p class="mt">23 Dec</p><h3>IIM Bangalore and South Western Railway partner to strengthen rail freight transportation in India</h3></div></a>
-        <a href="https://www.iimb.ac.in/iimb-earns-five-year-equis-reaccreditation-third-time"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></div><div><p class="mt">18 Dec</p><h3>IIM Bangalore earns five-year EQUIS reaccreditation for the third time</h3></div></a>
-        <a href="https://www.iimb.ac.in/node/7780"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Prof.%20Deepak%20Chandrashekar.jpg" alt=""></div><div><p class="mt">21 Dec</p><h3>Prof. Deepak Chandrashekar to be Associate Editor of International Journal of Global Business and Competitiveness (JGBC)</h3></div></a>
-        <a href="https://www.iimb.ac.in/india-strategy-conference-2026"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Panel%20Disussion.jpg" alt=""></div><div><p class="mt">13 Dec</p><h3>India Strategy Conference 2026 concludes after three days of research exchange, doctoral mentoring, industry-academia engagement and paper awards</h3></div></a>
+      <div class="news">
+        <a href="https://www.iimb.ac.in/node/8003"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/SEBI-Chairman-Tuhin%20Kanta%20Pandey-Group%20Photo.jpg" alt=""></div><p class="mt">23 Dec</p><h3>Good regulation enables growth, says SEBI Chairman Tuhin Kanta Pandey in his valedictory address at IIMB</h3></a>
+        <a href="https://www.iimb.ac.in/iimb-signed-mou-south-western-railway"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/IIMB%20-%20SWR%20MoU%20signing.jpeg" alt=""></div><p class="mt">23 Dec</p><h3>IIM Bangalore and South Western Railway partner to strengthen rail freight transportation in India</h3></a>
+        <a href="https://www.iimb.ac.in/iimb-earns-five-year-equis-reaccreditation-third-time"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></div><p class="mt">18 Dec</p><h3>IIM Bangalore earns five-year EQUIS reaccreditation for the third time</h3></a>
+        <a href="https://www.iimb.ac.in/node/7780"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Prof.%20Deepak%20Chandrashekar.jpg" alt=""></div><p class="mt">21 Dec</p><h3>Prof. Deepak Chandrashekar to be Associate Editor of International Journal of Global Business and Competitiveness (JGBC)</h3></a>
+        <a href="https://www.iimb.ac.in/india-strategy-conference-2026"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Panel%20Disussion.jpg" alt=""></div><p class="mt">13 Dec</p><h3>India Strategy Conference 2026 concludes after three days of research exchange, doctoral mentoring, industry-academia engagement and paper awards</h3></a>
       </div>
-    </div>
-  </section>
-
-  <section class="sec ev dark">
-    <div class="w">
-      <div class="hd"><h2 class="h">Upcoming events</h2><a class="go" href="https://www.iimb.ac.in/iimb_conferences">View all events</a></div>
-      <ul class="rail">
-        <li><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b>Dec</time><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3></a></li>
-        <li><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b>Jan</time><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3></a></li>
-        <li><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b>Jan</time><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3></a></li>
-        <li><a href="https://www.iimb.ac.in/node/10200"><time datetime="2027-01-18"><b>18</b>Jan</time><h3>Centre for Teaching &amp; Learning invites applications for Doctoral Consortium on Teaching 2027</h3></a></li>
-        <li><a href="https://www.iimb.ac.in/ispma-2027"><time datetime="2027-02-11"><b>11</b>Feb</time><h3>Centre for Software and IT Management (CSITM) to host the 9th India Software Product Management Summit</h3></a></li>
-        <li><a href="https://www.iimb.ac.in/node/757"><time datetime="2027-03-11"><b>11</b>Mar</time><h3>CSITM to host first Doctoral Consortium under InCIS 2027 on 11th March</h3></a></li>
-      </ul>
     </div>
   </section>
 
   <section class="sec white">
     <div class="w">
+      <div class="hd"><h2 class="h">Upcoming events</h2><a class="go" href="https://www.iimb.ac.in/iimb_conferences">View all events</a></div>
+      <ul class="ev">
+        <li><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b>Dec</time><div><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3><span class="go">Read more</span></div></a></li>
+        <li><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b>Jan</time><div><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3><span class="go">Read more</span></div></a></li>
+        <li><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b>Jan</time><div><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3><span class="go">Read more</span></div></a></li>
+        <li><a href="https://www.iimb.ac.in/node/10200"><time datetime="2027-01-18"><b>18</b>Jan</time><div><h3>Centre for Teaching &amp; Learning invites applications for Doctoral Consortium on Teaching 2027</h3><span class="go">Read more</span></div></a></li>
+        <li><a href="https://www.iimb.ac.in/ispma-2027"><time datetime="2027-02-11"><b>11</b>Feb</time><div><h3>Centre for Software and IT Management (CSITM) to host the 9th India Software Product Management Summit</h3><span class="go">Read more</span></div></a></li>
+        <li><a href="https://www.iimb.ac.in/node/757"><time datetime="2027-03-11"><b>11</b>Mar</time><div><h3>CSITM to host first Doctoral Consortium under InCIS 2027 on 11th March</h3><span class="go">Read more</span></div></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
       <div class="hd"><h2 class="h">Insights from our Faculty</h2><a class="go" href="https://www.iimb.ac.in/iimb-research">View all</a></div>
       <div class="fac">
-        <a class="one" href="https://www.iimb.ac.in/node/14857"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/sumit-saurav.jpg" alt="Prof. Sumit Saurav"></div><div><cite>Journal of Financial Markets</cite><h3>Impact of embedded leverage on trading activity in spot, options, and futures markets</h3><p>Prof. Sumit Saurav</p></div></a>
-        <div class="two">
-          <a href="https://www.iimb.ac.in/node/14850"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/vijay-venkataraman.jpg" alt="Prof. Vijay Venkataraman"></div><div><cite>Strategic Entrepreneurship Journal</cite><h3>Startup multihoming in enterprise software ecosystems: The role of skill breadth and organizational learning</h3><p>Prof. Vijay Venkataraman</p></div></a>
-          <a href="https://www.iimb.ac.in/node/14841"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-11/ludvig_levasseur.jpg" alt="Prof. Ludvig Levasseur"></div><div><cite>The Journal of Technology Transfer</cite><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><p>Prof. Ludvig Levasseur</p></div></a>
-        </div>
+        <a href="https://www.iimb.ac.in/node/14857"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/sumit-saurav.jpg" alt="Prof. Sumit Saurav"></div><cite>Journal of Financial Markets</cite><h3>Impact of embedded leverage on trading activity in spot, options, and futures markets</h3><p>Prof. Sumit Saurav</p></a>
+        <a href="https://www.iimb.ac.in/node/14850"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/vijay-venkataraman.jpg" alt="Prof. Vijay Venkataraman"></div><cite>Strategic Entrepreneurship Journal</cite><h3>Startup multihoming in enterprise software ecosystems: The role of skill breadth and organizational learning</h3><p>Prof. Vijay Venkataraman</p></a>
+        <a href="https://www.iimb.ac.in/node/14841"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-11/ludvig_levasseur.jpg" alt="Prof. Ludvig Levasseur"></div><cite>The Journal of Technology Transfer</cite><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><p>Prof. Ludvig Levasseur</p></a>
       </div>
     </div>
   </section>
 
-  <section class="sec pri dark">
-    <div class="back" aria-hidden="true">
-      <video class="loop on" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="2.9" data-out="7.4" muted playsinline preload="none" aria-hidden="true"></video>
-      <video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="7.8" data-out="11.0" muted playsinline preload="none" aria-hidden="true"></video>
-      <video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="77.0" data-out="78.5" muted playsinline preload="none" aria-hidden="true"></video>
-      <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt="">
-      <img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt="">
-    </div>
-    <div class="w">
-      <h2>Our Priorities</h2>
-      <div role="group" aria-label="Choose a priority">
+  <section class="sec white">
+    <div class="w pri">
+      <h2 class="h">Our Priorities</h2>
+      <div class="names" role="group" aria-label="Choose a priority">
         <button class="pn" type="button" aria-pressed="true">Nation Building</button><button class="pn" type="button" aria-pressed="false">Sustainability</button><button class="pn" type="button" aria-pressed="false">Innovation &amp; Entrepreneurship</button><button class="pn" type="button" aria-pressed="false">Women Leadership</button><button class="pn" type="button" aria-pressed="false">Inclusion &amp; Diversity</button>
       </div>
-      <div class="says" aria-live="polite">
+      <div class="view">
+        <div class="ph stage" aria-hidden="true"><img class="base" loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""><video class="clip auto on" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="4.6" data-out="7.4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="7.8" data-out="11.0" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="77.0" data-out="78.5" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt=""><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt=""></div>
+        <div class="says" aria-live="polite">
           <p class="on">Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.</p>
           <p>Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.</p>
           <p>Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs. <a href="https://www.youtube.com/watch?v=Bz_pwVBhioQ">Watch the film</a></p>
           <p>With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.</p>
           <p>Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.</p>
         </div>
+      </div>
     </div>
   </section>
 
@@ -501,20 +402,19 @@ address{font-style:normal}
     </div>
   </section>
 
-  <section class="sec white life dark" aria-label="Campus facilities">
-    <div class="w">
-      <article class="ph"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="97.15" data-out="98.7" muted playsinline preload="none" aria-label="Students playing basketball at IIMB"></video><details class="fold"><summary><h3>Sports Facilities</h3></summary><p>With a strong focus on the overall development of the student's personality, IIMB has robust sporting infrastructure. This includes facilities for soccer, cricket, tennis, basketball, volleyball, throw ball, badminton, indoor games etc.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about sports facilities">Read more</a></details></article>
-      <article class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/computer-facilities.webp" alt="Student using the computing facilities"><details class="fold"><summary><h3>Computing Facilities</h3></summary><p>IIMB boasts state-of-the-art technology infrastructure, equipped with the latest computers and devices that are continuously updated to maintain cutting-edge standards.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb" aria-label="Read more about computing facilities">Read more</a></details></article>
-      <article class="ph"><video class="loop" data-src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4" data-in="0" data-out="36" muted playsinline preload="none" aria-label="Film of the IIMB library"></video><details class="fold"><summary><h3>Library</h3></summary><p>IIMB's library is a prestigious hub of knowledge, featuring an extensive collection of world-class literature. It offers a diverse range of books, journals, and research materials from around the globe, making it a highly respected space on campus for scholars.</p><a class="go" href="https://library.iimb.ac.in/library" aria-label="Read more about the library">Read more</a></details></article>
-      <article class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/IIMB-Republic%20Day-Dhwani_0.jpg" alt="Students of the music club performing"><details class="fold"><summary><h3>Music Room</h3></summary><p>IIMB values music deeply, guiding students not only in playing instruments but also in using music to enhance focus and cultivate calmness.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about the music room">Read more</a></details></article>
+  <section class="sec white" aria-label="Campus facilities">
+    <div class="w life">
+      <article class="play on"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/sport-life-at-iimb.webp" alt="Students playing basketball at IIMB"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="97.15" data-out="98.7" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Sports Facilities</h3><div class="tx"><p>With a strong focus on the overall development of the student's personality, IIMB has robust sporting infrastructure. This includes facilities for soccer, cricket, tennis, basketball, volleyball, throw ball, badminton, indoor games etc.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about sports facilities">Read more</a></div></article>
+      <article class="play"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/computer-facilities.webp" alt="Student using the computing facilities"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="28.9" data-out="32.3" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Computing Facilities</h3><div class="tx"><p>IIMB boasts state-of-the-art technology infrastructure, equipped with the latest computers and devices that are continuously updated to maintain cutting-edge standards.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb" aria-label="Read more about computing facilities">Read more</a></div></article>
+      <article class="play"><div class="ph"><video src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4#t=6.6" muted playsinline preload="metadata" aria-label="The IIMB library" tabindex="-1"></video><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4" data-in="5.9" data-out="35.9" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Library</h3><div class="tx"><p>IIMB's library is a prestigious hub of knowledge, featuring an extensive collection of world-class literature. It offers a diverse range of books, journals, and research materials from around the globe, making it a highly respected space on campus for scholars.</p><a class="go" href="https://library.iimb.ac.in/library" aria-label="Read more about the library">Read more</a></div></article>
+      <article class="play"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/IIMB-Republic%20Day-Dhwani_0.jpg" alt="Students of the music club performing"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="107.7" data-out="109.8" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Music Room</h3><div class="tx"><p>IIMB values music deeply, guiding students not only in playing instruments but also in using music to enhance focus and cultivate calmness.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about the music room">Read more</a></div></article>
     </div>
   </section>
 </main>
 
-<footer class="dark">
-  <div class="w">
-    <div class="fgrid">
-      <details class="fold"><summary><h2>Useful Links</h2></summary><ul>
+<footer>
+  <div class="fgrid">
+    <div><h2>Useful Links</h2><ul>
         <li><a href="https://www.iimb.ac.in/sites/default/files/2023-09/IIMB-Regulations-Gazetted_31.08.2023.pdf">IIMB Regulations</a></li>
         <li><a href="https://www.iimb.ac.in/rti">Right to Information</a></li>
         <li><a href="https://www.iimb.ac.in/student_verification">Student Verification</a></li>
@@ -524,8 +424,8 @@ address{font-style:normal}
         <li><a href="https://www.iimb.ac.in/campus_tour">Campus Tour</a></li>
         <li><a href="https://library.iimb.ac.in/library">Library</a></li>
         <li><a href="https://webmail.iimb.ac.in/">IIMB Webmail</a></li>
-      </ul></details>
-      <details class="fold"><summary><h2>Policies</h2></summary><ul>
+      </ul></div>
+    <div><h2>Policies</h2><ul>
         <li><a href="https://www.iimb.ac.in/iim-act-rules">IIM Act and Rules</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Anti-ragging-IIMB_1.pdf">Anti-ragging Policy</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Policy-Sexual-Harassment-Free-Campus-IIMB.pdf">Policy for Sexual Harassment Free Campus</a></li>
@@ -534,8 +434,8 @@ address{font-style:normal}
         <li><a href="https://www.iimb.ac.in/hyperlinking-policy">Hyperlink Policy</a></li>
         <li><a href="https://www.iimb.ac.in/feedback">Feedback</a></li>
         <li><a href="https://www.iimb.ac.in/calendar-2026/">Holiday Calendar 2026</a></li>
-      </ul></details>
-      <details class="fold"><summary><h2>Publications</h2></summary><ul>
+      </ul></div>
+    <div><h2><a href="https://www.iimb.ac.in/publications">Publications</a></h2><ul>
         <li><a href="https://www.iimb.ac.in/annual-reports">Annual Reports</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/IIMB-Impact-Report%202025/">IIMB Impact Report 2025</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/Golden-Jubilee-Week_Report.pdf">Golden Jubilee Week Report</a></li>
@@ -547,44 +447,35 @@ address{font-style:normal}
         <li><a href="https://www.iimb.ac.in/sites/default/files/2022-09/IIMB-Review-Committee-Report-2022.pdf">IIMB Review Committee Report</a></li>
         <li><a href="https://www.iimb.ac.in/sites/default/files/inline-files/iimb-sustainability-report-2025.pdf">IIMB Sustainability Report 2025</a></li>
         <li><a href="https://www.iimb.ac.in/iimb-faculty-write-thought-leadership-articles">Thought Leadership Articles</a></li>
-        <li><a href="https://www.iimb.ac.in/publications">All publications</a></li>
-      </ul></details>
-      <div class="contact"><h2><a href="https://www.iimb.ac.in/contactus">Contact us</a></h2>
-        <address>Indian Institute of Management Bangalore<br>Bannerghatta Road, Bengaluru, India - 560076<br>Phone No: +91-80-26993000 / 26582450</address>
-        <div class="links"><a href="https://blog.iimb.ac.in/">Blog</a><a href="https://www.iimb.ac.in/hi/">Hindi</a><a href="https://www.iimb.ac.in/screen-reader-access">Screen Reader Access</a></div>
-        <div class="links"><a href="https://www.facebook.com/IIMBOfficial">Facebook</a><a href="https://twitter.com/iimb_official">X</a><a href="https://www.linkedin.com/school/indian-institute-of-management-bangalore/">LinkedIn</a><a href="https://www.youtube.com/channel/UCZAWa1UvCXDqD9pBPDAqQ0Q">YouTube</a><a href="https://www.instagram.com/iimbofficial/">Instagram</a><a href="https://whatsapp.com/channel/0029VaFsWsu3GJOxRnVKtj23">WhatsApp</a></div>
-        <div class="links"><a href="https://apps.apple.com/in/app/iimb-main/id1549367640">App Store</a><a href="https://play.google.com/store/apps/details?id=com.appiimb">Google Play</a></div>
-      </div>
-    </div>
-    <div class="base">
-      <span>Copyright © 2009-2026 Indian Institute of Management Bangalore. All Rights Reserved.</span>
-      <div><a href="https://www.iimb.ac.in/disclaimer">Disclaimer</a><a href="https://www.iimb.ac.in/help">Help</a><a href="https://www.iimb.ac.in/sitemap">Site Map</a><a href="https://www.iimb.ac.in/terms-of-use">Terms of Use</a><a href="#top">Back to top</a></div>
-      <span>Last updated: 23/12/2026</span>
-    </div>
+        
+      </ul></div>
+    <div><h2><a href="https://www.iimb.ac.in/contactus">Contact us</a></h2><address>Indian Institute of Management Bangalore<br>Bannerghatta Road, Bengaluru, India - 560076<br>Phone No: +91-80- 26993000 / 26582450</address></div>
   </div>
+  <div class="frow">
+    <a class="bx f" href="https://blog.iimb.ac.in/">Blog</a><a class="bx" href="https://www.iimb.ac.in/hi/">Hindi</a><a class="bx" href="https://www.iimb.ac.in/screen-reader-access">Screen Reader Access</a>
+    <div class="soc"><a href="https://www.facebook.com/IIMBOfficial" aria-label="Facebook"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M9.3 15V8.7h2.1l.4-2.5H9.3V4.7c0-.8.3-1.3 1.4-1.3h1.2V1.2C11.700 1.100 11 1 10.200 1 8 1 6.700 2.200 6.700 4.400v1.800H4.400v2.500h2.300V15z" fill="currentColor"/></svg></a><a href="https://twitter.com/iimb_official" aria-label="Twitter"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M15 3.600c-.5.200-1.100.400-1.700.500.600-.4 1.100-.9 1.300-1.600-.6.300-1.200.600-1.900.700A2.900 2.900 0 0 0 7.800 5.900 8.300 8.300 0 0 1 1.900 2.800a2.900 2.900 0 0 0 .9 3.900c-.5 0-.9-.1-1.300-.4 0 1.400 1 2.600 2.300 2.900-.4.100-.8.100-1.300 0 .4 1.200 1.400 2 2.700 2A5.900 5.900 0 0 1 1 12.500 8.300 8.300 0 0 0 13.600 5c.600-.4 1-.9 1.400-1.400z" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/school/indian-institute-of-management-bangalore/" aria-label="LinkedIn"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1.500 5.600h2.800V15H1.500zM2.900 1a1.600 1.600 0 1 1 0 3.300 1.600 1.600 0 0 1 0-3.300zM6.100 5.600h2.700v1.300c.4-.8 1.400-1.500 2.700-1.500 2.800 0 3.400 1.800 3.400 4.200V15h-2.800v-4.800c0-1.100 0-2.400-1.500-2.400s-1.700 1.200-1.700 2.400V15H6.100z" fill="currentColor"/></svg></a><a href="https://www.youtube.com/channel/UCZAWa1UvCXDqD9pBPDAqQ0Q" aria-label="YouTube"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3.500 2.600v4.800L10.700 8z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/iimbofficial/" aria-label="Instagram"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4.500 1.900h7a2.600 2.600 0 0 1 2.600 2.600v7a2.600 2.600 0 0 1-2.600 2.600h-7a2.600 2.600 0 0 1-2.600-2.600v-7a2.600 2.600 0 0 1 2.600-2.600zM8 5.200a2.800 2.800 0 1 1 0 5.600 2.800 2.800 0 0 1 0-5.600zM11.600 4v.8" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a><a href="https://whatsapp.com/channel/0029VaFsWsu3GJOxRnVKtj23" aria-label="WhatsApp"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M1.800 14.200l.9-3.200A6.200 6.200 0 1 1 5 13.300zM5.700 5.200c0 2.600 2.200 5 5 5.200l.5-1.300-1.500-.8-.8.700c-.9-.4-1.500-1-1.900-1.900l.7-.7-.6-1.600z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a><a class="st" href="https://apps.apple.com/in/app/iimb-main/id1549367640"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/iphone-store-icon.png" alt="Apple Store"></a><a class="st" href="https://play.google.com/store/apps/details?id=com.appiimb"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/google_app.png" alt="Google Play Store"></a></div>
+  </div>
+  <div class="base"><span>Copyright © 2009-2026 Indian Institute of Management Bangalore. All Rights Reserved.</span><nav aria-label="Footer"><a href="https://www.iimb.ac.in/disclaimer">Disclaimer</a><a href="https://www.iimb.ac.in/help">Help</a><a href="https://www.iimb.ac.in/sitemap">Site Map</a><a href="https://www.iimb.ac.in/terms-of-use">Terms of Use</a></nav><span>Last updated: 23/12/2026</span></div>
 </footer>
+<a class="totop" href="#top" aria-label="Back to top"></a>
 
 <script>
 {
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-  const header=$('header'), burger=$('.menu'), menus=$$('nav.main details');
 
-  burger.onclick=()=>{
-    const on=header.classList.toggle('open');
-    burger.setAttribute('aria-expanded',on);
-    burger.setAttribute('aria-label',burger.textContent=on?'Close':'Menu');
-  };
-  const closeMenus=()=>menus.forEach(d=>d.open=false);
-  document.addEventListener('click',e=>{if(!e.target.closest('nav.main'))closeMenus()});
-  document.addEventListener('keydown',e=>{
-    if(e.key!=='Escape')return;
-    const open=menus.find(d=>d.open);
-    if(open){open.open=false;open.querySelector('summary').focus()}
+  // header
+  const bar=$('.bar'), burger=$('.menu'), has=$$('.has');
+  burger.onclick=()=>burger.setAttribute('aria-expanded',bar.classList.toggle('open'));
+  const flip=(li,on)=>{li.classList.toggle('on',on);li.querySelector('.caret').setAttribute('aria-expanded',on)};
+  has.forEach(li=>{
+    li.querySelector('.caret').onclick=()=>{const on=!li.classList.contains('on');has.forEach(x=>flip(x,x===li&&on))};
+    li.onpointerleave=()=>li.classList.remove('shut');
+    li.addEventListener('focusout',()=>li.classList.remove('shut'));
   });
-
+  document.addEventListener('click',e=>{if(!e.target.closest('.has'))has.forEach(x=>flip(x,false))});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')has.forEach(x=>{flip(x,false);if(x.matches(':hover,:focus-within'))x.classList.add('shut')})});
   const sb=$('#searchBtn');
   sb.onclick=()=>{const on=$('#search').classList.toggle('on');sb.setAttribute('aria-expanded',on);if(on)$('#q').focus()};
-
   let size=100;
   $$('[data-size]').forEach(b=>b.onclick=()=>{
     const step=+b.dataset.size;
@@ -592,35 +483,64 @@ address{font-style:normal}
     document.documentElement.style.fontSize=size+'%';
   });
 
-  // the menu opens over the page instead of pushing it down
-  new ResizeObserver(()=>document.documentElement.style.setProperty('--h',header.offsetHeight+'px')).observe(header);
+  const up=$('.totop');
+  addEventListener('scroll',()=>up.classList.toggle('on',scrollY>innerHeight*.7),{passive:true});
 
-  // films: each loop plays one shot, loads only when near, and runs only while on screen
-  const film=$('#film'), pause=$('.pause'), loops=$$('.loop'), seen=new Set();
+  // clips: each plays one shot of an IIMB film. The photo stays until the first frame is ready.
+  const film=$('#film'), pause=$('.pause'), clips=$$('.clip'), want=new Set();
   let still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const wanted=v=>!still&&seen.has(v)&&(v===film||v.src)&&(!v.closest('.back')||v.classList.contains('on'));
-  const run=v=>wanted(v)?v.play().catch(()=>{}):v.pause();
-  const runAll=()=>{[film,...loops].forEach(run);pause.classList.toggle('off',still);pause.setAttribute('aria-label',still?'Play all films':'Pause all films')};
-  loops.forEach(v=>{
+  let idle=[]; // the server allows few downloads at once: only the last clip shown stays loaded
+  const free=v=>{v.removeAttribute('src');v.load()};
+  const start=v=>{
+    want.add(v);idle=idle.filter(x=>x!==v);
+    if(still)return;
+    if(!v.src){v.preload='auto';v.src=v.dataset.src}
+    if(v.readyState)v.play().catch(()=>{});
+  };
+  const stop=v=>{
+    want.delete(v);v.pause();v.classList.remove('show');v.closest('.play')?.classList.remove('live');
+    if(v.src){idle=[...idle.filter(x=>x!==v),v];while(idle.length>1)free(idle.shift())}
+  };
+  clips.forEach(v=>{
     const a=+v.dataset.in, b=+v.dataset.out;
-    v.onloadedmetadata=()=>{v.currentTime=a;v.playbackRate=b-a<5?.6:.8};
-    const turn=()=>{if(v.currentTime>=b-.06||v.currentTime<a-.3)v.currentTime=a;if(!v.paused)requestAnimationFrame(turn)};
+    v.onloadedmetadata=()=>{v.currentTime=a;v.playbackRate=b-a<5?.6:.8;if(want.has(v)&&!still)v.play().catch(()=>{})};
+    const turn=()=>{
+      if(v.paused)return;
+      if(v.currentTime>=b-.06||v.currentTime<a-.3)v.currentTime=a;
+      else if(!v.seeking&&v.readyState>2){v.classList.add('show');v.closest('.play')?.classList.add('live')}
+      requestAnimationFrame(turn);
+    };
     v.onplay=turn;
   });
-  // the server allows only a few downloads at once, so films off screen are released for the photos
-  const close=new Set();
-  const load=v=>{
-    const need=close.has(v)&&(!v.closest('.back')||v.classList.contains('on'));
-    if(need&&!v.src)v.src=v.dataset.src;
-    if(!need&&v.src){v.removeAttribute('src');v.load()}
+  const setAll=()=>{
+    pause.classList.toggle('off',still);pause.setAttribute('aria-label',still?'Play all films':'Pause all films');
+    still?film.pause():film.play().catch(()=>{});
+    clips.forEach(v=>still?v.pause():want.has(v)&&start(v));
   };
-  const near=new IntersectionObserver(es=>es.forEach(e=>{close[e.isIntersecting?'add':'delete'](e.target);load(e.target);run(e.target)}),{rootMargin:'150px'});
-  const live=new IntersectionObserver(es=>es.forEach(e=>{seen[e.isIntersecting?'add':'delete'](e.target);run(e.target)}));
-  live.observe(film);
-  addEventListener('load',()=>loops.forEach(v=>{near.observe(v);live.observe(v)}));
   film.playbackRate=.7;
-  pause.onclick=()=>{still=!still;runAll()};
-  runAll();
+  pause.onclick=()=>{still=!still;setAll()};
+  setAll();
+
+  // point at (or focus) a tile and it moves; on touch screens the tile in the middle of the screen moves
+  const tiles=$$('.play'), rooms=$$('.life article');
+  const on=t=>{if(rooms.includes(t))rooms.forEach(r=>r.classList.toggle('on',r===t));tiles.forEach(x=>x!==t&&want.has(x.querySelector('.clip'))&&stop(x.querySelector('.clip')));start(t.querySelector('.clip'))};
+  const off=t=>stop(t.querySelector('.clip'));
+  tiles.forEach(t=>{
+    t.onpointerenter=e=>{if(e.pointerType==='mouse')on(t)};
+    t.onpointerleave=e=>{if(e.pointerType==='mouse')off(t)};
+    t.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))on(t)});
+    t.addEventListener('focusout',()=>{if(!t.matches(':hover'))off(t)});
+  });
+  if(matchMedia('(hover:none)').matches){
+    const mid=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on(e.target):off(e.target)),{rootMargin:'-45% 0px -45% 0px'});
+    tiles.forEach(t=>mid.observe(t));
+  }
+
+  // clips that play by themselves, only while on screen
+  const auto=$$('.auto'), seen=new Set();
+  const check=v=>{const go=seen.has(v)&&(!v.closest('.stage')||v.classList.contains('on'));if(go!==want.has(v))go?start(v):stop(v)};
+  const live=new IntersectionObserver(es=>es.forEach(e=>{seen[e.isIntersecting?'add':'delete'](e.target);check(e.target)}),{rootMargin:'120px'});
+  addEventListener('load',()=>auto.forEach(v=>live.observe(v)));
 
   // "I am": shows the matching programmes
   const P='https://www.iimb.ac.in/index.php/programmes/', U='https://ug.iimb.ac.in/programmes/';
@@ -642,20 +562,20 @@ address{font-style:normal}
     match.replaceChildren(title,...fits[who.value].map(([t,h])=>Object.assign(document.createElement('a'),{className:'b lt',textContent:t,href:h})),all);
     match.hidden=false;
     mos.classList.add('pick');
-    $$('.mos .ph').forEach(x=>x.classList.toggle('hit',x.dataset.for.split(' ').includes(who.value)));
+    $$('.tile').forEach(x=>x.classList.toggle('hit',x.dataset.for.split(' ').includes(who.value)));
     $('#programmes').scrollIntoView();
     $('#programmes h2').focus({preventScroll:true});
   };
 
   // priorities
-  const names=$$('.pn'), says=$$('.says>p'), back=$$('.back>*');
-  names.forEach((n,i)=>n.onclick=()=>{
+  const names=$$('.pn'), says=$$('.says>p'), stage=$$('.stage>:not(.base)');
+  const pick=i=>{
+    if(names[i].getAttribute('aria-pressed')==='true')return;
     names.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
-    says.forEach((x,k)=>x.classList.toggle('on',k===i));
-    back.forEach((x,k)=>x.classList.toggle('on',k===i));
-    loops.forEach(load);
-    runAll();
-  });
+    [says,stage].forEach(l=>l.forEach((x,k)=>x.classList.toggle('on',k===i)));
+    auto.forEach(check);
+  };
+  names.forEach((n,i)=>{n.onclick=()=>pick(i);n.onpointerenter=e=>{if(e.pointerType==='mouse')pick(i)}});
 }
 </script>
 </body>
