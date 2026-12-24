@@ -135,7 +135,7 @@ header{display:contents;font-family:var(--os)}
 .tile:hover .cap,.tile:focus-visible .cap{padding:1.3rem 2.4rem .3rem 0}
 .tile .ph{transition:filter .6s}.mos.pick .tile:not(.hit) .ph{filter:grayscale(1) brightness(.55)}
 a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
-.tile:hover h3,.news a:hover h3,.ev a:hover h3,.fac a:hover h3,.stu a:hover h3{text-decoration:none}
+.tile:hover h3,.news a:hover h3,.ev a:hover h3,.fac a:hover h3{text-decoration:none}
 
 /* news: five equal cards */
 .news{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.9rem,1.5vw,1.5rem)}
@@ -185,12 +185,13 @@ a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underlin
 .pn[aria-pressed=true]{color:var(--red)}.pn[aria-pressed=true] .ph{outline-color:var(--red)}
 .pn:hover img{scale:1.06}
 
-/* students: three equal portraits with the news laid over them */
-.stu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.4vw,2.6rem)}
-.stu a{display:flex;flex-direction:column}
-.stu .ph{height:clamp(340px,33vw,540px)}.stu .ph img{object-position:50% 20%}
-.stu h3{position:relative;z-index:1;flex:1;margin:-4.2rem 1.1rem 0;padding:1.3rem 1.4rem 1.5rem;border-radius:1.3rem;background:#fff;font-size:clamp(1.15rem,1.5vw,1.7rem);line-height:1.25;transition:background .5s,color .5s,translate .7s var(--ease)}
-.stu a:is(:hover,:focus-visible) h3{background:var(--red);color:#fff;translate:0 -10px}
+/* students: three small notes in one row */
+.sec.slim{padding-block:clamp(2.6rem,4vw,4rem)}
+.slim .hd{margin-bottom:1.4rem}.slim .h{font-size:clamp(1.7rem,2.5vw,2.6rem)}
+.stu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.6vw,2.8rem)}
+.stu a{display:grid;grid-template-columns:5rem 1fr;gap:1.1rem;align-items:center;padding-top:1.3rem;border-top:1px solid rgb(116 0 0/.25)}
+.stu .ph{width:5rem;height:5rem;border-radius:50%}.stu .ph img{object-position:50% 20%}
+.stu h3{font-size:clamp(1rem,1.15vw,1.25rem);line-height:1.35;transition:color .4s}.stu a:hover h3{color:var(--red)}
 
 /* campus: the one you point at opens and moves */
 .life{display:flex;gap:var(--gap)}
@@ -219,17 +220,15 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
 
 /* motion: everything arrives once, as you scroll to it */
 @supports(animation-timeline:view()){
-  .hd,.news a,.ev li,.fac a,.stu h3,.figs div,.tile,.life article,.pn,.show{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
+  .hd,.news a,.ev li,.fac a,.stu a,.figs div,.tile,.life article,.pn,.show{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
   .tile,.show{animation-name:lift}
   .news a:nth-child(2){animation-range-end:entry min(100%,290px)}.news a:nth-child(3){animation-range-end:entry min(100%,340px)}.news a:nth-child(4){animation-range-end:entry min(100%,390px)}.news a:nth-child(5){animation-range-end:entry min(100%,440px)}
   .ev time{animation:leaf linear both;animation-timeline:view();animation-range:entry 100% cover 34%}
   .ev li:nth-child(3n+2) time{animation-range-end:cover 38%}.ev li:nth-child(3n) time{animation-range-end:cover 42%}
-  .stu .ph{animation:curtain linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
 }
 @keyframes rise{from{opacity:0;translate:0 24px}}
 @keyframes lift{from{translate:0 34px}}
 @keyframes leaf{from{transform:rotateX(-88deg)}}
-@keyframes curtain{from{clip-path:inset(45% 0 0 round 2rem)}to{clip-path:inset(0 0 0 round 0)}}
 @keyframes drift{from{scale:1}to{scale:1.07}}
 
 @media(max-width:1180px){
@@ -262,11 +261,35 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
   .fac a{grid-template-columns:5.4rem 1fr;gap:.3rem 1.1rem;align-items:start}.fac .ph{height:6.4rem;grid-row:1/3}
   .stage{height:62vw}.says{position:static;width:auto;padding:1.2rem 0 0}.says::before,.says::after{display:none}.says p{align-self:start}
   .names{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:1.2rem calc(-1*var(--pad)) 0;padding:6px var(--pad) 1rem;scrollbar-width:none}.pn{flex:0 0 9.2rem;scroll-snap-align:center}.pn .ph{height:5.6rem}
-  .stu{grid-template-columns:1fr;gap:1.6rem}.stu .ph{height:88vw}
   .life{grid-template-columns:1fr}.life .ph{height:58vw}
   .fgrid{grid-template-columns:1fr}.fgrid,.frow,.base{padding-inline:1.4rem}.soc{margin-left:0}.base nav{margin-left:0}.base{padding-right:5rem}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* a shorter read: every section fits one screen */
+:root{--sec:clamp(3rem,5vw,5.4rem)}
+.adv .ph{min-height:clamp(380px,36vw,600px)}
+.tile .ph{height:clamp(230px,min(21vw,31vh),400px)}
+.news .ph{aspect-ratio:4/3}
+.ev{display:flex;flex-wrap:wrap}.ev li{flex:1 1 30%}
+.ev a{padding:1.3rem}.ev h3{margin:1rem 0}
+.fac a{padding:1.05rem 0}.fac .ph{height:6.4rem}
+.stage{height:clamp(320px,min(30vw,43vh),540px)}
+.names{margin-top:1.4rem}.pn .ph{height:clamp(72px,6.4vw,112px)}
+.life .ph{height:clamp(260px,26vw,440px)}
+@media(hover:hover){.fac:hover a:not(:hover){opacity:.75}}
+@media(max-width:1180px){.life .ph{height:30vw}}
+@media(max-width:760px){
+  .adv .ph{min-height:62vw}
+  .tile .ph{height:52vw}.mos.pick .hit{order:-1}
+  .news .ph{aspect-ratio:auto}
+  .ev{display:grid}
+  .stage{height:56vw}
+  .stu{grid-template-columns:1fr;gap:1rem}.stu a{grid-template-columns:4.4rem 1fr;padding-top:1rem}.stu .ph{width:4.4rem;height:4.4rem}
+  .life{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad);gap:1rem;scrollbar-width:none}
+  .life article,.life article.on{flex:0 0 80%;scroll-snap-align:start;animation:none}.life .ph{height:52vw}
+}
+.pri .hd,.pro .hd{margin-bottom:clamp(1.2rem,2vw,2rem)}
 </style>
 </head>
 <body>
@@ -370,12 +393,12 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     <div class="w">
       <div class="hd"><h2 class="h">Upcoming events</h2><a class="go" href="https://www.iimb.ac.in/iimb_conferences">View all events</a></div>
       <ul class="ev">
-        <li><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b><i>Dec</i></time><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3><span class="go i"></span></a></li>
-        <li><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b><i>Jan</i></time><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3><span class="go i"></span></a></li>
-        <li><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b><i>Jan</i></time><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3><span class="go i"></span></a></li>
-        <li><a href="https://www.iimb.ac.in/node/10200"><time datetime="2027-01-18"><b>18</b><i>Jan</i></time><h3>Centre for Teaching &amp; Learning invites applications for Doctoral Consortium on Teaching 2027</h3><span class="go i"></span></a></li>
-        <li><a href="https://www.iimb.ac.in/ispma-2027"><time datetime="2027-02-11"><b>11</b><i>Feb</i></time><h3>Centre for Software and IT Management (CSITM) to host the 9th India Software Product Management Summit</h3><span class="go i"></span></a></li>
-        <li><a href="https://www.iimb.ac.in/node/757"><time datetime="2027-03-11"><b>11</b><i>Mar</i></time><h3>CSITM to host first Doctoral Consortium under InCIS 2027 on 11th March</h3><span class="go i"></span></a></li>
+        <li data-end="2026-12-23"><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b><i>Dec</i></time><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3><span class="go i"></span></a></li>
+        <li data-end="2027-01-10"><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b><i>Jan</i></time><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3><span class="go i"></span></a></li>
+        <li data-end="2027-01-12"><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b><i>Jan</i></time><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3><span class="go i"></span></a></li>
+        <li data-end="2027-01-18"><a href="https://www.iimb.ac.in/node/10200"><time datetime="2027-01-18"><b>18</b><i>Jan</i></time><h3>Centre for Teaching &amp; Learning invites applications for Doctoral Consortium on Teaching 2027</h3><span class="go i"></span></a></li>
+        <li data-end="2027-02-11"><a href="https://www.iimb.ac.in/ispma-2027"><time datetime="2027-02-11"><b>11</b><i>Feb</i></time><h3>Centre for Software and IT Management (CSITM) to host the 9th India Software Product Management Summit</h3><span class="go i"></span></a></li>
+        <li data-end="2027-03-11"><a href="https://www.iimb.ac.in/node/757"><time datetime="2027-03-11"><b>11</b><i>Mar</i></time><h3>CSITM to host first Doctoral Consortium under InCIS 2027 on 11th March</h3><span class="go i"></span></a></li>
       </ul>
     </div>
   </section>
@@ -402,7 +425,7 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     </div>
   </section>
 
-  <section class="sec">
+  <section class="sec slim">
     <div class="w">
       <div class="hd"><h2 class="h">Student Achievements</h2><a class="go" href="https://www.iimb.ac.in/student-achievement">View all</a></div>
       <div class="stu">
@@ -413,12 +436,15 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     </div>
   </section>
 
-  <section class="sec white" aria-label="Campus facilities">
-    <div class="w life">
+  <section class="sec white">
+    <div class="w">
+      <div class="hd"><h2 class="h">Campus facilities</h2></div>
+      <div class="life">
       <article class="play on"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/sport-life-at-iimb.webp" alt="Students playing basketball at IIMB"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="97.15" data-out="98.7" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Sports Facilities</h3><div class="tx"><p>With a strong focus on the overall development of the student's personality, IIMB has robust sporting infrastructure. This includes facilities for soccer, cricket, tennis, basketball, volleyball, throw ball, badminton, indoor games etc.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about sports facilities">Read more</a></div></article>
       <article class="play"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2025-04/computer-facilities.webp" alt="Student using the computing facilities"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="28.9" data-out="32.3" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Computing Facilities</h3><div class="tx"><p>IIMB boasts state-of-the-art technology infrastructure, equipped with the latest computers and devices that are continuously updated to maintain cutting-edge standards.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb" aria-label="Read more about computing facilities">Read more</a></div></article>
       <article class="play"><div class="ph"><video src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4#t=6.6" muted playsinline preload="metadata" aria-label="The IIMB library" tabindex="-1"></video><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/inline-files/Library-5.mp4" data-in="5.9" data-out="35.9" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Library</h3><div class="tx"><p>IIMB's library is a prestigious hub of knowledge, featuring an extensive collection of world-class literature. It offers a diverse range of books, journals, and research materials from around the globe, making it a highly respected space on campus for scholars.</p><a class="go" href="https://library.iimb.ac.in/library" aria-label="Read more about the library">Read more</a></div></article>
       <article class="play"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/IIMB-Republic%20Day-Dhwani_0.jpg" alt="Students of the music club performing"><video class="clip" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="107.7" data-out="109.8" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><h3>Music Room</h3><div class="tx"><p>IIMB values music deeply, guiding students not only in playing instruments but also in using music to enhance focus and cultivate calmness.</p><a class="go" href="https://www.iimb.ac.in/about-institute/life-iimb/student-life" aria-label="Read more about the music room">Read more</a></div></article>
+      </div>
     </div>
   </section>
 </main>
@@ -544,7 +570,10 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
   });
   if(matchMedia('(hover:none)').matches){
     const mid=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on(e.target):off(e.target)),{rootMargin:'-45% 0px -45% 0px'});
-    tiles.forEach(t=>mid.observe(t));
+    tiles.filter(t=>!rooms.includes(t)).forEach(t=>mid.observe(t));
+    // on phones the campus photos are swiped sideways: only the one in front moves
+    const side=innerWidth<=760?new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?on(e.target):off(e.target)),{rootMargin:'-30% -49% -30% -49%'}):mid;
+    rooms.forEach(t=>side.observe(t));
   }
 
   // clips that play by themselves, only while on screen
@@ -570,13 +599,18 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     const title=document.createElement('strong'), all=document.createElement('button');
     title.textContent='I am '+who.selectedOptions[0].text;
     all.type='button';all.textContent='Show all';all.onclick=()=>{clear();$('#programmes h2').focus({preventScroll:true})};
-    match.replaceChildren(title,...fits[who.value].map(([t,h])=>Object.assign(document.createElement('a'),{className:'b lt',textContent:t,href:h})),all);
+    match.replaceChildren(title,...fits[who.value].map(([t,h])=>Object.assign(document.createElement('a'),{className:'b lt',textContent:t,href:h})),...(who.value==='organisation'?[]:[Object.assign(document.createElement('a'),{className:'go',textContent:'How to apply',href:'https://www.iimb.ac.in/admissions'})]),all);
     match.hidden=false;
     mos.classList.add('pick');
     $$('.tile').forEach(x=>x.classList.toggle('hit',x.dataset.for.split(' ').includes(who.value)));
     $('#programmes').scrollIntoView();
     $('#programmes h2').focus({preventScroll:true});
   };
+
+  // events leave the list once they are over (data-end is the last day)
+  const now=new Date(), today=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+  const over=$$('.ev li').filter(li=>li.dataset.end<today);
+  if(over.length<$$('.ev li').length)over.forEach(li=>li.remove());
 
   // priorities
   const names=$$('.pn'), says=$$('.says>p'), stage=$$('.it');
