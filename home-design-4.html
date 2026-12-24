@@ -85,12 +85,10 @@ header{display:contents;font-family:var(--os)}
 .menu{display:none}
 
 /* opening */
-.hero{padding-top:1.3rem}
-.hero h1{padding:0 var(--pad);font-size:min(9.1vw,10.2rem);line-height:1;letter-spacing:-.045em;white-space:nowrap}
-.hero h1 span{display:block}
-.film{position:relative;height:clamp(380px,calc(100svh - 190px - 20vw),820px);margin-top:1.8vw}
-.film>.ph{position:absolute;inset:0;border-radius:0;clip-path:inset(0 var(--pad) round 2.4rem)}
-.on-film{position:absolute;z-index:1;inset:auto calc(var(--pad) + clamp(1rem,2vw,2rem)) clamp(1rem,2vw,2rem);display:flex;justify-content:space-between;align-items:stretch;gap:1rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.film{position:relative;height:clamp(480px,calc(100svh - 158px),1100px)}
+.film>.ph{position:absolute;inset:0;border-radius:0}
+.on-film{position:absolute;z-index:1;inset:auto var(--pad) clamp(1.2rem,2.4vw,2.4rem);display:flex;justify-content:space-between;align-items:stretch;gap:1rem}
 .fd,.qs{border-radius:2.7rem;background:#fff;color:var(--maroon)}
 .fd{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;padding:1rem 1rem 1rem 1.6rem}
 .fd label{font:600 clamp(1.3rem,1.5vw,1.6rem)/1 var(--disp)}
@@ -101,7 +99,7 @@ header{display:contents;font-family:var(--os)}
 .qs{display:flex;align-items:center;gap:.8rem;padding:.6rem 1.8rem .6rem 1.2rem;max-width:21.5rem}
 .qs img{width:58px;height:auto;flex:none}
 .qs h2{font-size:1.08rem;line-height:1.2}.qs p{font-size:.84rem;line-height:1.4;margin-top:.15rem;color:var(--black)}
-.pause{position:absolute;z-index:2;right:calc(var(--pad) + clamp(1rem,2vw,2rem));top:clamp(1rem,2vw,2rem);width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
+.pause{position:absolute;z-index:2;right:var(--pad);top:clamp(1rem,2vw,2rem);width:2.75rem;height:2.75rem;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center}
 .pause::before{content:"";width:11px;height:13px;border:solid;border-width:0 4px}
 .pause.off::before{width:0;height:0;border-width:7px 0 7px 12px;border-color:transparent transparent transparent currentColor;margin-left:3px}
 
@@ -116,66 +114,83 @@ header{display:contents;font-family:var(--os)}
 .marks{display:flex;align-items:center;gap:2.4rem}
 .marks img{height:62px;width:auto;mix-blend-mode:multiply}
 
-/* photo that turns into a moving clip: never tinted */
+/* photo that turns into a moving clip: never tinted, no badge */
 .ph .clip{opacity:0;transition:opacity .5s}.ph .clip.show{opacity:1}
-.play .ph::after{content:"";position:absolute;right:.9rem;bottom:.9rem;width:2.2rem;height:2.2rem;border-radius:50%;background:#fff linear-gradient(var(--red) 0 0) 54% 50%/.7rem .8rem no-repeat;-webkit-mask:none;transition:opacity .4s;clip-path:circle()}
-.play .ph::after{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath fill='%23b12322' d='M0 0l10 6L0 12z'/%3E%3C/svg%3E") 56% 50%/.7rem .85rem no-repeat}
-.play.live .ph::after{opacity:0}
+.go.i{min-height:0}.go.i::after{width:1.5rem;height:.95rem}
 
-/* programmes */
+/* programmes: the name is cut into the corner of each picture */
 .pro{background:var(--maroon)}
 .match{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin:0 0 2rem}
 .match[hidden]{display:none}
 .match strong{font:600 clamp(1.3rem,1.5vw,1.6rem)/1.2 var(--disp);margin-right:.8rem}
 .match button{min-height:2.75rem;padding:0 .8rem;text-decoration:underline;text-underline-offset:4px}
-.mos{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(1.6rem,3vw,3rem) var(--gap)}
-.tile{grid-column:span 2;transition:opacity .6s}.tile:nth-child(n+4){grid-column:span 3}
-.tile .ph{aspect-ratio:3/2}.tile:nth-child(n+4) .ph{aspect-ratio:2/1}
-.cap{padding-top:.9rem}
-.cap h3{font-size:clamp(1.3rem,1.75vw,2rem);line-height:1.15}.cap .go{min-height:2.4rem}
-.mos.pick .tile:not(.hit){opacity:.32}
+.mos{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--gap)}
+.tile{position:relative;grid-column:span 2;transition:opacity .6s}.tile:nth-child(n+4){grid-column:span 3}
+.tile .ph{height:clamp(300px,29vw,480px)}
+.cap,.says{--c:var(--maroon);position:absolute;z-index:1;left:-1px;bottom:-1px;background:var(--c);border-top-right-radius:var(--r);box-shadow:-1px 1px 0 var(--c)}
+.cap{padding:.95rem 1.5rem 0 0;transition:padding .6s var(--ease)}
+.cap::before,.cap::after,.says::before,.says::after{content:"";position:absolute;width:var(--r);height:var(--r);background:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .5px),var(--c) var(--r))}
+:is(.cap,.says)::before{left:0;bottom:calc(100% - .5px)}:is(.cap,.says)::after{left:calc(100% - .5px);bottom:1px}
+.cap h3{font-size:clamp(1.3rem,1.75vw,2rem);line-height:1.15}.cap .go{min-height:2.3rem}
+.tile:hover .cap,.tile:focus-visible .cap{padding:1.3rem 2.4rem .3rem 0}
+.tile .ph{transition:filter .6s}.mos.pick .tile:not(.hit) .ph{filter:grayscale(1) brightness(.55)}
 a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+.tile:hover h3,.news a:hover h3,.ev a:hover h3,.fac a:hover h3,.stu a:hover h3{text-decoration:none}
 
-/* news: five equal stories */
-.news{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
-.news .ph{aspect-ratio:1/1;margin-bottom:1rem}
-.news h3{font-size:clamp(1.05rem,1.3vw,1.45rem);line-height:1.3;margin-top:.35rem}
+/* news: five equal cards */
+.news{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.9rem,1.5vw,1.5rem)}
+.news a{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:clip;transition:translate .7s var(--ease)}
+.news .ph{aspect-ratio:1/1;border-radius:0}
+.news .b0{display:flex;flex-direction:column;flex:1;padding:1.1rem 1.1rem 1.3rem}
+.news h3{font-size:clamp(1.05rem,1.25vw,1.4rem);line-height:1.3;margin:.4rem 0 1.2rem;transition:color .4s}
+.news .i{margin-top:auto}
+.news a::after{content:"";position:absolute;inset:auto 0 0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:0 0;transition:transform .8s var(--ease)}
+.news a:hover{translate:0 -8px}.news a:hover::after{transform:none}.news a:hover h3{color:var(--red)}
 
-/* events: white, with the red date tiles of iimb.ac.in */
-.ev{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2rem,5vw,5rem)}
-.ev li{border-top:1px solid var(--line)}
-.ev a{display:grid;grid-template-columns:6.2rem 1fr;gap:1.6rem;align-items:center;padding:1.5rem 0;height:100%}
-.ev time{display:grid;place-content:center;text-align:center;height:6.2rem;border-radius:1.4rem;background:var(--red);color:#fff;font-weight:600;font-size:.95rem;line-height:1.3;transition:background .4s,border-radius .6s var(--ease)}
-.ev time b{font:600 2.7rem/1 var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.04em}
-.ev a:hover time{background:var(--maroon);border-radius:50%}
-.ev h3{font-size:clamp(1.1rem,1.4vw,1.5rem);line-height:1.3}.ev .go{min-height:2.2rem;font-size:.94rem}
-
-/* faculty: three equal papers */
+/* events: calendar leaves that turn over as they arrive, and fill with red when pointed at */
 .white{background:#fff}
-.fac{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.8rem,4vw,4rem)}
-.fac a{border-top:2px solid var(--red);padding-top:1.6rem}
-.fac .ph{width:8.5rem;height:8.5rem;border-radius:50%;margin-bottom:1.4rem}.fac .ph img{object-position:50% 15%}
-.fac cite{display:block;font-style:normal;color:var(--red);font-weight:600;font-size:.92rem}
-.fac h3{font-size:clamp(1.25rem,1.7vw,1.9rem);line-height:1.25;margin-top:.4rem}.fac p{margin-top:.8rem;color:var(--grey)}
+.ev{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.ev li{perspective:900px}
+.ev a{position:relative;z-index:0;display:flex;flex-direction:column;height:100%;padding:1.5rem;border-radius:var(--r);background:var(--beige);overflow:clip}
+.ev a::before{content:"";position:absolute;z-index:-1;inset:0;background:var(--red);transform:translateY(101%);transition:transform .7s var(--ease)}
+.ev a:is(:hover,:focus-visible)::before{transform:none}
+.ev time{display:grid;width:5.6rem;text-align:center;border-radius:1rem;overflow:clip;background:#fff;color:var(--maroon);transform-origin:50% 0}
+.ev time i{order:-1;font-style:normal;font-weight:600;font-size:.86rem;line-height:1.9rem;background:var(--red);color:#fff;transition:background .5s}
+.ev time b{font:600 2.7rem/4rem var(--disp);font-variant-numeric:lining-nums;letter-spacing:-.04em}
+.ev h3{font-size:clamp(1.15rem,1.45vw,1.6rem);line-height:1.28;margin:1.3rem 0 1.4rem}.ev .i{margin-top:auto}
+.ev :is(h3,.i){transition:color .4s}.ev a:is(:hover,:focus-visible) :is(h3,.i){color:#fff}.ev a:is(:hover,:focus-visible) time i{background:var(--maroon)}
 
-/* priorities: names beside a clear, untinted picture */
-.pri{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr;gap:clamp(1.6rem,3vw,3rem) clamp(2rem,5vw,5rem)}
-.pri .view{grid-area:1/2/3/3}.names{align-self:end}
-.pn{display:flex;align-items:center;gap:1rem;width:100%;border-top:1px solid var(--line);padding:.95rem 0;font:600 clamp(1.3rem,1.9vw,2.1rem)/1.25 var(--disp);color:var(--grey);transition:color .4s}
-.pn::before{content:"";flex:none;width:0;height:2px;background:var(--red);margin-right:-1rem;transition:width .6s var(--ease),margin .6s var(--ease)}
-.pn[aria-pressed=true]{color:var(--red)}.pn[aria-pressed=true]::before{width:2.4rem;margin-right:0}
-.stage{aspect-ratio:16/10}.stage>:not(.base){opacity:0;transition:opacity .8s!important}.stage>img.on{opacity:1;animation:drift 14s ease-in-out infinite alternate}
-.says{display:grid;margin-top:1.2rem}
-.says p{grid-area:1/1;font-size:clamp(1.05rem,1.35vw,1.4rem);line-height:1.55;max-width:38em;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
-.says .on{opacity:1;visibility:visible;transition:opacity .7s .2s,visibility 0s .2s}
+/* faculty: an index of papers, all equal */
+.fac{border-bottom:1px solid rgb(116 0 0/.25)}
+.fac a{position:relative;z-index:0;display:grid;grid-template-columns:7.5rem 1fr 15rem 2rem;gap:clamp(1.4rem,3vw,3.2rem);align-items:center;padding:1.4rem 0;border-top:1px solid rgb(116 0 0/.25);transition:opacity .5s,padding .8s var(--ease)}
+.fac a::before{content:"";position:absolute;z-index:-1;inset:0 calc(-1*var(--pad));background:#fff;transform:scaleY(0);transition:transform .6s var(--ease)}
+.fac .ph{height:7.5rem;border-radius:4rem 4rem 1.2rem 1.2rem;transition:border-radius .7s var(--ease)}.fac .ph img{object-position:50% 15%}
+.fac h3{font-size:clamp(1.3rem,2vw,2.3rem);line-height:1.2;letter-spacing:-.015em;transition:color .4s}
+.fac cite{display:block;font-style:normal;color:var(--red);font-weight:600;font-size:.95rem;line-height:1.4}.fac p{margin-top:.3rem;color:var(--grey)}
+@media(hover:hover){.fac:hover a:not(:hover){opacity:.5}.fac a:hover{padding-inline:1.4rem 0}.fac a:hover::before{transform:none}.fac a:hover .ph{border-radius:1.2rem}.fac a:hover h3{color:var(--red)}}
+
+/* priorities: one large picture, chosen with five small ones */
+.show{position:relative}
+.stage{position:relative;height:clamp(340px,37vw,600px);border-radius:var(--r);overflow:clip;background:var(--line);isolation:isolate}
+.it{position:absolute;inset:0;border-radius:0;opacity:0;transition:opacity 0s .9s}.it.on{opacity:1;z-index:1;transition:opacity .9s}
+.it img{animation:drift 14s ease-in-out infinite alternate}
+.says{--c:#fff;display:grid;width:min(36rem,52%);padding:1.6rem 2rem 0 0}
+.says p{grid-area:1/1;align-self:end;line-height:1.6;opacity:0;visibility:hidden;translate:0 12px;transition:opacity .3s,visibility .3s,translate .3s}
+.says .on{opacity:1;visibility:visible;translate:0 0;transition:opacity .7s .3s,visibility 0s .3s,translate .9s .3s var(--ease)}
+.says strong{display:block;font:600 clamp(1.7rem,2.9vw,3.2rem)/1.08 var(--disp);letter-spacing:-.025em;color:var(--maroon);margin-bottom:.6rem}
 .says a{color:var(--red);font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.names{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.8rem,1.5vw,1.5rem);margin-top:2rem}
+.pn{font:600 clamp(1rem,1.2vw,1.35rem)/1.25 var(--disp);color:var(--maroon)}
+.pn .ph{display:block;height:clamp(84px,8.4vw,140px);border-radius:1.2rem;margin-bottom:.7rem;outline:3px solid transparent;outline-offset:3px;transition:outline-color .4s}
+.pn[aria-pressed=true]{color:var(--red)}.pn[aria-pressed=true] .ph{outline-color:var(--red)}
+.pn:hover img{scale:1.06}
 
-/* students: three portraits, stepping down */
-.stu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:start}
-.stu .ph{height:clamp(300px,30vw,480px);margin-bottom:1.2rem}
-.stu .ph img{object-position:50% 20%}
-.stu a:nth-child(2){margin-top:clamp(0rem,5vw,5rem)}.stu a:nth-child(2) .ph{border-radius:50vw 50vw var(--r) var(--r)}
-.stu h3{font-size:clamp(1.3rem,1.8vw,2.1rem);line-height:1.2;letter-spacing:-.015em}
+/* students: three equal portraits with the news laid over them */
+.stu{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.4vw,2.6rem)}
+.stu a{display:flex;flex-direction:column}
+.stu .ph{height:clamp(340px,33vw,540px)}.stu .ph img{object-position:50% 20%}
+.stu h3{position:relative;z-index:1;flex:1;margin:-4.2rem 1.1rem 0;padding:1.3rem 1.4rem 1.5rem;border-radius:1.3rem;background:#fff;font-size:clamp(1.15rem,1.5vw,1.7rem);line-height:1.25;transition:background .5s,color .5s,translate .7s var(--ease)}
+.stu a:is(:hover,:focus-visible) h3{background:var(--red);color:#fff;translate:0 -10px}
 
 /* campus: the one you point at opens and moves */
 .life{display:flex;gap:var(--gap)}
@@ -202,22 +217,27 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
 .totop{position:fixed;z-index:15;right:25px;bottom:25px;width:48px;height:50px;border-radius:50%;background:var(--red);display:grid;place-items:center;opacity:0;visibility:hidden;transition:background .3s,opacity .3s,visibility .3s}.totop.on{opacity:1;visibility:visible}.totop:hover{background:var(--maroon)}
 .totop::before{content:"";width:11px;height:11px;border:solid #fff;border-width:4px 0 0 4px;rotate:45deg;margin-top:6px}
 
-/* motion */
+/* motion: everything arrives once, as you scroll to it */
 @supports(animation-timeline:view()){
-  .hd,.news a,.ev li,.fac a,.stu a,.figs div,.tile,.life article,.pn{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
-  .tile{animation-name:lift}
-  .film>.ph{animation:widen linear both;animation-timeline:scroll();animation-range:0 420px}
+  .hd,.news a,.ev li,.fac a,.stu h3,.figs div,.tile,.life article,.pn,.show{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry min(100%,240px)}
+  .tile,.show{animation-name:lift}
+  .news a:nth-child(2){animation-range-end:entry min(100%,290px)}.news a:nth-child(3){animation-range-end:entry min(100%,340px)}.news a:nth-child(4){animation-range-end:entry min(100%,390px)}.news a:nth-child(5){animation-range-end:entry min(100%,440px)}
+  .ev time{animation:leaf linear both;animation-timeline:view();animation-range:entry 100% cover 34%}
+  .ev li:nth-child(3n+2) time{animation-range-end:cover 38%}.ev li:nth-child(3n) time{animation-range-end:cover 42%}
+  .stu .ph{animation:curtain linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
 }
 @keyframes rise{from{opacity:0;translate:0 24px}}
 @keyframes lift{from{translate:0 34px}}
-@keyframes widen{to{clip-path:inset(0 0 round 0)}}
+@keyframes leaf{from{transform:rotateX(-88deg)}}
+@keyframes curtain{from{clip-path:inset(45% 0 0 round 2rem)}to{clip-path:inset(0 0 0 round 0)}}
 @keyframes drift{from{scale:1}to{scale:1.07}}
 
 @media(max-width:1180px){
-  .on-film{flex-direction:column-reverse;align-items:flex-start}
-  .news{grid-template-columns:1fr 1fr}.news a{display:grid;grid-template-columns:8rem 1fr;grid-template-rows:auto 1fr;gap:0 1.1rem}.news .ph{grid-row:1/3;margin:0;align-self:start}
+  .on-film{flex-direction:column;align-items:flex-start}
+  .news{grid-template-columns:1fr 1fr}.news a{display:grid;grid-template-columns:9rem 1fr}.news a:last-child{grid-column:1/-1}.news .ph{aspect-ratio:auto;height:100%;min-height:9rem}
   .life{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem var(--gap)}.life .tx{width:auto;opacity:1}.life .ph{height:36vw}.life h3{color:var(--red)}
   .fgrid{grid-template-columns:1fr 1fr}
+  .fac a{grid-template-columns:7.5rem 1fr 11rem}.fac .i{display:none}
 }
 @media(max-width:1140px){
   .bar{padding-inline:1.2rem;min-height:72px}
@@ -231,19 +251,18 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
 }
 @media(max-width:760px){
   .topbar{gap:0 .7rem;font-size:.75rem}.topbar>a,.topbar button{padding:.42rem .05rem}.logo{flex-basis:250px}
-  .hero h1{font-size:15.2vw;white-space:normal;letter-spacing:-.04em}
-  .film{height:auto;margin-top:1.2rem;padding:clamp(170px,27svh,260px) 1rem 1rem}
-  .film>.ph{clip-path:inset(0 .5rem round 1.6rem)}.pause{right:1.4rem;top:1rem}
-  .on-film{position:relative;inset:auto;padding:0 .3rem;align-items:stretch;gap:.6rem}
+  .film{height:auto;min-height:calc(100svh - 215px);display:flex;align-items:end;padding:14rem .8rem .8rem}
+  .on-film{position:relative;inset:auto;width:100%;align-items:stretch;gap:.6rem}
   .fd,.qs{border-radius:1.6rem;max-width:none}.fd{padding:1.1rem}.fd :is(.se,select,.b){width:100%}
   .adv .w{grid-template-columns:1fr}.adv .ph{min-height:86vw}
   .figs{gap:0 1.2rem}
-  .mos{display:block}.tile{display:block;margin-bottom:1.6rem}.tile .ph,.tile:nth-child(n+4) .ph{aspect-ratio:16/10}
-  .news,.ev,.fac{grid-template-columns:1fr}.news a{grid-template-columns:6.4rem 1fr}
-  .ev a{grid-template-columns:4.8rem 1fr;gap:1.1rem;padding:1.1rem 0}.ev time{height:4.8rem;border-radius:1.1rem;font-size:.85rem}.ev time b{font-size:2rem}
-  .fac a{display:grid;grid-template-columns:5.4rem 1fr;gap:0 1.1rem;padding-top:1.2rem}.fac .ph{width:5.4rem;height:5.4rem;grid-row:1/4}
-  .pri{display:flex;flex-direction:column}.pri .view{order:1}.names{order:2;align-self:stretch}
-  .stu{grid-template-columns:1fr}.stu a:nth-child(n){margin-top:0;display:grid;grid-template-columns:36vw 1fr;gap:1.1rem;align-items:center}.stu .ph{height:40vw;margin:0}
+  .mos{display:grid;grid-template-columns:1fr}.tile:nth-child(n){grid-column:auto}.tile .ph{height:66vw}
+  .news,.ev{grid-template-columns:1fr}.news a{grid-template-columns:7rem 1fr}.news a:last-child{grid-column:auto}.news h3{margin-bottom:.6rem}.news .i{display:none}
+  .ev a{display:grid;grid-template-columns:4.8rem 1fr;gap:0 1.1rem;padding:1.1rem;align-items:start}.ev time{width:4.8rem}.ev time b{font-size:2.1rem;line-height:3.2rem}.ev h3{margin:0}.ev .i{display:none}
+  .fac a{grid-template-columns:5.4rem 1fr;gap:.3rem 1.1rem;align-items:start}.fac .ph{height:6.4rem;grid-row:1/3}
+  .stage{height:62vw}.says{position:static;width:auto;padding:1.2rem 0 0}.says::before,.says::after{display:none}.says p{align-self:start}
+  .names{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin:1.2rem calc(-1*var(--pad)) 0;padding:6px var(--pad) 1rem;scrollbar-width:none}.pn{flex:0 0 9.2rem;scroll-snap-align:center}.pn .ph{height:5.6rem}
+  .stu{grid-template-columns:1fr;gap:1.6rem}.stu .ph{height:88vw}
   .life{grid-template-columns:1fr}.life .ph{height:58vw}
   .fgrid{grid-template-columns:1fr}.fgrid,.frow,.base{padding-inline:1.4rem}.soc{margin-left:0}.base nav{margin-left:0}.base{padding-right:5rem}
 }
@@ -282,20 +301,20 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
 
 <main id="main">
   <section class="hero" aria-label="Welcome">
-    <h1><span>Indian Institute of</span> <span>Management Bangalore</span></h1>
+    <h1 class="vh">Indian Institute of Management Bangalore</h1>
     <div class="film">
       <div class="ph"><video id="film" src="https://www.iimb.ac.in/sites/default/files/inline-files/IIMB-campus-video-2.mp4" autoplay muted loop playsinline aria-label="Film of the IIMB campus"></video></div>
       <button class="pause" type="button" aria-label="Pause all films"></button>
       <div class="on-film">
+        <div class="qs">
+      <img src="https://www.iimb.ac.in/sites/default/files/inline-images/Global%20top%2050.png" alt="Global top 52" width="424" height="461">
+      <div><h2>QS World University Rankings 2026</h2><p>Only one of two Indian <span style="white-space:nowrap">B-schools</span> featured</p></div>
+      </div>
         <form class="fd" id="fd" action="#programmes">
           <label for="who">I am</label>
           <span class="se"><select id="who"><option value="school">finishing school</option><option value="graduate">a graduate</option><option value="professional">a working professional</option><option value="public">in public service</option><option value="researcher">a future researcher</option><option value="organisation">an organisation</option></select></span>
           <button class="b ar" type="submit">Show my programmes</button>
         </form>
-        <div class="qs">
-      <img src="https://www.iimb.ac.in/sites/default/files/inline-images/Global%20top%2050.png" alt="Global top 52" width="424" height="461">
-      <div><h2>QS World University Rankings 2026</h2><p>Only one of two Indian <span style="white-space:nowrap">B-schools</span> featured</p></div>
-      </div>
       </div>
     </div>
   </section>
@@ -338,11 +357,11 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     <div class="w">
       <div class="hd"><h2 class="h">News</h2><a class="go" href="https://www.iimb.ac.in/recent-sliders">View all News</a></div>
       <div class="news">
-        <a href="https://www.iimb.ac.in/node/8003"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/SEBI-Chairman-Tuhin%20Kanta%20Pandey-Group%20Photo.jpg" alt=""></div><p class="mt">23 Dec</p><h3>Good regulation enables growth, says SEBI Chairman Tuhin Kanta Pandey in his valedictory address at IIMB</h3></a>
-        <a href="https://www.iimb.ac.in/iimb-signed-mou-south-western-railway"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/IIMB%20-%20SWR%20MoU%20signing.jpeg" alt=""></div><p class="mt">23 Dec</p><h3>IIM Bangalore and South Western Railway partner to strengthen rail freight transportation in India</h3></a>
-        <a href="https://www.iimb.ac.in/iimb-earns-five-year-equis-reaccreditation-third-time"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></div><p class="mt">18 Dec</p><h3>IIM Bangalore earns five-year EQUIS reaccreditation for the third time</h3></a>
-        <a href="https://www.iimb.ac.in/node/7780"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Prof.%20Deepak%20Chandrashekar.jpg" alt=""></div><p class="mt">21 Dec</p><h3>Prof. Deepak Chandrashekar to be Associate Editor of International Journal of Global Business and Competitiveness (JGBC)</h3></a>
-        <a href="https://www.iimb.ac.in/india-strategy-conference-2026"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Panel%20Disussion.jpg" alt=""></div><p class="mt">13 Dec</p><h3>India Strategy Conference 2026 concludes after three days of research exchange, doctoral mentoring, industry-academia engagement and paper awards</h3></a>
+        <a href="https://www.iimb.ac.in/node/8003"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/SEBI-Chairman-Tuhin%20Kanta%20Pandey-Group%20Photo.jpg" alt=""></div><div class="b0"><p class="mt">23 Dec</p><h3>Good regulation enables growth, says SEBI Chairman Tuhin Kanta Pandey in his valedictory address at IIMB</h3><span class="go i"></span></div></a>
+        <a href="https://www.iimb.ac.in/iimb-signed-mou-south-western-railway"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/IIMB%20-%20SWR%20MoU%20signing.jpeg" alt=""></div><div class="b0"><p class="mt">23 Dec</p><h3>IIM Bangalore and South Western Railway partner to strengthen rail freight transportation in India</h3><span class="go i"></span></div></a>
+        <a href="https://www.iimb.ac.in/iimb-earns-five-year-equis-reaccreditation-third-time"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></div><div class="b0"><p class="mt">18 Dec</p><h3>IIM Bangalore earns five-year EQUIS reaccreditation for the third time</h3><span class="go i"></span></div></a>
+        <a href="https://www.iimb.ac.in/node/7780"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Prof.%20Deepak%20Chandrashekar.jpg" alt=""></div><div class="b0"><p class="mt">21 Dec</p><h3>Prof. Deepak Chandrashekar to be Associate Editor of International Journal of Global Business and Competitiveness (JGBC)</h3><span class="go i"></span></div></a>
+        <a href="https://www.iimb.ac.in/india-strategy-conference-2026"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/Panel%20Disussion.jpg" alt=""></div><div class="b0"><p class="mt">13 Dec</p><h3>India Strategy Conference 2026 concludes after three days of research exchange, doctoral mentoring, industry-academia engagement and paper awards</h3><span class="go i"></span></div></a>
       </div>
     </div>
   </section>
@@ -351,12 +370,12 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     <div class="w">
       <div class="hd"><h2 class="h">Upcoming events</h2><a class="go" href="https://www.iimb.ac.in/iimb_conferences">View all events</a></div>
       <ul class="ev">
-        <li><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b>Dec</time><div><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3><span class="go">Read more</span></div></a></li>
-        <li><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b>Jan</time><div><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3><span class="go">Read more</span></div></a></li>
-        <li><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b>Jan</time><div><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3><span class="go">Read more</span></div></a></li>
-        <li><a href="https://www.iimb.ac.in/node/10200"><time datetime="2027-01-18"><b>18</b>Jan</time><div><h3>Centre for Teaching &amp; Learning invites applications for Doctoral Consortium on Teaching 2027</h3><span class="go">Read more</span></div></a></li>
-        <li><a href="https://www.iimb.ac.in/ispma-2027"><time datetime="2027-02-11"><b>11</b>Feb</time><div><h3>Centre for Software and IT Management (CSITM) to host the 9th India Software Product Management Summit</h3><span class="go">Read more</span></div></a></li>
-        <li><a href="https://www.iimb.ac.in/node/757"><time datetime="2027-03-11"><b>11</b>Mar</time><div><h3>CSITM to host first Doctoral Consortium under InCIS 2027 on 11th March</h3><span class="go">Read more</span></div></a></li>
+        <li><a href="https://www.iimb.ac.in/india-finance_conference-2026"><time datetime="2026-12-23"><b>23</b><i>Dec</i></time><h3>India Finance Conference 2026 set to bring finance chieftains, global scholars and practitioners to IIM Bangalore</h3><span class="go i"></span></a></li>
+        <li><a href="https://www.iimb.ac.in/node/14852"><time datetime="2027-01-09"><b>9</b><i>Jan</i></time><h3>IIM Bangalore to host Workshop on Economic Theory on 9-10 January 2027</h3><span class="go i"></span></a></li>
+        <li><a href="https://www.iimb.ac.in/node/833"><time datetime="2027-01-11"><b>11</b><i>Jan</i></time><h3>IIM Bangalore to host 18th IMR Doctoral Conference on 11-12 January 2027</h3><span class="go i"></span></a></li>
+        <li><a href="https://www.iimb.ac.in/node/10200"><time datetime="2027-01-18"><b>18</b><i>Jan</i></time><h3>Centre for Teaching &amp; Learning invites applications for Doctoral Consortium on Teaching 2027</h3><span class="go i"></span></a></li>
+        <li><a href="https://www.iimb.ac.in/ispma-2027"><time datetime="2027-02-11"><b>11</b><i>Feb</i></time><h3>Centre for Software and IT Management (CSITM) to host the 9th India Software Product Management Summit</h3><span class="go i"></span></a></li>
+        <li><a href="https://www.iimb.ac.in/node/757"><time datetime="2027-03-11"><b>11</b><i>Mar</i></time><h3>CSITM to host first Doctoral Consortium under InCIS 2027 on 11th March</h3><span class="go i"></span></a></li>
       </ul>
     </div>
   </section>
@@ -365,29 +384,21 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
     <div class="w">
       <div class="hd"><h2 class="h">Insights from our Faculty</h2><a class="go" href="https://www.iimb.ac.in/iimb-research">View all</a></div>
       <div class="fac">
-        <a href="https://www.iimb.ac.in/node/14857"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/sumit-saurav.jpg" alt="Prof. Sumit Saurav"></div><cite>Journal of Financial Markets</cite><h3>Impact of embedded leverage on trading activity in spot, options, and futures markets</h3><p>Prof. Sumit Saurav</p></a>
-        <a href="https://www.iimb.ac.in/node/14850"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/vijay-venkataraman.jpg" alt="Prof. Vijay Venkataraman"></div><cite>Strategic Entrepreneurship Journal</cite><h3>Startup multihoming in enterprise software ecosystems: The role of skill breadth and organizational learning</h3><p>Prof. Vijay Venkataraman</p></a>
-        <a href="https://www.iimb.ac.in/node/14841"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-11/ludvig_levasseur.jpg" alt="Prof. Ludvig Levasseur"></div><cite>The Journal of Technology Transfer</cite><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><p>Prof. Ludvig Levasseur</p></a>
+        <a href="https://www.iimb.ac.in/node/14857"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/sumit-saurav.jpg" alt="Prof. Sumit Saurav"></div><h3>Impact of embedded leverage on trading activity in spot, options, and futures markets</h3><div><cite>Journal of Financial Markets</cite><p>Prof. Sumit Saurav</p></div><span class="go i"></span></a>
+        <a href="https://www.iimb.ac.in/node/14850"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/vijay-venkataraman.jpg" alt="Prof. Vijay Venkataraman"></div><h3>Startup multihoming in enterprise software ecosystems: The role of skill breadth and organizational learning</h3><div><cite>Strategic Entrepreneurship Journal</cite><p>Prof. Vijay Venkataraman</p></div><span class="go i"></span></a>
+        <a href="https://www.iimb.ac.in/node/14841"><div class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-11/ludvig_levasseur.jpg" alt="Prof. Ludvig Levasseur"></div><h3>Different strokes for different folks? Cross-disciplinary syntheses and directions on growth</h3><div><cite>The Journal of Technology Transfer</cite><p>Prof. Ludvig Levasseur</p></div><span class="go i"></span></a>
       </div>
     </div>
   </section>
 
   <section class="sec white">
     <div class="w pri">
-      <h2 class="h">Our Priorities</h2>
-      <div class="names" role="group" aria-label="Choose a priority">
-        <button class="pn" type="button" aria-pressed="true">Nation Building</button><button class="pn" type="button" aria-pressed="false">Sustainability</button><button class="pn" type="button" aria-pressed="false">Innovation &amp; Entrepreneurship</button><button class="pn" type="button" aria-pressed="false">Women Leadership</button><button class="pn" type="button" aria-pressed="false">Inclusion &amp; Diversity</button>
+      <div class="hd"><h2 class="h">Our Priorities</h2></div>
+      <div class="show">
+        <div class="stage" aria-hidden="true"><div class="ph it on"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="4.6" data-out="7.4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="ph it"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/DSC03509.jpg" alt=""><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="7.8" data-out="11.0" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="ph it"><img loading="lazy" src="https://i.ytimg.com/vi/Bz_pwVBhioQ/maxresdefault.jpg" alt=""><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="77.0" data-out="78.5" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="ph it"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt=""></div><div class="ph it"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt=""></div></div>
+        <div class="says" aria-live="polite"><p class=on><strong>Nation Building</strong>Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.</p><p><strong>Sustainability</strong>Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.</p><p><strong>Innovation &amp; Entrepreneurship</strong>Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs. <a href="https://www.youtube.com/watch?v=Bz_pwVBhioQ">Watch the film</a></p><p><strong>Women Leadership</strong>With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.</p><p><strong>Inclusion &amp; Diversity</strong>Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.</p></div>
       </div>
-      <div class="view">
-        <div class="ph stage" aria-hidden="true"><img class="base" loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""><video class="clip auto on" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="4.6" data-out="7.4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="7.8" data-out="11.0" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><video class="clip auto" data-src="https://www.iimb.ac.in/sites/default/files/video/Life-at-IIMB12.mp4" data-in="77.0" data-out="78.5" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt=""><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt=""></div>
-        <div class="says" aria-live="polite">
-          <p class="on">Since its inception in 1973, IIMB has remained steadfast in advancing academic distinction, while adapting to the evolving needs of business, government, and society.</p>
-          <p>Central to the Institute’s vision is a deep emphasis on creating a greener, more sustainable future.</p>
-          <p>Our startup incubator and accelerator, NSRCEL, helps enable purposeful responses to shifting market needs. <a href="https://www.youtube.com/watch?v=Bz_pwVBhioQ">Watch the film</a></p>
-          <p>With sustained action in gender equity, IIMB seeks to redefine the essence of modern-day leadership.</p>
-          <p>Today and every day, we deepen our commitment to breaking systemic barriers that prevent the equitable pursuit of ambition.</p>
-        </div>
-      </div>
+      <div class="names" role="group" aria-label="Choose a priority"><button class="pn" type="button" aria-pressed="true"><span class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/2026-12/1000504110_0.jpg" alt=""></span>Nation Building</button><button class="pn" type="button" aria-pressed="false"><span class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/DSC03509.jpg" alt=""></span>Sustainability</button><button class="pn" type="button" aria-pressed="false"><span class="ph"><img loading="lazy" src="https://i.ytimg.com/vi/Bz_pwVBhioQ/maxresdefault.jpg" alt=""></span>Innovation &amp; Entrepreneurship</button><button class="pn" type="button" aria-pressed="false"><span class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Women-Leadership-2024.jpeg" alt=""></span>Women Leadership</button><button class="pn" type="button" aria-pressed="false"><span class="ph"><img loading="lazy" src="https://www.iimb.ac.in/sites/default/files/inline-images/Diversity-IIMB-2024.jpg" alt=""></span>Inclusion &amp; Diversity</button></div>
     </div>
   </section>
 
@@ -538,7 +549,7 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
 
   // clips that play by themselves, only while on screen
   const auto=$$('.auto'), seen=new Set();
-  const check=v=>{const go=seen.has(v)&&(!v.closest('.stage')||v.classList.contains('on'));if(go!==want.has(v))go?start(v):stop(v)};
+  const check=v=>{const go=seen.has(v)&&(!v.closest('.it')||v.closest('.it').classList.contains('on'));if(go!==want.has(v))go?start(v):stop(v)};
   const live=new IntersectionObserver(es=>es.forEach(e=>{seen[e.isIntersecting?'add':'delete'](e.target);check(e.target)}),{rootMargin:'120px'});
   addEventListener('load',()=>auto.forEach(v=>live.observe(v)));
 
@@ -568,7 +579,7 @@ address{font-style:normal;font-size:1.1875rem;line-height:1.7;color:#fff}
   };
 
   // priorities
-  const names=$$('.pn'), says=$$('.says>p'), stage=$$('.stage>:not(.base)');
+  const names=$$('.pn'), says=$$('.says>p'), stage=$$('.it');
   const pick=i=>{
     if(names[i].getAttribute('aria-pressed')==='true')return;
     names.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));
